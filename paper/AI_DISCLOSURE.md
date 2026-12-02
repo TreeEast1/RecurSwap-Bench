@@ -13,3 +13,7 @@ This ledger records all AI system involvement across the lifecycle of this proje
 ## Milestone 2 — E2/E3 Provider Transition (2026-12-01)
 
 - Codex assisted with API route checks, the SZU shutdown, and starting the authorized BST GLM evaluation. The BST GLM outputs carry their own provider attribution. The runner uses the existing CORE-12 split and deterministic evaluator.
+
+## Milestone 3 — Public Benchmark Launch README (2026-12-02)
+
+- Codex drafted the Chinese and English README, checked the evaluation description against the public implementation and frozen manifest, and documented the release status and offline integrity check.
