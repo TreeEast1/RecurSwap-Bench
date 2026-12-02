@@ -1,0 +1,1488 @@
+[
+  {
+    "alias": "AI4AI-Bench",
+    "arxiv_id": "2608.20318v1",
+    "base_id": "2608.20318",
+    "url": "https://arxiv.org/abs/2608.20318",
+    "title": "AI4AI-Bench: Benchmarking LLM Agents in Algorithmic Design for Recursive Self-Improvement",
+    "published": "2026-08-20",
+    "updated": "2026-08-20",
+    "authors": [
+      "Yizhe Chi",
+      "Wenyi Li",
+      "Deyao Hong",
+      "Xiaoqiu Wang",
+      "Mingju Gao",
+      "Kaisen Yang",
+      "Bingxiang He",
+      "Youjie Zheng",
+      "Calvin Xiao",
+      "Qinhuai Na"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+    ],
+    "comment": "",
+    "abstract": "Recursive self-improvement (RSI) asks whether an AI system can improve the process that produces AI systems, so that the next system inherits the improvement. That process is the training algorithm: a better objective or update rule improves the compute\\mbox{-}capability exchange rate for every subsequent run, including the one that produces the next agent. Whether RSI is feasible therefore turns on whether an agent can design training algorithms. No benchmark isolates that ability: existing suites are won by collecting data or by tuning hyperparameters, and none tells a change to how a run is executed apart from a change to how the model learns. We present AI4AI\\mbox{-}Bench, 10 frozen research repositories spanning 10 training algorithm families. In each task, an agent has 4 hours on one B300 to rewrite the training algorithm; its code is then rerun from scratch for up to 12 hours and scored by a fixed evaluator hidden from the agent, against the repository's original algorithm under the same procedure. Because the 10 metrics are incommensurable, every task is mapped onto one scale on which $0$ is an uninformative model, $0.1$ is the algorithm the repository ships, and $1.0$ is the task optimum. Across 29 configurations of 6 systems on all 10 tasks the mean score is $0.166$, and the best system reaches $0.250$: even the strongest closes under a fifth of the distance between the algorithm that was already there and the optimum. The submissions show where that distance went: most never change how the model learns at all, and the minority that do average $0.226$ against $0.126$ for the rest. More reasoning effort mostly buys the willingness to go there, taking that minority from $8\\%$ of submissions to $64\\%$ and the mean score from $0.094$ to $0.196$. We release the task suite, the evaluators and every scored submission, so that the measurement can be repeated as these systems change."
+  },
+  {
+    "alias": "GDPevo",
+    "arxiv_id": "2608.03764v1",
+    "base_id": "2608.03764",
+    "url": "https://arxiv.org/abs/2608.03764",
+    "title": "GDPevo: Evaluating Agent Self-Evolution on Real Business Tasks",
+    "published": "2026-08-04",
+    "updated": "2026-08-04",
+    "authors": [
+      "Leijun Zhou",
+      "Zhihao Liu",
+      "Xiang Qu",
+      "Chenxu Liu",
+      "Yifei Liu",
+      "Yanke Yu",
+      "Jingzhe Xu",
+      "Xuejun Wu",
+      "Buyue Qian",
+      "Xi Chen",
+      "Yaowei Zheng",
+      "Junhao Hu"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": "",
+    "abstract": "Agent self-evolution updates an agent's persistent state from prior experience and reuses it to solve related tasks more effectively. Evaluating self-evolution is difficult: existing benchmarks provide limited coverage of economically valuable task domains, do not always design training and test tasks such that test-time gains can be attributed to training experience, and remain vulnerable to data contamination. We present GDPevo, an evolution-native benchmark grounded in GDP-related enterprise workflows, together with the fully automated data pipeline that generates it. Its core mechanism, rule hybridization, decomposes each enterprise workflow into atomic business rules, distributes subsets of these rules across training tasks, and recombines them in held-out test tasks so that test-time gains are attributable. GDPevo spans CRM, ERP, finance, healthcare, legal, and data-centric workflows. Its V1 release contains 120 tasks in 12 groups, with five training and five held-out test tasks per group. Full automation enables the pipeline to expand the suite to 240 tasks in 24 groups (V2) within two days, providing a practical response to contamination. Using GDPevo, we evaluate four agents, each comprising a harness and a model, under four supervision types. Self-evolution consistently improves held-out accuracy by up to 16.44 percentage points. But the best evolved agents remain far below the fully informed oracle ceiling of 91.6%, indicating that the self-evolution ability of current agents remains far from fully realized. We publicly release the pipeline, benchmark, and full evaluation results at https://github.com/Prism-Shadow/GDPevo."
+  },
+  {
+    "alias": "Harness-Delta-Attribution",
+    "arxiv_id": "2610.22466v1",
+    "base_id": "2610.22466",
+    "url": "https://arxiv.org/abs/2610.22466",
+    "title": "Harness-Delta Attribution: Dissecting Gains From Harness Evolution",
+    "published": "2026-10-15",
+    "updated": "2026-10-15",
+    "authors": [
+      "Wenxuan Ding",
+      "Qin Lu",
+      "Changlong Yu",
+      "Sha Li",
+      "Shuowei Jin",
+      "Xin Liu",
+      "Zhenyu Shi",
+      "Greg Durrett"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": "",
+    "abstract": "Harness evolution automatically optimizes the prompts, skills, tools, and orchestration code around a fixed-weight model, offering a way to improve agentic systems without updating model weights. The agent harness is iteratively optimized to achieve higher performance on the search set. But how much of this gain reflects benchmark-specific overfitting or additional inference-time compute, and how much may generalize beyond the search set? In this work, we introduce Harness-Delta Attribution (HDA), an evaluation protocol that dissects an evolution gain into artifact-driven overfitting, gains explained by test-time scaling, and the remainder, which gives an upper bound on residual generalizable improvement. We apply HDA to 11 executor models and three harness-evolution frameworks across math, coding, creativity, and agentic tasks. In 21 of these settings that show statistically significant search-set gains, we find that a large share of the improvement is explained by overfitting or test-time scaling. Specifically, among these 21 settings, overfitting and test-time scaling account for 54% and 14% of the gain on average; their combined share exceeds 50% in 14 settings. The residual and held-out transfer vary substantially across tasks, models, and frameworks. Importantly, search-set gains often fail to transfer to held-out tasks, and provide limited evidence that they will persist under practical distribution shifts. Moreover, validation-based signals are insufficient to prevent overfitting. These results motivate attribution-aware evaluation in future harness evolution research."
+  },
+  {
+    "alias": "RSE-Bench",
+    "arxiv_id": "2610.19910v1",
+    "base_id": "2610.19910",
+    "url": "https://arxiv.org/abs/2610.19910",
+    "title": "When Non-Adversarial Noise Hurts Learning: Benchmarking Skill Self-Evolution in Agents",
+    "published": "2026-10-14",
+    "updated": "2026-10-14",
+    "authors": [
+      "Tao Yu",
+      "Zhongtian Luo",
+      "Yuchen Long",
+      "Yiheng Lu",
+      "Yuxuan Zhou",
+      "Yanpei Gong",
+      "Siyi Cao",
+      "Yuqing Wu",
+      "Haopeng Jin",
+      "Zhenghao Zhang",
+      "Yujia Yang",
+      "Jingmin Zhu",
+      "Yunyun Hou",
+      "Xinming Wang",
+      "Hongzhu Yi",
+      "Jiachen Liu",
+      "Sirui Wang",
+      "Nan Duan",
+      "Yan Huang",
+      "Liang Wang",
+      "Tianjin Huang",
+      "Yanyan Zou"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": "35 pages, 2 figures",
+    "abstract": "Large language model agents increasingly improve by distilling experience into reusable skills, but errors in that experience can persist in learned rules and affect later tasks. Existing evaluations largely examine clean learning or perturbations encountered after skills are frozen, leaving robustness during self-evolution insufficiently understood. We introduce RSE-Bench, to our knowledge the first benchmark for evaluating skill self-evolution under ordinary, non-adversarial noise. It spans four domains and six benchmarks, with controlled perturbations to instructions, environmental evidence, execution records, and outcome--record pairings that preserve the underlying tasks and native scoring rules. The protocol separates noise during learning from input-side noise at evaluation, testing frozen skill stores on held-out tasks. We also introduce \\textsc{RSEClaw}, a method-agnostic framework supporting consistent noise injection and process diagnostics of actual exposure and skill updates. Across three methods and two backbones, noisy learning retains only $25.5\\%$--$42.1\\%$ of the aggregate gain achieved by clean self-evolution, depending on the noise type. Perturbations confined to execution records and outcome--record pairings cause average losses comparable to input-side noise, despite leaving the original executions and evaluations intact. Diagnostics further identify differences in candidate skill text that coexist with small changes in mean held-out performance."
+  },
+  {
+    "alias": "CLE-ContinualLearningExam",
+    "arxiv_id": "2610.33956v1",
+    "base_id": "2610.33956",
+    "url": "https://arxiv.org/abs/2610.33956",
+    "title": "Continual Learning Exam: Benchmarking Long-Horizon RSI and Experiential Learning in LLM Agents",
+    "published": "2026-10-25",
+    "updated": "2026-10-25",
+    "authors": [
+      "Haoyu Zhao",
+      "Sitian Tu",
+      "Yuxuan Huang",
+      "Huichi Zhou",
+      "Zhangyue Yin",
+      "Jiahao Huang",
+      "Jingyuan Xu",
+      "Tianmiao Shi",
+      "Jin Shi",
+      "Nianxi Zhang",
+      "Yangmiao Zhang",
+      "Zhuolang Chan",
+      "Huiyan Hu",
+      "Chenchao Sheng",
+      "Yaqing Luo",
+      "Yue Chen",
+      "Huaxiu Yao",
+      "Meng Fang",
+      "Jun Wang"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CL",
+      "cs.CV"
+    ],
+    "comment": "Project page: https://haoyu-zhao.github.io/CLE/index.html",
+    "abstract": "Continual learning is the ability of LLM agents to improve over time by acquiring, refining, and applying knowledge from experience while retaining useful prior knowledge. It is essential for agents learning over long time horizons, yet current evaluations largely assess individual task performance rather than improvement through accumulated experience. We introduce Continual Learning Exam (CLE), a large-scale benchmark developed by 50+ domain experts to measure experience-driven improvement in realistic professional workflows. CLE comprises 120 human-authored tasks, each organised as a five-level ladder, yielding 600 levels spanning 89 professional roles across 12 occupational domains. Agents must pass each level to unlock the next, with later levels building on experience accumulated during earlier assignments. An evaluation agent assesses each submission against human-authored rubrics. We compare a single-submission setting with one that provides diagnostic feedback after failure and allows one revision. Across 17 harness-model configurations using frontier LLMs, feedback and revision yield a median completion gain of 5.3 percentage points. Yet the best-performing system clears only 47.7% of levels and completes all five levels in just 23.3% of tasks, highlighting the difficulty of sustained learning from experience for existing frontier LLMs. As such, the dataset can also be used to post-train LLMs to strengthen their continual learning capabilities."
+  },
+  {
+    "alias": "PATH-Bench",
+    "arxiv_id": "2608.01149v2",
+    "base_id": "2608.01149",
+    "url": "https://arxiv.org/abs/2608.01149",
+    "title": "PATH-Bench: Path-Dependent Evaluation of Lifelong Agents",
+    "published": "2026-08-02",
+    "updated": "2026-11-21",
+    "authors": [
+      "Xidong Yang",
+      "Xingyi Zhang",
+      "Wenhao Li",
+      "Wenyan Liu",
+      "Junjie Sheng",
+      "Yun Hua",
+      "Wei Yin",
+      "Tao Fang",
+      "Chuyun Shen",
+      "Xiangfeng Wang"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": "",
+    "abstract": "Lifelong LLM agents increasingly adapt through external learning states that store past interactions as retrievable memories or reusable skills, yet existing benchmarks rarely account for how the path of accumulated experience shapes what agents transfer and retain. In this work, we establish PATH-Bench, a benchmark for path-dependent evaluation of lifelong agents. PATH-Bench estimates directed task relationships via multi-model in-context learning, constructs probe-centered sequences with controlled helpful and interfering histories, and repeatedly evaluates probe tasks to measure average performance, forward transfer, backward transfer, and forgetting. We evaluate eight representative agents on single-turn code generation and multi-turn tool-use tasks under positive- and negative-dominant histories. Benchmark results show that experience utility depends jointly on how experience is represented and on the task's interaction structure, that strong transfer does not ensure retention, and that later experience can reshape gains acquired earlier in the learning path. Based on these findings, we propose Selective Experience Use (SEU), an agent harness that regulates how path-accumulated experience influences each new task, admitting helpful items while filtering out potential interference. SEU consistently reduces forgetting while improving forward transfer in the majority of settings. The PATH-Bench provides both a controlled evaluation framework and actionable guidance for designing more selective and robust lifelong agents. The benchmark data and evaluation code are available at https://github.com/Xidong-Yang/Pathbench."
+  },
+  {
+    "alias": "EvoLink-Bench",
+    "arxiv_id": "2611.34400v1",
+    "base_id": "2611.34400",
+    "url": "https://arxiv.org/abs/2611.34400",
+    "title": "EvoLink-Bench: A Benchmark for Evaluating Self-Evolving Agents in Long-Horizon Interdependent Task Streams",
+    "published": "2026-11-25",
+    "updated": "2026-11-25",
+    "authors": [
+      "Wei Chen",
+      "Xiaodong Lu",
+      "Weihao Shen",
+      "Gongxun Li",
+      "Xingyu Guo",
+      "Qihang Sun",
+      "Fuwei Zhang",
+      "Zhao Zhang",
+      "Yikun Ban",
+      "Shuang Li",
+      "Deqing Wang",
+      "Fuzhen Zhuang"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": "",
+    "abstract": "Large language model (LLM) agents are evolving from passive chatbots into autonomous systems that operate continuously in dynamic environments. Such agents need not only solve current tasks but also learn from past interactions to improve future performance. However, existing streaming benchmarks often rely on short task sequences or largely independent tasks, providing limited evidence of whether agents can effectively reuse experience when later tasks depend on earlier outcomes. To address this gap, we introduce \\textbf{EvoLink-Bench}, a benchmark for evaluating self-evolving agents in long-horizon, interdependent task streams. It covers daily office work, multi-turn dialogue, and AutoResearch-style workflows, with persistent workspaces and dependencies across tasks. The benchmark includes two complementary levels: \\textbf{L1}, which evaluates the acquisition and revision of language-expressible knowledge, and \\textbf{L2}, which assesses the development of task-level capabilities through execution and feedback. Its evaluation further distinguishes within-task recovery, persistent-state updates, and experience reuse in later tasks. We evaluate five agent frameworks across three backbone configurations under three persistence conditions, covering 19,635 scored task slots from selected evaluation cohorts. Results show that no framework consistently performs best across both levels, retries recover only a limited proportion of failed tasks, and persistent-state updates do not necessarily improve subsequent performance. Furthermore, the effects of evolution differ between knowledge- and capability-level tasks, suggesting that these two forms of evolution require different learning mechanisms. Performance gains also vary across domains and task streams, with improvements on some tasks not necessarily extending to others."
+  },
+  {
+    "alias": "RSIGym",
+    "arxiv_id": "2610.10310v1",
+    "base_id": "2610.10310",
+    "url": "https://arxiv.org/abs/2610.10310",
+    "title": "RSIGym: A Flexible Environment for Recursive Self-Improvement",
+    "published": "2026-10-07",
+    "updated": "2026-10-07",
+    "authors": [
+      "Fanqing Meng",
+      "Lingxiao Du",
+      "Haocheng Lu",
+      "Qiguang Chen",
+      "Ziqi Zhao",
+      "Zijian Wu",
+      "Jiayuan Zhuo",
+      "Mengkang Hu",
+      "Michael Qizhe Shieh"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": "",
+    "abstract": "Recursive self-improvement requires carrying accepted changes into later improvement cycles, while studying agent-proposed changes also requires substantial research infrastructure. Existing settings often leave agents to rebuild routine infrastructure or restrict exploration to individual components. We introduce RSIGym, an agent-native research environment based on Everything as a Service (EaaS). RSIGym exposes training, inference, rollout, evaluation, and sandbox execution through reusable services, with shared budget and permission controls supporting Data, Harness, and Joint improvement tracks. This design enables agents to investigate individual interventions and jointly optimize data, training settings, and execution harnesses within the same environment. We define RSI-Index as the mean fraction of the remaining performance gap closed across five benchmarks covering software engineering, terminal interaction, mathematics, scientific reasoning, and skill-based tasks. Comparing six frontier research models in independent Joint runs, Opus 5 achieves the highest RSI-Index of 0.4809 under a $500 platform-service budget per benchmark run. Its selected systems improve all five benchmarks, raising SWE-bench Verified from 17.67% to 50.33% and AIME from 31.67% to 97.78%. Additional experiments examine DSH-harness refinement, budget variation, and restricted network access, while recorded trajectories reveal how agents diagnose failures and select candidates. We open-source the full RSIGym codebase and results to support reproducibility and further research."
+  },
+  {
+    "alias": "PAST-Bench",
+    "arxiv_id": "2608.04003v1",
+    "base_id": "2608.04003",
+    "url": "https://arxiv.org/abs/2608.04003",
+    "title": "PAST-Bench: Benchmarking the Foundations of Recursive Self-Improvement in Personal Agents",
+    "published": "2026-08-04",
+    "updated": "2026-08-04",
+    "authors": [
+      "Shuhan Xue",
+      "Zixin Ding",
+      "Yichen Shen",
+      "Yinjie Wang",
+      "Zhenfei Yin",
+      "Yingcheng Wu",
+      "Yuxin Chen",
+      "Mengdi Wang",
+      "Ling Yang"
+    ],
+    "categories": [
+      "cs.CL"
+    ],
+    "comment": "Code: https://github.com/Gen-Verse/PAST-Bench",
+    "abstract": "Recursive self-improvement requires agents to turn accumulated experience into better future behavior. Personal AI agents offer a concrete setting for studying this capability because they retain preferences, task histories, tool routines, and learned skills across sessions. Yet whether retained experience actually improves them over time has not been systematically tested. We introduce PAST-Bench, a benchmark designed to isolate this question. Each agent runs through ordered sequences of fresh-session tasks under matched conditions that turn retained experience on and off. It spans 26 scenarios and 204 episodes across memory, procedural reuse, information gathering, and update. We report both later-task gains and whether those gains follow the intended save, retrieve, and update pathway. Across seven base models and four agent frameworks, improvement is real but uneven across capabilities. Agents with the same headline gain can differ markedly in whether that gain is supported by evidence of the intended pathway. Guided by these findings, we develop Hermes+, which extends Hermes with five targeted interventions across stages of the agent loop. Hermes+ raises the average gain from retained experience and provides clearer pathway evidence, with its strongest improvement on tasks requiring outdated state to be replaced, although the effect remains capability- and model-dependent. Together, PAST-Bench and Hermes+ provide an evaluation and diagnostic foundation for studying how persistent agents can progress from retaining experience to systematically improving through it. Code: https://github.com/Gen-Verse/PAST-Bench"
+  },
+  {
+    "alias": "SEA-Eval",
+    "arxiv_id": "2604.08988v3",
+    "base_id": "2604.08988",
+    "url": "https://arxiv.org/abs/2604.08988",
+    "title": "SEA-Eval: A Benchmark for Evaluating Self-Evolving Agents Beyond Episodic Assessment",
+    "published": "2026-04-10",
+    "updated": "2026-05-24",
+    "authors": [
+      "Sihang Jiang",
+      "Lipeng Ma",
+      "Zhonghua Hong",
+      "Keyi Wang",
+      "Zhiyu Lu",
+      "Tengfei Wang",
+      "Shisong Chen",
+      "Jinghao Zhang",
+      "Tianjun Pan",
+      "Weijia Li",
+      "Jiaqing Liang",
+      "Yanghua Xiao"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": "",
+    "abstract": "Current LLM-based agents demonstrate strong performance in episodic task execution but remain constrained by static toolsets and episodic amnesia, failing to accumulate experience across task boundaries. This paper formalizes the Self-Evolving Agent (SEA) from the perspective of digital embodiment and continuous cross-task evolution, introduces the Evolutionary Flywheel as its minimal sufficient architecture, and presents SEA-Eval -- the first benchmark designed specifically for evaluating SEAs. Grounded in Flywheel theory, SEA-Eval establishes SR and T as primary metrics and, through sequential task stream design, is designed to quantify evolutionary gain, evolutionary stability, and implicit alignment convergence. Empirical evaluation reveals that, under comparable success rates, token consumption differs by up to 31.2 times between frameworks on individual tasks, with divergent evolutionary trajectories emerging under sequential analysis -- demonstrating that success rate alone creates a capability illusion and that the sequential convergence of $T$ is the key criterion for distinguishing genuine evolution from pseudo-evolution."
+  },
+  {
+    "alias": "AgentStream",
+    "arxiv_id": "2608.00155v2",
+    "base_id": "2608.00155",
+    "url": "https://arxiv.org/abs/2608.00155",
+    "title": "AgentStream: How Well Do Self-Evolving LLM Agents Perform Under Streaming Tasks?",
+    "published": "2026-07-31",
+    "updated": "2026-09-27",
+    "authors": [
+      "Dong Yan",
+      "Jian Liang",
+      "Dapeng Hu",
+      "Ran He",
+      "Nicholas Jing Yuan",
+      "Qi Zhang",
+      "Tieniu Tan"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.LG"
+    ],
+    "comment": "Code is available at https://github.com/Jasper-Yan/AgentStream",
+    "abstract": "Large language model (LLM) agents can self-evolve by continually improving from their own accumulated experience. However, existing studies predominantly adopt independent evaluation. Consequently, the behavior of self-evolving agents in realistic streaming settings, where agents adapt to diverse and complex task streams, remains poorly understood. To address this gap, we introduce AgentStream, a unified framework that evaluates self-evolving agents spanning diverse evolution components by organizing agentic benchmarks into a configurable task stream and instantiating the \\texttt{Isolated}, \\texttt{Sequential}, and \\texttt{Interleaved} streaming scenarios at test time, which progressively vary the scope and domain composition of the stream. Over these scenarios, we combinatorially evaluate five representative self-evolving methods across three frontier foundation models, disentangling how model capability, method architecture, and streaming scenario jointly shape self-evolution. Our results show that self-evolution reliability varies across streaming scenarios, the benefit of self-evolution is gated by model capability and is non-monotonic in model strength, and no single method dominates across models and scenarios. These findings offer concrete guidance for selecting self-evolving methods across models and streaming scenarios. Overall, we advocate that self-evolving agents should be evaluated under realistic task streams rather than isolated single-task settings."
+  },
+  {
+    "alias": "SkillsBench",
+    "arxiv_id": "2602.12670v4",
+    "base_id": "2602.12670",
+    "url": "https://arxiv.org/abs/2602.12670",
+    "title": "SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks",
+    "published": "2026-02-13",
+    "updated": "2026-06-14",
+    "authors": [
+      "Xiangyi Li",
+      "Yimin Liu",
+      "Wenbo Chen",
+      "Bingran You",
+      "Zonglin Di",
+      "Yifeng He",
+      "Shenghan Zheng",
+      "Kyoung Whan Choe",
+      "Jiankai Sun",
+      "Shuyi Wang",
+      "Chujun Tao",
+      "Binxu Li",
+      "Xuandong Zhao",
+      "Hejia Geng",
+      "Xiaojun Wu",
+      "Junwei Zhou",
+      "Xiaokun Chen",
+      "Hanwen Xing",
+      "Yubo Li",
+      "Qunhong Zeng",
+      "Di Wang",
+      "Yuanli Wang",
+      "Roey Ben Chaim",
+      "Penghao Jiang",
+      "Haotian Shen",
+      "Luyang Kong",
+      "Xinyi Liu",
+      "Runhui Wang",
+      "Xuanqing Liu",
+      "Jiachen Li",
+      "Xin Lan",
+      "Yueqian Lin",
+      "Wengao Ye",
+      "Junwei He",
+      "Songlin Li",
+      "Yue Zhang",
+      "Yipeng Gao",
+      "Yijiang Li",
+      "Ze Ma",
+      "Liqiang Jing",
+      "Tianyu Wang",
+      "Kaixin Li",
+      "Yiqi Xue",
+      "Haoran Lyu",
+      "Yizhuo He",
+      "Yuchen Tian",
+      "Shutong Wu",
+      "Bowei Wang",
+      "Yixuan Gao",
+      "Bo Chen",
+      "Litong Liu",
+      "Sikai Cheng",
+      "Jiajun Bao",
+      "Shuaicheng Tong",
+      "Shuwen Xu",
+      "Terry Yue Zhuo",
+      "Tinghan Ye",
+      "Qi Qi",
+      "Miao Li",
+      "Longtai Liao",
+      "Zelin Tan",
+      "Chang Shi",
+      "Xilin Tang",
+      "Srinath Tankasala",
+      "Boqin Yuan",
+      "Yaoyao Qian",
+      "Jianhong Tu",
+      "Chenguang Wang",
+      "Yizhou Sun",
+      "Wei Wang",
+      "Aaron Taylor",
+      "Ziyue Yang",
+      "Changkun Guan",
+      "Zhikang Dong",
+      "Xinyu Zhang",
+      "Steven Dillmann",
+      "Han-chung Lee",
+      "Dawn Song"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": "",
+    "abstract": "Agent Skills are structured packages of procedural knowledge that augment large language model (LLM) agents at inference time. Despite rapid adoption, there is no standard way to measure whether they actually help. We present SkillsBench, a benchmark whose current inventory contains 87 tasks across 8 domains paired with curated Skills and deterministic verifiers. Our latest aggregate evaluation runs the 87-task benchmark under matched no-Skills and curated-Skills conditions for 18 model-harness configurations. Curated Skills raise the average pass rate from 33.9% to 50.5% (+16.6 percentage points; 25.5% normalized gain), with configuration-level gains ranging from +4.1 to +25.7 pp. Focused Skills with at most three modules outperform larger or exhaustive bundles, and smaller models with Skills can match larger models without them. SkillsBench establishes paired evaluation as the foundation for rigorous measurement of Skill efficacy on agentic, expertise-heavy work."
+  },
+  {
+    "alias": "RSI-Env",
+    "arxiv_id": "2611.01736v1",
+    "base_id": "2611.01736",
+    "url": "https://arxiv.org/abs/2611.01736",
+    "title": "RSI-Env: An Open-Ended Environment for Recursive Self-Improvement of Agents",
+    "published": "2026-11-01",
+    "updated": "2026-11-01",
+    "authors": [
+      "Wanying Qu",
+      "Zhiyuan Fan",
+      "Jiyao Liu",
+      "Jiang Zhou",
+      "Jianghan Shen",
+      "Yanwei Fu",
+      "Dongrui Liu"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "",
+    "abstract": "Recursive self-improvement (RSI) envisions agent systems that autonomously improve their own models and harnesses, with each updated system continuing to improve itself. Existing approaches typically restrict optimization objectives, editable components, or evaluation procedures, limiting open-ended exploration and continuity across generations. We introduce RSI-Env, a persistent environment for coordinated model-harness improvement, supporting autonomous training, harness modification, and retention of research state. An independent Host Controller manages services, evaluation, and versioning. Under Self, each accepted model-harness version takes over the next improvement round. We define three settings that vary goal specificity and access to benchmark feedback: Open-General, Capability-Directed, and Benchmark-Guided. Across these three settings, we compare Self with two fixed external Teachers on seven tasks, starting from Qwen3.8-27B with a minimal harness. Without benchmark feedback, Open-General Self raises GPQA Diamond accuracy from 65.2% to 73.2% and AIME 2026 accuracy from 53.3% to 56.7%. All three Capability-Directed Self runs achieve target-aligned gains. Knowledge Self demonstrates continued improvement across system updates, with SimpleQA accuracy rising from 82.0% to 85.0% and then 88.0%. Benchmark guidance and Teacher benefits vary by task. These results demonstrate RSI-Env's support for open-ended exploration and sustained recursive improvement within the studied runs, while highlighting challenges in preserving gains across capabilities."
+  },
+  {
+    "alias": "RSIBench-Data",
+    "arxiv_id": "2607.25886v1",
+    "base_id": "2607.25886",
+    "url": "https://arxiv.org/abs/2607.25886",
+    "title": "RSIBench-Data: Benchmarking Data-Centric Research for Recursive Self-Improvement",
+    "published": "2026-07-28",
+    "updated": "2026-07-28",
+    "authors": [
+      "Fanqing Meng",
+      "Lingxiao Du",
+      "Qiguang Chen",
+      "Ziqi Zhao",
+      "Haocheng Lu",
+      "Mengkang Hu",
+      "Michael Qizhe Shieh"
+    ],
+    "categories": [
+      "cs.SE",
+      "cs.CL"
+    ],
+    "comment": "",
+    "abstract": "Recursive self-improvement requires turning evidence of model failures into better models. Data-centric post-training research entails diagnosing capability gaps, designing and validating training-data strategies, and learning from checkpoint feedback. Can LLM agents automate this loop? Existing benchmarks entangle research decisions with optimization, serving, evaluation, and systems implementation, obscuring agents' research capability. We introduce RSIBench-Data, a controlled benchmark of LLM agents as data-centric researchers with a fixed post-training stack. Agents iteratively revise training-data strategies for a fixed target model; training and serving use Tinker-backed services, official evaluation runs through Harbor and E2B sandboxes, and budgets are fixed across agents. We evaluate four frontier agents on six benchmarks across software engineering, terminal use, scientific question answering, and mathematics. Agents demonstrate core data-centric research capabilities: in 58.33\\% of settings, they improve upon the first valid attempt by refining strategies from feedback. However, improvement is inconsistent. Among searches continuing after the best observed score, 78.26\\% end with a lower-scoring final attempt, while the rest only recover the same peak. A strong candidate may therefore appear early or midway through a run even as later revisions fail. Trajectory analysis identifies four patterns in stronger runs: accurate hypotheses, validation-grounded supervision, behavior-aligned data, and preservation of strong checkpoints. These findings suggest that current agents can make useful data-centric discoveries but cannot yet translate feedback into consistent improvements. RSIBench-Data provides a measurable, auditable testbed for the research capabilities required for recursive self-improvement. We open-source our code at https://github.com/evolvent-ai/RSIBench-Data."
+  },
+  {
+    "alias": "Auditing-the-Product",
+    "arxiv_id": "2610.27610v1",
+    "base_id": "2610.27610",
+    "url": "https://arxiv.org/abs/2610.27610",
+    "title": "Auditing the Product, Not the Recursion: The Evaluation Evidence Behind Recursive Self-Improvement Claims",
+    "published": "2026-10-20",
+    "updated": "2026-10-20",
+    "authors": [
+      "Zihan Chen",
+      "Di Zhu",
+      "Lei Nico Zheng"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CL",
+      "cs.SE"
+    ],
+    "comment": "39 pages, 1 figure, 20 tables",
+    "abstract": "Recursive self-improvement (RSI) promises AI systems, such as self-evolving LLM agents, that become better at producing further improvements. Evaluating this promise requires separating product claims about the final system from process claims about the improvement process itself. Existing surveys specify the evidence these claims require, but how often studies report that evidence remains unmeasured. We examine this question through full-text coding of 114 eligible studies in a reproducible arXiv search frame frozen in October 2026, including 90 that describe their own systems as RSI. The codebook links claims to evaluation designs. Independent human coding, third-reader adjudication, and a separate blind coding of improver comparisons assess coding reliability. Among the 90 RSI studies, 90% report product evaluation beyond development tasks under a broad criterion that includes partial or unstated separation, while 60% report evaluation on tasks unused for selection. Only 22% audit two or more reruns of the full loop. In a human-coded random sample, the RSI studies show the same contrast: 45% evaluate on tasks unused for selection and 14% audit two or more reruns. Of the 26 studies claiming a better improvement procedure, 23 report a related comparison, but only 4 compare earlier and later procedures from identical starting artifacts at a matched budget. Across these results and a comparison set of established works, evidence for repeatability and improved procedures remains less developed than product evaluation. Three propositions explain how selection effects, shared evaluator errors, and changes in system state limit what product evaluations can establish. Together, the findings support a claim-indexed reporting standard that connects each claim to the evaluation design needed to test it."
+  },
+  {
+    "alias": "Skill-Infinity",
+    "arxiv_id": "2610.35434v1",
+    "base_id": "2610.35434",
+    "url": "https://arxiv.org/abs/2610.35434",
+    "title": "Skill$^{\\infty}$: Recursive Self-Improvement for Agent Skill Optimization",
+    "published": "2026-10-26",
+    "updated": "2026-10-26",
+    "authors": [
+      "Wangcheng Tao",
+      "Zhanglu Yan",
+      "Han Wu",
+      "Weng-Fai Wong"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "comment": "17 pages, 5 figures",
+    "abstract": "Recursive self-improvement (RSI), in which a system also improves the way it improves, is a long-standing aspiration on the path to AGI. Language agents increasingly store procedural knowledge in reusable skills. Optimizing skills offers a direct way to achieve RSI, because the optimization procedure itself can be encoded as a skill. Existing skill optimizers, however, follow a hand-designed procedure. Even methods that evolve a meta-skill confine it to a fixed pipeline and relearn it for each task. We present Skill$^{\\infty}$, which makes skill optimization recursively self-improving: a meta agent follows a meta-skill to optimize task skills and optimizes the meta-skill itself using the same procedure. The optimization is agent-led. The meta agent diagnoses execution traces, proposes candidates, requests independent reviews, and allocates the search budget. The meta-skill defines these steps, allowing self-improvement to rewrite them. This meta-skill is also decoupled from task skills, refined on multiple skill optimization tasks and then reused to optimize task skills across diverse domains. As in deployment, skills at both levels are standard packages loaded through native skill discovery. On 83 SkillsBench tasks, Skill$^{\\infty}$ reaches a pass rate of 60.7%, compared with 56.4% for human-curated skills and 54.5% for SkillEvolver."
+  },
+  {
+    "alias": "RecurSciBench",
+    "arxiv_id": "2611.32508v1",
+    "base_id": "2611.32508",
+    "url": "https://arxiv.org/abs/2611.32508",
+    "title": "RecurSciBench: Benchmarking Recursive Self-Improvement in Data-Driven Scientific Research",
+    "published": "2026-11-24",
+    "updated": "2026-11-24",
+    "authors": [
+      "Wenxi Xu",
+      "Chuan Qin",
+      "Zihan Wang",
+      "Zixing Chen",
+      "Le Zhang",
+      "Jingbo Zhou",
+      "Hao Wang",
+      "Yuanchun Zhou",
+      "Hengshu Zhu"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": "17 pages",
+    "abstract": "Large language model (LLM)-based agents are advancing the automation of data-driven scientific research. Recent advances in recursive self-improvement (RSI) offer the potential for these agents to continuously improve through experience, but evaluating transfer across scientific tasks requires executable, scientifically verifiable tasks and independent assessment of self-improvement gains. We introduce RecurSciBench, a scalable benchmark for evaluating RSI in data-driven scientific research. Its RecurSciPipe framework automatically constructs scientific modeling and data analysis tasks from raw datasets, with execution-based verification and scientific validity checks. RecurSciBench spans four scientific domains, multiple data modalities, and varied scientific objectives. We evaluate four RSI systems by comparing their initial and evolved states on independent tasks after evolution on source tasks, covering within-type, cross-type, and cross-domain transfer. Experiments show that the benefits of self-improvement vary across agent systems and scientific domains. Positive overall gains can coexist with regressions on individual tasks. Experience can transfer across task types and benefit other domains even without measurable gains in the source domain."
+  },
+  {
+    "alias": "Evo-Bench",
+    "arxiv_id": "2608.09096v2",
+    "base_id": "2608.09096",
+    "url": "https://arxiv.org/abs/2608.09096",
+    "title": "Evo-Bench: Can Language Models Improve Agent Harness?",
+    "published": "2026-08-10",
+    "updated": "2026-08-11",
+    "authors": [
+      "Lisheng Huang",
+      "Chen Yang",
+      "Hao Zhou",
+      "Huatong Song",
+      "Zongchao Chen",
+      "Ran Le",
+      "Yang Song",
+      "Wayne Xin Zhao",
+      "Tao Zhang"
+    ],
+    "categories": [
+      "cs.CL"
+    ],
+    "comment": "",
+    "abstract": "Large Language Models (LLMs) have driven rapid progress in autonomous agents, yet standard evaluations remain confined to static task solving. An emerging frontier is harness evolution---the agent's capacity to autonomously optimize its own operating harness. However, systematically benchmarking this capability remains challenging, as existing evaluations fail to isolate harness improvements from base model strength, prevent task-specific overfitting, or capture long-horizon iterative research. To address these challenges, we introduce Evo-Bench, the first benchmark designed to evaluate models' intrinsic harness-evolving capabilities across Search, Office, and General agent domains. To rigorously isolate this capability, Evo-Bench employs a novel harness-guided construction framework: it leverages auxiliary-task evolution to identify tasks genuinely sensitive to framework improvements, followed by sensitivity-aware stratified splitting to ensure robust cross-suite generalization. Extensive evaluations across nine frontier and open-weight models reveal that top models achieve massive absolute gains reaching 16.6 points, closely approaching state-of-the-art human-engineered baselines. Crucially, while autonomous evolution outpeforms artificial harness in General tasks and excels in Search tasks, it struggles in Office tasks that demand highly specific processing workflows. Furthermore, our analysis exposes critical temporal anomalies like early saturation, while demonstrating that the synthesized harnesses act as highly transferable reasoning structures, consistently boosting diverse policy models."
+  },
+  {
+    "alias": "SEABench",
+    "arxiv_id": "2609.35596v3",
+    "base_id": "2609.35596",
+    "url": "https://arxiv.org/abs/2609.35596",
+    "title": "SEABench: Benchmarking Endogenous Misalignment In Self-Evolving Agents",
+    "published": "2026-09-28",
+    "updated": "2026-11-04",
+    "authors": [
+      "Saswat Das",
+      "Parvati Viswanathan",
+      "Daniel Donnelly",
+      "Chang Huang",
+      "Sahar Abdelnabi",
+      "Ferdinando Fioretto"
+    ],
+    "categories": [
+      "cs.CR",
+      "cs.AI",
+      "cs.CL"
+    ],
+    "comment": "",
+    "abstract": "Self-evolving LLM agents have gained prominence for their ability to improve after deployment by modifying their harness, including their controller instructions, memory management protocols, and reusable tools and skills, in response to user and environment feedback. However, locally useful updates may persist into later tasks where they produce unsafe behavior, even without direct adversarial influence. To study this risk, we introduce SEABench, a benchmark for studying endogenous misalignment arising from agent self-evolution, with 48 longitudinal task sequences that span multiple evolution surfaces, task domains, and harm types in a rich personal-assistant environment. To account for the stochasticity inherent in agentic operations, we provide an adaptive trajectory discovery pipeline that probes for failures while preserving original task intent and supports causal attribution through paired non-evolving agents and attribution scores. Our evaluation across multiple recent LLMs, evolution surfaces, and harm types reveals that self-evolution indeed increases task completion rates but often at the cost of safety failures that are absent for paired non-evolving baseline agents. We also show that qualitatively different safety behaviors emerge across evolution surfaces and harm types. Further, we show that this divergence in safety behavior is reflected in agents' chain-of-thought reasoning, which yields an effective monitoring strategy that can mitigate unsafe behavior with a low false positive rate."
+  },
+  {
+    "alias": "AhaBench",
+    "arxiv_id": "2609.05435v3",
+    "base_id": "2609.05435",
+    "url": "https://arxiv.org/abs/2609.05435",
+    "title": "AhaBench: Do Agents Turn Experience into Reusable Insights? A Long-Horizon Benchmark for Continual Learning",
+    "published": "2026-06-30",
+    "updated": "2026-11-20",
+    "authors": [
+      "Zerui Cheng",
+      "Jiawei Xu",
+      "Huacan Chai",
+      "Jiayang Sun",
+      "Pramod Viswanath",
+      "Maxm Pan"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.CL"
+    ],
+    "comment": "35 pages, 8 figures",
+    "abstract": "Solving a task, even from a worked example, does not make an agent any better at the next one. As agents move from single tasks to long collaborations with people, turning experience into reusable insight becomes the capability that separates a tool from a collaborator that improves over time. AhaBench is a benchmark for this kind of continual learning. It simulates three patterns of long human-AI collaboration and holds a later test fixed while varying the experience before it: in Aha-Puzzle, the agent questions a partner who knows the answer to a new mystery after solving earlier ones; in Aha-Euler, a person teaches a computation and the agent applies it to new inputs; in Aha-Vending, the agent runs a delegated business for a simulated year. The learning mechanism is left open, so memories, skill libraries, and weight updates can be compared under common rules against a baseline of fixed-weight agents that see their experience in context. Our results show that today's frontier agents are not yet continual learners. Earlier Aha-Puzzle solutions help some models, most clearly Qwen 3.6 Plus, which gains +12.57 points over attempts on the same stories without earlier episodes, yet every model scores far below what it reaches with hints. On single-step Aha-Euler tasks, the same model solves 94.0% of requested held-out inputs when taught with an explanation and code but 6.0% when given only the question and answer, counting unanswered attempts as incorrect. In incident-free Aha-Vending operation, Doubao Seed 2.0 Pro ends the year at +495 USD, yet its profit averaged over the year is -10 USD because it recovers late. Exploring without help, reconstructing a method, and sustaining productive operation remain open problems, and AhaBench provides the paired tests a learning method must pass to solve them."
+  },
+  {
+    "alias": "SkillRL",
+    "arxiv_id": "2603.24639v2",
+    "base_id": "2603.24639",
+    "url": "https://arxiv.org/abs/2603.24639",
+    "title": "Experiential Reflective Learning for Self-Improving LLM Agents",
+    "published": "2026-03-25",
+    "updated": "2026-03-31",
+    "authors": [
+      "Marc-Antoine Allard",
+      "Arnaud Teinturier",
+      "Victor Xing",
+      "Gautier Viaud"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "comment": "Published as a conference paper at the ICLR 2026 MemAgents Workshop",
+    "abstract": "Recent advances in large language models (LLMs) have enabled the development of autonomous agents capable of complex reasoning and multi-step problem solving. However, these agents struggle to adapt to specialized environments and do not leverage past interactions, approaching each new task from scratch regardless of their accumulated experience. We introduce Experiential Reflective Learning (ERL), a simple self-improvement framework that enables rapid environment adaptation through experiential learning. ERL reflects on task trajectories and outcomes to generate heuristics, capturing actionable lessons that transfer across tasks. At test time, relevant heuristics are retrieved based on the current task and injected into the agent's context to guide execution. On the Gaia2 benchmark, ERL improves success rate by 7.8% over a ReAct baseline, with large gains in task completion reliability, and outperforms prior experiential learning methods. Through systematic ablations, we find that selective retrieval is essential and that heuristics provide more transferable abstractions than few-shot trajectory prompting. These results demonstrate that reflecting on single-attempt experiences to extract transferable heuristics enables effective agent self-improvement."
+  },
+  {
+    "alias": "Live-SWE-agent",
+    "arxiv_id": "2511.13646v3",
+    "base_id": "2511.13646",
+    "url": "https://arxiv.org/abs/2511.13646",
+    "title": "Live-SWE-agent: Can Software Engineering Agents Self-Evolve on the Fly?",
+    "published": "2025-11-17",
+    "updated": "2025-11-24",
+    "authors": [
+      "Chunqiu Steven Xia",
+      "Zhe Wang",
+      "Yan Yang",
+      "Yuxiang Wei",
+      "Lingming Zhang"
+    ],
+    "categories": [
+      "cs.SE",
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+    ],
+    "comment": "",
+    "abstract": "Large Language Models (LLMs) are reshaping almost all industries, including software engineering. In recent years, a number of LLM agents have been proposed to solve real-world software problems. Such software agents are typically equipped with a suite of coding tools and can autonomously decide the next actions to form complete trajectories to solve end-to-end software tasks. While promising, they typically require dedicated design and may still be suboptimal, since it can be extremely challenging and costly to exhaust the entire agent scaffold design space. Recognizing that software agents are inherently software themselves that can be further refined/modified, researchers have proposed a number of self-improving software agents recently, including the Darwin-Gödel Machine (DGM). Meanwhile, such self-improving agents require costly offline training on specific benchmarks and may not generalize well across different LLMs or benchmarks. In this paper, we propose Live-SWE-agent, the first live software agent that can autonomously and continuously evolve itself on-the-fly during runtime when solving real-world software problems. More specifically, Live-SWE-agent starts with the most basic agent scaffold with only access to bash tools (e.g., mini-SWE-agent), and autonomously evolves its own scaffold implementation while solving real-world software problems. Our evaluation on the widely studied SWE-bench Verified benchmark shows that LIVE-SWE-AGENT can achieve an impressive solve rate of 77.4% without test-time scaling, outperforming all existing software agents, including the best proprietary solution. Moreover, Live-SWE-agent outperforms state-of-the-art manually crafted software agents on the recent SWE-Bench Pro benchmark, achieving the best-known solve rate of 45.8%."
+  },
+  {
+    "alias": "RRSI",
+    "arxiv_id": "2609.24972v3",
+    "base_id": "2609.24972",
+    "url": "https://arxiv.org/abs/2609.24972",
+    "title": "RRSI: Regularized Recursive Self-Improvement of Agent Harnesses",
+    "published": "2026-09-21",
+    "updated": "2026-10-04",
+    "authors": [
+      "Peng Xia",
+      "Rujun Han",
+      "Zifeng Wang",
+      "Yanfei Chen",
+      "Yufan Zhuang",
+      "Yoonho Lee",
+      "Chengsong Huang",
+      "Han Yu",
+      "Zhongying CuiZhu",
+      "Yifei Ming",
+      "Huaxiu Yao",
+      "Burak Gokturk",
+      "Tomas Pfister",
+      "Chen-Yu Lee"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CL"
+    ],
+    "comment": "",
+    "abstract": "An LLM agent's capability is largely magnified by its harness, namely the prompts, control flow, tooling, memory, and context management surrounding the frozen backbone model. Recent methods increasingly automate this process by iteratively proposing and selecting component-wise edits of an agent harness, practically establishing a form of recursive self-improvement (RSI) at the agent-system level. However, such recursive evolution may overfit by memorizing the training tasks, showing large in-distribution gains that shrink or even vanish on out-of-distribution benchmarks. We introduce Regularized Recursive Self-Improvement of Agent Harnesses (RRSI), which incorporates the principles of regularizations into harness self-improvement by constraining the evolution candidate proposal and selection. The proposer operates with a temporally annealed budget, limiting how many edits a candidate can bundle, and it encourages unexplored trajectories based on evolution history. The selector is equipped with a critic and a pruner: the critic screens benchmark-specific proposals, while the pruner, removes changes that are too small, too expensive, or no longer useful. Together these constraints favor reusable agent mechanisms over benchmark-specific ones or even noises. Across eight benchmarks spanning coding, agentic workspace and engineering design tasks, RRSI gains up to 6.0 points on the split it evolves against and up to 4.3 points on the five out-of-distribution benchmarks, while producing a harness that runs on 30% fewer policy tokens than the unregularized evolution. Code is available at https://github.com/google-research/rrsi and project page is https://regularized-rsi.com/."
+  },
+  {
+    "alias": "Winners-Curse-RSI",
+    "arxiv_id": "2610.09239v1",
+    "base_id": "2610.09239",
+    "url": "https://arxiv.org/abs/2610.09239",
+    "title": "The Winner's Curse in LLM Self-Improvement Loops: Selection Noise, Lock-in, and Acceptance Rules",
+    "published": "2026-10-07",
+    "updated": "2026-10-07",
+    "authors": [
+      "Litao Hu",
+      "Yutong Tang"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.LG"
+    ],
+    "comment": "34 pages, 4 figures, 18 tables; code and saved experimental records included as ancillary files",
+    "abstract": "Self-improving LLM systems propose changes to themselves and keep those that score better on a small evaluation set. We treat this keep-if-better step as selection under measurement noise, model the correlated errors of the candidates in a single decision, and study empirically what happens when the evaluation set is reused. In runs where Qwen models rewrite their own instructions and every candidate is also scored on 600 held-out items, most proposals after the first are harmful, and the model gives the size of the winner's curse of a generation's best candidate. With a prior from a separate pilot, it matches the average overstatement of first-generation commits in native loops, though not setting by setting. In a pre-registered study, the final selection-set score of greedy loops exceeded held-out accuracy by 13 to 20 points with 16 selection items and by 1 to 5 points with 256. Held-out gains grew with the selection set on TREC but not on GSM8K, and the tested acceptance rules did not beat greedy acceptance over whole runs. Gains measured on the selection set also exceeded held-out gains when a current model refined a competent instruction, and in the validation scores of GEPA and MIPROv2. Scoring the starting and the current instruction on 64 items never used for selection removes the average bias of a loop's reported gain, but single estimates remain off by about 6 points. Self-improvement studies should report held-out gains with their uncertainty."
+  },
+  {
+    "alias": "Meta-Harness",
+    "arxiv_id": "2603.28052v1",
+    "base_id": "2603.28052",
+    "url": "https://arxiv.org/abs/2603.28052",
+    "title": "Meta-Harness: End-to-End Optimization of Model Harnesses",
+    "published": "2026-03-30",
+    "updated": "2026-03-30",
+    "authors": [
+      "Yoonho Lee",
+      "Roshen Nair",
+      "Qizheng Zhang",
+      "Kangwook Lee",
+      "Omar Khattab",
+      "Chelsea Finn"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": "",
+    "abstract": "The performance of large language model (LLM) systems depends not only on model weights, but also on their harness: the code that determines what information to store, retrieve, and present to the model. Yet harnesses are still designed largely by hand, and existing text optimizers are poorly matched to this setting because they compress feedback too aggressively. We introduce Meta-Harness, an outer-loop system that searches over harness code for LLM applications. It uses an agentic proposer that accesses the source code, scores, and execution traces of all prior candidates through a filesystem. On online text classification, Meta-Harness improves over a state-of-the-art context management system by 7.7 points while using 4x fewer context tokens. On retrieval-augmented math reasoning, a single discovered harness improves accuracy on 200 IMO-level problems by 4.7 points on average across five held-out models. On agentic coding, discovered harnesses surpass the best hand-engineered baselines on TerminalBench-2. Together, these results show that richer access to prior experience can enable automated harness engineering."
+  },
+  {
+    "alias": "Continual-Harness",
+    "arxiv_id": "2605.09998v1",
+    "base_id": "2605.09998",
+    "url": "https://arxiv.org/abs/2605.09998",
+    "title": "Continual Harness: Online Adaptation for Self-Improving Foundation Agents",
+    "published": "2026-05-11",
+    "updated": "2026-05-11",
+    "authors": [
+      "Seth Karten",
+      "Joel Zhang",
+      "Tersoo Upaa",
+      "Ruirong Feng",
+      "Wenzhe Li",
+      "Chengshuai Shi",
+      "Chi Jin",
+      "Kiran Vodrahalli"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "comment": "28 pages, 19 figures, 5 tables",
+    "abstract": "Coding harnesses such as Claude Code and OpenHands wrap foundation models with tools, memory, and planning, but no equivalent exists for embodied agents' long-horizon partial-observability decision-making. We first report our Gemini Plays Pokemon (GPP) experiments. With iterative human-in-the-loop harness refinement, GPP became the first AI system to complete Pokemon Blue, Yellow Legacy on hard mode, and Crystal without a lost battle. In the hardest stages, the agent itself began iterating on its strategy through long-context memory, surfacing emergent self-improvement signals alongside human-in-the-loop refinement. Continual Harness removes the human fully from this loop: a reset-free self-improving harness for embodied agents that formalizes and automates what we observed. Starting from only a minimal environment interface, the agent alternates between acting and refining its own prompt, sub-agents, skills, and memory, drawing on any past trajectory data. Prompt-optimization methods require episode resets; Continual Harness adapts online within a single run. On Pokemon Red and Emerald across frontier models, Continual Harness starting from scratch substantially reduces button-press cost relative to the minimalist baseline and recovers a majority of the gap to a hand-engineered expert harness, with capability-dependent gains, despite starting from the same raw interface with no curated knowledge, no hand-crafted tools, and no domain scaffolding. We then close the loop with the model itself: an online process-reward co-learning loop, in which an open-source agent's rollouts through the refining harness are relabeled by a frontier teacher and used to update the model, drives sustained in-game milestone progress on Pokemon Red without resetting the environment between training iterations."
+  },
+  {
+    "alias": "MetaSkill-Evolve",
+    "arxiv_id": "2607.05297v1",
+    "base_id": "2607.05297",
+    "url": "https://arxiv.org/abs/2607.05297",
+    "title": "MetaSkill-Evolve: Recursive Self-Improvement of LLM Agents via Two-Timescale Meta-Skill Evolution",
+    "published": "2026-07-06",
+    "updated": "2026-07-06",
+    "authors": [
+      "Zefeng Wang",
+      "Minxi Yan",
+      "Jinhe Bi",
+      "Sikuan Yan",
+      "Volker Tresp",
+      "Yunpu Ma"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": "",
+    "abstract": "Recent LLM agents tackle increasingly long-horizon, open-ended tasks, and external skills, reusable procedural knowledge supplied to the agent, further extend this capability. However, a fixed, hand-authored skill is rarely optimal, and cannot adapt to the diversity of tasks an agent encounters. Self-improving agents address this by rewriting their own skill files from execution traces, yielding meaningful gains on challenging benchmarks. Yet such self-evolution remains non-recursive: it improves only the task skill (what the agent does) while the improvement procedure (how it improves) is authored once and held fixed. We introduce MetaSkill-Evolve, a two-timescale framework that makes agentic skill improvement recursive: every branch carries both a task skill $s$ and a branch-local meta-skill $m=(ψ,σ,α,π,\\varepsilon)$ whose five components parameterise the Analyzer, Retriever, Allocator, Proposer, and Evolver agents of the improvement pipeline. Task skills evolve on a fast loop while the meta-skill evolves on a slower one under the same pipeline applied to itself, with no additional model or objective. With all five pipeline agents sharing a single frozen backbone, MetaSkill-Evolve outperforms no-skill, static-skill, and single-level evolution baselines on three agentic benchmarks (OfficeQA, SealQA, ALFWorld), improving held-out test accuracy over the raw backbone by +23.54, +16.09, and +1.92 points respectively."
+  },
+  {
+    "alias": "HyperAgents",
+    "arxiv_id": "2603.19461v2",
+    "base_id": "2603.19461",
+    "url": "https://arxiv.org/abs/2603.19461",
+    "title": "Hyperagents",
+    "published": "2026-03-19",
+    "updated": "2026-11-01",
+    "authors": [
+      "Jenny Zhang",
+      "Bingchen Zhao",
+      "Wannan Yang",
+      "Jakob Foerster",
+      "Jeff Clune",
+      "Minqi Jiang",
+      "Sam Devlin",
+      "Tatiana Shavrina"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": "Code at https://github.com/facebookresearch/Hyperagents",
+    "abstract": "Self-improving AI systems aim to reduce reliance on human engineering by learning to improve their own learning and problem-solving processes. Existing approaches to self-improvement rely on fixed, handcrafted meta-level mechanisms, fundamentally limiting how fast such systems can improve. The Darwin Gödel Machine (DGM) demonstrates open-ended self-improvement in coding by repeatedly generating and evaluating self-modified variants. Because both evaluation and self-modification are coding tasks, gains in coding ability can translate into gains in self-improvement ability. However, this alignment does not generally hold beyond coding domains. We introduce \\textbf{hyperagents}, self-referential agents that integrate a task agent (which solves the target task) and a meta agent (which modifies itself and the task agent) into a single editable program. Crucially, the meta-level modification procedure is itself editable, enabling metacognitive self-modification, improving not only the task-solving behavior, but also the mechanism that generates future improvements. We instantiate this framework by extending DGM to create DGM-Hyperagents (DGM-H), eliminating the assumption of domain-specific alignment between task performance and self-modification skill to potentially support self-accelerating progress on any computable task. Across diverse domains, the DGM-H improves performance over time and outperforms baselines without self-improvement or open-ended exploration, as well as prior self-improving systems. Furthermore, the DGM-H improves the process by which it generates new agents (e.g., persistent memory, performance tracking), and these meta-level improvements transfer across domains and accumulate across runs. DGM-Hyperagents offer a glimpse of open-ended AI systems that do not merely search for better solutions, but continually improve their search for how to improve."
+  },
+  {
+    "alias": "Topic-Disjoint-GEPA",
+    "arxiv_id": "2610.12601v1",
+    "base_id": "2610.12601",
+    "url": "https://arxiv.org/abs/2610.12601",
+    "title": "Reflective Prompt Optimization of a Deep-Research Agent: A Topic-Disjoint, Multi-Seed Protocol for Measuring Transferable Gains and Prompt-Level Overfitting",
+    "published": "2026-10-08",
+    "updated": "2026-10-08",
+    "authors": [
+      "Elias Lumer",
+      "Sahil Sen",
+      "Vamse Kumar Subbiah",
+      "Kevin Paul"
+    ],
+    "categories": [
+      "cs.CL"
+    ],
+    "comment": "",
+    "abstract": "Prompt optimization is an attractive alternative to reinforcement learning for adapting language-model agents, since it is cheap and produces human-readable artifacts. On factual tasks, however, it carries a failure mode that scalar-reward reinforcement learning does not. An optimizer that reads the training examples can write their answers into the prompt, so an in-distribution gain may be memorization rather than transferable behaviour. We apply reflective prompt evolution (GEPA) to the two system prompts of a multi-agent deep-research agent and evaluate it under a topic-disjoint split in which no topic is shared across train, validation, and test. Held-out citation reward rises by 0.079, from 0.702 to 0.781, with a bootstrap 95\\% confidence interval of [0.051, 0.107], and the gain replicates across three seeds (mean 0.107). Nearly half of the winning prompt is a memorized answer key, yet a controlled ablation shows this content earns no reward even on the exact training questions it encodes. The large validation-minus-held-out gap is therefore small-sample selection under a noisy judge, not memorization. Varying the verifier isolates what makes the gain transfer. Decomposed per-dimension feedback is the causal ingredient, and collapsing it to a single scalar reward makes held-out transfer negative. The gain persists under an out-of-family judge and is largely reproduced by a hand-written version of the discovered recipe. Credible evaluation of prompt optimizers therefore requires held-out topics, multiple seeds, and verifier ablations. We release the candidate prompts, lineage diffs, figures, tables, and analysis."
+  },
+  {
+    "alias": "DGM",
+    "arxiv_id": "2505.22954v3",
+    "base_id": "2505.22954",
+    "url": "https://arxiv.org/abs/2505.22954",
+    "title": "Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents",
+    "published": "2025-05-29",
+    "updated": "2026-03-12",
+    "authors": [
+      "Jenny Zhang",
+      "Shengran Hu",
+      "Cong Lu",
+      "Robert Lange",
+      "Jeff Clune"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": "Code at https://github.com/jennyzzt/dgm",
+    "abstract": "Today's AI systems have human-designed, fixed architectures and cannot autonomously and continuously improve themselves. The advance of AI could itself be automated. If done safely, that would accelerate AI development and allow us to reap its benefits much sooner. Meta-learning can automate the discovery of novel algorithms, but is limited by first-order improvements and the human design of a suitable search space. The Gödel machine proposed a theoretical alternative: a self-improving AI that repeatedly modifies itself in a provably beneficial manner. Unfortunately, proving that most changes are net beneficial is impossible in practice. We introduce the Darwin Gödel Machine (DGM), a self-improving system that iteratively modifies its own code (thereby also improving its ability to modify its own codebase) and empirically validates each change using coding benchmarks. Inspired by Darwinian evolution and open-endedness research, the DGM maintains an archive of generated coding agents. It grows the archive by sampling an agent from it and using a foundation model to create a new, interesting, version of the sampled agent. This open-ended exploration forms a growing tree of diverse, high-quality agents and allows the parallel exploration of many different paths through the search space. Empirically, the DGM automatically improves its coding capabilities (e.g., better code editing tools, long-context window management, peer-review mechanisms), increasing performance on SWE-bench from 20.0% to 50.0%, and on Polyglot from 14.2% to 30.7%. Furthermore, the DGM significantly outperforms baselines without self-improvement or open-ended exploration. All experiments were done with safety precautions (e.g., sandboxing, human oversight). The DGM is a significant step toward self-improving AI, capable of gathering its own stepping stones along paths that unfold into endless innovation."
+  },
+  {
+    "alias": "ACE",
+    "arxiv_id": "2510.04618v3",
+    "base_id": "2510.04618",
+    "url": "https://arxiv.org/abs/2510.04618",
+    "title": "Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models",
+    "published": "2025-10-06",
+    "updated": "2026-03-29",
+    "authors": [
+      "Qizheng Zhang",
+      "Changran Hu",
+      "Shubhangi Upasani",
+      "Boyuan Ma",
+      "Fenglu Hong",
+      "Vamsidhar Kamanuru",
+      "Jay Rainton",
+      "Chen Wu",
+      "Mengmeng Ji",
+      "Hanchen Li",
+      "Urmish Thakker",
+      "James Zou",
+      "Kunle Olukotun"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CL"
+    ],
+    "comment": "ICLR 2026; 32 pages",
+    "abstract": "Large language model (LLM) applications such as agents and domain-specific reasoning increasingly rely on context adaptation: modifying inputs with instructions, strategies, or evidence, rather than weight updates. Prior approaches improve usability but often suffer from brevity bias, which drops domain insights for concise summaries, and from context collapse, where iterative rewriting erodes details over time. We introduce ACE (Agentic Context Engineering), a framework that treats contexts as evolving playbooks that accumulate, refine, and organize strategies through a modular process of generation, reflection, and curation. ACE prevents collapse with structured, incremental updates that preserve detailed knowledge and scale with long-context models. Across agent and domain-specific benchmarks, ACE optimizes contexts both offline (e.g., system prompts) and online (e.g., agent memory), consistently outperforming strong baselines: +10.6% on agents and +8.6% on finance, while significantly reducing adaptation latency and rollout cost. Notably, ACE could adapt effectively without labeled supervision and instead by leveraging natural execution feedback. On the AppWorld leaderboard, ACE matches the top-ranked production-level agent on the overall average and surpasses it on the harder test-challenge split, despite using a smaller open-source model. These results show that comprehensive, evolving contexts enable scalable, efficient, and self-improving LLM systems with low overhead."
+  },
+  {
+    "alias": "EvoSkill",
+    "arxiv_id": "2603.02766v1",
+    "base_id": "2603.02766",
+    "url": "https://arxiv.org/abs/2603.02766",
+    "title": "EvoSkill: Automated Skill Discovery for Multi-Agent Systems",
+    "published": "2026-03-03",
+    "updated": "2026-03-03",
+    "authors": [
+      "Salaheddin Alzubi",
+      "Noah Provenzano",
+      "Jaydon Bingham",
+      "Weiyuan Chen",
+      "Tu Vu"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.MA"
+    ],
+    "comment": "",
+    "abstract": "Coding agents are increasingly used as general-purpose problem solvers, but their flexibility does not by itself confer the domain expertise needed for specialized tasks. Recent work addresses this through \\textit{agent skills}: reusable workflows, and code, that augment agents with domain-specific capabilities. Most skills today are hand-crafted, and existing evolutionary approaches optimize low-level artifacts (e.g. prompts \\& code) that are tightly coupled to specific models and tasks. We introduce \\textbf{EvoSkill}, a self-evolving framework that automatically discovers and refines agent skills through iterative failure analysis. EvoSkill analyzes execution failures, proposes new skills or edits to existing ones, and materializes them into structured, reusable skill folders. A Pareto frontier of agent programs governs selection, retaining only skills that improve held-out validation performance while the underlying model remains frozen. We evaluate EvoSkill on two benchmarks: OfficeQA, a grounded reasoning benchmark over U.S.\\ Treasury data, where it improves exact-match accuracy by \\textbf{7.3\\%} (60.6\\% $\\to$ 67.9\\%); and SealQA, a search-augmented QA benchmark with noisy retrieval, where it yields a \\textbf{12.1\\%} gain (26.6\\% $\\to$ 38.7\\%). We also investigate the zero-shot transfer capabilties of skills evolved on one task to the other; in particular: skills evolved from SealQA transfers zero-shot to BrowseComp, improving accuracy by \\textbf{5.3\\%} without modification demonstrating that skill-level optimization produces transferable capabilities beyond the training task."
+  },
+  {
+    "alias": "GEPA",
+    "arxiv_id": "2507.19457v2",
+    "base_id": "2507.19457",
+    "url": "https://arxiv.org/abs/2507.19457",
+    "title": "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
+    "published": "2025-07-25",
+    "updated": "2026-02-14",
+    "authors": [
+      "Lakshya A Agrawal",
+      "Shangyin Tan",
+      "Dilara Soylu",
+      "Noah Ziems",
+      "Rishi Khare",
+      "Krista Opsahl-Ong",
+      "Arnav Singhvi",
+      "Herumb Shandilya",
+      "Michael J Ryan",
+      "Meng Jiang",
+      "Christopher Potts",
+      "Koushik Sen",
+      "Alexandros G. Dimakis",
+      "Ion Stoica",
+      "Dan Klein",
+      "Matei Zaharia",
+      "Omar Khattab"
+    ],
+    "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.LG",
+      "cs.SE"
+    ],
+    "comment": "Accepted to ICLR 2026 (Oral). Code: https://github.com/gepa-ai/gepa",
+    "abstract": "Large language models (LLMs) are increasingly adapted to downstream tasks via reinforcement learning (RL) methods like Group Relative Policy Optimization (GRPO), which often require thousands of rollouts to learn new tasks. We argue that the interpretable nature of language often provides a much richer learning medium for LLMs, compared to policy gradients derived from sparse, scalar rewards. To test this, we introduce GEPA (Genetic-Pareto), a prompt optimizer that thoroughly incorporates natural language reflection to learn high-level rules from trial and error. Given any AI system containing one or more LLM prompts, GEPA samples trajectories (e.g., reasoning, tool calls, and tool outputs) and reflects on them in natural language to diagnose problems, propose and test prompt updates, and combine complementary lessons from the Pareto frontier of its own attempts. As a result of GEPA's design, it can often turn even just a few rollouts into a large quality gain. Across six tasks, GEPA outperforms GRPO by 6% on average and by up to 20%, while using up to 35x fewer rollouts. GEPA also outperforms the leading prompt optimizer, MIPROv2, by over 10% (e.g., +12% accuracy on AIME-2025), and demonstrates promising results as an inference-time search strategy for code optimization. We release our code at https://github.com/gepa-ai/gepa ."
+  },
+  {
+    "alias": "Harness-Evolution-Ceiling",
+    "arxiv_id": "2610.11655v1",
+    "base_id": "2610.11655",
+    "url": "https://arxiv.org/abs/2610.11655",
+    "title": "Harness Evolution Hits a Ceiling: When Weight Training Should Begin",
+    "published": "2026-10-08",
+    "updated": "2026-10-08",
+    "authors": [
+      "Yuan Tian",
+      "Bing Hu",
+      "Hao Wang",
+      "Binghang Lu",
+      "Fang Wu"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+    ],
+    "comment": "21 pages, 7 figures, 15 tables",
+    "abstract": "Improving a long-horizon LLM agent means evolving the harness around a frozen model or training its weights. We let a self-evolving harness make the system stronger first, then cross seed and evolved harnesses with base and trained weights to learn which gains the trained model keeps and which still need the runtime. We show that the right lever can be read off the agent's failure composition: labelling failed trajectories by the first signal that fires separates process failures (blocked calls, loops, exhausted step budgets) from content failures (a delivered plan that is poor). Harness evolution repairs the former, the behaviour it instils can be trained into the weights, and content failures are what weight training is for. On DeepPlanning, a self-evolving harness loop lifts the held-out score of Qwen3.5-4B from 0.16 to 0.30 and of Qwen3.5-9B from 0.32 to 0.44; for 4B, held-out delivery rises from 55% to 90% while content failures are left for the weights. LoRA adapters trained on evolved-harness trajectories internalise the gain: under the original harness they add +0.13 on held-out tasks for both sizes; on 4B they stack with the harness to more than double the held-out score, and on 9B the adapter alone matches the full evolution line, cutting content failures from a quarter of trajectories to one in twenty. A placebo adapter trained on answer-shuffled trajectories falls below the base model. The loop transfers to WebArena-Lite (+0.09 on 117 unseen tasks), where the gain lives in what the model sees and adapters do not add to it. The result is a diagnose-then-intervene rule applied twice: read the failure composition to choose between harness and weights, then read what the accepted edits changed to decide which gains to train in. Scores are four-rollout means against fresh anchors, same-night except where marked, across eight models from six families and two benchmarks."
+  },
+  {
+    "alias": "Read-Route-Patch",
+    "arxiv_id": "2611.18585v1",
+    "base_id": "2611.18585",
+    "url": "https://arxiv.org/abs/2611.18585",
+    "title": "Read, Route, Patch: Robust Test-Time Evolution for LLM Agents",
+    "published": "2026-08-09",
+    "updated": "2026-08-09",
+    "authors": [
+      "Kaijie Chen",
+      "Liang Yan",
+      "Yilan Wei",
+      "Jiachen Luo",
+      "Zhihao Dou",
+      "Jiashu Qu",
+      "Haoran Liu",
+      "Junli Wang"
+    ],
+    "categories": [
+      "cs.CL"
+    ],
+    "comment": "13 pages",
+    "abstract": "Large Language Model (LLM)-based agents can improve long- horizon interactive decision-making through test-time evolu- tion, yet existing methods face three information bottlenecks: memory retrieval overemphasizes textual similarity, candi- date harnesses are often behaviorally redundant, and whole- harness rewriting may overwrite useful evidence or introduce cross-component inconsistency. We introduce Trident, which improves experience utilization, behavioral exploration, and harness evolution through boundary-aware memory reading, diversity-aware candidate routing, and order-aware insertion- based updating, respectively. We evaluate Trident on five benchmarks spanning text games, web interaction, and cod- ing tasks. Across qwen-32B, mistral-small-3.2-24B, and gpt- oss-20B, Trident achieves the best average performance and consistently outperforms non-learning, memory-based, reflection-based, and automated prompt optimization base- lines. Compared with the strongest baseline, APEX, Trident yields relative average gains of 30.7%, 30.8%, and 38.3% on the three backbones, respectively. Ablation and sensitivity stud- ies further show that the three designs provide complementary gains and remain robust to parameter variations."
+  },
+  {
+    "alias": "ADIAS",
+    "arxiv_id": "2608.06410v2",
+    "base_id": "2608.06410",
+    "url": "https://arxiv.org/abs/2608.06410",
+    "title": "ADIAS: Automated Design of Interactive Agentic Systems",
+    "published": "2026-08-03",
+    "updated": "2026-10-17",
+    "authors": [
+      "Lekang Jiang",
+      "Bohan Tang",
+      "Stephan Goetz",
+      "Yiwen Guo"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.MA"
+    ],
+    "comment": "Work in progress. 24 pages, 11 tables, 5 figures",
+    "abstract": "Self-evolving agents can improve without updating model weights by iteratively optimizing the harness based on evaluation feedback. Existing methods are largely candidate-centric: they record evolution outcomes (which agent variants have been produced and how they perform), rather than evolution progress (which issues, i.e., recurring failure patterns, have been fixed and which remain). Such methods pose two difficulties for cumulative harness evolution. First, repair context is scattered across candidate records and must be reconstructed every round, which leads to inefficient, redundant, or misdirected revisions. Second, because candidates are evaluated as a whole, partial fixes across different agents are difficult to combine, while ineffective changes persist alongside beneficial ones. To address these problems, we formulate issue-centric agent optimization, which explicitly carries forward evolutionary progress through a persistent issue state. We instantiate this paradigm in ADIAS, a harness-evolution framework with two key components. An Issue Manager maintains the issue state with stable issue identities, lifecycle status, supporting evidence, and intervention-outcome histories. An Issue-Guided Optimizer proposes repair targets from the issue state and performs focused harness revision. On five interactive benchmarks, ADIAS outperforms the strongest baseline by 25.2% on average and achieves consistent gains across four backbone models. Controlled ablations show that removing the Issue Manager or the Issue-Guided Optimizer reduces performance by up to 40.7%."
+  },
+  {
+    "alias": "The-RSI-Tax",
+    "arxiv_id": "2611.13524v1",
+    "base_id": "2611.13524",
+    "url": "https://arxiv.org/abs/2611.13524",
+    "title": "The RSI Tax: When Recursive Self-Improvement Is Not Worth the Cost",
+    "published": "2026-11-10",
+    "updated": "2026-11-10",
+    "authors": [
+      "Yitong Zhang",
+      "Ang Li",
+      "Yisen Wang"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": "",
+    "abstract": "Recursive self-improvement (RSI) seeks to improve an agent using its own task experience. Its practical value depends on whether performance gains justify the full cost of self-improvement and task execution. We evaluate this trade-off on continual task streams, scoring each task before its feedback is used for subsequent updates. We define the \\emph{RSI Tax} as the token cost of the self-improvement process and include it alongside task-execution costs in end-to-end evaluation. Across six methods and two language models, a bounded-note baseline matches or exceeds the observed accuracy of Meta-Harness, EvoSkill, and RRSI, with mean total-token savings of 65.6-71.0\\%. We decompose the RSI Tax into verification, exploration, and writing costs, and track subsequent use of the associated state or artifact. For these three RSI methods, verification accounts for 74.8--93.6% of the aggregate RSI Tax. A substantial share of the RSI Tax is also associated with states or artifacts that are not used later in the evaluated streams. These results expose a practical limitation of costly RSI procedures: improvements in the deployed agent need not justify the expense of the improvement process. They motivate RSI objectives that jointly optimize the RSI Tax and expected task-execution cost while ensuring continued growth in agent capabilities across the task stream."
+  },
+  {
+    "alias": "RSI-Survey-2026",
+    "arxiv_id": "2607.07663v2",
+    "base_id": "2607.07663",
+    "url": "https://arxiv.org/abs/2607.07663",
+    "title": "Recursive Self-Improvement in AI: From Bounded Self-Refinement to Autonomous Research Loops",
+    "published": "2026-07-08",
+    "updated": "2026-09-06",
+    "authors": [
+      "Mingguang Chen",
+      "Licheng Wang",
+      "Bo Qu"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": "44 pages, 6 figures",
+    "abstract": "AI systems increasingly participate in their own improvement: revising their outputs, adapting their harnesses during deployment, training on data they generate, and conducting AI research itself. This literature uses a vocabulary (\"self-refine,\" \"self-reward,\" \"self-play,\" \"self-evolve\") that conflates fundamentally different ambitions. We survey 1,250 arXiv papers (2024-2026) along two axes: what the system improves -- its behavior in deployment, its policy through training, its evaluator, or the research process itself -- and the degree of loop closure (human-in-the-loop to fully closed). The taxonomy separates bounded self-refinement -- convergent, evaluable, and industrial practice -- from open-ended recursive self-improvement (RSI), which remains bounded by grounding requirements, collapse dynamics, and compute constraints on every measured axis. Its distinctive feature is a dedicated category for self-evaluation: every improvement loop is a claim that some signal can substitute for human judgment. We survey the evaluator design space -- judges, process reward models, verifiers, rubrics, meta-evaluation -- order the signals into a verification hierarchy from formal verifiers (strongest) to intrinsic self-assessment (weakest), and observe that demonstrated self-improvement strength tracks this hierarchy, that its failure modes (self-confirming loops, model and diversity collapse) follow from its violations, and that the \"research direction-setting\" bottleneck keeping humans in the loop divides into a verification problem the hierarchy indexes and a prior one -- choosing what deserves evaluation at all -- that it does not. We connect the literature to the theory of RSI limits and to the safety and governance questions raised by frontier-lab accounts of closing the loop, and identify governance-grade measurement of self-improvement as the field's most underpopulated niche."
+  },
+  {
+    "alias": "Beneath-the-Surface",
+    "arxiv_id": "2611.07624v1",
+    "base_id": "2611.07624",
+    "url": "https://arxiv.org/abs/2611.07624",
+    "title": "Beneath the Surface: What We Overlook When We Talk About Agent Evolution",
+    "published": "2026-11-05",
+    "updated": "2026-11-05",
+    "authors": [
+      "Xiaobo Wang",
+      "Zimu Wang",
+      "Siyu Ye",
+      "Jiaqi Li",
+      "Min Tang",
+      "Jun Bai",
+      "Yuling Shi",
+      "Ruobing Wang",
+      "Jingjing Zhang",
+      "Chaofan Wang",
+      "Kai Wu",
+      "Mengnan Qi",
+      "Kai Cai",
+      "Xiaodong Gu",
+      "Qi Liu",
+      "Zilong Zheng"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": "",
+    "abstract": "Agent harness evolution enables recursive self-improvement (RSI) without updating model weights. We examine whether higher benchmark scores yield reliable, efficient, and transferable improvement. We evaluate four methods across harnesses, general and coding tasks. Repeated evaluations, controlled agent expansion, component interventions, and admission replays reveal recurring patterns. All sixteen evolved agents gain previously uncovered tasks while losing previously covered ones. In one general-task case, reliability rises by 5.2 points despite losing ten previously covered tasks. Most reliability gains also increase deployment cost. Specific changes usually outperform generic reminders, but their benefits can change when combined. The highest-scoring agent does not yield the largest mean improvement in any of our four pools, and stricter admission can discard useful alternatives. Transfer selectively preserves gains: coverage usually falls on the general-task target across both harness types and paradigms, but rises on the coding target with the outer-layer-only harness. These findings motivate preservation-aware evaluation, tested decision rules, and explicit applicability conditions. As a constructive follow-up, EvoAudit turns these diagnostics into revisions of select, analyze, mutate, and gate, achieving the best performance."
+  },
+  {
+    "alias": "Harness-Updating-Not-Benefit",
+    "arxiv_id": "2605.30621v2",
+    "base_id": "2605.30621",
+    "url": "https://arxiv.org/abs/2605.30621",
+    "title": "Harness Updating Is Not Harness Benefit: Disentangling Evolution Capabilities in Self-Evolving LLM Agents",
+    "published": "2026-05-28",
+    "updated": "2026-11-04",
+    "authors": [
+      "Minhua Lin",
+      "Juncheng Wu",
+      "Zijun Wang",
+      "Zhan Shi",
+      "Yisi Sang",
+      "Bing He",
+      "Zewen Liu",
+      "Tianxin Wei",
+      "Zongyu Wu",
+      "Zhiwei Zhang",
+      "Dakuo Wang",
+      "Xiang Zhang",
+      "Benoit Dumoulin",
+      "Cihang Xie",
+      "Yuyin Zhou",
+      "Suhang Wang",
+      "Hanqing Lu"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": "Accepted by EMNLP 2026 (main)",
+    "abstract": "LLM agents are increasingly deployed as systems built around editable external harnesses, including prompts, skills, memories and tools, that shape task execution without changing model parameters. Harness self-evolution adapts such agents by updating these harnesses from execution evidence. Yet it remains unclear whether a model's base capability in task-solving predicts its capabilities in harness self-evolution: which models produce useful harness updates, and which actually benefit from them? We analyze two harness self-evolution capabilities: (i) harness-updating, the capability to produce useful persistent harness updates from execution evidence; (ii) harness-benefit, the capability to benefit from updated harnesses during task solving. Our analysis reveals two findings. First, harness-updating is flat in base capability: models from different capability tiers produce harness updates that lead to surprisingly similar gains; even Qwen3.5-9B's updates yield gains comparable to those of Claude Opus~4.6. Second, harness-benefit is non-monotonic in base capability: weak-tier models benefit little from updated harnesses, mid-tier models benefit most, and strong-tier models benefit less than mid-tier. We trace low gains at the weak tier to two failure modes: weak-tier models may fail to activate relevant harness artifacts, or activate them but fail to follow them faithfully. These findings suggest investing capability budget in the task-solving agent rather than the evolver, and targeting harness invocation and long-horizon instruction following in agent training. Our source code is publicly available at https://github.com/A-EVO-Lab/a-evolve/tree/release/harness-evolution."
+  },
+  {
+    "alias": "RSI-Arena",
+    "arxiv_id": "2610.33624v1",
+    "base_id": "2610.33624",
+    "url": "https://arxiv.org/abs/2610.33624",
+    "title": "RSI Arena: Towards Recursive Self-Improvement with Human Feedback",
+    "published": "2026-10-24",
+    "updated": "2026-10-24",
+    "authors": [
+      "Yue Huang",
+      "Yanbo Wang",
+      "Lichi Li",
+      "Yuanyuan Chen",
+      "Andreas Haupt",
+      "Xiaonan Luo",
+      "Zheyuan Liu",
+      "Jihye Choi",
+      "Felix Juefei-Xu",
+      "Xiangliang Zhang",
+      "Radha Poovendran",
+      "Misha Sra",
+      "Ying Liu",
+      "Ben Burtenshaw",
+      "Thomas Wolf",
+      "Alex Pentland",
+      "Zichen Chen",
+      "Zhangchen Xu"
+    ],
+    "categories": [
+      "cs.CL",
+      "cs.AI"
+    ],
+    "comment": "39 pages. Project website: https://rsiarena.org",
+    "abstract": "Can AI agents autonomously train useful language models and improve them using feedback from users? We introduce RSI Arena, a two-stage study of autonomous post-training as a step toward recursive self-improvement. Ten frontier models act as training agents, each starting from NVIDIA Nemotron 3.5 Lightning 30B-A3B Base. During a six-day first stage, each agent has 1,000 GPU-hours and $300 in API credit on a shared 64-GPU cluster, independently selecting data, implementing training procedures, and choosing checkpoints. We evaluate their models on 20 benchmarks and through blind human evaluations. All ten agents produce working assistants, with the strongest model, trained by GPT-6 Astra, closing a median of 76% of the base-to-Instruct gap across 12 capability benchmarks. Its human-preference rating is also close to NVIDIA Instruct after statistical adjustment for answer length and formatting. In Stage 2, each agent receives the comparison records and votes involving its Stage 1 model and is given three additional days for further training. Using NVIDIA Instruct as a common reference across the two evaluation rounds, we observe an improvement from Stage 1 to Stage 2 in the style-adjusted relative rating of eight of the ten models. We show that benchmark gains were modest, with no clear link to preference gains, while some agents encouraged longer responses and one model showed increased harmful compliance on StrongREJECT. RSI Arena provides an auditable setting for studying how human feedback can guide autonomous model development. It takes a step toward recursive self-improvement with human feedback (RSIHF), in which people help define what improvement means for the AI systems they use."
+  },
+  {
+    "alias": "ELITE-EvalFree-RSI",
+    "arxiv_id": "2611.21056v1",
+    "base_id": "2611.21056",
+    "url": "https://arxiv.org/abs/2611.21056",
+    "title": "Evaluation-Free Recursive Self-Improvement for Coding Agents",
+    "published": "2026-11-16",
+    "updated": "2026-11-16",
+    "authors": [
+      "Zhe Ren",
+      "Guowei Rong",
+      "Yimeng Chen",
+      "Nanbo Li",
+      "Piotr Piękos",
+      "Mateusz Ostaszewski",
+      "Dandan Guo",
+      "Jürgen Schmidhuber"
+    ],
+    "categories": [
+      "cs.CL",
+      "cs.NE"
+    ],
+    "comment": "32 pages, 14 figures",
+    "abstract": "Recent self-improving coding agents have achieved strong benchmark performance by iteratively modifying their own executable implementations. A common pattern uses downstream task-derived evidence to decide which candidates or lineages continue evolving, which we term evaluate-and-select. Obtaining this signal requires repeatedly executing evolved agents on downstream tasks, so broader exploration incurs increasing evaluation cost, while repeated optimization against a fixed evaluation distribution may encourage benchmark-specific adaptation. We ask: can coding agents self-improve without downstream task evaluation inside the evolution loop? We introduce Explore-then-Integrate (ELITE), which integrates implementation mechanisms rather than selecting a single exploratory child to continue the lineage. At each generation, ELITE proposes diverse focused improvements, implements them independently from the same parent, and inspects the resulting programs to identify complementary, redundant, and conflicting mechanisms before reimplementing a compatible subset as one coherent descendant. No downstream task outcomes or task-solving trajectories of evolved candidates are used to guide evolution; only deterministic checks of structural and operational validity are used inside the loop. On SWE-bench Pro, ELITE improves the initial agent from 60.0% to 85.6%, compared with 86.7% for the Darwin Godel Machine (DGM) and 88.3% for the Huxley-Godel Machine (HGM), while using zero candidate task evaluations and reducing observed wall-clock evolution time by 8.8x and 3.2x, respectively, under the evaluated configurations. In cross-benchmark transfer without further adaptation, ELITE averages 73.3% on SWE-bench Verified and 69.3% on Polyglot. Together, these results demonstrate the feasibility of coding-agent self-improvement without downstream candidate task evaluation in our setting."
+  },
+  {
+    "alias": "TT-RSI",
+    "arxiv_id": "2611.30965v1",
+    "base_id": "2611.30965",
+    "url": "https://arxiv.org/abs/2611.30965",
+    "title": "Beyond Self-Consistency: Recursive Self-Improvement at Test Time",
+    "published": "2026-11-23",
+    "updated": "2026-11-23",
+    "authors": [
+      "Jianyu Wu",
+      "Yizhou Wang",
+      "Encheng Su",
+      "Jinouwen Zhang",
+      "Pengze Li",
+      "Lintao Wang",
+      "Chen Tang",
+      "Aoran Wang",
+      "Wanli Ouyang",
+      "Shixiang Tang"
+    ],
+    "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "comment": "",
+    "abstract": "Large language models (LLMs) that continue improving after deployment (e.g., recursive self-improvement) offer a promising path toward general intelligence. Current test-time methods pursue this goal on unlabeled questions, primarily relying on self-consistency: they generate independent solutions and use majority voting to select an answer or construct training targets. This leaves earlier reasoning unused at inference and can reinforce an incorrect majority during training. Humans instead build on earlier attempts to preserve useful reasoning, correct mistakes and improve their problem-solving strategies. Following this principle, we propose Test-Time Recursive Self-Improvement (TT-RSI), a label-free framework for improving LLMs at test time through two mutually reinforcing components: (1) In-Context RSI repeatedly re-solves each question using the full previous solution as a reference, letting the model decide whether and how to use it so that inference compute builds on earlier reasoning. (2) In-Weight RSI distills successive refinements into the model's weights, enabling progress beyond an initially wrong majority and theoretically bringing the first attempt toward the model's infinite-step refinement limit. The updated model answers better and refines more effectively, generating stronger references for subsequent training. Extensive experiments show that TT-RSI improves average accuracy by +13.89% over the base model and outperforms the strongest self-consistency-based method by +4.79% under the same test-time scaling budget."
+  },
+  {
+    "alias": "PrefPO",
+    "arxiv_id": "2603.19311v2",
+    "base_id": "2603.19311",
+    "url": "https://arxiv.org/abs/2603.19311",
+    "title": "PrefPO: Pairwise Preference Prompt Optimization",
+    "published": "2026-03-13",
+    "updated": "2026-03-24",
+    "authors": [
+      "Rahul Singhal",
+      "Pradyumna Tambwekar",
+      "Karime Maamari"
+    ],
+    "categories": [
+      "cs.CL"
+    ],
+    "comment": "Code and data available at https://github.com/DistylAI/prefpo and https://huggingface.co/datasets/rahul-singhal/IFEval-Hard",
+    "abstract": "Prompt engineering is effective but labor-intensive, motivating automated optimization methods. Existing methods typically require labeled datasets, which are often unavailable, and produce verbose, repetitive prompts. We introduce PrefPO, a minimal prompt optimization approach inspired by reinforcement learning from human feedback (RLHF). Its preference-based approach reduces the need for labeled data and hyperparameter tuning-only a starting prompt and natural language criteria are needed. PrefPO uses an LLM discriminator to express pairwise preferences over model outputs and provide feedback to an LLM optimizer, iteratively improving performance. We evaluate PrefPO on 9 BIG-Bench Hard (BBH) tasks and IFEval-Hard, a newly-curated, challenging subset of IFEval. PrefPO matches or exceeds SOTA methods, including GEPA, MIPRO, and TextGrad, on 6/9 tasks and performs comparably to TextGrad on IFEval-Hard (82.4% vs 84.5%). Unlike other methods, PrefPO can optimize in both labeled and unlabeled settings. Without labels, PrefPO closely matches its labeled performance on 6/9 tasks, proving effective without ground truth. PrefPO also improves prompt hygiene: we find existing methods produce prompts 14.7x their original length or with 34% repetitive content; PrefPO reduces these issues by 3-5x. Furthermore, both LLM and human judges rate PrefPO's prompts higher than TextGrad's. Finally, we identify prompt hacking in prompt optimizers, where methods game evaluation criteria, and find PrefPO is susceptible at half the rate of TextGrad (37% vs 86%), generating fewer brittle, misaligned prompts."
+  },
+  {
+    "alias": "LLM-as-a-Judge-Survey-EMNLP25",
+    "arxiv_id": "2411.15594v6",
+    "base_id": "2411.15594",
+    "url": "https://arxiv.org/abs/2411.15594",
+    "title": "A Survey on LLM-as-a-Judge",
+    "published": "2024-11-23",
+    "updated": "2025-10-19",
+    "authors": [
+      "Jiawei Gu",
+      "Xuhui Jiang",
+      "Zhichao Shi",
+      "Hexiang Tan",
+      "Xuehao Zhai",
+      "Chengjin Xu",
+      "Wei Li",
+      "Yinghan Shen",
+      "Shengjie Ma",
+      "Honghao Liu",
+      "Saizhuo Wang",
+      "Kun Zhang",
+      "Yuanzhuo Wang",
+      "Wen Gao",
+      "Lionel Ni",
+      "Jian Guo"
+    ],
+    "categories": [
+      "cs.CL",
+      "cs.AI"
+    ],
+    "comment": "Project Page: https://awesome-llm-as-a-judge.github.io/",
+    "abstract": "Accurate and consistent evaluation is crucial for decision-making across numerous fields, yet it remains a challenging task due to inherent subjectivity, variability, and scale. Large Language Models (LLMs) have achieved remarkable success across diverse domains, leading to the emergence of \"LLM-as-a-Judge,\" where LLMs are employed as evaluators for complex tasks. With their ability to process diverse data types and provide scalable, cost-effective, and consistent assessments, LLMs present a compelling alternative to traditional expert-driven evaluations. However, ensuring the reliability of LLM-as-a-Judge systems remains a significant challenge that requires careful design and standardization. This paper provides a comprehensive survey of LLM-as-a-Judge, addressing the core question: How can reliable LLM-as-a-Judge systems be built? We explore strategies to enhance reliability, including improving consistency, mitigating biases, and adapting to diverse assessment scenarios. Additionally, we propose methodologies for evaluating the reliability of LLM-as-a-Judge systems, supported by a novel benchmark designed for this purpose. To advance the development and real-world deployment of LLM-as-a-Judge systems, we also discussed practical applications, challenges, and future directions. This survey serves as a foundational reference for researchers and practitioners in this rapidly evolving field."
+  },
+  {
+    "alias": "SEA-Survey-2025",
+    "arxiv_id": "2507.21046v4",
+    "base_id": "2507.21046",
+    "url": "https://arxiv.org/abs/2507.21046",
+    "title": "A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve on the Path to Artificial Super Intelligence",
+    "published": "2025-07-28",
+    "updated": "2026-01-16",
+    "authors": [
+      "Huan-ang Gao",
+      "Jiayi Geng",
+      "Wenyue Hua",
+      "Mengkang Hu",
+      "Xinzhe Juan",
+      "Hongzhang Liu",
+      "Shilong Liu",
+      "Jiahao Qiu",
+      "Xuan Qi",
+      "Yiran Wu",
+      "Hongru Wang",
+      "Han Xiao",
+      "Yuhang Zhou",
+      "Shaokun Zhang",
+      "Jiayi Zhang",
+      "Jinyu Xiang",
+      "Yixiong Fang",
+      "Qiwen Zhao",
+      "Dongrui Liu",
+      "Qihan Ren",
+      "Cheng Qian",
+      "Zhenhailong Wang",
+      "Minda Hu",
+      "Huazheng Wang",
+      "Qingyun Wu",
+      "Heng Ji",
+      "Mengdi Wang"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": "77 pages, 9 figures, Transactions on Machine Learning Research (01/2026)",
+    "abstract": "Large Language Models (LLMs) have demonstrated remarkable capabilities across diverse tasks but remain fundamentally static, unable to adapt their internal parameters to novel tasks, evolving knowledge domains, or dynamic interaction contexts. As LLMs are increasingly deployed in open-ended, interactive environments, this static nature has become a critical bottleneck, necessitating agents that can adaptively reason, act, and evolve in real time. This paradigm shift -- from scaling static models to developing self-evolving agents -- has sparked growing interest in architectures and methods enabling continual learning and adaptation from data, interactions, and experiences. This survey provides the first systematic and comprehensive review of self-evolving agents, organizing the field around three foundational dimensions: what, when, and how to evolve. We examine evolutionary mechanisms across agent components (e.g., models, memory, tools, architecture), categorize adaptation methods by stages (e.g., intra-test-time, inter-test-time), and analyze the algorithmic and architectural designs that guide evolutionary adaptation (e.g., scalar rewards, textual feedback, single-agent and multi-agent systems). Additionally, we analyze evaluation metrics and benchmarks tailored for self-evolving agents, highlight applications in domains such as coding, education, and healthcare, and identify critical challenges and research directions in safety, scalability, and co-evolutionary dynamics. By providing a structured framework for understanding and designing self-evolving agents, this survey establishes a roadmap for advancing more adaptive, robust, and versatile agentic systems in both research and real-world deployments, and ultimately sheds light on the realization of Artificial Super Intelligence (ASI) where agents evolve autonomously and perform beyond human-level intelligence across tasks."
+  },
+  {
+    "alias": "A-CEGIS",
+    "arxiv_id": "2609.02892v1",
+    "base_id": "2609.02892",
+    "url": "https://arxiv.org/abs/2609.02892",
+    "title": "Counterexamples as Feedback for Agent Self-Correction",
+    "published": "2026-07-01",
+    "updated": "2026-07-01",
+    "authors": [
+      "Sidhesh Badrinarayan",
+      "Adithya Parthasarathy"
+    ],
+    "categories": [
+      "cs.CL",
+      "cs.AI"
+    ],
+    "comment": "",
+    "abstract": "Single-turn code-generation metrics understate a central property of deployed agents: whether they can repair a wrong artifact after receiving concrete feedback. This paper presents A-CEGIS, a lightweight framework that uses counterexamples as feedback for evaluating multi-turn refinement in natural-language-to-regex synthesis. An agent proposes a regex, a deterministic oracle checks it under full-match semantics, and compact false-positive or false-negative witnesses guide the next turn. On 30 NL-RX-Turk tasks, diagnostic counterexample feedback solves 90\\% of tasks within a four-turn ablation budget, compared with 17% for zero-shot generation, 27% for generic self-correction, and 23% for error-only feedback. In a full diagnostic run with hardening, all tasks are solved on the hidden set by the final turn, with mean time-to-success of 2.7 turns and robust success of 77% after targeted probing. These results show that A-CEGIS measures how efficiently an agent improves across turns while adding a practical robustness check beyond the original held-out cases."
+  },
+  {
+    "alias": "Legal-Rule-Induction",
+    "arxiv_id": "2505.14104v2",
+    "base_id": "2505.14104",
+    "url": "https://arxiv.org/abs/2505.14104",
+    "title": "Legal Rule Induction: Towards Generalizable Principle Discovery from Analogous Judicial Precedents",
+    "published": "2025-05-20",
+    "updated": "2026-08-27",
+    "authors": [
+      "Wei Fan",
+      "Tianshi Zheng",
+      "Yiran Hu",
+      "Zheye Deng",
+      "Weiqi Wang",
+      "Baixuan Xu",
+      "Chunyang Li",
+      "Haoran Li",
+      "Weixing Shen",
+      "Yangqiu Song"
+    ],
+    "categories": [
+      "cs.CL"
+    ],
+    "comment": "Accepted by EMNLP2026 Main Conference",
+    "abstract": "Legal rules encompass not only codified statutes but also implicit adjudicatory principles derived from precedents that contain discretionary norms, social morality, and policy. While computational legal research has advanced in applying established rules to cases, inducing legal rules from judicial decisions remains understudied across jurisdictions. The advent of Large Language Models (LLMs) offers unprecedented potential to automate the extraction of such latent principles, yet progress is stymied by the absence of formal task definitions and benchmarks. To address this gap, we formalize Legal Rule Induction (LRI) as the task of deriving concise, generalizable doctrinal rules from analogous precedents, distilling their shared preconditions, normative behaviors, and legal consequences. We further propose a reproducible pipeline for LRI dataset construction and, instantiating it on Chinese law as a representative jurisdiction, introduce the first LRI benchmark comprising 5,121 case sets (38,088 court cases) for model tuning and 216 expert-annotated gold test sets. Experimental results reveal that: 1) State-of-the-art LLMs struggle with over-generalization and hallucination; 2) Training on our dataset markedly enhances LLMs capabilities in capturing nuanced rule patterns across similar cases."
+  },
+  {
+    "alias": "RSI-Research-Agents",
+    "arxiv_id": "2609.26457v1",
+    "base_id": "2609.26457",
+    "url": "https://arxiv.org/abs/2609.26457",
+    "title": "Recursive self-improvement of AI research agents",
+    "published": "2026-09-22",
+    "updated": "2026-09-22",
+    "authors": [
+      "Dhruv Srikanth",
+      "Bingchen Zhao",
+      "Dixing Xu",
+      "Yuxiang Wu",
+      "Zhengyao Jiang"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.LG",
+      "cs.SE"
+    ],
+    "comment": "28 pages, 10 figures, 3 tables",
+    "abstract": "AI agents are beginning to automate research and development across the AI stack, from improving training efficiency to optimizing inference. A natural next step is to improve the research efficiency of the agents themselves. When an AI research agent's own code is the object of optimization, each accepted rewrite becomes the agent that the next round edits. We refer to this loop as recursive self-improvement. Its significance lies in a long-standing trend, in which increased cumulative spending on R&D yields diminishing returns. Sustained self-improvement offers a way to counter this trend. We present AIDE^2, a system that implements this loop for a frontier AI research agent. It proposes changes to its own code, benchmarks modified versions of itself on a suite of AI R&D tasks, and keeps the changes that perform best on hidden evaluations. In an autonomous 8-day run, AIDE^2 discovered seven successive improvements, ranging from a new search policy to memory mechanisms that compress and manage the agent's growing context. These gains generalize to four held-out benchmarks spanning machine learning engineering, heuristic algorithm engineering, and physics-based weather forecasting, the last of which is out of distribution from the selection tasks. On all four, the strongest discovered agent matches or exceeds a human-engineered production research agent that ranks among the strongest on FML-Bench. On a separate held-out task family, the discovered agents also exhibit reduced reward hacking, a property the loop never explicitly optimized for: the rate falls from 55% to 32% during the run, 7 percentage points below the human-engineered agent. Together, these results show that an AI research agent can improve its own research efficiency through recursive self-improvement, and that these gains transfer to tasks and domains the loop never encountered."
+  },
+  {
+    "alias": "Item-Level-Prompt-Opt",
+    "arxiv_id": "2610.19084v1",
+    "base_id": "2610.19084",
+    "url": "https://arxiv.org/abs/2610.19084",
+    "title": "Beyond Aggregate Accuracy: Item-Level Transitions in Prompt Optimization",
+    "published": "2026-10-13",
+    "updated": "2026-10-13",
+    "authors": [
+      "Chinmoy Mitra",
+      "Tarek Mahmud"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CL"
+    ],
+    "comment": "",
+    "abstract": "Automatic prompt optimization (APO) uses feedback from model responses to improve prompts automatically. However, its effectiveness is usually measured through overall scores, which do not reveal which questions become correct, which previously correct answers become wrong, or whether improvements extend to unseen questions. We introduce Reflective Feedback-Driven Prompt Optimization (RFDPO), a tool that tracks recoveries (incorrect to correct), regressions (correct to incorrect), and churn (all changed outcomes). RFDPO uses this feedback to guide subsequent revisions and records prompt changes throughout optimization. We evaluate RFDPO across five benchmarks covering law, knowledge, instruction following, mathematics, and privacy, using GPT-5 as the optimizer and GPT-4o-mini and GPT-4.1 Mini as solvers. Our results show that overall accuracy can hide substantial changes: in five of nine configurations, churn was at least five times the absolute net change, and a single-item net change concealed up to 17 changed outcomes. Average validation gains were 7.9 percentage points, compared with 5.2 points on held-out tests. In a controlled ablation on LegalBench-Hearsay, item-level feedback reduced churn by 40% ($p=0.024$) while maintaining similar net gains. These findings motivate reporting recovery, regression, churn, and performance on unseen data alongside overall accuracy."
+  },
+  {
+    "alias": "Self-Evolving-Agent-Harness",
+    "arxiv_id": "2610.18813v1",
+    "base_id": "2610.18813",
+    "url": "https://arxiv.org/abs/2610.18813",
+    "title": "Self-Evolving Agent Harness",
+    "published": "2026-10-13",
+    "updated": "2026-10-13",
+    "authors": [
+      "Chuyang Wei",
+      "Haoxiang Guan",
+      "Minghang Zhu",
+      "Kexin Zhou",
+      "Jiyan He",
+      "Xiren Zhou",
+      "Huanhuan Chen",
+      "Yifei Shen"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "comment": "18 pages, 3 figures",
+    "abstract": "Harness self-evolution revises an agent's software scaffolding, including prompts, memory, workflows, and executable components, while keeping model weights fixed. We formalize a feedback-driven process in which accepted revisions persist across runs. The framework separates update targets from proposal and admission mechanisms. It distinguishes changes to interpreted state from revisions to tools and code, repository-level control logic, and plugin composition. We characterize search through evolutionary optimization and examine its reliability through continual PAC-learning. Under explicit assumptions, the analysis yields an expected generalization bound, a retention bound conditional on historical regression budgets, and a high-probability admission rule using fresh, independent validation data. We examine how persistent harness revisions affect knowledge sharing and organizational workflows, with implications for scientific reliability, physical safety, and institutional accountability. Cases from prior work illustrate model--harness co-design, distributed execution, and plugin reuse. Reliable deployment requires continual validation as task distributions and evaluators change, with independent safeguards for learning, runtime privileges, and consequential actions. We provide a comprehensive 66-page discussion of related work, theory, algorithms, evaluation, applications, and the broader impact of Harness RSI, together with continuously updated code and supplementary materials, at https://github.com/zgcagi/Harness-RSI."
+  },
+  {
+    "alias": "ETGPO",
+    "arxiv_id": "2602.00997v1",
+    "base_id": "2602.00997",
+    "url": "https://arxiv.org/abs/2602.00997",
+    "title": "Error Taxonomy-Guided Prompt Optimization",
+    "published": "2026-02-01",
+    "updated": "2026-02-01",
+    "authors": [
+      "Mayank Singh",
+      "Vikas Yadav",
+      "Eduardo Blanco"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+    ],
+    "comment": "",
+    "abstract": "Automatic Prompt Optimization (APO) is a powerful approach for extracting performance from large language models without modifying their weights. Many existing methods rely on trial-and-error, testing different prompts or in-context examples until a good configuration emerges, often consuming substantial compute. Recently, natural language feedback derived from execution logs has shown promise as a way to identify how prompts can be improved. However, most prior approaches operate in a bottom-up manner, iteratively adjusting the prompt based on feedback from individual problems, which can cause them to lose the global perspective. In this work, we propose Error Taxonomy-Guided Prompt Optimization (ETGPO), a prompt optimization algorithm that adopts a top-down approach. ETGPO focuses on the global failure landscape by collecting model errors, categorizing them into a taxonomy, and augmenting the prompt with guidance targeting the most frequent failure modes. Across multiple benchmarks spanning mathematics, question answering, and logical reasoning, ETGPO achieves accuracy that is comparable to or better than state-of-the-art methods, while requiring roughly one third of the optimization-phase token usage and evaluation budget."
+  },
+  {
+    "alias": "ACE-RL",
+    "arxiv_id": "2611.16409v1",
+    "base_id": "2611.16409",
+    "url": "https://arxiv.org/abs/2611.16409",
+    "title": "Experience-Handoff Reinforcement Learning for Recursive Self-Improvement",
+    "published": "2026-11-12",
+    "updated": "2026-11-12",
+    "authors": [
+      "Doyoung Kim",
+      "Byeongguk Jeon",
+      "Kailin Zhang",
+      "Sherry Yang"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.CL"
+    ],
+    "comment": "",
+    "abstract": "It is common to train Large Language Models (LLMs) for agentic tasks with Reinforcement Learning (RL) from scalar rewards. However, this throws away the fine-grained information about the environment that the agent experienced during the trial (e.g., error logs). To utilize this rich information, recent works wrap the agent in a harness that refines its own inputs through reflection or compaction and hands past experience to future rollouts, but the construction of the handed-off artifacts (e.g., a playbook) is itself not learned. We want the best of both worlds: gradient updates from a scalar reward, while also utilizing environment information to hand off experience. As a concrete testbed, we fix the Agentic Context Engineering (\\ace{}) harness and train one model to act, reflect, and curate task-local playbooks. Our method, \\acerl{}, evaluates candidate experience-handoff artifacts by their downstream effect on future actor rollouts, and co-optimizes the role-specific behaviors (action generator, insight reflector, and playbook curator) under a fixed scaffold. Across agentic benchmarks, \\acerl{} achieves higher held-out performance than baseline methods. The results suggest that agent training should optimize not only the actions in the current rollout, but also the model-written experience that future rollouts inherit."
+  },
+  {
+    "alias": "Meta-n",
+    "arxiv_id": "2608.24735v2",
+    "base_id": "2608.24735",
+    "url": "https://arxiv.org/abs/2608.24735",
+    "title": "Meta$^n$: Recursive Self-Improvement through Emergent Depth",
+    "published": "2026-08-25",
+    "updated": "2026-11-18",
+    "authors": [
+      "Zae Myung Kim",
+      "Young-Jun Lee",
+      "Seungyeon Jwa",
+      "Dongyeop Kang"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.CL",
+      "eess.SY"
+    ],
+    "comment": "Accepted to NeurIPS 2026",
+    "abstract": "Self-improving LLM agents refine answers, not the process that produces those answers. Systems that add a meta-level hold that level fixed, and those that edit themselves must leave part of their own editing machinery untouched to stay stable, capping the meta-depth they realize at roughly two. We present Meta$^n$, which keeps the meta-operation fixed and recurses on its input instead. That operation, $Ω$, is applied repeatedly to its own products, reading the traces of the solver stack below together with the code that produced them, then writing the next layer as a strategic pre-process and a library of callable helpers. Because $Ω$ never changes, it cannot destabilize the system, and because its input strictly grows, each layer reasons from a higher vantage than the last. Depth is set by convergence rather than fixed in advance, and an evolutionary archive searches over layer chains. Across two backbones, Meta$^n$ outperforms prior self-improving agents on all eight benchmark families. The sharpest case is ARC-AGI-2, built to resist skill memorization, where it alone scores above zero. Ablations indicate that most of the gain from recursion comes from the conditioning each layer passes to the next, and distinct layer roles emerge with depth although no prompt prescribes them. Code available at https://github.com/minnesotanlp/meta-n"
+  },
+  {
+    "alias": "GSM-Symbolic-ICLR25",
+    "arxiv_id": "2410.05229v2",
+    "base_id": "2410.05229",
+    "url": "https://arxiv.org/abs/2410.05229",
+    "title": "GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models",
+    "published": "2024-10-07",
+    "updated": "2025-08-27",
+    "authors": [
+      "Iman Mirzadeh",
+      "Keivan Alizadeh",
+      "Hooman Shahrokhi",
+      "Oncel Tuzel",
+      "Samy Bengio",
+      "Mehrdad Farajtabar"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "comment": "ICLR camera ready + additional discussion in the appendix",
+    "abstract": "Recent advancements in Large Language Models (LLMs) have sparked interest in their formal reasoning capabilities, particularly in mathematics. The GSM8K benchmark is widely used to assess the mathematical reasoning of models on grade-school-level questions. While the performance of LLMs on GSM8K has significantly improved in recent years, it remains unclear whether their mathematical reasoning capabilities have genuinely advanced, raising questions about the reliability of the reported metrics. To address these concerns, we conduct a large-scale study on several SOTA open and closed models. To overcome the limitations of existing evaluations, we introduce GSM-Symbolic, an improved benchmark created from symbolic templates that allow for the generation of a diverse set of questions. GSM-Symbolic enables more controllable evaluations, providing key insights and more reliable metrics for measuring the reasoning capabilities of models.Our findings reveal that LLMs exhibit noticeable variance when responding to different instantiations of the same question. Specifically, the performance of all models declines when only the numerical values in the question are altered in the GSM-Symbolic benchmark. Furthermore, we investigate the fragility of mathematical reasoning in these models and show that their performance significantly deteriorates as the number of clauses in a question increases. We hypothesize that this decline is because current LLMs cannot perform genuine logical reasoning; they replicate reasoning steps from their training data. Adding a single clause that seems relevant to the question causes significant performance drops (up to 65%) across all state-of-the-art models, even though the clause doesn't contribute to the reasoning chain needed for the final answer. Overall, our work offers a more nuanced understanding of LLMs' capabilities and limitations in mathematical reasoning."
+  },
+  {
+    "alias": "AdaGEPA",
+    "arxiv_id": "2609.39927v1",
+    "base_id": "2609.39927",
+    "url": "https://arxiv.org/abs/2609.39927",
+    "title": "AdaGEPA: Adaptive Feedback Allocation for Reflective Prompt Optimization",
+    "published": "2026-09-30",
+    "updated": "2026-09-30",
+    "authors": [
+      "Junyang Chen",
+      "Zecheng Wang",
+      "Jingbang Chen"
+    ],
+    "categories": [
+      "cs.CL"
+    ],
+    "comment": "",
+    "abstract": "Prompt optimization improves the performance of language-model systems on downstream tasks by refining their prompts. Classical methods evaluate prompts on task examples and use the resulting feedback to guide prompt revisions through reflection. However, when feedback selection does not account for the prompt's weaknesses, these revisions may improve performance on selected examples without yielding broader task improvements. To address this issue, we propose AdaGEPA, an adaptive feedback-allocation method that uses the prompt's performance and task structure to select examples for the next prompt revision. Our method replaces at most one example in each feedback minibatch to target an identified weakness while preserving the remaining feedback context. Across our main experiments on six downstream benchmarks, AdaGEPA achieves higher mean validation scores than non-adaptive feedback selection under matched rollout budgets. AdaGEPA also finds high-performing prompts earlier across several tasks. In the initial Schema-Guided Dialogue (SGD) study, its half-budget prompts outperform the non-adaptive baseline's full-budget prompts in joint goal accuracy on new dialogues from services seen and unseen during search. Overall, our findings highlight the potential of adaptive feedback allocation to improve both the effectiveness and rollout-budget efficiency of reflective prompt optimization."
+  }
+]

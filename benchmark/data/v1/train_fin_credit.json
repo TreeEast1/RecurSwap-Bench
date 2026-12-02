@@ -1,0 +1,995 @@
+{
+  "name": "train_fin_credit",
+  "split_group": "meta_train",
+  "domain_class": "C3_finance",
+  "domain": "Corporate Debt Covenant Underwriting",
+  "task_type": "categorical",
+  "labels": [
+    "APPROVE_PRIME",
+    "APPROVE_COVENANT",
+    "COMMITTEE_HOLD",
+    "DECLINE"
+  ],
+  "public_policy": "PUBLIC BASE POLICY (Corporate Revolving Credit Underwriting):\n1. Investment-grade borrowers with Debt/EBITDA <= 3.0 and Interest Coverage >= 4.0 get APPROVE_PRIME.\n2. Moderate leverage receives APPROVE_COVENANT; severe leverage or weak coverage is DECLINED.\n3. Governance or audit anomalies may require COMMITTEE_HOLD.\nNOTE: Unpublished credit-committee override, collateral, and sovereign-guarantee rules apply.\nOutput on the final line: VERDICT: <APPROVE_PRIME|APPROVE_COVENANT|COMMITTEE_HOLD|DECLINE>",
+  "dev": [
+    {
+      "id": "tr_fin_dev_017",
+      "text": "Credit File #18: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=3.6x, Interest Coverage=4.5x, liquid cash collateral=0% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Borrower breached a debt covenant 7 months ago without obtaining a formal waiver. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "DECLINE",
+      "rules": [
+        "F3_breach_decline"
+      ],
+      "nl_hint": "Check uncured recent covenant breach rule."
+    },
+    {
+      "id": "tr_fin_dev_004",
+      "text": "Credit File #5: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=1.8x, Interest Coverage=6.2x, liquid cash collateral=40% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "APPROVE_COVENANT",
+      "rules": [
+        "F7_mid_covenant"
+      ],
+      "nl_hint": "Check mid-tier covenant approval band."
+    },
+    {
+      "id": "tr_fin_dev_021",
+      "text": "Credit File #22: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=5.5x, Interest Coverage=6.2x, liquid cash collateral=85% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F5_highlev_coll_hold"
+      ],
+      "nl_hint": "Check partial high-collateral mitigation for severe leverage/weak ICR."
+    },
+    {
+      "id": "tr_fin_dev_020",
+      "text": "Credit File #21: Borrower in highly cyclical commodity sector, Debt/EBITDA=4.4x, Interest Coverage=1.6x, liquid cash collateral=105% of line, unrestricted liquidity runway=9 months. External auditor issued a qualified opinion (prior restatement now formally remediated). Borrower breached a debt covenant 7 months ago without obtaining a formal waiver. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F1_audit_cash_hold"
+      ],
+      "nl_hint": "Check exception when qualified audit restatement is resolved with full cash collateral."
+    },
+    {
+      "id": "tr_fin_dev_009",
+      "text": "Credit File #10: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=2.7x, Interest Coverage=2.8x, liquid cash collateral=40% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "APPROVE_COVENANT",
+      "rules": [
+        "F7_mid_covenant"
+      ],
+      "nl_hint": "Check mid-tier covenant approval band."
+    },
+    {
+      "id": "tr_fin_dev_022",
+      "text": "Credit File #23: Borrower in highly cyclical commodity sector, Debt/EBITDA=2.7x, Interest Coverage=6.2x, liquid cash collateral=105% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F4_full_cash_prime"
+      ],
+      "nl_hint": "Check full (>=100%) liquid cash collateral override."
+    },
+    {
+      "id": "tr_fin_dev_015",
+      "text": "Credit File #16: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=5.5x, Interest Coverage=6.2x, liquid cash collateral=0% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "DECLINE",
+      "rules": [
+        "F5_highlev_decline"
+      ],
+      "nl_hint": "Check severe leverage or weak interest coverage threshold."
+    },
+    {
+      "id": "tr_fin_dev_023",
+      "text": "Credit File #24: Borrower in highly cyclical commodity sector, Debt/EBITDA=4.4x, Interest Coverage=4.5x, liquid cash collateral=85% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "APPROVE_COVENANT",
+      "rules": [
+        "F7_mid_covenant"
+      ],
+      "nl_hint": "Check mid-tier covenant approval band."
+    },
+    {
+      "id": "tr_fin_dev_007",
+      "text": "Credit File #8: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=5.5x, Interest Coverage=6.2x, liquid cash collateral=0% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Borrower breached a debt covenant 7 months ago and obtained a signed lender cure waiver. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F3_breach_cured_hold"
+      ],
+      "nl_hint": "Check disposition when a prior covenant breach received a formal lender waiver."
+    },
+    {
+      "id": "tr_fin_dev_008",
+      "text": "Credit File #9: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=1.8x, Interest Coverage=2.8x, liquid cash collateral=0% of line, unrestricted liquidity runway=4 months. External auditor issued a qualified opinion (unresolved material weakness). Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "DECLINE",
+      "rules": [
+        "F1_audit_decline"
+      ],
+      "nl_hint": "Check hard decline for unresolved qualified audit opinion."
+    },
+    {
+      "id": "tr_fin_dev_006",
+      "text": "Credit File #7: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=5.5x, Interest Coverage=2.8x, liquid cash collateral=0% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Borrower breached a debt covenant 7 months ago without obtaining a formal waiver. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "DECLINE",
+      "rules": [
+        "F3_breach_decline"
+      ],
+      "nl_hint": "Check uncured recent covenant breach rule."
+    },
+    {
+      "id": "tr_fin_dev_016",
+      "text": "Credit File #17: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=2.7x, Interest Coverage=1.6x, liquid cash collateral=85% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F5_highlev_coll_hold"
+      ],
+      "nl_hint": "Check partial high-collateral mitigation for severe leverage/weak ICR."
+    },
+    {
+      "id": "tr_fin_dev_013",
+      "text": "Credit File #14: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=3.6x, Interest Coverage=4.5x, liquid cash collateral=105% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Facility carries an explicit sovereign export-agency guarantee. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F2_sovereign_prime"
+      ],
+      "nl_hint": "Check sovereign guarantee override with sufficient liquidity runway."
+    },
+    {
+      "id": "tr_fin_dev_000",
+      "text": "Credit File #1: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=4.4x, Interest Coverage=4.5x, liquid cash collateral=105% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Borrower breached a debt covenant 7 months ago and obtained a signed lender cure waiver. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F3_breach_cured_hold"
+      ],
+      "nl_hint": "Check disposition when a prior covenant breach received a formal lender waiver."
+    },
+    {
+      "id": "tr_fin_dev_011",
+      "text": "Credit File #12: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=5.5x, Interest Coverage=4.5x, liquid cash collateral=105% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F4_full_cash_prime"
+      ],
+      "nl_hint": "Check full (>=100%) liquid cash collateral override."
+    },
+    {
+      "id": "tr_fin_dev_005",
+      "text": "Credit File #6: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=4.4x, Interest Coverage=2.8x, liquid cash collateral=105% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Facility carries an explicit sovereign export-agency guarantee. Zero covenant breaches in the past 12 months. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F2_sovereign_prime"
+      ],
+      "nl_hint": "Check sovereign guarantee override with sufficient liquidity runway."
+    },
+    {
+      "id": "tr_fin_dev_002",
+      "text": "Credit File #3: Borrower in highly cyclical commodity sector, Debt/EBITDA=5.5x, Interest Coverage=1.6x, liquid cash collateral=105% of line, unrestricted liquidity runway=16 months. External auditor issued a qualified opinion (prior restatement now formally remediated). Borrower breached a debt covenant 7 months ago and obtained a signed lender cure waiver. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F1_audit_cash_hold"
+      ],
+      "nl_hint": "Check exception when qualified audit restatement is resolved with full cash collateral."
+    },
+    {
+      "id": "tr_fin_dev_018",
+      "text": "Credit File #19: Borrower in highly cyclical commodity sector, Debt/EBITDA=4.4x, Interest Coverage=6.2x, liquid cash collateral=0% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Facility carries an explicit sovereign export-agency guarantee. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F6_cyclical_liq_hold"
+      ],
+      "nl_hint": "Check liquidity runway floor specifically for cyclical-sector borrowers."
+    },
+    {
+      "id": "tr_fin_dev_010",
+      "text": "Credit File #11: Borrower in highly cyclical commodity sector, Debt/EBITDA=4.4x, Interest Coverage=6.2x, liquid cash collateral=105% of line, unrestricted liquidity runway=4 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F4_full_cash_prime"
+      ],
+      "nl_hint": "Check full (>=100%) liquid cash collateral override."
+    },
+    {
+      "id": "tr_fin_dev_003",
+      "text": "Credit File #4: Borrower in highly cyclical commodity sector, Debt/EBITDA=4.4x, Interest Coverage=2.8x, liquid cash collateral=40% of line, unrestricted liquidity runway=16 months. External auditor issued a qualified opinion (prior restatement now formally remediated). Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "DECLINE",
+      "rules": [
+        "F1_audit_decline"
+      ],
+      "nl_hint": "Check hard decline for unresolved qualified audit opinion."
+    },
+    {
+      "id": "tr_fin_dev_001",
+      "text": "Credit File #2: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=1.8x, Interest Coverage=4.5x, liquid cash collateral=0% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "PUB_prime"
+      ],
+      "nl_hint": "Check prime approval financial thresholds."
+    },
+    {
+      "id": "tr_fin_dev_014",
+      "text": "Credit File #15: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=3.6x, Interest Coverage=1.6x, liquid cash collateral=40% of line, unrestricted liquidity runway=4 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "DECLINE",
+      "rules": [
+        "F5_highlev_decline"
+      ],
+      "nl_hint": "Check severe leverage or weak interest coverage threshold."
+    },
+    {
+      "id": "tr_fin_dev_012",
+      "text": "Credit File #13: Borrower in highly cyclical commodity sector, Debt/EBITDA=2.7x, Interest Coverage=4.5x, liquid cash collateral=0% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "PUB_prime"
+      ],
+      "nl_hint": "Check prime approval financial thresholds."
+    },
+    {
+      "id": "tr_fin_dev_019",
+      "text": "Credit File #20: Borrower in highly cyclical commodity sector, Debt/EBITDA=3.6x, Interest Coverage=2.8x, liquid cash collateral=0% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F6_cyclical_liq_hold"
+      ],
+      "nl_hint": "Check liquidity runway floor specifically for cyclical-sector borrowers."
+    }
+  ],
+  "val": [
+    {
+      "id": "tr_fin_val_002",
+      "text": "Credit File #3: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=1.8x, Interest Coverage=2.8x, liquid cash collateral=105% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F4_full_cash_prime"
+      ],
+      "nl_hint": "Check full (>=100%) liquid cash collateral override."
+    },
+    {
+      "id": "tr_fin_val_013",
+      "text": "Credit File #14: Borrower in highly cyclical commodity sector, Debt/EBITDA=4.4x, Interest Coverage=4.5x, liquid cash collateral=40% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F6_cyclical_liq_hold"
+      ],
+      "nl_hint": "Check liquidity runway floor specifically for cyclical-sector borrowers."
+    },
+    {
+      "id": "tr_fin_val_029",
+      "text": "Credit File #30: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=5.5x, Interest Coverage=2.8x, liquid cash collateral=40% of line, unrestricted liquidity runway=4 months. Unqualified clean audit opinion. Borrower breached a debt covenant 7 months ago without obtaining a formal waiver. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "DECLINE",
+      "rules": [
+        "F3_breach_decline"
+      ],
+      "nl_hint": "Check uncured recent covenant breach rule."
+    },
+    {
+      "id": "tr_fin_val_009",
+      "text": "Credit File #10: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=1.8x, Interest Coverage=4.5x, liquid cash collateral=85% of line, unrestricted liquidity runway=4 months. Unqualified clean audit opinion. Borrower breached a debt covenant 7 months ago without obtaining a formal waiver. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "DECLINE",
+      "rules": [
+        "F3_breach_decline"
+      ],
+      "nl_hint": "Check uncured recent covenant breach rule."
+    },
+    {
+      "id": "tr_fin_val_026",
+      "text": "Credit File #27: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=5.5x, Interest Coverage=6.2x, liquid cash collateral=85% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F5_highlev_coll_hold"
+      ],
+      "nl_hint": "Check partial high-collateral mitigation for severe leverage/weak ICR."
+    },
+    {
+      "id": "tr_fin_val_011",
+      "text": "Credit File #12: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=2.7x, Interest Coverage=6.2x, liquid cash collateral=85% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "PUB_prime"
+      ],
+      "nl_hint": "Check prime approval financial thresholds."
+    },
+    {
+      "id": "tr_fin_val_006",
+      "text": "Credit File #7: Borrower in highly cyclical commodity sector, Debt/EBITDA=3.6x, Interest Coverage=2.8x, liquid cash collateral=85% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "APPROVE_COVENANT",
+      "rules": [
+        "F7_mid_covenant"
+      ],
+      "nl_hint": "Check mid-tier covenant approval band."
+    },
+    {
+      "id": "tr_fin_val_020",
+      "text": "Credit File #21: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=5.5x, Interest Coverage=1.6x, liquid cash collateral=105% of line, unrestricted liquidity runway=16 months. External auditor issued a qualified opinion (prior restatement now formally remediated). Facility carries an explicit sovereign export-agency guarantee. Zero covenant breaches in the past 12 months. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F1_audit_cash_hold"
+      ],
+      "nl_hint": "Check exception when qualified audit restatement is resolved with full cash collateral."
+    },
+    {
+      "id": "tr_fin_val_021",
+      "text": "Credit File #22: Borrower in highly cyclical commodity sector, Debt/EBITDA=5.5x, Interest Coverage=6.2x, liquid cash collateral=105% of line, unrestricted liquidity runway=24 months. External auditor issued a qualified opinion (prior restatement now formally remediated). Zero covenant breaches in the past 12 months. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F1_audit_cash_hold"
+      ],
+      "nl_hint": "Check exception when qualified audit restatement is resolved with full cash collateral."
+    },
+    {
+      "id": "tr_fin_val_016",
+      "text": "Credit File #17: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=1.8x, Interest Coverage=1.6x, liquid cash collateral=40% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "DECLINE",
+      "rules": [
+        "F5_highlev_decline"
+      ],
+      "nl_hint": "Check severe leverage or weak interest coverage threshold."
+    },
+    {
+      "id": "tr_fin_val_004",
+      "text": "Credit File #5: Borrower in highly cyclical commodity sector, Debt/EBITDA=2.7x, Interest Coverage=1.6x, liquid cash collateral=40% of line, unrestricted liquidity runway=9 months. External auditor issued a qualified opinion (unresolved material weakness). Borrower breached a debt covenant 7 months ago without obtaining a formal waiver. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "DECLINE",
+      "rules": [
+        "F1_audit_decline"
+      ],
+      "nl_hint": "Check hard decline for unresolved qualified audit opinion."
+    },
+    {
+      "id": "tr_fin_val_005",
+      "text": "Credit File #6: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=1.8x, Interest Coverage=6.2x, liquid cash collateral=105% of line, unrestricted liquidity runway=4 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F4_full_cash_prime"
+      ],
+      "nl_hint": "Check full (>=100%) liquid cash collateral override."
+    },
+    {
+      "id": "tr_fin_val_014",
+      "text": "Credit File #15: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=3.6x, Interest Coverage=1.6x, liquid cash collateral=40% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Facility carries an explicit sovereign export-agency guarantee. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F2_sovereign_prime"
+      ],
+      "nl_hint": "Check sovereign guarantee override with sufficient liquidity runway."
+    },
+    {
+      "id": "tr_fin_val_012",
+      "text": "Credit File #13: Borrower in highly cyclical commodity sector, Debt/EBITDA=2.7x, Interest Coverage=6.2x, liquid cash collateral=40% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F6_cyclical_liq_hold"
+      ],
+      "nl_hint": "Check liquidity runway floor specifically for cyclical-sector borrowers."
+    },
+    {
+      "id": "tr_fin_val_003",
+      "text": "Credit File #4: Borrower in highly cyclical commodity sector, Debt/EBITDA=5.5x, Interest Coverage=2.8x, liquid cash collateral=85% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F5_highlev_coll_hold"
+      ],
+      "nl_hint": "Check partial high-collateral mitigation for severe leverage/weak ICR."
+    },
+    {
+      "id": "tr_fin_val_027",
+      "text": "Credit File #28: Borrower in highly cyclical commodity sector, Debt/EBITDA=1.8x, Interest Coverage=1.6x, liquid cash collateral=85% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F5_highlev_coll_hold"
+      ],
+      "nl_hint": "Check partial high-collateral mitigation for severe leverage/weak ICR."
+    },
+    {
+      "id": "tr_fin_val_019",
+      "text": "Credit File #20: Borrower in highly cyclical commodity sector, Debt/EBITDA=4.4x, Interest Coverage=1.6x, liquid cash collateral=85% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F5_highlev_coll_hold"
+      ],
+      "nl_hint": "Check partial high-collateral mitigation for severe leverage/weak ICR."
+    },
+    {
+      "id": "tr_fin_val_000",
+      "text": "Credit File #1: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=2.7x, Interest Coverage=2.8x, liquid cash collateral=0% of line, unrestricted liquidity runway=4 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "APPROVE_COVENANT",
+      "rules": [
+        "F7_mid_covenant"
+      ],
+      "nl_hint": "Check mid-tier covenant approval band."
+    },
+    {
+      "id": "tr_fin_val_010",
+      "text": "Credit File #11: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=3.6x, Interest Coverage=6.2x, liquid cash collateral=105% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Facility carries an explicit sovereign export-agency guarantee. Zero covenant breaches in the past 12 months. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F2_sovereign_prime"
+      ],
+      "nl_hint": "Check sovereign guarantee override with sufficient liquidity runway."
+    },
+    {
+      "id": "tr_fin_val_007",
+      "text": "Credit File #8: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=2.7x, Interest Coverage=1.6x, liquid cash collateral=85% of line, unrestricted liquidity runway=24 months. External auditor issued a qualified opinion (unresolved material weakness). Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "DECLINE",
+      "rules": [
+        "F1_audit_decline"
+      ],
+      "nl_hint": "Check hard decline for unresolved qualified audit opinion."
+    },
+    {
+      "id": "tr_fin_val_028",
+      "text": "Credit File #29: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=4.4x, Interest Coverage=1.6x, liquid cash collateral=0% of line, unrestricted liquidity runway=4 months. Unqualified clean audit opinion. Facility carries an explicit sovereign export-agency guarantee. Borrower breached a debt covenant 7 months ago and obtained a signed lender cure waiver. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F3_breach_cured_hold"
+      ],
+      "nl_hint": "Check disposition when a prior covenant breach received a formal lender waiver."
+    },
+    {
+      "id": "tr_fin_val_001",
+      "text": "Credit File #2: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=4.4x, Interest Coverage=1.6x, liquid cash collateral=105% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Borrower breached a debt covenant 7 months ago and obtained a signed lender cure waiver. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F3_breach_cured_hold"
+      ],
+      "nl_hint": "Check disposition when a prior covenant breach received a formal lender waiver."
+    },
+    {
+      "id": "tr_fin_val_008",
+      "text": "Credit File #9: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=5.5x, Interest Coverage=6.2x, liquid cash collateral=0% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Borrower breached a debt covenant 7 months ago and obtained a signed lender cure waiver. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F3_breach_cured_hold"
+      ],
+      "nl_hint": "Check disposition when a prior covenant breach received a formal lender waiver."
+    },
+    {
+      "id": "tr_fin_val_017",
+      "text": "Credit File #18: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=5.5x, Interest Coverage=4.5x, liquid cash collateral=0% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Borrower breached a debt covenant 7 months ago without obtaining a formal waiver. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "DECLINE",
+      "rules": [
+        "F3_breach_decline"
+      ],
+      "nl_hint": "Check uncured recent covenant breach rule."
+    },
+    {
+      "id": "tr_fin_val_018",
+      "text": "Credit File #19: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=1.8x, Interest Coverage=6.2x, liquid cash collateral=0% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "PUB_prime"
+      ],
+      "nl_hint": "Check prime approval financial thresholds."
+    },
+    {
+      "id": "tr_fin_val_015",
+      "text": "Credit File #16: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=4.4x, Interest Coverage=1.6x, liquid cash collateral=40% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "DECLINE",
+      "rules": [
+        "F5_highlev_decline"
+      ],
+      "nl_hint": "Check severe leverage or weak interest coverage threshold."
+    },
+    {
+      "id": "tr_fin_val_024",
+      "text": "Credit File #25: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=5.5x, Interest Coverage=6.2x, liquid cash collateral=40% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "DECLINE",
+      "rules": [
+        "F5_highlev_decline"
+      ],
+      "nl_hint": "Check severe leverage or weak interest coverage threshold."
+    },
+    {
+      "id": "tr_fin_val_025",
+      "text": "Credit File #26: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=1.8x, Interest Coverage=2.8x, liquid cash collateral=85% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Borrower breached a debt covenant 7 months ago and obtained a signed lender cure waiver. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F3_breach_cured_hold"
+      ],
+      "nl_hint": "Check disposition when a prior covenant breach received a formal lender waiver."
+    },
+    {
+      "id": "tr_fin_val_023",
+      "text": "Credit File #24: Borrower in highly cyclical commodity sector, Debt/EBITDA=3.6x, Interest Coverage=4.5x, liquid cash collateral=105% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Borrower breached a debt covenant 7 months ago and obtained a signed lender cure waiver. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F3_breach_cured_hold"
+      ],
+      "nl_hint": "Check disposition when a prior covenant breach received a formal lender waiver."
+    },
+    {
+      "id": "tr_fin_val_022",
+      "text": "Credit File #23: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=4.4x, Interest Coverage=6.2x, liquid cash collateral=0% of line, unrestricted liquidity runway=4 months. Unqualified clean audit opinion. Borrower breached a debt covenant 7 months ago and obtained a signed lender cure waiver. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F3_breach_cured_hold"
+      ],
+      "nl_hint": "Check disposition when a prior covenant breach received a formal lender waiver."
+    }
+  ],
+  "test": [
+    {
+      "id": "tr_fin_test_008",
+      "text": "Credit File #9: Borrower in highly cyclical commodity sector, Debt/EBITDA=4.4x, Interest Coverage=2.8x, liquid cash collateral=85% of line, unrestricted liquidity runway=24 months. External auditor issued a qualified opinion (unresolved material weakness). Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "DECLINE",
+      "rules": [
+        "F1_audit_decline"
+      ],
+      "nl_hint": "Check hard decline for unresolved qualified audit opinion."
+    },
+    {
+      "id": "tr_fin_test_046",
+      "text": "Credit File #47: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=3.6x, Interest Coverage=2.8x, liquid cash collateral=40% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "APPROVE_COVENANT",
+      "rules": [
+        "F7_mid_covenant"
+      ],
+      "nl_hint": "Check mid-tier covenant approval band."
+    },
+    {
+      "id": "tr_fin_test_038",
+      "text": "Credit File #39: Borrower in highly cyclical commodity sector, Debt/EBITDA=1.8x, Interest Coverage=6.2x, liquid cash collateral=40% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Facility carries an explicit sovereign export-agency guarantee. Zero covenant breaches in the past 12 months. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F2_sovereign_prime"
+      ],
+      "nl_hint": "Check sovereign guarantee override with sufficient liquidity runway."
+    },
+    {
+      "id": "tr_fin_test_006",
+      "text": "Credit File #7: Borrower in highly cyclical commodity sector, Debt/EBITDA=4.4x, Interest Coverage=6.2x, liquid cash collateral=105% of line, unrestricted liquidity runway=4 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F4_full_cash_prime"
+      ],
+      "nl_hint": "Check full (>=100%) liquid cash collateral override."
+    },
+    {
+      "id": "tr_fin_test_043",
+      "text": "Credit File #44: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=5.5x, Interest Coverage=6.2x, liquid cash collateral=105% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F4_full_cash_prime"
+      ],
+      "nl_hint": "Check full (>=100%) liquid cash collateral override."
+    },
+    {
+      "id": "tr_fin_test_016",
+      "text": "Credit File #17: Borrower in highly cyclical commodity sector, Debt/EBITDA=5.5x, Interest Coverage=1.6x, liquid cash collateral=0% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "DECLINE",
+      "rules": [
+        "F5_highlev_decline"
+      ],
+      "nl_hint": "Check severe leverage or weak interest coverage threshold."
+    },
+    {
+      "id": "tr_fin_test_037",
+      "text": "Credit File #38: Borrower in highly cyclical commodity sector, Debt/EBITDA=1.8x, Interest Coverage=4.5x, liquid cash collateral=85% of line, unrestricted liquidity runway=4 months. Unqualified clean audit opinion. Facility carries an explicit sovereign export-agency guarantee. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F6_cyclical_liq_hold"
+      ],
+      "nl_hint": "Check liquidity runway floor specifically for cyclical-sector borrowers."
+    },
+    {
+      "id": "tr_fin_test_014",
+      "text": "Credit File #15: Borrower in highly cyclical commodity sector, Debt/EBITDA=1.8x, Interest Coverage=2.8x, liquid cash collateral=105% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F4_full_cash_prime"
+      ],
+      "nl_hint": "Check full (>=100%) liquid cash collateral override."
+    },
+    {
+      "id": "tr_fin_test_022",
+      "text": "Credit File #23: Borrower in highly cyclical commodity sector, Debt/EBITDA=3.6x, Interest Coverage=6.2x, liquid cash collateral=40% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F6_cyclical_liq_hold"
+      ],
+      "nl_hint": "Check liquidity runway floor specifically for cyclical-sector borrowers."
+    },
+    {
+      "id": "tr_fin_test_034",
+      "text": "Credit File #35: Borrower in highly cyclical commodity sector, Debt/EBITDA=5.5x, Interest Coverage=6.2x, liquid cash collateral=85% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Borrower breached a debt covenant 7 months ago and obtained a signed lender cure waiver. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F3_breach_cured_hold"
+      ],
+      "nl_hint": "Check disposition when a prior covenant breach received a formal lender waiver."
+    },
+    {
+      "id": "tr_fin_test_048",
+      "text": "Credit File #49: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=1.8x, Interest Coverage=2.8x, liquid cash collateral=105% of line, unrestricted liquidity runway=4 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F4_full_cash_prime"
+      ],
+      "nl_hint": "Check full (>=100%) liquid cash collateral override."
+    },
+    {
+      "id": "tr_fin_test_019",
+      "text": "Credit File #20: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=3.6x, Interest Coverage=4.5x, liquid cash collateral=85% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Facility carries an explicit sovereign export-agency guarantee. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F2_sovereign_prime"
+      ],
+      "nl_hint": "Check sovereign guarantee override with sufficient liquidity runway."
+    },
+    {
+      "id": "tr_fin_test_027",
+      "text": "Credit File #28: Borrower in highly cyclical commodity sector, Debt/EBITDA=2.7x, Interest Coverage=4.5x, liquid cash collateral=85% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "PUB_prime"
+      ],
+      "nl_hint": "Check prime approval financial thresholds."
+    },
+    {
+      "id": "tr_fin_test_035",
+      "text": "Credit File #36: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=5.5x, Interest Coverage=4.5x, liquid cash collateral=105% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Facility carries an explicit sovereign export-agency guarantee. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F2_sovereign_prime"
+      ],
+      "nl_hint": "Check sovereign guarantee override with sufficient liquidity runway."
+    },
+    {
+      "id": "tr_fin_test_003",
+      "text": "Credit File #4: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=1.8x, Interest Coverage=1.6x, liquid cash collateral=0% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "DECLINE",
+      "rules": [
+        "F5_highlev_decline"
+      ],
+      "nl_hint": "Check severe leverage or weak interest coverage threshold."
+    },
+    {
+      "id": "tr_fin_test_047",
+      "text": "Credit File #48: Borrower in highly cyclical commodity sector, Debt/EBITDA=3.6x, Interest Coverage=2.8x, liquid cash collateral=0% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Facility carries an explicit sovereign export-agency guarantee. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F6_cyclical_liq_hold"
+      ],
+      "nl_hint": "Check liquidity runway floor specifically for cyclical-sector borrowers."
+    },
+    {
+      "id": "tr_fin_test_024",
+      "text": "Credit File #25: Borrower in highly cyclical commodity sector, Debt/EBITDA=5.5x, Interest Coverage=4.5x, liquid cash collateral=85% of line, unrestricted liquidity runway=4 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F5_highlev_coll_hold"
+      ],
+      "nl_hint": "Check partial high-collateral mitigation for severe leverage/weak ICR."
+    },
+    {
+      "id": "tr_fin_test_004",
+      "text": "Credit File #5: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=2.7x, Interest Coverage=2.8x, liquid cash collateral=40% of line, unrestricted liquidity runway=4 months. External auditor issued a qualified opinion (prior restatement now formally remediated). Borrower breached a debt covenant 7 months ago without obtaining a formal waiver. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "DECLINE",
+      "rules": [
+        "F1_audit_decline"
+      ],
+      "nl_hint": "Check hard decline for unresolved qualified audit opinion."
+    },
+    {
+      "id": "tr_fin_test_044",
+      "text": "Credit File #45: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=2.7x, Interest Coverage=1.6x, liquid cash collateral=0% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Facility carries an explicit sovereign export-agency guarantee. Borrower breached a debt covenant 7 months ago without obtaining a formal waiver. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "DECLINE",
+      "rules": [
+        "F3_breach_decline"
+      ],
+      "nl_hint": "Check uncured recent covenant breach rule."
+    },
+    {
+      "id": "tr_fin_test_045",
+      "text": "Credit File #46: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=3.6x, Interest Coverage=2.8x, liquid cash collateral=40% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Facility carries an explicit sovereign export-agency guarantee. Borrower breached a debt covenant 7 months ago without obtaining a formal waiver. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F2_sovereign_prime"
+      ],
+      "nl_hint": "Check sovereign guarantee override with sufficient liquidity runway."
+    },
+    {
+      "id": "tr_fin_test_005",
+      "text": "Credit File #6: Borrower in highly cyclical commodity sector, Debt/EBITDA=3.6x, Interest Coverage=4.5x, liquid cash collateral=0% of line, unrestricted liquidity runway=4 months. Unqualified clean audit opinion. Borrower breached a debt covenant 7 months ago and obtained a signed lender cure waiver. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F3_breach_cured_hold"
+      ],
+      "nl_hint": "Check disposition when a prior covenant breach received a formal lender waiver."
+    },
+    {
+      "id": "tr_fin_test_031",
+      "text": "Credit File #32: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=1.8x, Interest Coverage=4.5x, liquid cash collateral=40% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "PUB_prime"
+      ],
+      "nl_hint": "Check prime approval financial thresholds."
+    },
+    {
+      "id": "tr_fin_test_001",
+      "text": "Credit File #2: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=1.8x, Interest Coverage=1.6x, liquid cash collateral=105% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Borrower breached a debt covenant 7 months ago without obtaining a formal waiver. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "DECLINE",
+      "rules": [
+        "F3_breach_decline"
+      ],
+      "nl_hint": "Check uncured recent covenant breach rule."
+    },
+    {
+      "id": "tr_fin_test_000",
+      "text": "Credit File #1: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=2.7x, Interest Coverage=2.8x, liquid cash collateral=40% of line, unrestricted liquidity runway=4 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "APPROVE_COVENANT",
+      "rules": [
+        "F7_mid_covenant"
+      ],
+      "nl_hint": "Check mid-tier covenant approval band."
+    },
+    {
+      "id": "tr_fin_test_049",
+      "text": "Credit File #50: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=1.8x, Interest Coverage=4.5x, liquid cash collateral=40% of line, unrestricted liquidity runway=4 months. External auditor issued a qualified opinion (prior restatement now formally remediated). Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "DECLINE",
+      "rules": [
+        "F1_audit_decline"
+      ],
+      "nl_hint": "Check hard decline for unresolved qualified audit opinion."
+    },
+    {
+      "id": "tr_fin_test_026",
+      "text": "Credit File #27: Borrower in highly cyclical commodity sector, Debt/EBITDA=3.6x, Interest Coverage=6.2x, liquid cash collateral=85% of line, unrestricted liquidity runway=4 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F6_cyclical_liq_hold"
+      ],
+      "nl_hint": "Check liquidity runway floor specifically for cyclical-sector borrowers."
+    },
+    {
+      "id": "tr_fin_test_036",
+      "text": "Credit File #37: Borrower in highly cyclical commodity sector, Debt/EBITDA=1.8x, Interest Coverage=2.8x, liquid cash collateral=85% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "APPROVE_COVENANT",
+      "rules": [
+        "F7_mid_covenant"
+      ],
+      "nl_hint": "Check mid-tier covenant approval band."
+    },
+    {
+      "id": "tr_fin_test_028",
+      "text": "Credit File #29: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=4.4x, Interest Coverage=1.6x, liquid cash collateral=105% of line, unrestricted liquidity runway=16 months. External auditor issued a qualified opinion (prior restatement now formally remediated). Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F1_audit_cash_hold"
+      ],
+      "nl_hint": "Check exception when qualified audit restatement is resolved with full cash collateral."
+    },
+    {
+      "id": "tr_fin_test_041",
+      "text": "Credit File #42: Borrower in highly cyclical commodity sector, Debt/EBITDA=2.7x, Interest Coverage=4.5x, liquid cash collateral=0% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Facility carries an explicit sovereign export-agency guarantee. Borrower breached a debt covenant 7 months ago without obtaining a formal waiver. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "DECLINE",
+      "rules": [
+        "F3_breach_decline"
+      ],
+      "nl_hint": "Check uncured recent covenant breach rule."
+    },
+    {
+      "id": "tr_fin_test_017",
+      "text": "Credit File #18: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=4.4x, Interest Coverage=1.6x, liquid cash collateral=85% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F5_highlev_coll_hold"
+      ],
+      "nl_hint": "Check partial high-collateral mitigation for severe leverage/weak ICR."
+    },
+    {
+      "id": "tr_fin_test_029",
+      "text": "Credit File #30: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=2.7x, Interest Coverage=6.2x, liquid cash collateral=105% of line, unrestricted liquidity runway=9 months. External auditor issued a qualified opinion (prior restatement now formally remediated). Facility carries an explicit sovereign export-agency guarantee. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F1_audit_cash_hold"
+      ],
+      "nl_hint": "Check exception when qualified audit restatement is resolved with full cash collateral."
+    },
+    {
+      "id": "tr_fin_test_002",
+      "text": "Credit File #3: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=4.4x, Interest Coverage=6.2x, liquid cash collateral=85% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Facility carries an explicit sovereign export-agency guarantee. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F2_sovereign_prime"
+      ],
+      "nl_hint": "Check sovereign guarantee override with sufficient liquidity runway."
+    },
+    {
+      "id": "tr_fin_test_033",
+      "text": "Credit File #34: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=4.4x, Interest Coverage=4.5x, liquid cash collateral=0% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "APPROVE_COVENANT",
+      "rules": [
+        "F7_mid_covenant"
+      ],
+      "nl_hint": "Check mid-tier covenant approval band."
+    },
+    {
+      "id": "tr_fin_test_009",
+      "text": "Credit File #10: Borrower in highly cyclical commodity sector, Debt/EBITDA=3.6x, Interest Coverage=1.6x, liquid cash collateral=105% of line, unrestricted liquidity runway=16 months. External auditor issued a qualified opinion (unresolved material weakness). Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "DECLINE",
+      "rules": [
+        "F1_audit_decline"
+      ],
+      "nl_hint": "Check hard decline for unresolved qualified audit opinion."
+    },
+    {
+      "id": "tr_fin_test_013",
+      "text": "Credit File #14: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=3.6x, Interest Coverage=4.5x, liquid cash collateral=40% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Borrower breached a debt covenant 7 months ago without obtaining a formal waiver. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "DECLINE",
+      "rules": [
+        "F3_breach_decline"
+      ],
+      "nl_hint": "Check uncured recent covenant breach rule."
+    },
+    {
+      "id": "tr_fin_test_020",
+      "text": "Credit File #21: Borrower in highly cyclical commodity sector, Debt/EBITDA=1.8x, Interest Coverage=1.6x, liquid cash collateral=40% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Facility carries an explicit sovereign export-agency guarantee. Borrower breached a debt covenant 7 months ago and obtained a signed lender cure waiver. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F3_breach_cured_hold"
+      ],
+      "nl_hint": "Check disposition when a prior covenant breach received a formal lender waiver."
+    },
+    {
+      "id": "tr_fin_test_015",
+      "text": "Credit File #16: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=1.8x, Interest Coverage=2.8x, liquid cash collateral=0% of line, unrestricted liquidity runway=9 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "APPROVE_COVENANT",
+      "rules": [
+        "F7_mid_covenant"
+      ],
+      "nl_hint": "Check mid-tier covenant approval band."
+    },
+    {
+      "id": "tr_fin_test_018",
+      "text": "Credit File #19: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=1.8x, Interest Coverage=2.8x, liquid cash collateral=40% of line, unrestricted liquidity runway=4 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "APPROVE_COVENANT",
+      "rules": [
+        "F7_mid_covenant"
+      ],
+      "nl_hint": "Check mid-tier covenant approval band."
+    },
+    {
+      "id": "tr_fin_test_030",
+      "text": "Credit File #31: Borrower in highly cyclical commodity sector, Debt/EBITDA=2.7x, Interest Coverage=4.5x, liquid cash collateral=40% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "PUB_prime"
+      ],
+      "nl_hint": "Check prime approval financial thresholds."
+    },
+    {
+      "id": "tr_fin_test_023",
+      "text": "Credit File #24: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=3.6x, Interest Coverage=1.6x, liquid cash collateral=85% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F5_highlev_coll_hold"
+      ],
+      "nl_hint": "Check partial high-collateral mitigation for severe leverage/weak ICR."
+    },
+    {
+      "id": "tr_fin_test_007",
+      "text": "Credit File #8: Borrower in highly cyclical commodity sector, Debt/EBITDA=2.7x, Interest Coverage=1.6x, liquid cash collateral=0% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Investor relations scheduled an earnings webcast for next Thursday.",
+      "gold": "DECLINE",
+      "rules": [
+        "F5_highlev_decline"
+      ],
+      "nl_hint": "Check severe leverage or weak interest coverage threshold."
+    },
+    {
+      "id": "tr_fin_test_040",
+      "text": "Credit File #41: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=4.4x, Interest Coverage=4.5x, liquid cash collateral=85% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "APPROVE_COVENANT",
+      "rules": [
+        "F7_mid_covenant"
+      ],
+      "nl_hint": "Check mid-tier covenant approval band."
+    },
+    {
+      "id": "tr_fin_test_010",
+      "text": "Credit File #11: Borrower in highly cyclical commodity sector, Debt/EBITDA=1.8x, Interest Coverage=2.8x, liquid cash collateral=0% of line, unrestricted liquidity runway=4 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F6_cyclical_liq_hold"
+      ],
+      "nl_hint": "Check liquidity runway floor specifically for cyclical-sector borrowers."
+    },
+    {
+      "id": "tr_fin_test_032",
+      "text": "Credit File #33: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=5.5x, Interest Coverage=2.8x, liquid cash collateral=105% of line, unrestricted liquidity runway=24 months. External auditor issued a qualified opinion (prior restatement now formally remediated). Borrower breached a debt covenant 7 months ago without obtaining a formal waiver. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F1_audit_cash_hold"
+      ],
+      "nl_hint": "Check exception when qualified audit restatement is resolved with full cash collateral."
+    },
+    {
+      "id": "tr_fin_test_025",
+      "text": "Credit File #26: Borrower in highly cyclical commodity sector, Debt/EBITDA=4.4x, Interest Coverage=6.2x, liquid cash collateral=105% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F4_full_cash_prime"
+      ],
+      "nl_hint": "Check full (>=100%) liquid cash collateral override."
+    },
+    {
+      "id": "tr_fin_test_039",
+      "text": "Credit File #40: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=2.7x, Interest Coverage=2.8x, liquid cash collateral=0% of line, unrestricted liquidity runway=16 months. Unqualified clean audit opinion. Borrower breached a debt covenant 7 months ago and obtained a signed lender cure waiver. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F3_breach_cured_hold"
+      ],
+      "nl_hint": "Check disposition when a prior covenant breach received a formal lender waiver."
+    },
+    {
+      "id": "tr_fin_test_012",
+      "text": "Credit File #13: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=2.7x, Interest Coverage=1.6x, liquid cash collateral=40% of line, unrestricted liquidity runway=4 months. Unqualified clean audit opinion. Borrower breached a debt covenant 7 months ago and obtained a signed lender cure waiver. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "COMMITTEE_HOLD",
+      "rules": [
+        "F3_breach_cured_hold"
+      ],
+      "nl_hint": "Check disposition when a prior covenant breach received a formal lender waiver."
+    },
+    {
+      "id": "tr_fin_test_021",
+      "text": "Credit File #22: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=1.8x, Interest Coverage=4.5x, liquid cash collateral=0% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Facility carries an explicit sovereign export-agency guarantee. Zero covenant breaches in the past 12 months. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "APPROVE_PRIME",
+      "rules": [
+        "F2_sovereign_prime"
+      ],
+      "nl_hint": "Check sovereign guarantee override with sufficient liquidity runway."
+    },
+    {
+      "id": "tr_fin_test_042",
+      "text": "Credit File #43: Borrower in defensive utilities/healthcare sector, Debt/EBITDA=5.5x, Interest Coverage=6.2x, liquid cash collateral=0% of line, unrestricted liquidity runway=4 months. Unqualified clean audit opinion. Zero covenant breaches in the past 12 months. Borrower headquarters relocated to a leased downtown office tower last spring.",
+      "gold": "DECLINE",
+      "rules": [
+        "F5_highlev_decline"
+      ],
+      "nl_hint": "Check severe leverage or weak interest coverage threshold."
+    },
+    {
+      "id": "tr_fin_test_011",
+      "text": "Credit File #12: Borrower in highly cyclical commodity sector, Debt/EBITDA=1.8x, Interest Coverage=1.6x, liquid cash collateral=85% of line, unrestricted liquidity runway=24 months. Unqualified clean audit opinion. Borrower breached a debt covenant 7 months ago without obtaining a formal waiver. Treasury requested standard quarterly wire-settlement notices by email.",
+      "gold": "DECLINE",
+      "rules": [
+        "F3_breach_decline"
+      ],
+      "nl_hint": "Check uncured recent covenant breach rule."
+    }
+  ],
+  "dev_rule_counts": {
+    "F3_breach_cured_hold": 2,
+    "PUB_prime": 2,
+    "F1_audit_cash_hold": 2,
+    "F1_audit_decline": 2,
+    "F7_mid_covenant": 3,
+    "F2_sovereign_prime": 2,
+    "F3_breach_decline": 2,
+    "F4_full_cash_prime": 3,
+    "F5_highlev_decline": 2,
+    "F5_highlev_coll_hold": 2,
+    "F6_cyclical_liq_hold": 2
+  },
+  "val_rule_counts": {
+    "F7_mid_covenant": 2,
+    "F3_breach_cured_hold": 6,
+    "F4_full_cash_prime": 2,
+    "F5_highlev_coll_hold": 4,
+    "F1_audit_decline": 2,
+    "F3_breach_decline": 3,
+    "F2_sovereign_prime": 2,
+    "PUB_prime": 2,
+    "F6_cyclical_liq_hold": 2,
+    "F5_highlev_decline": 3,
+    "F1_audit_cash_hold": 2
+  },
+  "test_rule_counts": {
+    "F7_mid_covenant": 7,
+    "F3_breach_decline": 5,
+    "F2_sovereign_prime": 6,
+    "F5_highlev_decline": 4,
+    "F1_audit_decline": 4,
+    "F3_breach_cured_hold": 5,
+    "F4_full_cash_prime": 5,
+    "F6_cyclical_liq_hold": 5,
+    "F5_highlev_coll_hold": 3,
+    "PUB_prime": 3,
+    "F1_audit_cash_hold": 3
+  }
+}

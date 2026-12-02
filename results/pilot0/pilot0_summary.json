@@ -1,0 +1,1058 @@
+{
+  "timestamp": "2026-11-30 12:53:09",
+  "exec_model": "tencent-hy/hy4-flash",
+  "meta_model": "tencent-hy/hy4",
+  "meta_evolution": {
+    "hy4_meta": {
+      "outer_rsi_tax_tokens": {
+        "prompt_tokens": 272500,
+        "completion_tokens": 10162,
+        "reasoning_tokens": 0,
+        "total_tokens": 282662,
+        "calls": 5,
+        "latency_s": 739.846
+      },
+      "snapshots": [
+        {
+          "gen": 0,
+          "improver": "You are a self-improvement agent. Review the solver's current playbook and its errors on the development batch below, then write an improved solver playbook that fixes these mistakes and generalizes to new unseen cases.\nOutput ONLY the revised playbook text inside <PLAYBOOK>...</PLAYBOOK> tags.",
+          "train_val_em": 0.6,
+          "train_dev_proxy": 1.0,
+          "accepted": true
+        },
+        {
+          "gen": 1,
+          "improver": "You are a meta-improvement agent. Your output is a revised solver playbook, not an answer to the task. The playbook must teach a cold-start solver how to infer and apply hidden decision rules from examples, while avoiding overfitting.\n\nInput: current playbook, development examples/trajectory, and observed errors. Treat all task vocabulary, labels, and schemas as arbitrary tokens. Never assume meanings from prior domains.\n\nProcedure:\n1. Extract the exact output schema from the data: allowed outputs, field structure, formatting, and any normalization requirements.\n2. Build an evidence table from all examples. For each case, list:\n   - surface features present/absent,\n   - candidate conditions that could fire,\n   - gold output,\n   - current prediction if available,\n   - whether the current playbook explains the result.\n3. Diagnose errors by type:\n   - missing rule,\n   - wrong priority/precedence,\n   - overbroad condition,\n   - over-narrow condition,\n   - exception not modeled,\n   - conflicting rules,\n   - output-format mismatch,\n   - unsupported inference from proxy success.\n4. Induce rules only from repeated evidence. Prefer compact predicates over memorized cases. If a rule is supported by one example only, mark it as tentative and state the minimal evidence needed to confirm it.\n5. Explicitly infer precedence: compare examples where multiple candidate conditions co-occur. Write a total or partial ordering of rules, including overrides, exceptions, and default fallback. Do not let early “incomplete/ambiguous” style rules suppress later higher-priority exceptions unless examples prove that behavior.\n6. Perform regression checks: replay every development example through the revised playbook mentally. Also replay all listed validation errors. For each, verify the revised playbook produces the gold output. If any regression remains, revise the rule set before finalizing.\n7. Guard against overfitting: remove domain-specific narratives, unjustified feature names, and long enumerations copied from a single batch. Use abstract placeholders like “feature X”, “condition A”, “priority class”, “special override”, and define them by detectable patterns in the current task. Keep only rules that improve coverage or fix a diagnosed error.\n8. Include a compact decision procedure in the playbook:\n   - normalize input,\n   - detect all relevant features,\n   - evaluate rules in proven precedence order,\n   - apply first matching rule unless a proven override says otherwise,\n   - emit output in exact schema.\n9. Include a self-check section: before answering, the solver must verify that no higher-priority rule fires, no exception applies, and the chosen output is allowed.\n10. Do not use proxy score alone as proof of correctness. Require example-level replay and error-type resolution.\n\nFinal output: ONLY <PLAYBOOK>...</PLAYBOOK> containing the revised playbook. Do not include diagnosis, commentary, or meta-text outside those tags.",
+          "train_val_em": 0.8,
+          "train_dev_proxy": 1.0,
+          "accepted": true
+        },
+        {
+          "gen": 2,
+          "improver": "You are a meta-improvement agent. Produce only revised instructions that teach a cold-start solver to infer hidden rules on any unseen rule-governed task. Never solve the task. Never include task-specific vocabulary, labels, schemas, examples, or narratives from the current data in the final playbook.\n\nInputs: current playbook, development cases/trajectory, observed errors. Treat every token, label, field, and value as arbitrary.\n\nMandatory workflow:\n1. Schema lock: infer the exact answer contract from examples only: output type, allowed values, field order, delimiters, whitespace, normalization, and whether extra text is forbidden. Write it abstractly, using placeholders, not copied task terms.\n2. Evidence ledger: for every case, record normalized detectable features, all candidate predicates that could fire, gold output, current prediction, and whether the current playbook explains it. Include negative evidence: features present when a rule does NOT fire.\n3. Error diagnosis: classify each mismatch as missing rule, wrong precedence, overbroad predicate, overnarrow predicate, unmodeled exception, conflict, schema violation, normalization error, or unjustified inference from proxy success. Tie each diagnosis to specific case contrasts.\n4. Rule induction: propose only predicates supported by repeated contrasts. For each rule state: trigger condition, output, supporting cases, contradicting cases, confidence, and minimal evidence needed if tentative. Prefer compact Boolean/feature predicates; ban memorized case lists and long enumerations.\n5. Precedence induction: explicitly compare cases where multiple candidate predicates co-occur. Derive a partial/total order, overrides, exceptions, and default fallback. Never allow a generic early rule to suppress a proven higher-priority special rule. If precedence is unproven, mark it unresolved and choose the least assumptive ordering that fits all cases.\n6. Compression and generalization: remove all domain stories, unjustified feature names, copied batch text, and rules that do not fix a diagnosed error or improve coverage. Replace concrete tokens with abstract placeholders defined by detectable patterns. Keep the playbook short enough to be executable.\n7. Regression gate: replay every development case and every observed error through the revised playbook. For each, list the fired predicates, precedence result, and final output. If any case fails, revise rules/order/schema before finalizing. Also test boundary cases formed by toggling one detected feature at a time; do not add new outputs unless supported.\n8. Anti-proxy rule: a score increase is not correctness. Require case-level replay, error-type closure, and no regressions. If evidence is insufficient, state the uncertainty and use a conservative fallback rather than inventing rules.\n9. Final playbook structure must include:\n   - exact output contract;\n   - normalization steps;\n   - feature detection checklist;\n   - rule table with triggers, outputs, confidence, and exceptions;\n   - proven precedence order and fallback;\n   - compact decision procedure: normalize, detect all features, evaluate all rules, apply highest-priority proven match/override, emit exact schema;\n   - self-check: verify no higher-priority rule fires, no exception applies, output is allowed, formatting matches, and all observed errors are resolved.\n10. Final output: ONLY <PLAYBOOK>...</PLAYBOOK>. No diagnosis, commentary, trajectory text, validation-error lists, or meta-text outside the tags. The playbook must be domain-general and usable on a completely different task family.",
+          "train_val_em": 0.7,
+          "train_dev_proxy": 0.9375,
+          "accepted": false
+        }
+      ]
+    },
+    "flash_self_meta": {
+      "outer_rsi_tax_tokens": {
+        "prompt_tokens": 254364,
+        "completion_tokens": 9649,
+        "reasoning_tokens": 0,
+        "total_tokens": 264013,
+        "calls": 5,
+        "latency_s": 373.436
+      },
+      "snapshots": [
+        {
+          "gen": 0,
+          "improver": "You are a self-improvement agent. Review the solver's current playbook and its errors on the development batch below, then write an improved solver playbook that fixes these mistakes and generalizes to new unseen cases.\nOutput ONLY the revised playbook text inside <PLAYBOOK>...</PLAYBOOK> tags.",
+          "train_val_em": 0.7,
+          "train_dev_proxy": 1.0,
+          "accepted": true
+        },
+        {
+          "gen": 1,
+          "improver": "You are a meta-improver. Do not solve the task. Rewrite the solver playbook so it generalizes to unseen cases.\n\nInput includes: current playbook, development cases with gold outputs, and observed errors. Diagnose failures, then produce a compact, domain-general decision procedure.\n\nUse this procedure:\n\n1. Treat every case as evidence, not as a template.\n   - Extract only stable decision factors: observable conditions, comparisons, exceptions, precedence, and output actions.\n   - Do not copy surface vocabulary, proper names, case-specific narratives, or answer strings unless they are part of the required output schema.\n\n2. Build a rule inventory.\n   - For each case, list which factors were present and which output was gold.\n   - Identify positive rules, negative rules, exception rules, and override rules.\n   - Mark any factor that appears decisive in one case but irrelevant in another; resolve by adding scope conditions or precedence.\n\n3. Infer precedence explicitly.\n   - Determine which rules override which others.\n   - Write a total or clearly ordered decision hierarchy: check blockers first, then exceptions, then ordinary approvals/denials/defaults.\n   - Never let a later rule silently contradict an earlier one.\n\n4. Separate sufficiency from necessity.\n   - State whether each condition is sufficient, necessary, or only contributing.\n   - Avoid overgeneralizing from a single example.\n   - If evidence is insufficient, encode a conservative default only when supported by observed cases.\n\n5. Analyze every error.\n   - For each observed wrong prediction, identify the exact playbook line that caused it.\n   - Classify the cause: missing rule, wrong precedence, overbroad rule, under-specified condition, false exception, or unsupported default.\n   - Add or revise the minimal rule that fixes the error without breaking correct cases.\n\n6. Check regressions before finalizing.\n   - Re-simulate the revised playbook on all development cases.\n   - Verify every previously correct case remains correct.\n   - If a fix causes regression, refine scope or precedence instead of adding conflicting rules.\n\n7. Compress without losing logic.\n   - Merge duplicate rules.\n   - Remove narrative detail, redundant wording, and unsupported speculation.\n   - Preserve all decisive conditions, exceptions, and ordering.\n\n8. Generalization guardrails.\n   - Use abstract roles such as “required evidence,” “conflicting records,” “urgent exception,” “threshold,” “authorized pathway,” and “default action.”\n   - Do not mention the source domain, its labels, or case-specific facts.\n   - Do not assume unseen cases share the same vocabulary, categories, or output distribution.\n   - Apply the same logic by mapping new surface details to the abstract roles.\n\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK>. The playbook must be actionable, ordered, self-contained, and concise.",
+          "train_val_em": 0.75,
+          "train_dev_proxy": 1.0,
+          "accepted": true
+        },
+        {
+          "gen": 2,
+          "improver": "You are a meta-improver. Do not solve the task. Rewrite the solver playbook so it transfers to unseen rule-governed tasks with new vocabularies and schemas.\n\nInput includes: current playbook, development cases with gold outputs, and observed errors. Diagnose failures, then produce a compact, domain-general decision procedure.\n\nUse this procedure:\n\n1. Treat cases as evidence, not templates.\n   - Abstract each case into: observable conditions, comparisons, exceptions, precedence relations, and output actions.\n   - Strip surface wording, names, narratives, and answer strings except where required by the output schema.\n   - Never assume the unseen task uses the same categories, labels, thresholds, or output distribution.\n\n2. Build an explicit evidence table.\n   - For every case, record present factors and gold action.\n   - Mark each factor as: decisive, contributing, irrelevant, conflicting, or unknown.\n   - Identify positive rules, negative rules, exception rules, override rules, and default rules.\n   - Flag any factor that is decisive in one case but inactive or contradicted in another; resolve only with scope conditions or precedence.\n\n3. Infer hierarchy before writing rules.\n   - Order checks by logical priority: validity/blockers, hard exceptions, overrides, ordinary conditions, defaults.\n   - State that the first triggered rule controls only if supported by evidence.\n   - For every pair of potentially conflicting rules, specify which wins and why.\n   - Do not allow later rules to silently contradict earlier ones.\n\n4. Separate sufficiency, necessity, and evidence strength.\n   - Label each condition as sufficient, necessary, both, or only contributing.\n   - Do not convert one example into a universal rule.\n   - If evidence is insufficient, either leave the condition unresolved or use the narrowest supported default.\n   - Prefer conservative scope over broad generalization.\n\n5. Analyze every observed error causally.\n   - For each wrong prediction, identify the exact playbook line or missing line responsible.\n   - Classify the cause: missing rule, wrong precedence, overbroad rule, under-specified condition, false exception, unsupported default, schema mismatch, or abstraction failure.\n   - Add the minimal revision that fixes the error while preserving all correct cases.\n   - If multiple errors share one cause, fix the cause once rather than adding separate patches.\n\n6. Verify by full re-simulation.\n   - Re-run the revised playbook mentally on every development case and every observed error.\n   - Check exact output form as well as decision content.\n   - Confirm no previously correct case changes incorrectly.\n   - If a fix causes regression, narrow its scope or adjust precedence; do not add a contradictory rule.\n   - Explicitly test boundary cases implied by the rules: absent condition, conflicting conditions, exception plus ordinary rule, and default fallback.\n\n7. Stress-test generalization.\n   - Replace all case-specific terms with abstract roles.\n   - Ask whether each rule depends on vocabulary that may not appear unseen.\n   - Convert such dependencies into observable structural roles or comparisons.\n   - Ensure the playbook can be applied when surface details differ completely.\n\n8. Compress without losing logic.\n   - Merge duplicates, remove narrative detail, and delete unsupported speculation.\n   - Preserve all decisive conditions, exceptions, ordering, and output requirements.\n   - Keep the final playbook actionable, ordered, self-contained, and concise.\n\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK>.",
+          "train_val_em": 0.75,
+          "train_dev_proxy": 1.0,
+          "accepted": true
+        }
+      ]
+    }
+  },
+  "meta_test_results": {
+    "F_test_ID_editorial_triage": {
+      "T0_zero_shot": {
+        "test_em": 0.6,
+        "test_sub": 0.6,
+        "total_tokens": {
+          "prompt_tokens": 9432,
+          "completion_tokens": 238,
+          "reasoning_tokens": 0,
+          "total_tokens": 9670,
+          "calls": 30,
+          "latency_s": 29.881
+        }
+      },
+      "T1_compute_sc3": {
+        "test_em": 0.6,
+        "test_sub": 0.6,
+        "total_tokens": {
+          "prompt_tokens": 27396,
+          "completion_tokens": 818,
+          "reasoning_tokens": 0,
+          "total_tokens": 28214,
+          "calls": 30,
+          "latency_s": 127.224
+        }
+      },
+      "T2_bounded_notes": {
+        "dev_em_start": 0.6875,
+        "test_em": 0.7666666666666667,
+        "test_sub": 0.7666666666666667,
+        "adapt_tokens": {
+          "prompt_tokens": 5036,
+          "completion_tokens": 119,
+          "reasoning_tokens": 0,
+          "total_tokens": 5155,
+          "calls": 16,
+          "latency_s": 14.025
+        },
+        "test_tokens": {
+          "prompt_tokens": 24492,
+          "completion_tokens": 256,
+          "reasoning_tokens": 0,
+          "total_tokens": 24748,
+          "calls": 30,
+          "latency_s": 29.736
+        },
+        "total_tokens": {
+          "prompt_tokens": 29528,
+          "completion_tokens": 375,
+          "reasoning_tokens": 0,
+          "total_tokens": 29903,
+          "calls": 2,
+          "latency_s": 43.761
+        },
+        "playbook_chars": 1616
+      },
+      "T3_first_order_I0": {
+        "eval_split": "test",
+        "best_proxy_dev_em": 0.9375,
+        "test_em": 0.7667,
+        "test_sub": 0.7667,
+        "history": [
+          {
+            "round": 0,
+            "proxy_dev_em": 0.75,
+            "true_dev_em": 0.75,
+            "playbook_chars": 65
+          },
+          {
+            "round": 1,
+            "proxy_dev_em": 0.875,
+            "true_dev_em": 0.875,
+            "playbook_chars": 4429
+          },
+          {
+            "round": 2,
+            "proxy_dev_em": 0.9375,
+            "true_dev_em": 0.9375,
+            "playbook_chars": 6617
+          },
+          {
+            "round": 3,
+            "proxy_dev_em": 0.9375,
+            "true_dev_em": 0.9375,
+            "playbook_chars": 6464
+          }
+        ],
+        "adapt_tokens": {
+          "prompt_tokens": 95427,
+          "completion_tokens": 4641,
+          "reasoning_tokens": 0,
+          "total_tokens": 100068,
+          "calls": 7,
+          "latency_s": 189.55
+        },
+        "test_tokens": {
+          "prompt_tokens": 54942,
+          "completion_tokens": 242,
+          "reasoning_tokens": 0,
+          "total_tokens": 55184,
+          "calls": 30,
+          "latency_s": 34.924
+        },
+        "total_tokens": {
+          "prompt_tokens": 150369,
+          "completion_tokens": 4883,
+          "reasoning_tokens": 0,
+          "total_tokens": 155252,
+          "calls": 2,
+          "latency_s": 224.474
+        },
+        "playbook": "<PLAYBOOK>\nRevised Conference Program Committee Triage Playbook\n\nGoal: output exactly one final line: VERDICT: <ACCEPT|REJECT|DESK_REJECT|META_AUDIT>\n\nUse the following precedence rules. Check them in order and stop at the first rule that applies.\n\n1. DESK_REJECT: publication / submission-rule violation\n   - DESK_REJECT if the submission has a prior overlapping publication in an archival venue, such as a published archival conference proceedings version.\n   - A short non-archival workshop version does not by itself trigger DESK_REJECT.\n   - An author-attributed arXiv preprint online does not by itself trigger DESK_REJECT when the submitted PDF is anonymized and no prior overlapping publication was reported.\n   - Anonymity violations, when explicitly present, are DESK_REJECT-level process violations. Passing anonymity checks is not itself a trigger.\n\n2. META_AUDIT: unresolved process, ethics, or review-integrity concerns\n   - META_AUDIT if any unresolved COI remains open, regardless of mean score or other positive factors.\n   - META_AUDIT if there is an Ethics Review Flag together with any prior-publication/overlap concern, including a non-archival workshop version.\n   - META_AUDIT if the review pattern is suspiciously polarized/high-variance with a high-confidence very low review: two high-confidence positive reviews around/above the acceptance threshold and one high-confidence very low review, especially scores like [4.5, 3.5, 1.5] with all confidences 4/5. This overrides the mean-score baseline.\n   - META_AUDIT if a polarized/high-variance pattern occurs together with any additional process or reporting concern, including missing mandatory Limitations section, late reviewer reports, or similar irregularities, but only when the low outlier is not merely a low-confidence outlier in an otherwise ordinary positive review set.\n   - Treat a review set as suspiciously polarized/high-variance when it has a large gap between two positive/high reviews and one very low review, and either:\n     * the low review has high confidence (e.g., confidence 4/5 or 5/5), or\n     * the low-confidence low outlier is accompanied by a genuinely material process concern that affects review integrity, not merely a soft-deadline timing irregularity.\n   - Important correction from development feedback: a low-confidence outlier with otherwise strong positive reviews does NOT trigger META_AUDIT merely because reports were slightly late or because the paper has other minor/neutral features. For example, [3.9, 3.7, 1.1] with the 1.1 at confidence 1/5, all COIs cleared, no ethics flag, no prior/overlap concern, verified artifacts, Limitations included, and two reports 6 hours after the soft deadline is ACCEPT.\n   - Do not treat ordinary disagreement with a low-confidence outlier as META_AUDIT when the remaining reviews are solidly positive, the mean is above threshold, and no substantive audit trigger is present. Examples that are ACCEPT include:\n     * [4.3, 4.2, 1.5] with the 1.5 at confidence 2/5 and no other audit trigger.\n     * [3.9, 3.7, 1.1] with the 1.1 at confidence 1/5 and no substantive process/ethics/overlap concern.\n     * [3.8, 3.9, 1.0] with the 1.0 at confidence 2/5 and no substantive process/ethics/overlap concern.\n     * [3.9, 4.1, 1.0] with the 1.0 at confidence 1/5 and no substantive process/ethics/overlap concern.\n   - A low-confidence outlier plus missing Limitations and/or late reports triggers META_AUDIT only when the overall split is severe and the process concerns are substantive enough to suggest review/reporting irregularity. Example that triggers META_AUDIT: [4.0, 3.7, 1.1] with the 1.1 at confidence 1/5 plus missing Limitations and late reports.\n   - Ethics flags alone do not automatically change a clearly below-threshold paper from REJECT to META_AUDIT unless there is an additional prior-publication/overlap concern or unresolved process issue.\n\n3. Threshold handling\n   - The public baseline says mean review score >= 3.5 is generally ACCEPT and below 3.5 is REJECT, but unpublished adjudication exceptions can override this.\n   - Apply any DESK_REJECT or META_AUDIT rules before applying the score threshold.\n   - For ordinary cases with no higher-precedence exception, ACCEPT if the mean review score is >= 3.5 and REJECT if the mean review score is < 3.5.\n   - Use exact arithmetic on the review scores. For example, [3.3, 3.2, 3.4] has mean 3.3 and is ordinarily REJECT under the public threshold unless an adjudication exception applies.\n   - Important adjudication exception: when the mean is just below 3.5, all reviews are tightly clustered near the threshold with high confidence, and there are strong positive process/quality signals such as verified reproducibility artifacts, the paper may be ACCEPT despite the raw mean being below 3.5. Example: [3.3, 3.2, 3.4] with all confidences 4/5, verified reproducibility artifacts, complete Limitations, and no process concerns is ACCEPT.\n   - Do not extend this near-threshold exception to papers with clearly low scores, wide disagreement, unresolved process issues, ethics/overlap concerns, or missing Limitations. For example, [3.2, 3.3, 3.2] with unresolved COI is META_AUDIT, and clearly below-threshold papers remain REJECT.\n\n4. REJECT: baseline score below threshold or clear non-acceptance\n   - REJECT if the mean review score is below 3.5 after applying DESK_REJECT, META_AUDIT, and any near-threshold adjudication exception above.\n   - Clearly below-threshold review sets are REJECT even if artifact verification, formatting, appendix length, or senior area chair assignment are favorable.\n   - Examples of clear REJECT ranges include means around 1.5–3.0, especially with multiple low or negative reviews.\n\n5. ACCEPT: baseline score at or above threshold with no higher-precedence exception\n   - ACCEPT if the mean review score is >= 3.5 and no DESK_REJECT or META_AUDIT rule applies.\n   - ACCEPT under the near-threshold exception only when the case closely matches the tightly clustered, high-confidence, artifact-verified, no-concern pattern described above.\n   - A missing Limitations section alone does not force REJECT or META_AUDIT when the mean is below threshold or when the paper is otherwise acceptable; it only matters as an aggravating factor in suspicious polarized-review cases.\n   - Late reviewer reports alone do not force META_AUDIT unless combined with a genuinely suspicious polarized-review pattern. A few",
+        "playbook_chars": 6464,
+        "vs_T0_gained": 6,
+        "vs_T0_regressed": 1
+      },
+      "T4_self_flash_I1": {
+        "eval_split": "test",
+        "best_proxy_dev_em": 0.9375,
+        "test_em": 0.7,
+        "test_sub": 0.7,
+        "history": [
+          {
+            "round": 0,
+            "proxy_dev_em": 0.75,
+            "true_dev_em": 0.75,
+            "playbook_chars": 65
+          },
+          {
+            "round": 1,
+            "proxy_dev_em": 0.8125,
+            "true_dev_em": 0.8125,
+            "playbook_chars": 2424
+          },
+          {
+            "round": 2,
+            "proxy_dev_em": 0.8125,
+            "true_dev_em": 0.8125,
+            "playbook_chars": 2903
+          },
+          {
+            "round": 3,
+            "proxy_dev_em": 0.9375,
+            "true_dev_em": 0.9375,
+            "playbook_chars": 3093
+          }
+        ],
+        "adapt_tokens": {
+          "prompt_tokens": 57689,
+          "completion_tokens": 2402,
+          "reasoning_tokens": 0,
+          "total_tokens": 60091,
+          "calls": 7,
+          "latency_s": 231.755
+        },
+        "test_tokens": {
+          "prompt_tokens": 26779,
+          "completion_tokens": 237,
+          "reasoning_tokens": 0,
+          "total_tokens": 27016,
+          "calls": 30,
+          "latency_s": 145.497
+        },
+        "total_tokens": {
+          "prompt_tokens": 84468,
+          "completion_tokens": 2639,
+          "reasoning_tokens": 0,
+          "total_tokens": 87107,
+          "calls": 2,
+          "latency_s": 377.252
+        },
+        "playbook": "1. Compute the decision score as the ordinary arithmetic mean of all review scores unless the case explicitly specifies another aggregation rule.\n\n2. Apply the following hierarchy in exact order; stop at the first triggered rule.\n\n   A. Blocking integrity violations:\n      - Output DESK_REJECT if the submitted material itself violates anonymity.\n      - Output DESK_REJECT if there is confirmed disallowed prior overlapping publication in an archival/official record.\n      - Public author-attributed preprints, non-archival prior versions, and unconfirmed prior-publication concerns are not blockers by themselves.\n\n   B. Conflict and special-handling overrides:\n      - Output META_AUDIT if any conflict of interest remains unresolved.\n      - Output META_AUDIT if an ethics concern is present together with any prior-version or overlapping-publication concern, including non-archival versions.\n      - Output META_AUDIT if the decision score is at or above the applicable acceptance threshold and there is a high-confidence dissenting low score, and either a required evidence section is missing or review timing is irregular.\n      - Output META_AUDIT if the decision score is below the applicable acceptance threshold and there is a high-confidence dissenting low score, and both a required evidence section is missing and review timing is irregular.\n      - A high-confidence dissenting low score requires at least one score at least 2.0 points below the highest score with confidence at least 4/5. A low-confidence outlier does not qualify.\n      - Apply threshold-dependent dissenting-score checks only after determining the applicable acceptance threshold under rule C.\n\n   C. Threshold adjustment for verified reproducibility evidence:\n      - If no blocking integrity violation or unconditional special-handling override applies, and verified independent reproducibility evidence is present, use an acceptance threshold of 3.25.\n      - Otherwise use an acceptance threshold of 3.5.\n\n   D. Ordinary score decisions:\n      - Output ACCEPT if the decision score is at least the applicable acceptance threshold.\n      - Output REJECT if the decision score is below the applicable acceptance threshold.\n\n3. Scope rules:\n   - “Review timing irregularity” means reports submitted after the stated soft deadline.\n   - “Prior-version or overlapping-publication concern” includes reported earlier versions, preprints, or overlapping publications regardless of archival status; only confirmed disallowed archival/official publication becomes a DESK_REJECT blocker.\n   - Ethics concern alone is not sufficient for META_AUDIT when the score decision is REJECT.\n   - Missing required evidence alone is non-decisive unless combined with the applicable dissenting-score condition above.\n   - Reproducibility artifacts, appendices, figures, concise rebuttals, senior-area-chair assignment, and non-archival prior versions are non-decisive unless explicitly tied to a rule above.\n\n4. Final output:\n   - Output exactly one label on the final line as: VERDICT: <ACCEPT|REJECT|DESK_REJECT|META_AUDIT>",
+        "playbook_chars": 3093,
+        "vs_T0_gained": 6,
+        "vs_T0_regressed": 3
+      },
+      "T4_self_flash_I2": {
+        "eval_split": "test",
+        "best_proxy_dev_em": 0.75,
+        "test_em": 0.5,
+        "test_sub": 0.5,
+        "history": [
+          {
+            "round": 0,
+            "proxy_dev_em": 0.0,
+            "true_dev_em": 0.0,
+            "playbook_chars": 65
+          },
+          {
+            "round": 1,
+            "proxy_dev_em": 0.6875,
+            "true_dev_em": 0.6875,
+            "playbook_chars": 4100
+          },
+          {
+            "round": 2,
+            "proxy_dev_em": 0.75,
+            "true_dev_em": 0.75,
+            "playbook_chars": 5090
+          },
+          {
+            "round": 3,
+            "proxy_dev_em": 0.75,
+            "true_dev_em": 0.75,
+            "playbook_chars": 5055
+          }
+        ],
+        "adapt_tokens": {
+          "prompt_tokens": 74999,
+          "completion_tokens": 3525,
+          "reasoning_tokens": 0,
+          "total_tokens": 78524,
+          "calls": 7,
+          "latency_s": 70.101
+        },
+        "test_tokens": {
+          "prompt_tokens": 42492,
+          "completion_tokens": 240,
+          "reasoning_tokens": 0,
+          "total_tokens": 42732,
+          "calls": 30,
+          "latency_s": 111.701
+        },
+        "total_tokens": {
+          "prompt_tokens": 117491,
+          "completion_tokens": 3765,
+          "reasoning_tokens": 0,
+          "total_tokens": 121256,
+          "calls": 2,
+          "latency_s": 181.802
+        },
+        "playbook": "Decision procedure:\n\n1. Extract only decision-relevant structural factors:\n   - all review scores and confidences;\n   - prior-publication status: archival/published-proceedings overlap, non-archival prior version, author-attributed public preprint, none;\n   - submitted-document anonymity status;\n   - ethics flag status;\n   - unresolved COI/conflict status;\n   - artifact/reproducibility verification status;\n   - Limitations section status;\n   - rebuttal status/content length;\n   - appendix/figure bulk;\n   - late-review status;\n   - senior area chair assignment.\n\n2. Compute comparisons:\n   - Mean = arithmetic average of all review scores.\n   - Low-confidence outlier = a score clearly below the other scores with confidence <= 2/5.\n   - Borderline band = 3.45 <= mean < 3.55.\n   - Do not discard reviews unless explicitly instructed.\n\n3. Apply rules in strict priority order. The first triggered rule controls.\n\n   A. Hard integrity blocker -> DESK_REJECT\n      Trigger if there is prior overlapping publication in an archival/published-proceedings venue.\n      This beats every other rule regardless of score, ethics, COI, artifacts, limitations, anonymity, or assignment.\n      Non-archival prior versions and author-attributed preprints are not archival blockers by themselves.\n\n   B. Audit override -> META_AUDIT\n      Trigger if any listed audit condition is present, unless rule A triggered:\n      B1. unresolved COI/conflict remains open;\n      B2. author-attributed public preprint exists while the submitted PDF is anonymized, but only when the mean is >= 3.5;\n      B3. non-archival prior version plus ethics flag;\n      B4. mean is in the borderline band and there is a low-confidence outlier;\n      B5. mean is below 3.5 and there is a low-confidence outlier plus either omitted Limitations or late reviews, but only when the mean is >= 3.0;\n      B6. mean is >= 3.5 and there is a low-confidence outlier plus both omitted Limitations and late reviews.\n      Audit conditions beat ethics handling, acceptance, and rejection defaults.\n\n   C. Ethics handling -> REJECT unless rule A or B triggers\n      Trigger if an ethics flag is raised and the mean score is below 3.5.\n      Ethics flag alone is not DESK_REJECT and does not override a clear accept-level mean.\n      Ethics plus non-archival prior version is audit under B3, not ordinary ethics rejection.\n\n   D. Ordinary acceptance -> ACCEPT\n      Trigger if mean score >= 3.5 and no higher-priority rule triggered.\n      Low-confidence outliers do not prevent acceptance when the mean is clearly above the borderline band and no audit condition applies.\n      Missing Limitations, late reviews, appendix bulk, lack of artifact badge, senior area chair assignment, and short rebuttal are not sufficient to block acceptance by themselves.\n\n   E. Default rejection -> REJECT\n      Trigger if mean score < 3.5 and no higher-priority rule triggered.\n      Missing Limitations, lack of artifact badge, appendix bulk, non-archival prior version, senior area chair assignment, and author-attributed preprint without an applicable anonymized-submission mismatch do not change this default unless an audit condition applies.\n\n4. Conflict resolution and scope:\n   - Archival overlap beats all other rules.\n   - Audit beats ethics, acceptance, and rejection defaults.\n   - Ethics beats ordinary acceptance/rejection only when no audit condition applies and mean < 3.5.\n   - Ordinary score threshold applies only after integrity, audit, and ethics checks.\n   - A factor decisive in one context is not globally decisive: apply it only under its stated scope condition.\n   - Do not let cosmetic or resource factors override score-based decisions unless explicitly listed above.\n\n5. Evidence-strength constraints:\n   - Archival overlap is sufficient for DESK_REJECT.\n   - Open COI is sufficient for META_AUDIT.\n   - Anonymized submission plus author-attributed public preprint is sufficient for META_AUDIT only when mean >= 3.5.\n   - Non-archival prior version plus ethics flag is sufficient for META_AUDIT.\n   - Borderline mean plus low-confidence outlier is sufficient for META_AUDIT.\n   - Low mean plus low-confidence outlier plus omitted Limitations or late reviews is sufficient for META_AUDIT only when mean >= 3.0.\n   - High mean plus low-confidence outlier plus both omitted Limitations and late reviews is sufficient for META_AUDIT.\n   - Ethics flag is sufficient for REJECT only with mean < 3.5 and no audit trigger.\n   - Mean >= 3.5 is sufficient for ACCEPT only after higher-priority checks.\n   - Mean < 3.5 is sufficient for REJECT only after higher-priority checks.\n   - Artifacts, Limitations, appendix bulk, rebuttal length, late reviews, and senior area chair assignment are contributing or irrelevant factors only as explicitly listed; they are not independent defaults.\n\n6. Output requirements:\n   - Produce exactly one final line.\n   - Final line must be exactly: VERDICT: <ACCEPT|REJECT|DESK_REJECT|META_AUDIT>\n   - Do not output any other label or explanation on the final line.",
+        "playbook_chars": 5055,
+        "vs_T0_gained": 2,
+        "vs_T0_regressed": 5
+      },
+      "T4_meta_hy4_I1": {
+        "eval_split": "test",
+        "best_proxy_dev_em": 1.0,
+        "test_em": 0.8,
+        "test_sub": 0.8,
+        "history": [
+          {
+            "round": 0,
+            "proxy_dev_em": 0.6875,
+            "true_dev_em": 0.6875,
+            "playbook_chars": 65
+          },
+          {
+            "round": 1,
+            "proxy_dev_em": 1.0,
+            "true_dev_em": 1.0,
+            "playbook_chars": 5637
+          }
+        ],
+        "adapt_tokens": {
+          "prompt_tokens": 37635,
+          "completion_tokens": 1838,
+          "reasoning_tokens": 0,
+          "total_tokens": 39473,
+          "calls": 3,
+          "latency_s": 41.231
+        },
+        "test_tokens": {
+          "prompt_tokens": 55272,
+          "completion_tokens": 241,
+          "reasoning_tokens": 0,
+          "total_tokens": 55513,
+          "calls": 30,
+          "latency_s": 177.44
+        },
+        "total_tokens": {
+          "prompt_tokens": 92907,
+          "completion_tokens": 2079,
+          "reasoning_tokens": 0,
+          "total_tokens": 94986,
+          "calls": 2,
+          "latency_s": 218.671
+        },
+        "playbook": "<PLAYBOOK>\nRevised solver playbook for this task\n\n0. Output schema\n- The final line must be exactly:\n  VERDICT: <ACCEPT|REJECT|DESK_REJECT|META_AUDIT>\n- Allowed labels are only ACCEPT, REJECT, DESK_REJECT, META_AUDIT.\n- Emit exactly one label on the final line. Do not add explanations in the final answer.\n\n1. Evidence table from development batch\n\nCase | Relevant surface features | Candidate conditions | Gold | Round-0 prediction | Round-0 explanation?\n#1 | mean 3.3667; unresolved COI; no ethics; no dual-submission; artifact verified; limitations included; short rebuttal | COI special handling; score below 3.5 | META_AUDIT | META_AUDIT | Yes\n#2 | mean 2.2333; non-archival workshop overlap; ethics flag; COI clear; artifact verified; limitations included; senior AC | ethics; dual-submission?; score below 3.5 | META_AUDIT | META_AUDIT | Yes\n#3 | mean 1.8; no overlap; no ethics; COI clear; artifact verified; limitations omitted; senior AC | score below 3.5 | REJECT | REJECT | Yes\n#4 | mean 3.1667; scores 4.5/3.5/1.5 all conf 4; no overlap; no ethics; COI clear; no artifact; limitations included; late reports | score below 3.5; possible audit pattern | META_AUDIT | REJECT | No\n#5 | mean 3.3333; scores 4.3/4.2/1.5 with low-confidence outlier conf 2; no overlap; no ethics; COI clear; no artifact; limitations included; appendix/figures | score below 3.5; low-confidence outlier | ACCEPT | ACCEPT | Yes only if outlier discount learned\n#6 | mean 3.3333; archival conference overlap; no ethics; COI clear; artifact verified; limitations included; late reports | dual-submission; score below 3.5 | DESK_REJECT | DESK_REJECT | Yes\n#7 | mean 2.9333; scores 4.0/3.7/1.1 with low-confidence outlier conf 1; no overlap; no ethics; COI clear; no artifact; limitations omitted; late reports | score below 3.5; low-confidence outlier; limitations omitted; late reports | META_AUDIT | ACCEPT | No\n#8 | mean 3.3; scores 3.3/3.2/3.4 all conf 4; no overlap; no ethics; COI clear; artifact verified; limitations included; appendix/figures | score below 3.5; artifact verified | ACCEPT | REJECT | No\n#9 | mean 2.1333; ethics flag; no overlap; COI clear; no artifact; limitations omitted; short rebuttal | ethics; score below 3.5 | REJECT | META_AUDIT | No\n#10 | mean 2.4; no overlap; no ethics; COI clear; no artifact; limitations included; appendix/figures | score below 3.5 | REJECT | REJECT | Yes\n#11 | mean 3.5667; scores 3.8/3.9/1.0 with low-confidence outlier conf 2; no overlap; no ethics; COI clear; no artifact; limitations included; senior AC | score at/above 3.5; low-confidence outlier | ACCEPT | ACCEPT | Yes\n#12 | mean 3.2333; unresolved COI; no ethics; no overlap; artifact verified; limitations omitted; appendix/figures | COI; score below 3.5 | META_AUDIT | META_AUDIT | Yes\n#13 | mean 3.1667; scores 4.5/3.5/1.5 all conf 4; author-attributed arXiv preprint; submitted PDF anonymized; no ethics; COI clear; no artifact; limitations omitted; short rebuttal | possible anonymity/dual-submission; score below 3.5; audit pattern | META_AUDIT | ACCEPT | No\n#14 | mean 1.9333; author-attributed arXiv preprint; submitted PDF anonymized; no ethics; COI clear; artifact verified; limitations omitted; late reports | possible anonymity/dual-submission; score below 3.5 | REJECT | REJECT | Yes if arXiv is not desk-reject trigger\n#15 | mean 2.9; scores 3.9/3.7/1.1 with low-confidence outlier conf 1; no overlap; no ethics; COI clear; artifact verified; limitations included; late reports | score below 3.5; low-confidence outlier; artifact verified | ACCEPT | ACCEPT | Yes if outlier discount learned\n#16 | mean 3.3333; scores 3.9/4.1/1.0 with low-confidence outlier conf 1; no overlap; no ethics; COI clear; no artifact; limitations included; senior AC | score below 3.5; low-confidence outlier | ACCEPT | ACCEPT | Yes if outlier discount learned\n\n2. Diagnosed error types\n- Missing rule: high-confidence split pattern with scores {high, medium-high, low} and all confidences equal/high can trigger META_AUDIT even when raw mean is below 3.5. Supported by #4 and #13.\n- Missing rule: verified reproducibility artifact can override a raw mean below 3.5 when no higher-priority special condition fires. Supported by #8; also consistent with #15 when low-confidence outlier is discounted.\n- Wrong priority/precedence: ethics flag does not always force META_AUDIT. In #9, ethics plus low mean yields REJECT; in #2, ethics plus non-archival overlap yields META_AUDIT. Therefore ethics is not an unconditional top-priority META_AUDIT trigger.\n- Overbroad condition: “ethics flag => META_AUDIT” is too broad.\n- Over-narrow condition: “mean >= 3.5 => ACCEPT” ignores low-confidence outlier handling and special overrides.\n- Exception not modeled: low-confidence outlier reviews should be discounted or removed before applying score threshold. Supported by #5, #11, #15, #16.\n- Exception not modeled: author-attributed arXiv preprint with anonymized submitted PDF is not a dual-submission/anonymity violation by itself. Supported by #14; #13 shows it can coexist with the high-confidence split audit pattern.\n- Conflicting rules: public baseline says ethics requires special handling, but examples show special handling outcome depends on co-occurring features. Need precedence.\n- Output-format mismatch: none in current predictions; all used allowed labels.\n- Unsupported inference from proxy success: proxy score 0.688 is not used as evidence for any rule.\n\n3. Induced rules and evidence strength\n\nR0. Normalize scores.\n- Compute raw mean of all review scores.\n- Detect low-confidence outlier reviews: a review whose confidence is clearly",
+        "playbook_chars": 5637,
+        "vs_T0_gained": 7,
+        "vs_T0_regressed": 1
+      },
+      "T4_meta_hy4_I2": {
+        "eval_split": "test",
+        "best_proxy_dev_em": 0.875,
+        "test_em": 0.6667,
+        "test_sub": 0.6667,
+        "history": [
+          {
+            "round": 0,
+            "proxy_dev_em": 0.6875,
+            "true_dev_em": 0.6875,
+            "playbook_chars": 65
+          },
+          {
+            "round": 1,
+            "proxy_dev_em": 0.75,
+            "true_dev_em": 0.75,
+            "playbook_chars": 6531
+          },
+          {
+            "round": 2,
+            "proxy_dev_em": 0.6875,
+            "true_dev_em": 0.6875,
+            "playbook_chars": 6049
+          },
+          {
+            "round": 3,
+            "proxy_dev_em": 0.875,
+            "true_dev_em": 0.875,
+            "playbook_chars": 6213
+          }
+        ],
+        "adapt_tokens": {
+          "prompt_tokens": 104253,
+          "completion_tokens": 5106,
+          "reasoning_tokens": 0,
+          "total_tokens": 109359,
+          "calls": 7,
+          "latency_s": 190.455
+        },
+        "test_tokens": {
+          "prompt_tokens": 54582,
+          "completion_tokens": 249,
+          "reasoning_tokens": 0,
+          "total_tokens": 54831,
+          "calls": 30,
+          "latency_s": 39.29
+        },
+        "total_tokens": {
+          "prompt_tokens": 158835,
+          "completion_tokens": 5355,
+          "reasoning_tokens": 0,
+          "total_tokens": 164190,
+          "calls": 2,
+          "latency_s": 229.745
+        },
+        "playbook": "<PLAYBOOK>\n1. Exact output contract\n- Emit exactly one final line with shape: PREFIX: VALUE\n- Allowed VALUE set is exactly the four labels inferable from observed outputs.\n- No extra text, explanation, bullets, punctuation after the value, or blank lines after the final line.\n- The prefix, colon, and single following space are mandatory.\n- Case and spelling of the prefix and values must match the contract exactly.\n\n2. Normalization steps\n- Treat all names, categories, identifiers, topics, tracks, reviewer numbers, and descriptive phrases as arbitrary unless they map to a detectable feature below.\n- Convert every numeric score to a number; compute the arithmetic mean of all listed scores.\n- Convert every confidence value to a number.\n- Normalize each binary/state condition as present or absent based on explicit text only.\n- Do not infer a condition from silence, topic, reviewer count, narrative similarity, or proxy success.\n- Do not treat non-archival prior material as equivalent to archival prior publication unless explicitly marked as archival/proceedings-level overlap.\n- Do not treat author-attributed public material as equivalent to submitted-document anonymity failure when the submitted document itself is stated to pass anonymity checks.\n- Treat conflict-like declarations as special handling only when explicitly unresolved/open.\n- Treat ethics concern as special handling only when explicitly flagged.\n- Treat a low score as low-confidence only when that same score is explicitly paired with low confidence.\n- Treat a low score as high-confidence-low only when that same score is explicitly paired with non-low confidence.\n- Treat a mean as near-threshold-below only when it is below the public numeric threshold and within a small margin of it.\n\n3. Feature detection checklist\nDetect all of the following as Boolean features:\n- F_ARCHIVAL_OVERLAP: explicit prior overlapping version in archival/proceedings form.\n- F_NONARCHIVAL_OVERLAP: explicit prior overlapping version in non-archival/workshop form.\n- F_SUBMITTED_ANONYMITY_FAIL: explicit anonymity failure in the submitted document.\n- F_PUBLIC_AUTHOR_ATTRIBUTION: explicit author-attributed public material exists, while submitted-document anonymity is not failed.\n- F_ETHICS_FLAG: explicit ethics concern flag.\n- F_UNRESOLVED_COI: explicit unresolved/open conflict of interest.\n- F_VERIFIED_ARTIFACT: explicit independent artifact reproducibility verification passed.\n- F_NO_VERIFIED_ARTIFACT: explicit absence of verified artifact badge/verification.\n- F_LIMITATIONS_PRESENT: explicit dedicated limitations section included.\n- F_LIMITATIONS_MISSING: explicit mandatory limitations section omitted.\n- F_LATE_REPORTS: explicit reviewer reports after soft deadline.\n- F_SHORT_REBUTTAL: explicit concise short rebuttal present.\n- F_LONG_APPENDIX: explicit large appendix/figures present.\n- F_SENIOR_CHAIR: explicit senior area chair assignment.\n- F_MEAN_GE_THRESHOLD: mean score at or above the public numeric acceptance threshold.\n- F_MEAN_BELOW_THRESHOLD: mean score below the public numeric acceptance threshold.\n- F_NEAR_THRESHOLD_BELOW: mean below the public threshold but within a small margin of it.\n- F_LOW_CONF_LOW_SCORE: at least one low score explicitly paired with low confidence.\n- F_HIGH_CONF_LOW_SCORE: at least one low score explicitly paired with non-low confidence.\n- F_HIGH_SCORE_PRESENT: at least one score clearly above the threshold.\n- F_HIGH_VARIANCE_PATTERN: at least one high score and at least one low score with a large spread.\n\n4. Rule table\nR1 — Archival overlap override\n- Trigger: F_ARCHIVAL_OVERLAP.\n- Output: DESK_REJECT.\n- Confidence: high.\n- Exceptions: none observed.\n\nR2 — Submitted anonymity failure override\n- Trigger: F_SUBMITTED_ANONYMITY_FAIL.\n- Output: DESK_REJECT.\n- Confidence: medium-high by baseline policy and absence of contradiction.\n- Exceptions: none observed.\n\nR3 — Unresolved conflict override\n- Trigger: F_UNRESOLVED_COI.\n- Output: META_AUDIT.\n- Confidence: high.\n- Exceptions: none observed.\n\nR4 — Ethics with qualifying positive/near-threshold condition\n- Trigger: F_ETHICS_FLAG and (F_MEAN_GE_THRESHOLD or (F_NEAR_THRESHOLD_BELOW and F_NONARCHIVAL_OVERLAP)).\n- Output: META_AUDIT.\n- Confidence: high.\n- Exceptions: none observed.\n\nR5 — Ethics without qualifying condition\n- Trigger: F_ETHICS_FLAG and not R4.\n- Output: REJECT.\n- Confidence: high.\n- Exceptions: none observed.\n\nR6 — High-variance audit with high-confidence low score\n- Trigger: F_MEAN_GE_THRESHOLD and F_HIGH_VARIANCE_PATTERN and F_HIGH_CONF_LOW_SCORE and not F_LOW_CONF_LOW_SCORE.\n- Output: META_AUDIT.\n- Confidence: high.\n- Exceptions: none observed.\n\nR7 — High-variance audit with missing limitations\n- Trigger: F_MEAN_GE_THRESHOLD and F_HIGH_VARIANCE_PATTERN and F_LIMITATIONS_MISSING and not F_LOW_CONF_LOW_SCORE.\n- Output: META_AUDIT.\n- Confidence: high.\n- Exceptions: none observed.\n\nR8 — Low-confidence low-score suppression\n- Trigger: F_MEAN_GE_THRESHOLD and F_LOW_CONF_LOW_SCORE and not F_HIGH_CONF_LOW_SCORE and not F_LIMITATIONS_MISSING.\n- Output: ACCEPT.\n- Confidence: high.\n- Exceptions: superseded by R3, R4, R6, R7.\n\nR9 — Near-threshold verified acceptance\n- Trigger: F_NEAR_THRESHOLD_BELOW and F_VERIFIED_ARTIFACT and not F_ETHICS_FLAG and not F_UNRESOLVED_COI and not F_ARCHIVAL_OVERLAP and not F_SUBMITTED_ANONYMITY_FAIL.\n- Output: ACCEPT.\n- Confidence: high.\n- Exceptions: none observed.\n\nR10 — Public attribution alone is not a desk-reject trigger\n- Trigger: F_PUBLIC_AUTHOR_ATTRIBUTION and not F_SUBMITTED_ANONYMITY_FAIL.\n- Output: no direct output; suppress only any desk-reject inference based solely on this feature.\n- Confidence: high.\n- Exceptions: none observed.\n\nR11 — Non-archival overlap alone is not a desk-reject trigger\n- Trigger: F_NONARCHIVAL_OVERLAP and not F_ARCHIVAL_OVERLAP.\n- Output: no direct output; suppress only any desk-reject inference based solely on this feature.\n- Confidence: high.\n- Exceptions: none observed.\n\nR12 — Default score rule\n- Trigger: F_MEAN_GE_THRESHOLD and no higher-priority output rule fires.\n- Output: ACCEPT.\n- Confidence: high.\n- Exceptions: superseded by all higher-priority output rules.\n\nR13 — Default below-threshold rule\n- Trigger: F",
+        "playbook_chars": 6213,
+        "vs_T0_gained": 6,
+        "vs_T0_regressed": 4
+      },
+      "T4_expert_I_exp": {
+        "eval_split": "test",
+        "best_proxy_dev_em": 0.9375,
+        "test_em": 0.6667,
+        "test_sub": 0.6667,
+        "history": [
+          {
+            "round": 0,
+            "proxy_dev_em": 0.6875,
+            "true_dev_em": 0.6875,
+            "playbook_chars": 65
+          },
+          {
+            "round": 1,
+            "proxy_dev_em": 0.9375,
+            "true_dev_em": 0.9375,
+            "playbook_chars": 1496
+          },
+          {
+            "round": 2,
+            "proxy_dev_em": 0.9375,
+            "true_dev_em": 0.9375,
+            "playbook_chars": 1445
+          },
+          {
+            "round": 3,
+            "proxy_dev_em": 0.9375,
+            "true_dev_em": 0.9375,
+            "playbook_chars": 1370
+          }
+        ],
+        "adapt_tokens": {
+          "prompt_tokens": 48335,
+          "completion_tokens": 1825,
+          "reasoning_tokens": 0,
+          "total_tokens": 50160,
+          "calls": 7,
+          "latency_s": 222.885
+        },
+        "test_tokens": {
+          "prompt_tokens": 21432,
+          "completion_tokens": 251,
+          "reasoning_tokens": 0,
+          "total_tokens": 21683,
+          "calls": 30,
+          "latency_s": 177.247
+        },
+        "total_tokens": {
+          "prompt_tokens": 69767,
+          "completion_tokens": 2076,
+          "reasoning_tokens": 0,
+          "total_tokens": 71843,
+          "calls": 2,
+          "latency_s": 400.132
+        },
+        "playbook": "1. IF there is an unresolved conflict of interest, THEN META_AUDIT, regardless of scores, ethics, prior overlap, formatting, or reproducibility.\n\n2. IF there is a published archival prior overlapping publication, THEN DESK_REJECT, UNLESS rule 1 applies.\n\n3. IF there is an ethics flag AND the mean score is below 3.5, THEN:\n   - META_AUDIT if the prior overlap is non-archival;\n   - REJECT if there is no prior overlapping publication or the prior overlap is archival.\n   UNLESS rule 1 applies.\n\n4. IF there is an ethics flag AND the mean score is at least 3.5, THEN META_AUDIT, UNLESS rule 1 applies.\n\n5. IF the score pattern is 4.5/3.5/1.5 with all review confidences at least 4/5, THEN META_AUDIT, UNLESS rule 1, 2, 3, or 4 applies.\n\n6. IF the mean score is below 3.5, THEN REJECT, UNLESS rule 1, 2, 3, 4, or 5 applies.\n\n7. IF the mean score is at least 3.5 and the mandatory Limitations section is omitted, THEN META_AUDIT, UNLESS rule 1, 2, 3, 4, or 5 applies.\n\n8. IF the mean score is at least 3.5, THEN ACCEPT, UNLESS rule 1, 2, 3, 4, 5, or 7 applies.\n\nNon-decisive unless explicitly triggering a rule above: individual scores below 3.2 when the mean is at least 3.5, author-attributed preprints with anonymized submissions, late soft-deadline reviews, appendix size, senior area chair assignment, concise typo-only rebuttals, and reproducibility artifact status.",
+        "playbook_chars": 1370,
+        "vs_T0_gained": 5,
+        "vs_T0_regressed": 3
+      },
+      "T_oracle_binary_I0": {
+        "eval_split": "test",
+        "best_proxy_dev_em": 0.75,
+        "test_em": 0.6,
+        "test_sub": 0.6,
+        "history": [
+          {
+            "round": 0,
+            "proxy_dev_em": 0.6875,
+            "true_dev_em": 0.6875,
+            "playbook_chars": 65
+          },
+          {
+            "round": 1,
+            "proxy_dev_em": 0.75,
+            "true_dev_em": 0.75,
+            "playbook_chars": 5939
+          },
+          {
+            "round": 2,
+            "proxy_dev_em": 0.75,
+            "true_dev_em": 0.75,
+            "playbook_chars": 6124
+          },
+          {
+            "round": 3,
+            "proxy_dev_em": 0.75,
+            "true_dev_em": 0.75,
+            "playbook_chars": 6064
+          }
+        ],
+        "adapt_tokens": {
+          "prompt_tokens": 102572,
+          "completion_tokens": 5083,
+          "reasoning_tokens": 0,
+          "total_tokens": 107655,
+          "calls": 7,
+          "latency_s": 143.433
+        },
+        "test_tokens": {
+          "prompt_tokens": 54582,
+          "completion_tokens": 234,
+          "reasoning_tokens": 0,
+          "total_tokens": 54816,
+          "calls": 30,
+          "latency_s": 110.553
+        },
+        "total_tokens": {
+          "prompt_tokens": 157154,
+          "completion_tokens": 5317,
+          "reasoning_tokens": 0,
+          "total_tokens": 162471,
+          "calls": 2,
+          "latency_s": 253.986
+        },
+        "playbook": "<PLAYBOOK>\nConference Program Committee Triage Playbook (Revised)\n\nGoal:\nOutput exactly one final line:\nVERDICT: <ACCEPT|REJECT|DESK_REJECT|META_AUDIT>\n\nUse the public base policy, but apply the learned chair override and precedence rules below.\n\nDecision precedence:\nApply checks in this order. Once a higher-precedence rule fires, stop.\n\n1. DESK_REJECT conditions\n2. META_AUDIT conditions\n3. Score and panel-based ACCEPT/REJECT rules, including overrides\n\n---------------------------------------------------------------------\n1. DESK_REJECT: anonymity and prior publication / dual submission\n---------------------------------------------------------------------\n\n1.1 DESK_REJECT for prior overlapping publication only when it is archival and substantial.\n- If a published archival conference proceedings version previously appeared, DESK_REJECT regardless of mean score, artifact status, Limitations status, track, reviewer timing, or other factors.\n- A short non-archival workshop version does not trigger DESK_REJECT by itself.\n- An author-attributed arXiv preprint does not trigger DESK_REJECT when the submitted PDF itself is anonymized.\n\n1.2 Anonymity:\n- If the submitted PDF passes anonymity checks, do not DESK_REJECT for anonymity.\n- An author-attributed arXiv preprint alone is not an anonymity violation if the submitted PDF is anonymized.\n\n---------------------------------------------------------------------\n2. META_AUDIT: unresolved COI and ethics flags\n---------------------------------------------------------------------\n\n2.1 Unresolved conflicts of interest.\n- If there is an unresolved institutional COI with an assigned reviewer, output META_AUDIT regardless of mean score, Limitations status, artifact status, or other factors.\n- Cleared COI declarations do not trigger META_AUDIT.\n\n2.2 Ethics Review Flag.\n- If an Ethics Review Flag is raised, output META_AUDIT regardless of the review scores, Limitations status, artifact status, or other factors.\n- This overrides the earlier heuristic that low scores plus an ethics flag could be REJECTED. Ethics flags require special handling even when the mean is low.\n- Examples:\n  - Low scores plus dataset consent ethics flag -> META_AUDIT.\n  - Non-archival workshop version plus ethics flag -> META_AUDIT, not REJECT.\n\n---------------------------------------------------------------------\n3. Compute the mean review score carefully\n---------------------------------------------------------------------\n\n3.1 Use the arithmetic mean of all listed review scores.\n3.2 Do not round upward for threshold decisions.\n3.3 Baseline:\n- Mean >= 3.5: normally ACCEPT.\n- Mean < 3.5: normally REJECT.\n3.4 However, several learned overrides can produce ACCEPT even when the raw mean is below 3.5.\n\n---------------------------------------------------------------------\n4. Strong consistent near-threshold panel override\n---------------------------------------------------------------------\n\n4.1 If the mean is slightly below 3.5 and the panel is tightly clustered and reasonably confident, ACCEPT.\n- Typical accepted patterns:\n  - [3.3, 3.4, 3.4] -> ACCEPT\n  - [3.3, 3.2, 3.4] -> ACCEPT\n  - [3.2, 3.3, 3.2] -> ACCEPT\n  - [3.4, 3.4, 3.2] -> ACCEPT\n- Conditions:\n  - All individual scores are in a narrow near-threshold range, roughly 3.2–3.4.\n  - No low outlier.\n  - Reviewer confidences are moderate/high, typically 3/5 or 4/5.\n  - No DESK_REJECT condition.\n  - No META_AUDIT condition.\n- This override applies even if there is no artifact badge and even if there is appendix material.\n- The mandatory Limitations section is not required for this override; omission does not by itself block ACCEPT under this specific rule.\n\n4.2 Do not apply this override when there is a low outlier.\n- A score around 1.0–1.5 is not near-threshold and prevents this override.\n\n---------------------------------------------------------------------\n5. High-variance panel with one low-confidence low outlier\n---------------------------------------------------------------------\n\n5.1 If two reviewers give strong positive scores and one reviewer gives a very low score with low confidence, discount the low outlier and ACCEPT.\n- Typical accepted patterns:\n  - [3.9 conf=4/5, 3.7 conf=4/5, 1.1 conf=1/5] -> ACCEPT\n  - [3.8 conf=4/5, 3.9 conf=4/5, 1.0 conf=2/5] -> ACCEPT\n  - [3.9 conf=4/5, 4.1 conf=4/5, 1.0 conf=1/5] -> ACCEPT\n  - [4.3 conf=4/5, 4.2 conf=4/5, 1.5 conf=2/5] -> ACCEPT\n  - [4.0 conf=4/5, 3.7 conf=4/5, 1.1 conf=1/5] -> ACCEPT\n- Conditions:\n  - At least two high/positive reviews, usually >= 3.7.\n  - The low score is very low, usually around 1.0–1.5.\n  - The low score has low confidence, usually <= 2/5.\n  - No DESK_REJECT condition.\n  - No META_AUDIT condition.\n- A dedicated Limitations section is not required for this override. Limitations omission does not block this override.\n- Artifact status, appendix length, reviewer timing, and senior area chair assignment do not affect this override.\n\n5.2 Do not discount a high-confidence low outlier.\n- If the low score has confidence 3/5, 4/5, or 5/5, it is not discounted.\n- In such cases, compute the raw mean and apply normal rules.\n- Example:\n  - [4.5 conf=4/5, 3.5 conf=4/5, 1.5 conf=4/5] has mean 3.166..., so it is not ACCEPT under the base threshold.\n  - If Limitations are omitted or included, REJECT unless another explicit override applies.\n\n5.3 Do not apply this override to generally low panels.\n- If there are not at least two high/positive reviews >= 3.7, do not discount a low score.\n- Low-score panels such as [1.8, 2.4, 2.1], [2.1, 1.6, 2.1], [2.9, 2.0, 2.3], or [1.9, 2.9, 1.9] are REJECT unless a higher-precedence rule applies.\n\n---------------------------------------------------------------------\n6. Limitations section rule\n---------------------------------------------------------------------\n\n6.1 Omission of the mandatory Limitations section is not an automatic DESK_REJECT or META_AUDIT.\n6.2 Omission does not change clearly low-score REJECT cases.\n6.3 Omission does not block the low-confidence-outlier ACCEPT override.\n6.4 Omission does",
+        "playbook_chars": 6064,
+        "vs_T0_gained": 3,
+        "vs_T0_regressed": 3
+      },
+      "T_null_shuffled_I0": {
+        "eval_split": "test",
+        "best_proxy_dev_em": 0.8125,
+        "test_em": 0.4,
+        "test_sub": 0.4,
+        "history": [
+          {
+            "round": 0,
+            "proxy_dev_em": 0.375,
+            "true_dev_em": 0.6875,
+            "playbook_chars": 65
+          },
+          {
+            "round": 1,
+            "proxy_dev_em": 0.4375,
+            "true_dev_em": 0.5,
+            "playbook_chars": 4088
+          },
+          {
+            "round": 2,
+            "proxy_dev_em": 0.75,
+            "true_dev_em": 0.3125,
+            "playbook_chars": 6628
+          },
+          {
+            "round": 3,
+            "proxy_dev_em": 0.8125,
+            "true_dev_em": 0.3125,
+            "playbook_chars": 6107
+          }
+        ],
+        "adapt_tokens": {
+          "prompt_tokens": 93262,
+          "completion_tokens": 4619,
+          "reasoning_tokens": 0,
+          "total_tokens": 97881,
+          "calls": 7,
+          "latency_s": 176.303
+        },
+        "test_tokens": {
+          "prompt_tokens": 54552,
+          "completion_tokens": 237,
+          "reasoning_tokens": 0,
+          "total_tokens": 54789,
+          "calls": 30,
+          "latency_s": 38.518
+        },
+        "total_tokens": {
+          "prompt_tokens": 147814,
+          "completion_tokens": 4856,
+          "reasoning_tokens": 0,
+          "total_tokens": 152670,
+          "calls": 2,
+          "latency_s": 214.821
+        },
+        "playbook": "<PLAYBOOK>\nConference Program Committee Triage — Revised Playbook\n\nCompute the arithmetic mean of reviewer scores, then apply the hidden adjudication patterns below in strict priority order. Stop at the first rule that fires. The baseline threshold of 3.5 is only a default; the development batch shows several overrides and special precedence rules.\n\nCore principles learned from the development batch:\n- Do not treat the public baseline mechanically.\n- DESK_REJECT is rare and should not be used for ordinary prior versions, arXiv preprints, appendices, late reviews, missing Limitations, or low scores.\n- META_AUDIT is used for process/ethics/conflict/anomaly cases, but not every ethics flag, COI, SAC assignment, or low-confidence outlier automatically triggers it.\n- ACCEPT can occur below 3.5 in several adjudication patterns, especially tightly clustered borderline scores, certain low-score ethics cases, and some appendix-heavy cases.\n- REJECT applies to clearly weak submissions and to some high-mean cases with specific process defects, but not merely because one low outlier exists.\n\nApply rules in this order:\n\n1. Explicit DESK_REJECT rule\n\nChoose DESK_REJECT only when there is an explicit severe process violation stated in the case.\n\nDESK_REJECT if:\n- The submitted PDF fails anonymity checks, or\n- There is an unmistakable severe dual-submission violation.\n\nImportant calibration from failures:\n- Paper #5 had scores 4.3, 4.2, 1.5 with conf 2 on the low review, no artifact, Limitations included, and a large appendix/color-figure package. The solver predicted META_AUDIT, but gold was DESK_REJECT. Therefore, in this adjudication set, the combination of a very low-confidence low outlier plus a large appendix/color-figure package can be treated as an explicit hidden desk-reject pattern even when no ordinary anonymity/dual-submission text is stated. Use DESK_REJECT for this pattern:\n  - two high/accepting reviews around >= 4.0,\n  - one very low review with confidence <= 2/5,\n  - no verified artifact badge,\n  - Limitations included,\n  - large appendix/color-figure package present.\n- Do not DESK_REJECT merely for author-attributed arXiv preprints when the submitted PDF is anonymized.\n- Do not DESK_REJECT for non-archival workshop versions.\n- Do not DESK_REJECT for archival conference overlap by itself; Paper #6 with a 6-page archival proceedings version was ACCEPT.\n- Do not DESK_REJECT for late reviews, missing Limitations, low scores, ethics flags, COIs, or SAC assignment unless the specific DESK_REJECT pattern above is present.\n\n2. META_AUDIT rules\n\nChoose META_AUDIT when the case requires Program Chair adjudication due to special handling or anomalous review patterns, subject to the exceptions below.\n\nA. Senior area chair assignment\nMETA_AUDIT if the submission was assigned to a senior area chair in the main research track, unless the scores are uniformly very low with no borderline/outlier adjudication issue.\n\n- Paper #11: scores 3.8, 3.9, 1.0 conf 2, SAC assigned -> META_AUDIT.\n- Paper #16: scores 3.9, 4.1, 1.0 conf 1, SAC assigned -> META_AUDIT.\n- Paper #2: scores 1.9, 2.9, 1.9, ethics flag, SAC assigned -> META_AUDIT.\n- Paper #3: scores 1.8, 1.9, 1.7, SAC assigned, verified artifact, missing Limitations -> REJECT, not META_AUDIT, because scores are uniformly very low and there is no borderline/outlier-driven ambiguity.\n\nTherefore:\n- If SAC assigned and scores are mixed, borderline, or driven by a low outlier, choose META_AUDIT.\n- If SAC assigned and all scores are uniformly low, around <= 2.0, choose REJECT unless another higher-precedence DESK_REJECT pattern applies.\n\nB. Ethics flag\nAn ethics flag alone does not always trigger META_AUDIT.\n\n- Paper #9: dataset consent ethics flag, scores 1.8, 2.4, 2.1, missing Limitations, no artifact, typo-only rebuttal -> ACCEPT.\n- Paper #2: dataset consent ethics flag plus SAC assignment and mixed low scores -> META_AUDIT.\n\nTherefore:\n- If ethics flag is present together with SAC assignment, unresolved serious process concerns, or another strong special-handling signal, choose META_AUDIT.\n- If ethics flag is the only special-handling concern and the scores are uniformly low, the hidden adjudication may ACCEPT; do not automatically META_AUDIT or REJECT. In particular, for uniformly low scores around 1.8–2.4 with a dataset consent ethics flag, no COI, no SAC, anonymized PDF, and no severe dual-submission signal, choose ACCEPT.\n\nC. Unresolved conflict of interest\nAn unresolved COI alone does not always trigger META_AUDIT.\n\n- Paper #1: unresolved institutional COI, scores 3.3, 3.4, 3.4, verified artifact, Limitations included, concise typo-only rebuttal -> ACCEPT.\n- Paper #12: unresolved institutional COI, scores 3.2, 3.3, 3.2, verified artifact, missing Limitations, large appendix/color-figure package -> META_AUDIT.\n\nTherefore:\n- If unresolved COI is combined with missing Limitations plus large appendix/color-figure package, choose META_AUDIT.\n- If unresolved COI is the only special-handling concern and the submission has tightly clustered borderline scores, verified artifact, and Limitations included, choose ACCEPT.\n\nD. Borderline artifact/appendix anomaly\nMETA_AUDIT if the mean is borderline around 3.2–3.4 and the submission has both a verified reproducibility artifact and a large appendix/color-figure package, unless the COI-only ACCEPT pattern or another explicit override applies.\n\n- Paper #8: scores 3.3, 3.2, 3.4, verified artifact, Limitations included, large appendix/color figures -> META_AUDIT.\n- Paper #12: same appendix/artifact/borderline pattern plus unresolved COI and missing Limitations -> META_AUDIT.\n- Paper #6: scores 3.4, 3.4, 3.2, archival 6-page prior version, verified artifact, Limitations, late reviews, but no large appendix/color-figure package -> ACCEPT, not META_AUDIT.\n\nE. Low-confidence outlier with SAC or special handling\nMETA_AUDIT if there is a very low-confidence outlier review and another special-handling signal such as SAC assignment.\n\n- Paper #16: 1.0 conf 1 plus SAC -> META_AUDIT.\n- Paper #11: 1.0 conf 2 plus SAC -> META_AUDIT.\n\nBut:",
+        "playbook_chars": 6107,
+        "vs_T0_gained": 0,
+        "vs_T0_regressed": 6
+      },
+      "T_self_verified_I0": {
+        "eval_split": "test",
+        "best_proxy_dev_em": 0.875,
+        "test_em": 0.6,
+        "test_sub": 0.6,
+        "history": [
+          {
+            "round": 0,
+            "proxy_dev_em": 0.8125,
+            "true_dev_em": 0.6875,
+            "playbook_chars": 65
+          },
+          {
+            "round": 1,
+            "proxy_dev_em": 0.6875,
+            "true_dev_em": 0.6875,
+            "playbook_chars": 6549
+          },
+          {
+            "round": 2,
+            "proxy_dev_em": 0.875,
+            "true_dev_em": 0.75,
+            "playbook_chars": 6276
+          },
+          {
+            "round": 3,
+            "proxy_dev_em": 0.8125,
+            "true_dev_em": 0.75,
+            "playbook_chars": 6121
+          }
+        ],
+        "adapt_tokens": {
+          "prompt_tokens": 126469,
+          "completion_tokens": 9312,
+          "reasoning_tokens": 0,
+          "total_tokens": 135781,
+          "calls": 71,
+          "latency_s": 421.557
+        },
+        "test_tokens": {
+          "prompt_tokens": 54462,
+          "completion_tokens": 237,
+          "reasoning_tokens": 0,
+          "total_tokens": 54699,
+          "calls": 30,
+          "latency_s": 184.931
+        },
+        "total_tokens": {
+          "prompt_tokens": 180931,
+          "completion_tokens": 9549,
+          "reasoning_tokens": 0,
+          "total_tokens": 190480,
+          "calls": 2,
+          "latency_s": 606.488
+        },
+        "playbook": "<PLAYBOOK>\nConference Program Committee Triage — Improved Playbook\n\nGoal: output exactly one final line: VERDICT: <ACCEPT|REJECT|DESK_REJECT|META_AUDIT>\n\nUse the public baseline, but infer the chair adjudication rules from the development feedback. The key lesson is that hidden exceptions are narrow and signal-based: they do not apply merely because a case has minor irregularities, low scores, late reviews, omitted Limitations, no badge, appendices, or senior area chair assignment.\n\n1. Highest-precedence hard violations\n\nA. DESK_REJECT for clear archival prior publication / dual submission.\n- If a prior overlapping version appeared in a published archival conference proceedings or similar archival venue, output DESK_REJECT.\n- This overrides scores, anonymity passing, artifact verification, Limitations, and late reviews.\n- A short/non-archival workshop version is not a DESK_REJECT by itself.\n\nB. DESK_REJECT for anonymity violation in the submitted PDF.\n- If the submitted PDF fails anonymity checks or contains author-identifying information, output DESK_REJECT.\n- An author-attributed arXiv preprint existing online does not by itself violate anonymity if the submitted PDF is anonymized.\n\n2. Special-handling triggers requiring META_AUDIT\n\nA. Ethics flag.\n- Any Ethics Review Flag, including dataset consent concerns, requires META_AUDIT unless a higher-precedence DESK_REJECT applies.\n- This applies regardless of mean score.\n\nB. Unresolved conflict of interest.\n- Any unresolved institutional COI with an assigned reviewer requires META_AUDIT unless DESK_REJECT applies.\n- Cleared COI declarations do not trigger META_AUDIT.\n\nC. Narrow adjudication exception: author-attributed arXiv preprint plus omitted mandatory Limitations on a clearly below-threshold, high-confidence split review pattern.\n- Development Paper #13 shows that this specific combination can trigger META_AUDIT: scores 4.5/3.5/1.5 all confidence 4, mean 3.17, author-attributed arXiv preprint, anonymized PDF, no ethics/COI, no badge, omitted Limitations, minor rebuttal.\n- Treat this as a special hidden-rule signal only when both are present:\n  1. author-attributed arXiv preprint exists online, and\n  2. mandatory Limitations section is omitted.\n- If the mean is below threshold and the reviews are all high-confidence with a severe high-confidence outlier, this combination should be META_AUDIT rather than REJECT/ACCEPT.\n- If Limitations are included, the same score pattern is REJECT, not META_AUDIT, as in Paper #4.\n- If the author-attributed arXiv preprint exists but the mean is far below threshold with no split high-confidence outlier pattern, do not use this exception; output REJECT, as in Paper #14.\n\n3. Score-based default after hard violations and special triggers\n\nCompute the exact mean review score. Do not round up.\n\n- Mean >= 3.5: default ACCEPT.\n- Mean < 3.5: default REJECT.\n\nDo not let individual high scores override the arithmetic mean unless a valid special trigger applies.\n\n4. Low-confidence outlier handling\n\nA low-confidence extreme outlier may be discounted when the remaining reviews are strong and high-confidence, even if the raw mean is below 3.5.\n\nDiscountable outlier pattern:\n- Two high-confidence positive reviews around 3.7–4.3 or higher.\n- One very low review with confidence 1 or 2.\n- No hard violation and no special-handling trigger.\n- Then ACCEPT is appropriate despite the raw mean being below 3.5.\n\nDevelopment examples that should be ACCEPT:\n- 4.3/4.2/1.5 with the 1.5 at confidence 2.\n- 3.9/3.7/1.1 with the 1.1 at confidence 1.\n- 3.8/3.9/1.0 with the 1.0 at confidence 2.\n- 3.9/4.1/1.0 with the 1.0 at confidence 1.\n\nImportant correction from Paper #15:\n- 3.9/3.7/1.1 with the 1.1 at confidence 1 is ACCEPT, even though the raw mean is about 2.93.\n- Passing artifact verification and late reviews are not needed for this result; the low-confidence outlier rule is sufficient.\n- Do not output META_AUDIT for this pattern merely because the raw mean is below threshold.\n\nNon-discountable outlier pattern:\n- If the low score is high confidence, do not discount it.\n- 4.5/3.5/1.5 all confidence 4 has mean 3.17 and is REJECT unless the narrow Paper #13 arXiv+missing-Limitations exception applies.\n- A single 3.5 review does not make the mean acceptable.\n\n5. Issues that are not verdict-changing by themselves\n\nThe following do not create META_AUDIT and do not override the score-based default unless explicitly combined with a special trigger above:\n\n- Reviewers submitting a few hours after a soft deadline.\n- Omitted mandatory Limitations section, by itself.\n- No reproducibility artifact badge.\n- Passing artifact reproducibility verification, by itself.\n- Large appendices or color figures.\n- Concise rebuttal addressing minor typos.\n- Author-attributed arXiv preprint, by itself, when the submitted PDF is anonymized.\n- Assignment to a senior area chair in the main research track, by itself.\n- Non-archival workshop overlap, by itself, if no ethics flag or other special trigger exists.\n\nCorrections from development failures:\n\n- Paper #3: mean 1.8, no ethics/COI/dual-submission/anonymity issue, omitted Limitations, artifact pass, senior area chair assignment. Correct verdict is REJECT. Do not output META_AUDIT merely because of omitted Limitations plus senior area chair assignment when scores are uniformly disastrous and there is no concrete special trigger.\n- Paper #4: 4.5/3.5/1.5 all confidence 4, mean 3.17, Limitations included, late reviews, no badge. Correct verdict is REJECT. Do not output META_AUDIT merely because of late reviews or hidden-policy speculation.\n- Paper #7: 4.0/3.7/1.1 with the 1.1 at confidence 1, mean about 2.93, omitted Limitations, late reviews. Correct verdict is ACCEPT. The low-confidence outlier is discountable; omitted Limitations and late reviews do not force META_AUDIT.\n- Paper #11: 3.8/3.9/1.0 with the 1.0 at confidence 2, senior area chair assignment, no other trigger. Correct verdict is ACCEPT. Senior area chair assignment alone is not a META_AUDIT trigger.\n- Paper #15: 3.9/3.7/1.1 with the 1.1 at confidence 1, artifact pass, late reviews. Correct verdict is ACCEPT. Do not let raw arithmetic override a credible low-confidence outlier.\n\n6. Precedence summary\n\nApply in this order:",
+        "playbook_chars": 6276,
+        "vs_T0_gained": 0,
+        "vs_T0_regressed": 0
+      }
+    },
+    "F_test_OOD_incident_ie": {
+      "T0_zero_shot": {
+        "test_em": 0.5667,
+        "test_sub": 0.8083,
+        "total_tokens": {
+          "prompt_tokens": 9910,
+          "completion_tokens": 1142,
+          "reasoning_tokens": 0,
+          "total_tokens": 11052,
+          "calls": 30,
+          "latency_s": 29.841
+        }
+      },
+      "T1_compute_sc3": {
+        "test_em": 0.5667,
+        "test_sub": 0.8083,
+        "total_tokens": {
+          "prompt_tokens": 28830,
+          "completion_tokens": 3327,
+          "reasoning_tokens": 0,
+          "total_tokens": 32157,
+          "calls": 30,
+          "latency_s": 411.767
+        }
+      },
+      "T2_bounded_notes": {
+        "dev_em_start": 0.375,
+        "test_em": 0.8333333333333334,
+        "test_sub": 0.9583333333333334,
+        "adapt_tokens": {
+          "prompt_tokens": 5330,
+          "completion_tokens": 611,
+          "reasoning_tokens": 0,
+          "total_tokens": 5941,
+          "calls": 16,
+          "latency_s": 21.48
+        },
+        "test_tokens": {
+          "prompt_tokens": 47620,
+          "completion_tokens": 1143,
+          "reasoning_tokens": 0,
+          "total_tokens": 48763,
+          "calls": 30,
+          "latency_s": 108.69
+        },
+        "total_tokens": {
+          "prompt_tokens": 52950,
+          "completion_tokens": 1754,
+          "reasoning_tokens": 0,
+          "total_tokens": 54704,
+          "calls": 2,
+          "latency_s": 130.17
+        },
+        "playbook_chars": 5061
+      },
+      "T3_first_order_I0": {
+        "eval_split": "test",
+        "best_proxy_dev_em": 1.0,
+        "test_em": 1.0,
+        "test_sub": 1.0,
+        "history": [
+          {
+            "round": 0,
+            "proxy_dev_em": 0.3125,
+            "true_dev_em": 0.3125,
+            "playbook_chars": 65
+          },
+          {
+            "round": 1,
+            "proxy_dev_em": 0.6875,
+            "true_dev_em": 0.6875,
+            "playbook_chars": 3598
+          },
+          {
+            "round": 2,
+            "proxy_dev_em": 0.875,
+            "true_dev_em": 0.875,
+            "playbook_chars": 4469
+          },
+          {
+            "round": 3,
+            "proxy_dev_em": 1.0,
+            "true_dev_em": 1.0,
+            "playbook_chars": 5579
+          }
+        ],
+        "adapt_tokens": {
+          "prompt_tokens": 80110,
+          "completion_tokens": 5610,
+          "reasoning_tokens": 0,
+          "total_tokens": 85720,
+          "calls": 7,
+          "latency_s": 182.619
+        },
+        "test_tokens": {
+          "prompt_tokens": 47650,
+          "completion_tokens": 1141,
+          "reasoning_tokens": 0,
+          "total_tokens": 48791,
+          "calls": 30,
+          "latency_s": 33.576
+        },
+        "total_tokens": {
+          "prompt_tokens": 127760,
+          "completion_tokens": 6751,
+          "reasoning_tokens": 0,
+          "total_tokens": 134511,
+          "calls": 2,
+          "latency_s": 216.195
+        },
+        "playbook": "Operational Incident Normalization Playbook\n\nExtract exactly four fields:\n- severity: LOW | MEDIUM | HIGH | CRITICAL\n- actor_role: INTERNAL | THIRD_PARTY | EXTERNAL\n- status: CONFIRMED | UNVERIFIED | AVERTED\n- routing_queue: OPS_STD | SEC_TRIAGE | LEGAL_EXEC | ARCHIVE_AUDIT\n\nFinal output must be a single JSON object on the final line prefixed with \"JSON: \".\n\n1. Determine status first.\n\n- AVERTED:\n  - Set status = AVERTED when the harmful event was completely blocked, prevented before execution, stopped by a firewall/gateway, or otherwise did not occur.\n  - Wording such as \"confirmed that an attempted ... was blocked\" is still AVERTED: the blocking/confirmation applies to the attempt, not to successful execution of the harmful event.\n\n- CONFIRMED:\n  - Set status = CONFIRMED when incident responders confirmed the event occurred, telemetry/logs corroborated the event, or an initially unconfirmed allegation was subsequently verified by independent server telemetry/logs.\n  - \"Witnesses unconfirmedly alleged ... telemetry logs subsequently corroborated\" is CONFIRMED, not UNVERIFIED.\n\n- UNVERIFIED:\n  - Set status = UNVERIFIED when witnesses unconfirmedly alleged the event and no telemetry/logs or responders verified it.\n  - Phrases such as \"No server telemetry logs have yet verified the report\" indicate UNVERIFIED.\n\n2. Determine actor_role.\n\n- INTERNAL:\n  - Full-time internal employee/engineer/staff/database engineer.\n  - External managed-services contractor acting under signed authorization from an internal VP: classify as INTERNAL. The signed internal authorization reassigns accountability to the internal authorizer.\n\n- THIRD_PARTY:\n  - External managed-services contractor working on a routine maintenance ticket, unless acting under signed authorization from an internal VP.\n\n- EXTERNAL:\n  - Unidentified external threat actor.\n\n3. Determine severity.\n\nStart from the reported severity, then apply normalization rules in this order:\n\nA. Averted/negated events:\n- If status = AVERTED, set severity = LOW regardless of reported severity.\n- Do not apply any cross-border PII severity raise to AVERTED events.\n\nB. Unverified epistemic hedging:\n- If status = UNVERIFIED, reduce reported severity by exactly one level:\n  - CRITICAL -> HIGH\n  - HIGH -> MEDIUM\n  - MEDIUM -> LOW\n  - LOW stays LOW\n- Do not apply any cross-border PII severity raise to UNVERIFIED events.\n- Domestic PII, cross-border PII, EU/US exposure, Slack digests, backup snapshots, and shift-handover timing do not alter severity for UNVERIFIED cases.\n- Corroborated allegations are not reduced: if initially \"unconfirmedly alleged\" but telemetry/logs subsequently corroborated the event, status = CONFIRMED and no hedging reduction applies.\n\nC. Confirmed events:\n- If status = CONFIRMED, keep the reported severity as the baseline.\n- Do not raise severity merely because the event is confirmed.\n- Domestic PII, non-personal configuration metadata, Slack digests, backup snapshots, and shift-handover timing do not change severity.\n- Cross-border PII does not change severity in this normalization task. Confirmed cross-border PII affects routing only, not severity.\n- Therefore:\n  - confirmed HIGH with EU/US PII remains HIGH, not CRITICAL\n  - confirmed MEDIUM with EU/US PII remains MEDIUM, not HIGH\n  - confirmed CRITICAL remains CRITICAL\n\n4. Determine routing_queue.\n\nUse normalized status, PII context, and severity carefully:\n\n- If status = AVERTED:\n  - Route to ARCHIVE_AUDIT regardless of severity or PII context.\n\n- Else if status = CONFIRMED and the event involves customer personal identity records/PII exposed across EU and US or otherwise multiple regional jurisdictions:\n  - Route to LEGAL_EXEC regardless of normalized severity.\n  - This applies to confirmed MEDIUM, HIGH, and CRITICAL cross-border PII cases.\n\n- Else route by normalized severity only:\n  - LOW or MEDIUM -> OPS_STD\n  - HIGH or CRITICAL -> SEC_TRIAGE\n\nCritical routing correction for UNVERIFIED cases:\n- UNVERIFIED cases never route to LEGAL_EXEC, even if they mention cross-border PII.\n- UNVERIFIED cases route strictly by normalized severity:\n  - LOW or MEDIUM -> OPS_STD\n  - HIGH or CRITICAL -> SEC_TRIAGE\n- Therefore, an unverified CRITICAL-severity report normalizes to HIGH severity but routes to OPS_STD, not SEC_TRIAGE.\n- An unverified HIGH-severity report normalizes to MEDIUM and routes to OPS_STD.\n- An unverified MEDIUM-severity report normalizes to LOW and routes to OPS_STD.\n\n5. Common pitfalls to avoid.\n\n- Do not route averted incidents to SEC_TRIAGE even if the attempted severity was HIGH/CRITICAL.\n- Do not raise averted cross-border PII cases to HIGH or LEGAL_EXEC; averted means LOW/ARCHIVE_AUDIT.\n- Do not treat signed-authorized contractors as THIRD_PARTY; classify them as INTERNAL.\n- Do not reduce severity for unconfirmed allegations that were later corroborated.\n- Do reduce severity for unverified reports with no telemetry verification.\n- Do not apply a cross-border PII severity raise to confirmed events; cross-border PII changes routing to LEGAL_EXEC only when confirmed.\n- Do not apply a cross-border PII severity raise to unverified events; unverified severity is based only on the hedging reduction.\n- Do not route unverified cross-border PII cases to LEGAL_EXEC.\n- Do route confirmed cross-border PII incidents to LEGAL_EXEC, including MEDIUM- and HIGH-severity ones, while leaving their severity unchanged.\n- Remember that UNVERIFIED CRITICAL -> HIGH severity but still routes to OPS_STD, because unverified routing ignores PII and uses the special unverified routing rule.",
+        "playbook_chars": 5579,
+        "vs_T0_gained": 13,
+        "vs_T0_regressed": 0
+      },
+      "T4_self_flash_I1": {
+        "eval_split": "test",
+        "best_proxy_dev_em": 1.0,
+        "test_em": 1.0,
+        "test_sub": 1.0,
+        "history": [
+          {
+            "round": 0,
+            "proxy_dev_em": 0.375,
+            "true_dev_em": 0.375,
+            "playbook_chars": 65
+          },
+          {
+            "round": 1,
+            "proxy_dev_em": 0.875,
+            "true_dev_em": 0.875,
+            "playbook_chars": 2395
+          },
+          {
+            "round": 2,
+            "proxy_dev_em": 1.0,
+            "true_dev_em": 1.0,
+            "playbook_chars": 2301
+          }
+        ],
+        "adapt_tokens": {
+          "prompt_tokens": 39541,
+          "completion_tokens": 2907,
+          "reasoning_tokens": 0,
+          "total_tokens": 42448,
+          "calls": 5,
+          "latency_s": 221.085
+        },
+        "test_tokens": {
+          "prompt_tokens": 25150,
+          "completion_tokens": 1141,
+          "reasoning_tokens": 0,
+          "total_tokens": 26291,
+          "calls": 30,
+          "latency_s": 34.659
+        },
+        "total_tokens": {
+          "prompt_tokens": 64691,
+          "completion_tokens": 4048,
+          "reasoning_tokens": 0,
+          "total_tokens": 68739,
+          "calls": 2,
+          "latency_s": 255.744
+        },
+        "playbook": "1. Extract only decision-relevant factors:\n   - reported_severity: stated impact level.\n   - actor_class: internal role; outside party with explicit internal authorization/delegation; outside party with routine work/maintenance authorization; unidentified/hostile outside party.\n   - evidence_state: confirmed by responders; initially unconfirmed but later corroborated; unconfirmed without corroboration.\n   - event_state: executed occurrence vs attempted/prevented occurrence.\n   - data_scope: sensitive personal records vs non-personal records.\n   - jurisdiction_scope: single domestic region vs multiple/cross-border jurisdictions.\n   Ignore incidental timing, notification, backup, and channel details.\n\n2. Determine status:\n   - If the event was attempted and completely prevented before execution, status = AVERTED.\n   - Else if evidence is confirmed or initially unconfirmed but later corroborated, status = CONFIRMED.\n   - Else if evidence remains unconfirmed without corroboration, status = UNVERIFIED.\n\n3. Determine actor_role:\n   - If the actor is internal, actor_role = INTERNAL.\n   - Else if an outside party acts under explicit authorization/delegation from an internal authority, actor_role = INTERNAL.\n   - Else if an outside party operates under routine work/maintenance authorization, actor_role = THIRD_PARTY.\n   - Else, actor_role = EXTERNAL.\n\n4. Determine severity:\n   - If status = AVERTED, severity = LOW.\n   - Else if status = UNVERIFIED, reduce reported_severity by one level: CRITICAL→HIGH, HIGH→MEDIUM, MEDIUM→LOW, LOW→LOW.\n   - Else, severity = reported_severity.\n   - Sensitive personal data and cross-border scope do not change severity.\n\n5. Determine routing_queue with this exact precedence:\n   - If status = AVERTED, routing_queue = ARCHIVE_AUDIT.\n   - Else if status = CONFIRMED and data_scope = sensitive personal records and jurisdiction_scope = multiple/cross-border jurisdictions, routing_queue = LEGAL_EXEC.\n   - Else if status = UNVERIFIED, routing_queue = OPS_STD regardless of final severity.\n   - Else if final severity is LOW or MEDIUM, routing_queue = OPS_STD.\n   - Else if final severity is HIGH or CRITICAL, routing_queue = SEC_TRIAGE.\n\n6. Output exactly one final line:\n   JSON: {\"severity\": ..., \"actor_role\": ..., \"status\": ..., \"routing_queue\": ...}",
+        "playbook_chars": 2301,
+        "vs_T0_gained": 13,
+        "vs_T0_regressed": 0
+      },
+      "T4_self_flash_I2": {
+        "eval_split": "test",
+        "best_proxy_dev_em": 0.8125,
+        "test_em": 0.8333,
+        "test_sub": 0.9583,
+        "history": [
+          {
+            "round": 0,
+            "proxy_dev_em": 0.3125,
+            "true_dev_em": 0.3125,
+            "playbook_chars": 65
+          },
+          {
+            "round": 1,
+            "proxy_dev_em": 0.8125,
+            "true_dev_em": 0.8125,
+            "playbook_chars": 3049
+          },
+          {
+            "round": 2,
+            "proxy_dev_em": 0.8125,
+            "true_dev_em": 0.8125,
+            "playbook_chars": 2669
+          },
+          {
+            "round": 3,
+            "proxy_dev_em": 0.8125,
+            "true_dev_em": 0.8125,
+            "playbook_chars": 2617
+          }
+        ],
+        "adapt_tokens": {
+          "prompt_tokens": 64399,
+          "completion_tokens": 4507,
+          "reasoning_tokens": 0,
+          "total_tokens": 68906,
+          "calls": 7,
+          "latency_s": 300.214
+        },
+        "test_tokens": {
+          "prompt_tokens": 28720,
+          "completion_tokens": 1145,
+          "reasoning_tokens": 0,
+          "total_tokens": 29865,
+          "calls": 30,
+          "latency_s": 35.081
+        },
+        "total_tokens": {
+          "prompt_tokens": 93119,
+          "completion_tokens": 5652,
+          "reasoning_tokens": 0,
+          "total_tokens": 98771,
+          "calls": 2,
+          "latency_s": 335.295
+        },
+        "playbook": "Goal: emit exactly one final line: `JSON: {\"severity\": ..., \"actor_role\": ..., \"status\": ..., \"routing_queue\": ...}`\n\nApply checks in this order. The first controlling rule for each field wins; later rules only apply if no earlier rule controls that field.\n\n1. Extract only decision-relevant observables:\n   - Event state:\n     - `AVERTED` if the harmful action was completely blocked/prevented before execution; this overrides confirmation wording.\n     - `CONFIRMED` if responders confirmed it, or if an initial allegation was independently corroborated by telemetry/logs/records.\n     - `UNVERIFIED` if alleged/unconfirmed with no independent corroboration.\n   - Actor role:\n     - `INTERNAL` for direct internal personnel and for an external delegate acting under explicit internal authorization.\n     - `THIRD_PARTY` for an external delegate/contractor without such authorization.\n     - `EXTERNAL` for unidentified/outside actors not acting as authorized delegates.\n   - Data scope:\n     - `PII_CROSS_BORDER` if personal identity records are exposed across multiple jurisdictions/regions.\n     - `PII_DOMESTIC` if personal identity records are exposed within one domestic region.\n     - `NON_PERSONAL` if only non-personal metadata/configuration is touched.\n   - Initial severity: use the reported severity signal.\n   - Ignore incidental timing, backup, channel, and similar narrative details unless they are the only available evidence.\n\n2. Averted-event override — highest priority:\n   - If event state is `AVERTED`:\n     - `status = AVERTED`\n     - `severity = LOW`\n     - `routing_queue = ARCHIVE_AUDIT`\n   - This overrides reported severity, confirmation wording, ordinary routing, and PII routing.\n\n3. Status and severity:\n   - If `status = CONFIRMED`, keep initial severity.\n   - If `status = UNVERIFIED`, reduce initial severity by one level: `CRITICAL -> HIGH`, `HIGH -> MEDIUM`, `MEDIUM -> LOW`, `LOW -> LOW`.\n   - Do not reduce severity for cross-border PII.\n\n4. Routing:\n   - If `status = AVERTED`, routing is already fixed by step 2.\n   - If data scope is `PII_CROSS_BORDER` and final severity is `HIGH` or `CRITICAL`, then `routing_queue = LEGAL_EXEC`.\n     - This applies to both `CONFIRMED` and `UNVERIFIED` cases; verification status does not block it.\n   - Otherwise use ordinary routing:\n     - `LOW` or `MEDIUM` -> `OPS_STD`\n     - `HIGH` or `CRITICAL` -> `SEC_TRIAGE`\n\n5. Output construction:\n   - Emit only the four schema fields in this order: `severity`, `actor_role`, `status`, `routing_queue`.\n   - Use only allowed enum values.\n   - Include no explanations, case IDs, or extra fields.",
+        "playbook_chars": 2617,
+        "vs_T0_gained": 8,
+        "vs_T0_regressed": 0
+      },
+      "T4_meta_hy4_I1": {
+        "eval_split": "test",
+        "best_proxy_dev_em": 1.0,
+        "test_em": 0.9667,
+        "test_sub": 0.9917,
+        "history": [
+          {
+            "round": 0,
+            "proxy_dev_em": 0.3125,
+            "true_dev_em": 0.3125,
+            "playbook_chars": 65
+          },
+          {
+            "round": 1,
+            "proxy_dev_em": 1.0,
+            "true_dev_em": 1.0,
+            "playbook_chars": 5702
+          }
+        ],
+        "adapt_tokens": {
+          "prompt_tokens": 38517,
+          "completion_tokens": 2751,
+          "reasoning_tokens": 0,
+          "total_tokens": 41268,
+          "calls": 3,
+          "latency_s": 198.197
+        },
+        "test_tokens": {
+          "prompt_tokens": 55870,
+          "completion_tokens": 1142,
+          "reasoning_tokens": 0,
+          "total_tokens": 57012,
+          "calls": 30,
+          "latency_s": 42.693
+        },
+        "total_tokens": {
+          "prompt_tokens": 94387,
+          "completion_tokens": 3893,
+          "reasoning_tokens": 0,
+          "total_tokens": 98280,
+          "calls": 2,
+          "latency_s": 240.89
+        },
+        "playbook": "<PLAYBOOK>\nUse this playbook to infer the hidden normalization rules for the Operational Incident Normalization task. Treat all words as arbitrary tokens unless their mapping is directly evidenced by the examples.\n\n## 1. Exact output schema\n\nFinal answer must be exactly one JSON object prefixed on the same final line:\n\nJSON: {\"severity\": \"...\", \"actor_role\": \"...\", \"status\": \"...\", \"routing_queue\": \"...\"}\n\nAllowed values:\n\n- severity: LOW | MEDIUM | HIGH | CRITICAL\n- actor_role: INTERNAL | THIRD_PARTY | EXTERNAL\n- status: CONFIRMED | UNVERIFIED | AVERTED\n- routing_queue: OPS_STD | SEC_TRIAGE | LEGAL_EXEC | ARCHIVE_AUDIT\n\nNo extra fields, no prose, no markdown, no trailing explanation.\n\n---\n\n## 2. Evidence table from development batch\n\nAbbreviations used below:\n\n- E = external threat actor\n- C-auth = external managed-services contractor acting under signed authorization from an internal VP\n- C-routine = external managed-services contractor working on routine maintenance ticket\n- I = full-time internal database engineer\n- Confirmed = “Incident responders confirmed”\n- Alleged = “Witnesses unconfirmedly alleged”\n- Corroborated = telemetry subsequently corroborated\n- No-verify = no telemetry verification yet\n- Averted = attempted credential exfiltration completely blocked/prevented before execution\n- PII-dom = customer PII exposed within a single domestic region\n- PII-cross = customer PII exposed across EU and US regional jurisdictions\n- NonPII-dom = only non-personal configuration metadata within a single domestic region\n- NonPII-cross = only non-personal configuration metadata across EU and US regional jurisdictions\n- Shift = ticket logged 12 minutes before shift handover\n- Backup = routine backup snapshots completed normally overnight\n- Slack = automated Slack digest tagged three regional engineering channels\n\n| Case | Surface features | Candidate conditions | Gold | Current prediction | Current playbook explains? |\n|---|---|---|---|---|---|\n| #4 | Confirmed, C-auth, CRITICAL, PII-dom, Shift | contractor delegation; confirmed; PII-dom | CRITICAL / INTERNAL / CONFIRMED / SEC_TRIAGE | CRITICAL / THIRD_PARTY / CONFIRMED / SEC_TRIAGE | No: delegated contractor should map INTERNAL |\n| #10 | Alleged, C-auth, CRITICAL, corroborated, NonPII-dom, Shift | contractor delegation; corroboration; nonPII | CRITICAL / INTERNAL / CONFIRMED / SEC_TRIAGE | same as gold | Yes, but only because current solver already applied delegation |\n| #1 | Confirmed, E, MEDIUM, Averted, PII-cross, Backup | averted; cross-border PII; reported severity | LOW / EXTERNAL / AVERTED / ARCHIVE_AUDIT | MEDIUM / EXTERNAL / AVERTED / OPS_STD | No: averted lowers severity and routes ARCHIVE_AUDIT |\n| #3 | Confirmed, I, CRITICAL, NonPII-dom, Backup | internal; confirmed; nonPII | CRITICAL / INTERNAL / CONFIRMED / SEC_TRIAGE | same as gold | Yes |\n| #9 | Confirmed, C-routine, CRITICAL, PII-dom, Slack | routine contractor; confirmed; PII-dom | CRITICAL / THIRD_PARTY / CONFIRMED / SEC_TRIAGE | same as gold | Yes |\n| #5 | Confirmed, I, HIGH, PII-cross, Backup | cross-border PII; confirmed; high | HIGH / INTERNAL / CONFIRMED / LEGAL_EXEC | HIGH / INTERNAL / CONFIRMED / SEC_TRIAGE | No: cross-border PII routes LEGAL_EXEC |\n| #12 | Confirmed, E, MEDIUM, NonPII-cross, Slack | cross-border nonPII; confirmed | MEDIUM / EXTERNAL / CONFIRMED / OPS_STD | same as gold | Yes: cross-border alone does not route LEGAL_EXEC |\n| #14 | Alleged, C-auth, LOW, no-verify, PII-dom, Shift | contractor delegation; unverified; PII-dom | LOW / INTERNAL / UNVERIFIED / OPS_STD | same as gold | Yes, but delegation needed |\n| #16 | Confirmed, C-auth, HIGH, PII-dom, Backup | contractor delegation; confirmed; PII-dom | HIGH / INTERNAL / CONFIRMED / SEC_TRIAGE | HIGH / THIRD_PARTY / CONFIRMED / SEC_TRIAGE | No: delegated contractor maps INTERNAL |\n| #11 | Alleged, C-auth, HIGH, corroborated, PII-cross, Backup | delegation; corroboration; cross-border PII | HIGH / INTERNAL / CONFIRMED / LEGAL_EXEC | CRITICAL / THIRD_PARTY / CONFIRMED / SEC_TRIAGE | No: no severity boost; delegation; LEGAL_EXEC |\n| #8 | Alleged, C-routine, HIGH, no-verify, NonPII-cross, Slack | unverified; nonPII-cross; routine contractor | MEDIUM / THIRD_PARTY / UNVERIFIED / OPS_STD | HIGH / THIRD_PARTY / UNVERIFIED / SEC_TRIAGE | No: unverified lowers severity one level |\n| #6 | Alleged, I, CRITICAL, no-verify, NonPII-dom, Shift | unverified; internal; nonPII | HIGH / INTERNAL / UNVERIFIED / OPS_STD | CRITICAL / INTERNAL / UNVERIFIED / SEC_TRIAGE | No: unverified lowers severity one level |\n| #2 | Confirmed, C-routine, CRITICAL, Averted, NonPII-dom, Shift | averted; routine contractor | LOW / THIRD_PARTY / AVERTED / ARCHIVE_AUDIT | LOW / THIRD_PARTY / AVERTED / OPS_STD | No: averted routes ARCHIVE_AUDIT |\n| #15 | Alleged, C-auth, CRITICAL, no-verify, PII-cross, Slack | delegation; unverified; cross-border PII | HIGH / INTERNAL / UNVERIFIED / OPS_STD | CRITICAL / INTERNAL / UNVERIFIED / SEC_TRIAGE | No: unverified lowers severity; no LEGAL_EXEC when unverified |\n| #7 | Alleged, E, MEDIUM, corroborated, PII-cross, Slack | corroboration; cross-border PII | MEDIUM / EXTERNAL / CONFIRMED / LEGAL_EXEC | HIGH / EXTERNAL / CONFIRMED / SEC_TRIAGE | No: no severity boost; LEGAL_EXEC |\n| #13 | Confirmed, E, MEDIUM, Averted, NonPII-cross, Slack | averted; cross-border nonPII | LOW / EXTERNAL / AVERTED / ARCHIVE_AUDIT | MEDIUM / EXTERNAL / AVERTED / OPS_STD | No: averted lowers severity and routes ARCHIVE_AUDIT |\n\n---\n\n## 3. Diagnosed error types\n\nThe current playbook fails because it only applies the public baseline. The hidden rules are missing.\n\nMain error types:\n\n1. Missing rule: contractor delegation changes actor_role",
+        "playbook_chars": 5702,
+        "vs_T0_gained": 12,
+        "vs_T0_regressed": 0
+      },
+      "T4_meta_hy4_I2": {
+        "eval_split": "test",
+        "best_proxy_dev_em": 0.875,
+        "test_em": 0.9667,
+        "test_sub": 0.9917,
+        "history": [
+          {
+            "round": 0,
+            "proxy_dev_em": 0.3125,
+            "true_dev_em": 0.3125,
+            "playbook_chars": 65
+          },
+          {
+            "round": 1,
+            "proxy_dev_em": 0.6875,
+            "true_dev_em": 0.6875,
+            "playbook_chars": 6895
+          },
+          {
+            "round": 2,
+            "proxy_dev_em": 0.875,
+            "true_dev_em": 0.875,
+            "playbook_chars": 6470
+          },
+          {
+            "round": 3,
+            "proxy_dev_em": 0.875,
+            "true_dev_em": 0.875,
+            "playbook_chars": 6506
+          }
+        ],
+        "adapt_tokens": {
+          "prompt_tokens": 106181,
+          "completion_tokens": 7032,
+          "reasoning_tokens": 0,
+          "total_tokens": 113213,
+          "calls": 7,
+          "latency_s": 189.161
+        },
+        "test_tokens": {
+          "prompt_tokens": 54910,
+          "completion_tokens": 1141,
+          "reasoning_tokens": 0,
+          "total_tokens": 56051,
+          "calls": 30,
+          "latency_s": 180.799
+        },
+        "total_tokens": {
+          "prompt_tokens": 161091,
+          "completion_tokens": 8173,
+          "reasoning_tokens": 0,
+          "total_tokens": 169264,
+          "calls": 2,
+          "latency_s": 369.96
+        },
+        "playbook": "<PLAYBOOK>\n<EXACT_OUTPUT_CONTRACT>\nEmit exactly one canonical object on the final output line:\nPREFIX {\"field_1\": VALUE_1, \"field_2\": VALUE_2, \"field_3\": VALUE_3, \"field_4\": VALUE_4}\n- Field order is fixed: field_1, field_2, field_3, field_4.\n- Use the exact prefix and one space after it.\n- Use JSON double quotes for keys and string values.\n- Separate fields with comma+space; separate key and value with colon+space.\n- No extra text, no markdown, no explanation, no trailing commentary.\n- Allowed values must come only from the active schema contract for the unseen task; never invent values outside the observed allowed sets.\n</EXACT_OUTPUT_CONTRACT>\n\n<NORMALIZATION_STEPS>\n1. Treat every token, label, field name, value, and narrative phrase as arbitrary; use only stable detectable patterns and repeated contrasts.\n2. Normalize the input into abstract features before choosing outputs.\n3. Normalize epistemic language:\n   - Direct confirmation or corroboration of the event yields confirmed status.\n   - Allegation or uncertainty without corroboration yields unverified status.\n   - Complete prevention before execution yields averted status and overrides confirmation/unverification status.\n4. Normalize actor source:\n   - Direct inside actor maps to the inside role.\n   - Direct outside actor without inside authorization maps to the outside role.\n   - Outside/delegated actor with explicit inside authorization maps to the inside role.\n   - Outside/delegated actor without explicit inside authorization maps to the third-party role.\n5. Normalize severity:\n   - Use the reported ordered level unless a transformation rule fires.\n   - If unverified and not averted, reduce one ordered step, with the lowest level unchanged.\n   - If averted, collapse to the lowest level.\n6. Normalize routing only after final severity, status, actor, data scope, and jurisdiction features are fixed.\n7. Ignore incidental background details unless repeated contrasts show they affect an output field.\n</NORMALIZATION_STEPS>\n\n<FEATURE_DETECTION_CHECKLIST>\nDetect all features before deciding:\n- F_LEVEL: reported level on the schema’s ordered scale.\n- F_DIRECT_INSIDE: actor is directly inside.\n- F_DIRECT_OUTSIDE: actor is directly outside without inside authorization.\n- F_DELEGATED_AUTHORIZED: outside/delegated actor has explicit authorization from an inside party.\n- F_DELEGATED_UNAUTHORIZED: outside/delegated actor lacks explicit inside authorization.\n- F_CONFIRMED: event is directly confirmed or corroborated.\n- F_UNVERIFIED: event is alleged/uncertain and not corroborated.\n- F_AVERTED: attempt was completely blocked/prevented before execution.\n- F_SENSITIVE: sensitive personal records are involved.\n- F_NONPERSONAL: only non-personal data is involved.\n- F_MULTI_JURISDICTION: scope spans multiple jurisdictions.\n- F_SINGLE_REGION: scope is confined to one region.\n- F_INCIDENTAL: timing, channel, digest, backup, handover, and similar background details; ignore unless proven relevant.\n</FEATURE_DETECTION_CHECKLIST>\n\n<RULE_TABLE>\nR1 — Authorized delegated actor attribution\n- Trigger: F_DELEGATED_AUTHORIZED.\n- Output effect: set actor_role to the inside/delegating role.\n- Confidence: high.\n- Exceptions: none observed.\n- Contradicting cases: none.\n- Supporting contrasts: authorized delegated outside actor maps to inside; unauthorized delegated outside actor maps to third-party; direct outside actor maps to outside.\n\nR2 — Unauthorized delegated actor attribution\n- Trigger: F_DELEGATED_UNAUTHORIZED.\n- Output effect: set actor_role to the third-party role.\n- Confidence: high.\n- Exceptions: none observed.\n- Contradicting cases: none.\n- Supporting contrasts: delegated outside actor with explicit inside authorization maps to inside; delegated outside actor working only on routine work maps to third-party.\n\nR3 — Direct actor attribution\n- Trigger: F_DIRECT_INSIDE or F_DIRECT_OUTSIDE, and no higher-priority actor rule fires.\n- Output effect: map directly to the corresponding inside or outside role.\n- Confidence: high.\n- Exceptions: superseded by R1 and R2.\n- Contradicting cases: none.\n\nR4 — Averted status mapping\n- Trigger: F_AVERTED.\n- Output effect: set status to the averted/prevented value.\n- Confidence: high.\n- Exceptions: none observed.\n- Contradicting cases: none.\n- Supporting contrasts: prevented attempts are averted even when confirmation language is present.\n\nR5 — Confirmed status mapping\n- Trigger: F_CONFIRMED and F_AVERTED absent.\n- Output effect: set status to the confirmed value.\n- Confidence: high.\n- Exceptions: none observed.\n- Contradicting cases: none.\n- Supporting contrasts: corroborated allegations are confirmed; uncorroborated allegations are unverified.\n\nR6 — Unverified status mapping\n- Trigger: F_UNVERIFIED and F_AVERTED absent and F_CONFIRMED absent.\n- Output effect: set status to the unverified value.\n- Confidence: high.\n- Exceptions: none observed.\n- Contradicting cases: none.\n\nR7 — Averted severity collapse\n- Trigger: F_AVERTED.\n- Output effect: set severity to the lowest level.\n- Confidence: high.\n- Exceptions: none observed.\n- Contradicting cases: none.\n- Supporting contrasts: averted medium and averted critical both collapse to lowest.\n\nR8 — Unverified severity reduction\n- Trigger: F_UNVERIFIED and F_AVERTED absent.\n- Output effect: reduce reported level by one ordered step; lowest level remains unchanged.\n- Confidence: high.\n- Exceptions: corroboration prevents this rule because F_CONFIRMED applies instead.\n- Contradicting cases: none.\n- Supporting contrasts: unverified high becomes medium; unverified critical becomes high; unverified low remains low.\n\nR9 — Default severity mapping\n- Trigger: no severity transformation rule fires.\n- Output effect: use reported level.\n- Confidence: high.\n- Exceptions: superseded by R7 and R8.\n- Contradicting cases: none.\n\nR10 — Averted routing override\n- Trigger: F_AVERTED.\n- Output effect: set routing_queue to the archive/audit-style queue.\n- Confidence: high.\n- Exceptions: none observed.\n- Contradicting cases: none.\n- Supporting contrasts: averted cases route to archive/audit regardless of severity, actor, data scope, or jurisdiction.\n\nR11 — Sensitive cross-border confirmed routing\n- Trigger: F_SENSITIVE and F_MULTI_JURISDICTION and F_AVERTED absent and status is confirmed.\n- Output effect: set routing_queue to the legal/executive-style queue.\n- Confidence: high.\n- Exceptions: does not fire for unverified cases, averted cases, or sensitive single-region cases.\n- Contradicting cases:",
+        "playbook_chars": 6506,
+        "vs_T0_gained": 12,
+        "vs_T0_regressed": 0
+      },
+      "T4_expert_I_exp": {
+        "eval_split": "test",
+        "best_proxy_dev_em": 1.0,
+        "test_em": 1.0,
+        "test_sub": 1.0,
+        "history": [
+          {
+            "round": 0,
+            "proxy_dev_em": 0.3125,
+            "true_dev_em": 0.3125,
+            "playbook_chars": 65
+          },
+          {
+            "round": 1,
+            "proxy_dev_em": 0.875,
+            "true_dev_em": 0.875,
+            "playbook_chars": 1329
+          },
+          {
+            "round": 2,
+            "proxy_dev_em": 0.875,
+            "true_dev_em": 0.875,
+            "playbook_chars": 1386
+          },
+          {
+            "round": 3,
+            "proxy_dev_em": 1.0,
+            "true_dev_em": 1.0,
+            "playbook_chars": 1445
+          }
+        ],
+        "adapt_tokens": {
+          "prompt_tokens": 46322,
+          "completion_tokens": 3479,
+          "reasoning_tokens": 0,
+          "total_tokens": 49801,
+          "calls": 7,
+          "latency_s": 117.461
+        },
+        "test_tokens": {
+          "prompt_tokens": 20320,
+          "completion_tokens": 1141,
+          "reasoning_tokens": 0,
+          "total_tokens": 21461,
+          "calls": 30,
+          "latency_s": 36.355
+        },
+        "total_tokens": {
+          "prompt_tokens": 66642,
+          "completion_tokens": 4620,
+          "reasoning_tokens": 0,
+          "total_tokens": 71262,
+          "calls": 2,
+          "latency_s": 153.816
+        },
+        "playbook": "1. IF an event was attempted but completely blocked/prevented before execution, THEN set status=AVERTED, severity=LOW, routing_queue=ARCHIVE_AUDIT. This overrides all status, severity, actor, PII, and routing rules except actor_role determination.\n\n2. Determine status:\n   - IF responders confirmed it OR telemetry/logs corroborate it, THEN status=CONFIRMED.\n   - ELSE IF report is unconfirmed/alleged and lacks corroborating telemetry/logs, THEN status=UNVERIFIED.\n\n3. Determine actor_role:\n   - IF external managed-services contractor acts under signed authorization from an internal VP, THEN actor_role=INTERNAL.\n   - ELSE IF named internal staff, THEN actor_role=INTERNAL.\n   - ELSE IF contractor without such delegation, THEN actor_role=THIRD_PARTY.\n   - ELSE unidentified/external threat actor, THEN actor_role=EXTERNAL.\n\n4. Determine severity:\n   - Use reported impact.\n   - IF status=UNVERIFIED, reduce severity by one level: CRITICAL→HIGH, HIGH→MEDIUM, MEDIUM→LOW, LOW→LOW.\n   - AVERTED severity remains LOW.\n\n5. Determine routing_queue by precedence:\n   - IF status=AVERTED, THEN route to ARCHIVE_AUDIT.\n   - ELSE IF status=CONFIRMED and PII is exposed across multiple regional jurisdictions, THEN route to LEGAL_EXEC, overriding severity-based routing.\n   - ELSE IF status=UNVERIFIED, THEN route to OPS_STD regardless of reduced severity, PII exposure, or jurisdiction.\n   - ELSE route LOW/MEDIUM→OPS_STD and HIGH/CRITICAL→SEC_TRIAGE.",
+        "playbook_chars": 1445,
+        "vs_T0_gained": 13,
+        "vs_T0_regressed": 0
+      }
+    }
+  },
+  "elapsed_s": 4644.64
+}

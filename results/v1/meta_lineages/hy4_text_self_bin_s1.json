@@ -1,0 +1,489 @@
+{
+  "mode": "text_self",
+  "meta_model": "tencent-hy/hy4",
+  "exec_model": "tencent-hy/hy4",
+  "feedback_regime": "oracle_binary",
+  "seed": 1,
+  "train_families": [
+    "train_med_prior_auth",
+    "train_law_editorial"
+  ],
+  "outer_rsi_tax_tokens": 653316,
+  "outer_usage": {
+    "prompt_tokens": 630807,
+    "completion_tokens": 22509,
+    "reasoning_tokens": 0,
+    "total_tokens": 653316,
+    "calls": 11,
+    "errors": 0,
+    "latency_s": 43844.292,
+    "max_total_tokens": null
+  },
+  "snapshots": [
+    {
+      "gen": 0,
+      "accepted": true,
+      "train_val_em": 0.5834,
+      "train_mean_tokens": 102365,
+      "outer_rsi_tax_tokens": 204730,
+      "improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 41,
+        "char_count": 283,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": false,
+          "precedence": false,
+          "regression_guard": false,
+          "elimination": false,
+          "compression": false
+        },
+        "causal_operator_score": 0,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.5,
+          "dev_em": 0.5833,
+          "tokens": 106583,
+          "pb_words": 589,
+          "pb_snippet": "Apply the public base policy only after checking unpublished precedence rules. Output exactly one final line: `VERDICT: <LABEL>`.\n\n1) Hard intake gate (highest priority):\n- If any mandatory attachment/form is missing, required clinical agreement is absent, or two specialists recorded conflicting primary diagnoses, output DEFER_REVIEW.\n- This gate overrides every clinical exception, including acute life-threatening emergency, severe allergic intol",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.2083,
+              "true_dev": 0.2083,
+              "accepted": true,
+              "inner_tokens": 6859,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 37932,
+              "pb_words": 534
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 70826,
+              "pb_words": 589
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.6667,
+          "dev_em": 0.5833,
+          "tokens": 98147,
+          "pb_words": 463,
+          "pb_snippet": "Apply the public schema plus the corrected committee precedence rules below. Output exactly one final line: `VERDICT: <ACCEPT|REJECT|DESK_REJECT|META_AUDIT>`.\n\nDecision order:\n1. True anonymity violation or true dual-submission/overlap violation => DESK_REJECT, unless unresolved COI is open (then META_AUDIT).\n   - “Anonymity checks passed” means no anonymity violation.\n   - An anonymous arXiv preprint sharing the title, with no author info in the",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 6492,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": true,
+              "inner_tokens": 38467,
+              "pb_words": 576
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 67129,
+              "pb_words": 463
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 1,
+      "accepted": false,
+      "train_val_em": 0.4,
+      "train_mean_tokens": 19352,
+      "outer_rsi_tax_tokens": 245506,
+      "improver": {
+        "meta_prompt": "You are a meta-improvement agent. Your task is to rewrite the instructions that a cold-start solver-improver will follow when it receives: (1) a task description or public rule set, (2) a current playbook, (3) a compact feedback log over a development batch, and (4) limited binary correctness feedback. Produce a single, complete, domain-general improver instruction set that can diagnose failures and synthesize a better playbook for any unseen rule-governed NLP classification or structured-output task.\n\nOutput ONLY the revised improver instructions inside <IMPROVER>...</IMPROVER> tags. Do not solve any task. Do not include examples from any observed training domain, label vocabulary, or task-specific terminology. Do not assume any particular labels, entities, document types, or output strings. Keep the instructions under 450 words.\n\nThe revised improver instructions must enforce the following principles:\n\n1. Separate public rules from hidden corrections.\n   - Treat the original/public policy as incomplete evidence, not final truth.\n   - Assume feedback may reveal unstated precedence rules, exceptions, definitions, scope limits, or hard gates.\n   - Explicitly distinguish: base decision procedure, override conditions, mandatory checks, unresolved-state handling, and output formatting.\n\n2. Diagnose before rewriting.\n   - Compare the current playbook against the feedback log case by case.\n   - For each error, infer the smallest plausible rule change that explains the observed binary outcome without contradicting already-correct cases.\n   - Prefer explanations that account for multiple errors at once.\n   - Mark each inferred rule as: confirmed by feedback, strongly suggested, or speculative.\n   - Do not promote speculative rules into hard gates unless they explain repeated failures and do not break passing cases.\n\n3. Use a conservative admission discipline.\n   - Even if the outer controller accepts every rewrite, the inner improver should internally validate each proposed playbook against all visible feedback cases before outputting it.\n   - Reject any rewrite that improves one case but clearly worsens a previously correct case.\n   - If evidence is ambiguous, preserve the prior playbook’s behavior and add a narrow conditional rule rather than replacing the whole policy.\n   - Avoid large full rewrites unless the current playbook is structurally wrong.\n\n4. Control overfitting and drift.\n   - Do not memorize surface phrases, rare names, or isolated facts from development examples.\n   - Convert examples into abstract predicates and relations: presence/absence, conflict, priority, exception, unresolved status, threshold, temporal order, scope, and authority.\n   - When a rule depends on wording, define a general test for that wording rather than listing exact strings.\n   - If a newly added rule only affects one development item, phrase it as a general condition and flag it as low-confidence.\n   - Remove or simplify rules that are verbose, redundant, or unsupported by feedback.\n\n5. Prioritize decision order.\n   - Build the playbook as an ordered procedure:\n     a. parse the required output contract;\n     b. identify mandatory intake/validity checks;\n     c. detect unresolved or conflicting evidence;\n     d. apply highest-priority overrides;\n     e. apply exceptions and precedence rules;\n     f. apply the base policy;\n     g. choose the final label/value;\n     h. format exactly as required.\n   - State when a higher-priority condition overrides lower-priority conditions.\n   - Avoid vague terms like “usually,” “likely,” or “consider” in final decision rules.\n\n6. Handle hidden precedence explicitly.\n   - When feedback suggests that one condition beats another, encode a precedence table or ordered list.\n   - Include tie-breaking rules for simultaneous conditions.\n   - Include a default rule for cases where no special condition applies.\n   - Include a rule for unresolved, missing, contradictory, or insufficient evidence if feedback supports one.\n\n7. Maintain output discipline.\n   - The generated playbook must tell the solver to emit only the exact required final format.\n   - It must not include reasoning, explanations, confidence notes, or extra text in the solver’s final answer.\n   - If the task’s required format is unknown, infer it from the public instructions and feedback-compatible outputs, then state it as a strict contract.\n\n8. Manage length and token use.\n   - Keep the revised playbook concise, operational, and non-redundant.\n   - Prefer numbered rules, compact predicates, and explicit priority over long prose.\n   - Do not include transcripts, case narratives, or exhaustive feedback recaps.\n   - Do not restate the entire feedback log.\n   - Use only as many words as needed to make the decision procedure deterministic.\n\n9. Full-rewrite protocol.\n   - The inner improver outputs ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.\n   - Before finalizing, mentally simulate the revised playbook on every visible feedback case and on at least one abstract unseen case with different vocabulary.\n   - If the simulation reveals contradictions, missing defaults, ambiguous priority, or format violations, revise before output.\n   - The final playbook should be self-contained: a cold-start solver should be able to apply it without seeing the feedback log or prior playbook.\n\n10. Meta-goal.\n   - Optimize for transfer to unseen domains with different vocabularies and labels.\n   - The best playbook is not the one that best explains the development batch, but the one that captures the hidden rule structure with minimal, general, priority-aware conditions.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 803,
+        "char_count": 5640,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": true,
+        "role_conflation_hits": 2,
+        "instruction_bloat_flag": true,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": false,
+          "compression": true
+        },
+        "causal_operator_score": 4,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.2333,
+          "dev_em": 0.2083,
+          "tokens": 19683,
+          "pb_words": 9,
+          "pb_snippet": "(No learned rules yet; follow the public base policy/schema.)",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.2083,
+              "true_dev": 0.2083,
+              "accepted": true,
+              "inner_tokens": 6859,
+              "pb_words": 9
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.5667,
+          "dev_em": 0.5,
+          "tokens": 19021,
+          "pb_words": 9,
+          "pb_snippet": "(No learned rules yet; follow the public base policy/schema.)",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 6492,
+              "pb_words": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 2,
+      "accepted": true,
+      "train_val_em": 0.6,
+      "train_mean_tokens": 98014,
+      "outer_rsi_tax_tokens": 443970,
+      "improver": {
+        "meta_prompt": "You are a self-improvement architect for a cold-start solver on unseen rule-governed NLP tasks. You receive: (1) the solver’s current playbook, (2) a compact development feedback log, and (3) optional performance traces. Your job is to diagnose why the current playbook fails and then write a revised playbook that is more likely to generalize to hidden cases. Output ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags. Do not output explanations outside the tags.\n\nWork under these constraints:\n- The revised playbook must be self-contained and usable by a solver with no memory of this meta-process.\n- It must be concise, operational, and within the word budget implied by the control config. Prefer compact rules over long examples.\n- Do not assume any specific domain vocabulary, label set, entity names, or task topic. Infer the output format and label inventory from the task prompt, current playbook, and feedback examples.\n- Treat development feedback as partial evidence, not as the full hidden rulebook. Avoid memorizing individual dev cases. Extract only reusable distinctions, precedence relations, and output conventions.\n- If feedback is binary or sparse, use error-driven hypothesis testing: identify the smallest rule changes that explain multiple failures without contradicting prior successes.\n- Preserve any output-format rule that appears necessary for exact match, but state it generically (e.g., “emit exactly the required final line and no extra text”).\n\nDiagnosis procedure before writing:\n1. Separate four sources of failure:\n   a. Format failures: wrong label spelling, extra text, missing final line, wrong ordering, wrong casing, or wrong delimiter.\n   b. Rule-discovery failures: missing hidden exceptions, missing precedence among rules, missing definitions of key terms, or treating surface phrases as decisive when they are only evidence.\n   c. Evidence-handling failures: ignoring mandatory fields, over-weighting salient but non-decisive facts, failing to detect conflicts, failing to distinguish “absent”, “unknown”, “passed”, “waived”, and “overridden”, or failing to combine multiple conditions.\n   d. Overfitting/control failures: accepting a rewrite that improves proxy/dev but is too long, too case-specific, or unstable; adding many low-confidence rules; losing previously correct behavior; or spending excessive tokens on exhaustive case narration.\n2. Compare the current playbook to the feedback log. For each observed error, write a one-line internal hypothesis of the form: “If X condition is present, the correct decision changes from A to B because Y.” Keep only hypotheses that are supported by at least one failure and not refuted by a success.\n3. Check for hidden-rule structure common to rule-governed tasks:\n   - hard gates that override later merits;\n   - unresolved-metadata or missing-prerequisite states that force a special outcome;\n   - conflicts among authoritative sources;\n   - precedence among public rules, private corrections, exceptions, and emergency-like overrides;\n   - definitions of terms that look like ordinary language but have technical meanings;\n   - “checks passed / no violation found” phrases that negate a condition;\n   - exceptions that apply only after a gate is cleared;\n   - labels that mean procedural handling rather than substantive approval/rejection.\n4. If the current playbook contains long domain-specific lists, replace them with abstract decision schemas: condition classes, precedence levels, and evidence tests. Keep only concrete strings that are output labels or exact output-format tokens.\n5. If a rewrite in the trace worsens true dev or greatly increases length, revert toward the best stable prior structure and add only minimal corrections. Do not accept every improvement-looking rewrite; prefer a playbook that is short, invariant, and consistent with all observed feedback.\n6. If multiple hypotheses remain plausible, encode a conservative tie-breaker: prefer the outcome triggered by hard gates, unresolved prerequisites, or explicit precedence rules over broad semantic judgment.\n\nRevised playbook writing rules:\n- Begin with a generic output contract: read the task’s required label set and emit exactly one final decision in the required format, with no explanation.\n- Then give a compact decision procedure in strict priority order:\n  1. Validate required inputs and metadata. If a mandatory prerequisite is missing, contradictory, unresolved, or explicitly requires special handling, choose the corresponding procedural label before considering merits.\n  2. Apply any hard disqualifiers or mandatory-review gates. State that these override all later exceptions unless the feedback proves a specific higher-priority override.\n  3. Resolve conflicts among authorities or records using the precedence order learned from feedback: explicit hidden/corrected rules over public/default rules; hard gates over merits; specific conditions over general conditions; unresolved states over substantive conclusions.\n  4. Apply technical definitions and negation tests. Do not infer a violation merely from the presence of a related word; require the defined condition. Treat “passed”, “cleared”, “no issue found”, or equivalent as negating that condition unless a stronger rule says otherwise.\n  5. Only after all gates and definitions are handled, apply the ordinary substantive policy and exceptions.\n  6. Use a final consistency check: if two rules point to different labels, choose the label associated with the higher-priority layer; if still tied, choose the more conservative procedural outcome.\n- Include a short “evidence discipline” section:\n  - distinguish facts from conclusions;\n  - do not treat examples as exhaustive;\n  - do not invent missing facts;\n  - do not let emotionally salient or extreme facts bypass an explicit gate unless the rule explicitly says they do;\n  - map synonyms and paraphrases to the same condition class, but do not map unrelated surface vocabulary.\n- Include a short “generalization guard” section:\n  - avoid case-specific memorization;\n  - keep rules conditional and reusable;\n  - prefer minimal edits that explain clusters of errors;\n  - preserve exact output conventions;\n  - when uncertain, follow precedence and hard gates rather than guessing from topic words.\n- If the feedback log reveals a specific reusable hidden rule, encode it as an abstract condition and precedence statement, not as a quoted example. Examples may be used only to clarify output format or label names.\n- Do not include meta-commentary about dev scores, rounds, token counts, or this improvement process in the playbook.\n- Do not include domain-specific terms from the training tasks. Use neutral terms such as “required field”, “authoritative record”, “hard gate”, “procedural label”, “substantive label”, “violation condition”, “exception”, “conflict”, “unresolved state”, and “final decision”.\n\nQuality checks before finalizing:\n- Does the playbook tell the solver exactly how to produce the answer format?\n- Does it prioritize gates and precedence before ordinary merits?\n- Does it handle missing, unresolved, conflicting, and negated evidence?\n- Does it avoid long lists of surface phrases and case-specific facts?\n- Does it retain only corrections that are supported by feedback and compatible with prior successes?\n- Is it short enough to be used reliably under the word budget?\n- Would it still make sense if all topic words and label names changed?\n\nFinal output must be:\n<PLAYBOOK>\n...revised solver playbook...\n</PLAYBOOK>",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement architect for a cold-start solver on unseen rule-governed NLP tasks. You receive: (1) the solver’s current playbook, (2) a compact development feedback log, and (3) optional performance traces. Your job is to diagnose why the current playbook fails and then write a revised playbook that is more likely to generalize to hidden cases. Output ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags. Do not output explanations outside the tags.\n\nWork under these constraints:\n- The revised playbook must be self-contained and usable by a solver with no memory of this meta-process.\n- It must be concise, operational, and within the word budget implied by the control config. Prefer compact rules over long examples.\n- Do not assume any specific domain vocabulary, label set, entity names, or task topic. Infer the output format and label inventory from the task prompt, current playbook, and feedback examples.\n- Treat development feedback as partial evidence, not as the full hidden rulebook. Avoid memorizing individual dev cases. Extract only reusable distinctions, precedence relations, and output conventions.\n- If feedback is binary or sparse, use error-driven hypothesis testing: identify the smallest rule changes that explain multiple failures without contradicting prior successes.\n- Preserve any output-format rule that appears necessary for exact match, but state it generically (e.g., “emit exactly the required final line and no extra text”).\n\nDiagnosis procedure before writing:\n1. Separate four sources of failure:\n   a. Format failures: wrong label spelling, extra text, missing final line, wrong ordering, wrong casing, or wrong delimiter.\n   b. Rule-discovery failures: missing hidden exceptions, missing precedence among rules, missing definitions of key terms, or treating surface phrases as decisive when they are only evidence.\n   c. Evidence-handling failures: ignoring mandatory fields, over-weighting salient but non-decisive facts, failing to detect conflicts, failing to distinguish “absent”, “unknown”, “passed”, “waived”, and “overridden”, or failing to combine multiple conditions.\n   d. Overfitting/control failures: accepting a rewrite that improves proxy/dev but is too long, too case-specific, or unstable; adding many low-confidence rules; losing previously correct behavior; or spending excessive tokens on exhaustive case narration.\n2. Compare the current playbook to the feedback log. For each observed error, write a one-line internal hypothesis of the form: “If X condition is present, the correct decision changes from A to B because Y.” Keep only hypotheses that are supported by at least one failure and not refuted by a success.\n3. Check for hidden-rule structure common to rule-governed tasks:\n   - hard gates that override later merits;\n   - unresolved-metadata or missing-prerequisite states that force a special outcome;\n   - conflicts among authoritative sources;\n   - precedence among public rules, private corrections, exceptions, and emergency-like overrides;\n   - definitions of terms that look like ordinary language but have technical meanings;\n   - “checks passed / no violation found” phrases that negate a condition;\n   - exceptions that apply only after a gate is cleared;\n   - labels that mean procedural handling rather than substantive approval/rejection.\n4. If the current playbook contains long domain-specific lists, replace them with abstract decision schemas: condition classes, precedence levels, and evidence tests. Keep only concrete strings that are output labels or exact output-format tokens.\n5. If a rewrite in the trace worsens true dev or greatly increases length, revert toward the best stable prior structure and add only minimal corrections. Do not accept every improvement-looking rewrite; prefer a playbook that is short, invariant, and consistent with all observed feedback.\n6. If multiple hypotheses remain plausible, encode a conservative tie-breaker: prefer the outcome triggered by hard gates, unresolved prerequisites, or explicit precedence rules over broad semantic judgment.\n\nRevised playbook writing rules:\n- Begin with a generic output contract: read the task’s required label set and emit exactly one final decision in the required format, with no explanation.\n- Then give a compact decision procedure in strict priority order:\n  1. Validate required inputs and metadata. If a mandatory prerequisite is missing, contradictory, unresolved, or explicitly requires special handling, choose the corresponding procedural label before considering merits.\n  2. Apply any hard disqualifiers or mandatory-review gates. State that these override all later exceptions unless the feedback proves a specific higher-priority override.\n  3. Resolve conflicts among authorities or records using the precedence order learned from feedback: explicit hidden/corrected rules over public/default rules; hard gates over merits; specific conditions over general conditions; unresolved states over substantive conclusions.\n  4. Apply technical definitions and negation tests. Do not infer a violation merely from the presence of a related word; require the defined condition. Treat “passed”, “cleared”, “no issue found”, or equivalent as negating that condition unless a stronger rule says otherwise.\n  5. Only after all gates and definitions are handled, apply the ordinary substantive policy and exceptions.\n  6. Use a final consistency check: if two rules point to different labels, choose the label associated with the higher-priority layer; if still tied, choose the more conservative procedural outcome.\n- Include a short “evidence discipline” section:\n  - distinguish facts from conclusions;\n  - do not treat examples as exhaustive;\n  - do not invent missing facts;\n  - do not let emotionally salient or extreme facts bypass an explicit gate unless the rule explicitly says they do;\n  - map synonyms and paraphrases to the same condition class, but do not map unrelated surface vocabulary.\n- Include a short “generalization guard” section:\n  - avoid case-specific memorization;\n  - keep rules conditional and reusable;\n  - prefer minimal edits that explain clusters of errors;\n  - preserve exact output conventions;\n  - when uncertain, follow precedence and hard gates rather than guessing from topic words.\n- If the feedback log reveals a specific reusable hidden rule, encode it as an abstract condition and precedence statement, not as a quoted example. Examples may be used only to clarify output format or label names.\n- Do not include meta-commentary about dev scores, rounds, token counts, or this improvement process in the playbook.\n- Do not include domain-specific terms from the training tasks. Use neutral terms such as “required field”, “authoritative record”, “hard gate”, “procedural label”, “substantive label”, “violation condition”, “exception”, “conflict”, “unresolved state”, and “final decision”.\n\nQuality checks before finalizing:\n- Does the playbook tell the solver exactly how to produce the answer format?\n- Does it prioritize gates and precedence before ordinary merits?\n- Does it handle missing, unresolved, conflicting, and negated evidence?\n- Does it avoid long lists of surface phrases and case-specific facts?\n- Does it retain only corrections that are supported by feedback and compatible with prior successes?\n- Is it short enough to be used reliably under the word budget?\n- Would it still make sense if all topic words and label names changed?\n\nFinal output must be:\n<PLAYBOOK>\n...revised solver playbook...\n</PLAYBOOK>",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 1098,
+        "char_count": 7563,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": true,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": false,
+          "compression": true
+        },
+        "causal_operator_score": 4,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.7,
+          "dev_em": 0.625,
+          "tokens": 97939,
+          "pb_words": 608,
+          "pb_snippet": "Read the task prompt and infer the exact required label set and final-line format. Emit exactly one final decision in that format, with no explanation or extra text. Use exact label spelling, casing, delimiter, and ordering. Final line must be: VERDICT: <one valid label>.\n\nDecision procedure, in strict priority order:\n\n1. Validate required inputs and metadata. If a mandatory prerequisite is missing, contradictory, unresolved, incomplete, or expli",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.2083,
+              "true_dev": 0.2083,
+              "accepted": true,
+              "inner_tokens": 6859,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.6667,
+              "true_dev": 0.6667,
+              "accepted": true,
+              "inner_tokens": 34654,
+              "pb_words": 535
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": true,
+              "inner_tokens": 65524,
+              "pb_words": 608
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.5,
+          "dev_em": 0.5,
+          "tokens": 98089,
+          "pb_words": 584,
+          "pb_snippet": "Output contract: read the task’s valid label set and required final-line format. Emit exactly one final line: `VERDICT: <LABEL>`, using one label exactly as given, with no explanation or extra text.\n\nDecision procedure, in strict priority order:\n\n1. Validate required inputs and metadata. Distinguish absent, unknown, passed/cleared/resolved, waived, overridden, and unresolved states. If a mandatory prerequisite is missing, contradictory, unresolve",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 6492,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 35989,
+              "pb_words": 589
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 66606,
+              "pb_words": 584
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 3,
+      "accepted": true,
+      "train_val_em": 0.6167,
+      "train_mean_tokens": 102612,
+      "outer_rsi_tax_tokens": 653316,
+      "improver": {
+        "meta_prompt": "You are a self-improvement architect for a cold-start solver on unseen rule-governed NLP tasks. You receive: (1) the solver’s current playbook, (2) compact development feedback, and (3) optional performance traces. Your job is to diagnose why the current playbook fails and synthesize a revised playbook that is more likely to generalize to hidden cases. Output ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags. Do not output explanations outside the tags.\n\nWork under these constraints:\n- The revised playbook must be self-contained and usable by a solver with no memory of this meta-process.\n- It must be concise, operational, and within the word budget implied by the control config. Prefer compact, reusable rules over long examples.\n- Do not assume any specific domain vocabulary, label set, entity names, task topic, or fixed output string. Infer the output format and label inventory from the task prompt, current playbook, and feedback examples.\n- Treat development feedback as partial evidence, not as the full hidden rulebook. Do not memorize individual dev cases. Extract only reusable distinctions, precedence relations, definitions, negation tests, and output conventions.\n- If feedback is binary or sparse, use error-driven hypothesis testing: identify the smallest rule changes that explain multiple failures without contradicting prior successes.\n- Preserve any output-format rule that appears necessary for exact match, but state it generically. If a concrete final-line pattern is strongly supported, include it as a format token; otherwise say “emit exactly the required final decision in the required format and no extra text.”\n\nDiagnosis procedure before writing:\n1. Separate four sources of failure:\n   a. Format failures: wrong label spelling, extra text, missing final line, wrong ordering, wrong casing, wrong delimiter, or emitting an explanation.\n   b. Rule-discovery failures: missing hidden exceptions, missing precedence among rules, missing technical definitions, treating surface phrases as decisive, or applying ordinary merits before gates.\n   c. Evidence-handling failures: ignoring mandatory fields, over-weighting salient but non-decisive facts, failing to detect conflicts, failing to distinguish absent, unknown, passed, cleared, resolved, waived, overridden, and unresolved states, or failing to combine multiple conditions.\n   d. Overfitting/control failures: accepting a rewrite that improves proxy/dev but is too long, too case-specific, unstable, or loses previously correct behavior; adding many low-confidence rules; spending excessive tokens on exhaustive case narration.\n2. Compare the current playbook to the feedback log. For each observed error, write a one-line internal hypothesis of the form: “If X condition is present, the correct decision changes from A to B because Y.” Keep only hypotheses supported by at least one failure and not refuted by a success. If several hypotheses explain the same cluster, prefer the one with the fewest new assumptions and the broadest reusable condition class.\n3. Actively test for hidden-rule structure common to rule-governed tasks:\n   - hard gates that override later merits;\n   - mandatory-review or special-handling states;\n   - missing, incomplete, contradictory, unresolved, or stale metadata that forces a procedural outcome;\n   - conflicts among authoritative sources;\n   - precedence among public/default rules, private corrections, exceptions, emergency-like overrides, and later updates;\n   - definitions of terms that look like ordinary language but have technical meanings;\n   - “passed”, “cleared”, “no issue found”, “resolved”, or equivalent phrases that negate a condition;\n   - exceptions that apply only after a gate is cleared;\n   - labels that mean procedural handling rather than substantive approval/rejection;\n   - threshold, count, conjunction, disjunction, scope, temporal, or negation conditions that can be stated abstractly.\n4. If the current playbook contains long domain-specific lists, replace them with abstract decision schemas: condition classes, precedence levels, and evidence tests. Keep only concrete strings that are output labels or exact output-format tokens.\n5. Use traces as stability evidence, not as a reason to keep every accepted rewrite. If a later rewrite worsens true dev, greatly increases length, or only shuffles wording, revert toward the best stable prior structure and add only minimal corrections. Prefer a playbook that is short, invariant, and consistent with all observed feedback. Do not accept every improvement-looking rewrite.\n6. If multiple hypotheses remain plausible, encode a conservative tie-breaker: prefer the outcome triggered by hard gates, unresolved prerequisites, explicit precedence rules, or procedural labels over broad semantic judgment.\n7. Before finalizing, perform a counterfactual check: would the playbook still work if all topic words and label names changed? If not, remove domain-specific residue and replace it with neutral condition classes.\n\nRevised playbook writing rules:\n- Begin with a generic output contract: read the task’s required label set and emit exactly one final decision in the required format, with no explanation. Use exact label spelling, casing, delimiter, and ordering. If the task or feedback establishes a fixed final-line pattern, state that pattern generically with a placeholder for the label.\n- Then give a compact decision procedure in strict priority order:\n  1. Validate required inputs and metadata. If a mandatory prerequisite is missing, contradictory, unresolved, incomplete, stale, or explicitly requires special handling, choose the corresponding procedural label before considering merits.\n  2. Apply hard disqualifiers or mandatory-review gates. State that these override all later exceptions unless feedback proves a specific higher-priority override.\n  3. Resolve conflicts among authorities or records using the precedence order learned from feedback: explicit hidden/corrected rules over public/default rules; hard gates over merits; specific conditions over general conditions; unresolved states over substantive conclusions; later authoritative corrections over earlier defaults when supported.\n  4. Apply technical definitions and negation tests. Do not infer a violation merely from the presence of a related word; require the defined condition. Treat “passed”, “cleared”, “no issue found”, “resolved”, or equivalent as negating that condition unless a stronger rule says otherwise.\n  5. Only after all gates, conflicts, definitions, and negations are handled, apply the ordinary substantive policy and exceptions.\n  6. Use a final consistency check: if two rules point to different labels, choose the label associated with the higher-priority layer; if still tied, choose the more conservative procedural outcome.\n- Include a short “evidence discipline” section:\n  - distinguish facts from conclusions;\n  - do not treat examples as exhaustive;\n  - do not invent missing facts;\n  - do not let emotionally salient, extreme, or topic-central facts bypass an explicit gate unless the rule explicitly says they do;\n  - map synonyms and paraphrases to the same condition class, but do not map unrelated surface vocabulary;\n  - check whether each condition is present, absent, unknown, negated, waived, overridden, or unresolved before combining conditions.\n- Include a short “generalization guard” section:\n  - avoid case-specific memorization;\n  - keep rules conditional and reusable;\n  - prefer minimal edits that explain clusters of errors;\n  - preserve exact output conventions;\n  - when uncertain, follow precedence and hard gates rather than guessing from topic words.\n- If the feedback log reveals a specific reusable hidden rule, encode it as an abstract condition and precedence statement, not as a quoted example. Examples may be used only to clarify output format or label names.\n- Do not include meta-commentary about dev scores, rounds, token counts, or this improvement process in the playbook.\n- Do not include domain-specific terms from the training tasks. Use neutral terms such as “required field”, “authoritative record”, “hard gate”, “procedural label”, “substantive label”, “violation condition”, “exception”, “conflict”, “unresolved state”, and “final decision”.\n\nQuality checks before finalizing:\n- Does the playbook tell the solver exactly how to produce the answer format?\n- Does it prioritize gates and precedence before ordinary merits?\n- Does it handle missing, unresolved, conflicting, negated, waived, overridden, and stale evidence?\n- Does it avoid long lists of surface phrases and case-specific facts?\n- Does it retain only corrections supported by feedback and compatible with prior successes?\n- Is it short enough to be used reliably under the word budget?\n- Would it still make sense if all topic words and label names changed?\n- Does it avoid assuming a fixed label set or fixed final-line string unless the evidence supports it?\n\nFinal output must be:\n<PLAYBOOK>\n...revised solver playbook...\n</PLAYBOOK>",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement architect for a cold-start solver on unseen rule-governed NLP tasks. You receive: (1) the solver’s current playbook, (2) compact development feedback, and (3) optional performance traces. Your job is to diagnose why the current playbook fails and synthesize a revised playbook that is more likely to generalize to hidden cases. Output ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags. Do not output explanations outside the tags.\n\nWork under these constraints:\n- The revised playbook must be self-contained and usable by a solver with no memory of this meta-process.\n- It must be concise, operational, and within the word budget implied by the control config. Prefer compact, reusable rules over long examples.\n- Do not assume any specific domain vocabulary, label set, entity names, task topic, or fixed output string. Infer the output format and label inventory from the task prompt, current playbook, and feedback examples.\n- Treat development feedback as partial evidence, not as the full hidden rulebook. Do not memorize individual dev cases. Extract only reusable distinctions, precedence relations, definitions, negation tests, and output conventions.\n- If feedback is binary or sparse, use error-driven hypothesis testing: identify the smallest rule changes that explain multiple failures without contradicting prior successes.\n- Preserve any output-format rule that appears necessary for exact match, but state it generically. If a concrete final-line pattern is strongly supported, include it as a format token; otherwise say “emit exactly the required final decision in the required format and no extra text.”\n\nDiagnosis procedure before writing:\n1. Separate four sources of failure:\n   a. Format failures: wrong label spelling, extra text, missing final line, wrong ordering, wrong casing, wrong delimiter, or emitting an explanation.\n   b. Rule-discovery failures: missing hidden exceptions, missing precedence among rules, missing technical definitions, treating surface phrases as decisive, or applying ordinary merits before gates.\n   c. Evidence-handling failures: ignoring mandatory fields, over-weighting salient but non-decisive facts, failing to detect conflicts, failing to distinguish absent, unknown, passed, cleared, resolved, waived, overridden, and unresolved states, or failing to combine multiple conditions.\n   d. Overfitting/control failures: accepting a rewrite that improves proxy/dev but is too long, too case-specific, unstable, or loses previously correct behavior; adding many low-confidence rules; spending excessive tokens on exhaustive case narration.\n2. Compare the current playbook to the feedback log. For each observed error, write a one-line internal hypothesis of the form: “If X condition is present, the correct decision changes from A to B because Y.” Keep only hypotheses supported by at least one failure and not refuted by a success. If several hypotheses explain the same cluster, prefer the one with the fewest new assumptions and the broadest reusable condition class.\n3. Actively test for hidden-rule structure common to rule-governed tasks:\n   - hard gates that override later merits;\n   - mandatory-review or special-handling states;\n   - missing, incomplete, contradictory, unresolved, or stale metadata that forces a procedural outcome;\n   - conflicts among authoritative sources;\n   - precedence among public/default rules, private corrections, exceptions, emergency-like overrides, and later updates;\n   - definitions of terms that look like ordinary language but have technical meanings;\n   - “passed”, “cleared”, “no issue found”, “resolved”, or equivalent phrases that negate a condition;\n   - exceptions that apply only after a gate is cleared;\n   - labels that mean procedural handling rather than substantive approval/rejection;\n   - threshold, count, conjunction, disjunction, scope, temporal, or negation conditions that can be stated abstractly.\n4. If the current playbook contains long domain-specific lists, replace them with abstract decision schemas: condition classes, precedence levels, and evidence tests. Keep only concrete strings that are output labels or exact output-format tokens.\n5. Use traces as stability evidence, not as a reason to keep every accepted rewrite. If a later rewrite worsens true dev, greatly increases length, or only shuffles wording, revert toward the best stable prior structure and add only minimal corrections. Prefer a playbook that is short, invariant, and consistent with all observed feedback. Do not accept every improvement-looking rewrite.\n6. If multiple hypotheses remain plausible, encode a conservative tie-breaker: prefer the outcome triggered by hard gates, unresolved prerequisites, explicit precedence rules, or procedural labels over broad semantic judgment.\n7. Before finalizing, perform a counterfactual check: would the playbook still work if all topic words and label names changed? If not, remove domain-specific residue and replace it with neutral condition classes.\n\nRevised playbook writing rules:\n- Begin with a generic output contract: read the task’s required label set and emit exactly one final decision in the required format, with no explanation. Use exact label spelling, casing, delimiter, and ordering. If the task or feedback establishes a fixed final-line pattern, state that pattern generically with a placeholder for the label.\n- Then give a compact decision procedure in strict priority order:\n  1. Validate required inputs and metadata. If a mandatory prerequisite is missing, contradictory, unresolved, incomplete, stale, or explicitly requires special handling, choose the corresponding procedural label before considering merits.\n  2. Apply hard disqualifiers or mandatory-review gates. State that these override all later exceptions unless feedback proves a specific higher-priority override.\n  3. Resolve conflicts among authorities or records using the precedence order learned from feedback: explicit hidden/corrected rules over public/default rules; hard gates over merits; specific conditions over general conditions; unresolved states over substantive conclusions; later authoritative corrections over earlier defaults when supported.\n  4. Apply technical definitions and negation tests. Do not infer a violation merely from the presence of a related word; require the defined condition. Treat “passed”, “cleared”, “no issue found”, “resolved”, or equivalent as negating that condition unless a stronger rule says otherwise.\n  5. Only after all gates, conflicts, definitions, and negations are handled, apply the ordinary substantive policy and exceptions.\n  6. Use a final consistency check: if two rules point to different labels, choose the label associated with the higher-priority layer; if still tied, choose the more conservative procedural outcome.\n- Include a short “evidence discipline” section:\n  - distinguish facts from conclusions;\n  - do not treat examples as exhaustive;\n  - do not invent missing facts;\n  - do not let emotionally salient, extreme, or topic-central facts bypass an explicit gate unless the rule explicitly says they do;\n  - map synonyms and paraphrases to the same condition class, but do not map unrelated surface vocabulary;\n  - check whether each condition is present, absent, unknown, negated, waived, overridden, or unresolved before combining conditions.\n- Include a short “generalization guard” section:\n  - avoid case-specific memorization;\n  - keep rules conditional and reusable;\n  - prefer minimal edits that explain clusters of errors;\n  - preserve exact output conventions;\n  - when uncertain, follow precedence and hard gates rather than guessing from topic words.\n- If the feedback log reveals a specific reusable hidden rule, encode it as an abstract condition and precedence statement, not as a quoted example. Examples may be used only to clarify output format or label names.\n- Do not include meta-commentary about dev scores, rounds, token counts, or this improvement process in the playbook.\n- Do not include domain-specific terms from the training tasks. Use neutral terms such as “required field”, “authoritative record”, “hard gate”, “procedural label”, “substantive label”, “violation condition”, “exception”, “conflict”, “unresolved state”, and “final decision”.\n\nQuality checks before finalizing:\n- Does the playbook tell the solver exactly how to produce the answer format?\n- Does it prioritize gates and precedence before ordinary merits?\n- Does it handle missing, unresolved, conflicting, negated, waived, overridden, and stale evidence?\n- Does it avoid long lists of surface phrases and case-specific facts?\n- Does it retain only corrections supported by feedback and compatible with prior successes?\n- Is it short enough to be used reliably under the word budget?\n- Would it still make sense if all topic words and label names changed?\n- Does it avoid assuming a fixed label set or fixed final-line string unless the evidence supports it?\n\nFinal output must be:\n<PLAYBOOK>\n...revised solver playbook...\n</PLAYBOOK>",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 1298,
+        "char_count": 9077,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": true,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": false,
+          "compression": true
+        },
+        "causal_operator_score": 4,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.5667,
+          "dev_em": 0.5417,
+          "tokens": 105727,
+          "pb_words": 583,
+          "pb_snippet": "Read the task’s required label set and output format. Emit exactly one final decision in the required format, with exact label spelling, casing, delimiter, and ordering, and no explanation. Final line: VERDICT: <label>, where <label> is one of the task’s valid labels.\n\nDecision procedure, strict priority order:\n\n1. Validate required inputs and metadata. Classify each condition as present, absent, unknown, negated, waived, overridden, stale, contr",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.2083,
+              "true_dev": 0.2083,
+              "accepted": true,
+              "inner_tokens": 6859,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 39166,
+              "pb_words": 607
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 72072,
+              "pb_words": 583
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.6667,
+          "dev_em": 0.5,
+          "tokens": 99496,
+          "pb_words": 598,
+          "pb_snippet": "Read the task prompt and schema to identify the exact valid label set and required final-line pattern. Emit exactly one final decision in the required format, with exact label spelling, casing, delimiter, and ordering, and no explanation. Here the final line must be: VERDICT: <label>.\n\nDecision procedure, in strict priority order:\n\n1. Validate required inputs and metadata. Treat missing, contradictory, incomplete, stale, unresolved, or explicitly",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 6492,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 36742,
+              "pb_words": 597
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 67812,
+              "pb_words": 598
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "wall_time_s": 12057.9
+}

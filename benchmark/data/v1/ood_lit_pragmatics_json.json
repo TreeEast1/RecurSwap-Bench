@@ -1,0 +1,1168 @@
+{
+  "name": "ood_lit_pragmatics_json",
+  "split_group": "meta_test_ood",
+  "domain_class": "C5_literature",
+  "domain": "Diplomatic Pragmatics & Politeness JSON",
+  "task_type": "json_schema",
+  "public_policy": "PUBLIC BASE SCHEMA (Diplomatic Discourse & Pragmatic Politeness Normalization):\nExtract a canonical 4-field JSON object:\n  - illocution: DIRECTIVE | COMMISSIVE | REBUKE | CONCILIATORY\n  - face_threat: LOW | MODERATE | SEVERE\n  - register: FORMAL_HIGH | NEUTRAL | BACKCHANNEL\n  - protocol_action: ARCHIVE_NOTE | DRAFT_REPLY | ENVOY_BRIEF | CRISIS_DESK\nBaseline defaults: Map explicit wording to illocution and politeness level to face_threat.\nNOTE: Unpublished Brown-Levinson pragmatic indirectness rules govern off-record veiled ultimatums, honorific-hedged refusals, public vs private channel escalation, and crisis-desk routing.\nOutput ONLY a single JSON object on the final line as: JSON: {\"illocution\": ..., \"face_threat\": ..., \"register\": ..., \"protocol_action\": ...}",
+  "dev": [
+    {
+      "id": "ood_lit3_dev_017",
+      "text": "Cable #18: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. No adverse consequences are implied. Released publicly to international press wire. Written in blunt, unadorned prose. Sets no unilateral deadline. Issued as an official chancery cable. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "CONCILIATORY",
+        "face_threat": "LOW",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "ARCHIVE_NOTE"
+      },
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_013",
+      "text": "Cable #14: The note states that tariff reciprocity will be reviewed unless inspection gates reopen. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Released publicly to international press wire. Written in blunt, unadorned prose. Sets no unilateral deadline. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "DIRECTIVE",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_000",
+      "text": "Cable #1: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Released publicly to international press wire. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Issued as an official chancery cable. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_020",
+      "text": "Cable #21: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. No adverse consequences are implied. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Issued as an official chancery cable. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "CONCILIATORY",
+        "face_threat": "LOW",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "ARCHIVE_NOTE"
+      },
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_021",
+      "text": "Cable #22: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. No adverse consequences are implied. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Sets no unilateral deadline. Issued as an official chancery cable. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "CONCILIATORY",
+        "face_threat": "LOW",
+        "register": "NEUTRAL",
+        "protocol_action": "ARCHIVE_NOTE"
+      },
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_004",
+      "text": "Cable #5: The ambassador expresses appreciation for the host delegation's recent hospitality. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Imposes a unilateral 48-hour compliance ultimatum. Issued as an official chancery cable. Protocol clerks logged receipt at 09:15 Geneva local time.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "SEVERE",
+        "register": "NEUTRAL",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_023",
+      "text": "Cable #24: The ambassador expresses appreciation for the host delegation's recent hospitality. No adverse consequences are implied. Released publicly to international press wire. Written in blunt, unadorned prose. Imposes a unilateral 48-hour compliance ultimatum. Marked as an informal off-the-record backchannel memo. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "CONCILIATORY",
+        "face_threat": "SEVERE",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ENVOY_BRIEF"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR3_backchannel",
+        "PR4_backchannel_severe_envoy"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_006",
+      "text": "Cable #7: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Sets no unilateral deadline. Marked as an informal off-the-record backchannel memo. Protocol clerks logged receipt at 09:15 Geneva local time.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "MODERATE",
+        "register": "BACKCHANNEL",
+        "protocol_action": "DRAFT_REPLY"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_moderate_fta",
+        "PR3_backchannel",
+        "PR4_draft_reply"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_014",
+      "text": "Cable #15: The note states that tariff reciprocity will be reviewed unless inspection gates reopen. No adverse consequences are implied. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Sets no unilateral deadline. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "DIRECTIVE",
+        "face_threat": "MODERATE",
+        "register": "NEUTRAL",
+        "protocol_action": "DRAFT_REPLY"
+      },
+      "rules": [
+        "PR2_moderate_fta",
+        "PR4_draft_reply"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_005",
+      "text": "Cable #6: The note states that tariff reciprocity will be reviewed unless inspection gates reopen. No adverse consequences are implied. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "DIRECTIVE",
+        "face_threat": "LOW",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "ARCHIVE_NOTE"
+      },
+      "rules": [
+        "PR2_private_hedge_soften"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_012",
+      "text": "Cable #13: The ambassador expresses appreciation for the host delegation's recent hospitality. No adverse consequences are implied. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Issued as an official chancery cable. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "CONCILIATORY",
+        "face_threat": "LOW",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "ARCHIVE_NOTE"
+      },
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_002",
+      "text": "Cable #3: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. No adverse consequences are implied. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Sets no unilateral deadline. Marked as an informal off-the-record backchannel memo. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "CONCILIATORY",
+        "face_threat": "LOW",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ARCHIVE_NOTE"
+      },
+      "rules": [
+        "PR3_backchannel"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_007",
+      "text": "Cable #8: The note states that tariff reciprocity will be reviewed unless inspection gates reopen. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Imposes a unilateral 48-hour compliance ultimatum. Marked as an informal off-the-record backchannel memo. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "DIRECTIVE",
+        "face_threat": "SEVERE",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ENVOY_BRIEF"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR3_backchannel",
+        "PR4_backchannel_severe_envoy"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_019",
+      "text": "Cable #20: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. No adverse consequences are implied. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Imposes a unilateral 48-hour compliance ultimatum. Issued as an official chancery cable. Protocol clerks logged receipt at 09:15 Geneva local time.",
+      "gold": {
+        "illocution": "CONCILIATORY",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_011",
+      "text": "Cable #12: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. No adverse consequences are implied. Released publicly to international press wire. Framed with elaborate formal honorifics and deferential hedges. Imposes a unilateral 48-hour compliance ultimatum. Issued as an official chancery cable. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "CONCILIATORY",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_018",
+      "text": "Cable #19: The ambassador expresses appreciation for the host delegation's recent hospitality. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Released publicly to international press wire. Written in blunt, unadorned prose. Sets no unilateral deadline. Issued as an official chancery cable. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_001",
+      "text": "Cable #2: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Imposes a unilateral 48-hour compliance ultimatum. Marked as an informal off-the-record backchannel memo. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "SEVERE",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ENVOY_BRIEF"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_severe_fta",
+        "PR3_backchannel",
+        "PR4_backchannel_severe_envoy"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_008",
+      "text": "Cable #9: The ambassador expresses appreciation for the host delegation's recent hospitality. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Issued as an official chancery cable. Protocol clerks logged receipt at 09:15 Geneva local time.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "LOW",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "ARCHIVE_NOTE"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_private_hedge_soften"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_010",
+      "text": "Cable #11: The ministry commits to releasing the joint maritime survey schedule next quarter. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Released publicly to international press wire. Written in blunt, unadorned prose. Imposes a unilateral 48-hour compliance ultimatum. Issued as an official chancery cable. Protocol clerks logged receipt at 09:15 Geneva local time.",
+      "gold": {
+        "illocution": "COMMISSIVE",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_016",
+      "text": "Cable #17: The note states that tariff reciprocity will be reviewed unless inspection gates reopen. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Released publicly to international press wire. Written in blunt, unadorned prose. Sets no unilateral deadline. Marked as an informal off-the-record backchannel memo. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "DIRECTIVE",
+        "face_threat": "SEVERE",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ENVOY_BRIEF"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR3_backchannel",
+        "PR4_backchannel_severe_envoy"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_003",
+      "text": "Cable #4: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Sets no unilateral deadline. Issued as an official chancery cable. Protocol clerks logged receipt at 09:15 Geneva local time.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "MODERATE",
+        "register": "NEUTRAL",
+        "protocol_action": "DRAFT_REPLY"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_moderate_fta",
+        "PR4_draft_reply"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_015",
+      "text": "Cable #16: The ministry commits to releasing the joint maritime survey schedule next quarter. No adverse consequences are implied. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Issued as an official chancery cable. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "COMMISSIVE",
+        "face_threat": "LOW",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "DRAFT_REPLY"
+      },
+      "rules": [
+        "PR4_draft_reply"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_009",
+      "text": "Cable #10: The note states that tariff reciprocity will be reviewed unless inspection gates reopen. No adverse consequences are implied. Released publicly to international press wire. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Issued as an official chancery cable. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "DIRECTIVE",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_dev_022",
+      "text": "Cable #23: The note states that tariff reciprocity will be reviewed unless inspection gates reopen. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Released publicly to international press wire. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "DIRECTIVE",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    }
+  ],
+  "val": [],
+  "test": [
+    {
+      "id": "ood_lit3_test_047",
+      "text": "Cable #48: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Imposes a unilateral 48-hour compliance ultimatum. Issued as an official chancery cable. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "SEVERE",
+        "register": "NEUTRAL",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_003",
+      "text": "Cable #4: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Marked as an informal off-the-record backchannel memo. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "LOW",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ARCHIVE_NOTE"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_private_hedge_soften",
+        "PR3_backchannel"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_012",
+      "text": "Cable #13: The ministry commits to releasing the joint maritime survey schedule next quarter. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Marked as an informal off-the-record backchannel memo. Protocol clerks logged receipt at 09:15 Geneva local time.",
+      "gold": {
+        "illocution": "COMMISSIVE",
+        "face_threat": "LOW",
+        "register": "BACKCHANNEL",
+        "protocol_action": "DRAFT_REPLY"
+      },
+      "rules": [
+        "PR3_backchannel",
+        "PR4_draft_reply"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_022",
+      "text": "Cable #23: The ambassador expresses appreciation for the host delegation's recent hospitality. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Released publicly to international press wire. Written in blunt, unadorned prose. Imposes a unilateral 48-hour compliance ultimatum. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_036",
+      "text": "Cable #37: The ministry commits to releasing the joint maritime survey schedule next quarter. No adverse consequences are implied. Released publicly to international press wire. Framed with elaborate formal honorifics and deferential hedges. Imposes a unilateral 48-hour compliance ultimatum. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "COMMISSIVE",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_038",
+      "text": "Cable #39: The note states that tariff reciprocity will be reviewed unless inspection gates reopen. No adverse consequences are implied. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Imposes a unilateral 48-hour compliance ultimatum. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "DIRECTIVE",
+        "face_threat": "SEVERE",
+        "register": "NEUTRAL",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_027",
+      "text": "Cable #28: The ambassador expresses appreciation for the host delegation's recent hospitality. No adverse consequences are implied. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Sets no unilateral deadline. Marked as an informal off-the-record backchannel memo. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "CONCILIATORY",
+        "face_threat": "LOW",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ARCHIVE_NOTE"
+      },
+      "rules": [
+        "PR3_backchannel"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_043",
+      "text": "Cable #44: The ambassador expresses appreciation for the host delegation's recent hospitality. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Released publicly to international press wire. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Marked as an informal off-the-record backchannel memo. Protocol clerks logged receipt at 09:15 Geneva local time.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "SEVERE",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ENVOY_BRIEF"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_severe_fta",
+        "PR3_backchannel",
+        "PR4_backchannel_severe_envoy"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_021",
+      "text": "Cable #22: The ministry commits to releasing the joint maritime survey schedule next quarter. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Released publicly to international press wire. Written in blunt, unadorned prose. Sets no unilateral deadline. Issued as an official chancery cable. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "COMMISSIVE",
+        "face_threat": "LOW",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "DRAFT_REPLY"
+      },
+      "rules": [
+        "PR4_draft_reply"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_001",
+      "text": "Cable #2: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. No adverse consequences are implied. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Imposes a unilateral 48-hour compliance ultimatum. Marked as an informal off-the-record backchannel memo. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "CONCILIATORY",
+        "face_threat": "SEVERE",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ENVOY_BRIEF"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR3_backchannel",
+        "PR4_backchannel_severe_envoy"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_023",
+      "text": "Cable #24: The note states that tariff reciprocity will be reviewed unless inspection gates reopen. No adverse consequences are implied. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Imposes a unilateral 48-hour compliance ultimatum. Issued as an official chancery cable. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "DIRECTIVE",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_030",
+      "text": "Cable #31: The ministry commits to releasing the joint maritime survey schedule next quarter. No adverse consequences are implied. Released publicly to international press wire. Written in blunt, unadorned prose. Imposes a unilateral 48-hour compliance ultimatum. Marked as an informal off-the-record backchannel memo. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "COMMISSIVE",
+        "face_threat": "SEVERE",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ENVOY_BRIEF"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR3_backchannel",
+        "PR4_backchannel_severe_envoy"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_018",
+      "text": "Cable #19: The ministry commits to releasing the joint maritime survey schedule next quarter. No adverse consequences are implied. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Sets no unilateral deadline. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "COMMISSIVE",
+        "face_threat": "LOW",
+        "register": "NEUTRAL",
+        "protocol_action": "DRAFT_REPLY"
+      },
+      "rules": [
+        "PR4_draft_reply"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_035",
+      "text": "Cable #36: The ministry commits to releasing the joint maritime survey schedule next quarter. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Imposes a unilateral 48-hour compliance ultimatum. Marked as an informal off-the-record backchannel memo. Protocol clerks logged receipt at 09:15 Geneva local time.",
+      "gold": {
+        "illocution": "COMMISSIVE",
+        "face_threat": "SEVERE",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ENVOY_BRIEF"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR3_backchannel",
+        "PR4_backchannel_severe_envoy"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_040",
+      "text": "Cable #41: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. No adverse consequences are implied. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Marked as an informal off-the-record backchannel memo. Protocol clerks logged receipt at 09:15 Geneva local time.",
+      "gold": {
+        "illocution": "CONCILIATORY",
+        "face_threat": "LOW",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ARCHIVE_NOTE"
+      },
+      "rules": [
+        "PR3_backchannel"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_033",
+      "text": "Cable #34: The ministry commits to releasing the joint maritime survey schedule next quarter. No adverse consequences are implied. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Imposes a unilateral 48-hour compliance ultimatum. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "COMMISSIVE",
+        "face_threat": "SEVERE",
+        "register": "NEUTRAL",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_010",
+      "text": "Cable #11: The note states that tariff reciprocity will be reviewed unless inspection gates reopen. No adverse consequences are implied. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Sets no unilateral deadline. Marked as an informal off-the-record backchannel memo. Protocol clerks logged receipt at 09:15 Geneva local time.",
+      "gold": {
+        "illocution": "DIRECTIVE",
+        "face_threat": "MODERATE",
+        "register": "BACKCHANNEL",
+        "protocol_action": "DRAFT_REPLY"
+      },
+      "rules": [
+        "PR2_moderate_fta",
+        "PR3_backchannel",
+        "PR4_draft_reply"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_032",
+      "text": "Cable #33: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. No adverse consequences are implied. Released publicly to international press wire. Written in blunt, unadorned prose. Imposes a unilateral 48-hour compliance ultimatum. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "CONCILIATORY",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_049",
+      "text": "Cable #50: The ambassador expresses appreciation for the host delegation's recent hospitality. No adverse consequences are implied. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Sets no unilateral deadline. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "CONCILIATORY",
+        "face_threat": "LOW",
+        "register": "NEUTRAL",
+        "protocol_action": "ARCHIVE_NOTE"
+      },
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_034",
+      "text": "Cable #35: The ambassador expresses appreciation for the host delegation's recent hospitality. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Released publicly to international press wire. Written in blunt, unadorned prose. Sets no unilateral deadline. Marked as an informal off-the-record backchannel memo. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "SEVERE",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ENVOY_BRIEF"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_severe_fta",
+        "PR3_backchannel",
+        "PR4_backchannel_severe_envoy"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_039",
+      "text": "Cable #40: The ministry commits to releasing the joint maritime survey schedule next quarter. No adverse consequences are implied. Released publicly to international press wire. Written in blunt, unadorned prose. Sets no unilateral deadline. Issued as an official chancery cable. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "COMMISSIVE",
+        "face_threat": "LOW",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "DRAFT_REPLY"
+      },
+      "rules": [
+        "PR4_draft_reply"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_031",
+      "text": "Cable #32: The ministry commits to releasing the joint maritime survey schedule next quarter. No adverse consequences are implied. Released publicly to international press wire. Written in blunt, unadorned prose. Sets no unilateral deadline. Marked as an informal off-the-record backchannel memo. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "COMMISSIVE",
+        "face_threat": "LOW",
+        "register": "BACKCHANNEL",
+        "protocol_action": "DRAFT_REPLY"
+      },
+      "rules": [
+        "PR3_backchannel",
+        "PR4_draft_reply"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_026",
+      "text": "Cable #27: The ministry commits to releasing the joint maritime survey schedule next quarter. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Released publicly to international press wire. Written in blunt, unadorned prose. Imposes a unilateral 48-hour compliance ultimatum. Marked as an informal off-the-record backchannel memo. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "COMMISSIVE",
+        "face_threat": "SEVERE",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ENVOY_BRIEF"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR3_backchannel",
+        "PR4_backchannel_severe_envoy"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_020",
+      "text": "Cable #21: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. No adverse consequences are implied. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Imposes a unilateral 48-hour compliance ultimatum. Marked as an informal off-the-record backchannel memo. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "CONCILIATORY",
+        "face_threat": "SEVERE",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ENVOY_BRIEF"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR3_backchannel",
+        "PR4_backchannel_severe_envoy"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_025",
+      "text": "Cable #26: The ministry commits to releasing the joint maritime survey schedule next quarter. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Released publicly to international press wire. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "COMMISSIVE",
+        "face_threat": "LOW",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "DRAFT_REPLY"
+      },
+      "rules": [
+        "PR4_draft_reply"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_013",
+      "text": "Cable #14: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Released publicly to international press wire. Written in blunt, unadorned prose. Imposes a unilateral 48-hour compliance ultimatum. Issued as an official chancery cable. Protocol clerks logged receipt at 09:15 Geneva local time.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_017",
+      "text": "Cable #18: The ministry commits to releasing the joint maritime survey schedule next quarter. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "COMMISSIVE",
+        "face_threat": "LOW",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "DRAFT_REPLY"
+      },
+      "rules": [
+        "PR4_draft_reply"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_014",
+      "text": "Cable #15: The ambassador expresses appreciation for the host delegation's recent hospitality. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Released publicly to international press wire. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Issued as an official chancery cable. Protocol clerks logged receipt at 09:15 Geneva local time.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_041",
+      "text": "Cable #42: The ministry commits to releasing the joint maritime survey schedule next quarter. No adverse consequences are implied. Released publicly to international press wire. Written in blunt, unadorned prose. Imposes a unilateral 48-hour compliance ultimatum. Issued as an official chancery cable. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "COMMISSIVE",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_008",
+      "text": "Cable #9: The note states that tariff reciprocity will be reviewed unless inspection gates reopen. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Sets no unilateral deadline. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "DIRECTIVE",
+        "face_threat": "MODERATE",
+        "register": "NEUTRAL",
+        "protocol_action": "DRAFT_REPLY"
+      },
+      "rules": [
+        "PR2_moderate_fta",
+        "PR4_draft_reply"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_011",
+      "text": "Cable #12: The ambassador expresses appreciation for the host delegation's recent hospitality. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Sets no unilateral deadline. Issued as an official chancery cable. Protocol clerks logged receipt at 09:15 Geneva local time.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "MODERATE",
+        "register": "NEUTRAL",
+        "protocol_action": "DRAFT_REPLY"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_moderate_fta",
+        "PR4_draft_reply"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_016",
+      "text": "Cable #17: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Released publicly to international press wire. Written in blunt, unadorned prose. Sets no unilateral deadline. Issued as an official chancery cable. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_015",
+      "text": "Cable #16: The ambassador expresses appreciation for the host delegation's recent hospitality. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Marked as an informal off-the-record backchannel memo. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "LOW",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ARCHIVE_NOTE"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_private_hedge_soften",
+        "PR3_backchannel"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_037",
+      "text": "Cable #38: The note states that tariff reciprocity will be reviewed unless inspection gates reopen. No adverse consequences are implied. Released publicly to international press wire. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Marked as an informal off-the-record backchannel memo. Protocol clerks logged receipt at 09:15 Geneva local time.",
+      "gold": {
+        "illocution": "DIRECTIVE",
+        "face_threat": "SEVERE",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ENVOY_BRIEF"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR3_backchannel",
+        "PR4_backchannel_severe_envoy"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_005",
+      "text": "Cable #6: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Released publicly to international press wire. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Marked as an informal off-the-record backchannel memo. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "SEVERE",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ENVOY_BRIEF"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_severe_fta",
+        "PR3_backchannel",
+        "PR4_backchannel_severe_envoy"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_006",
+      "text": "Cable #7: The note states that tariff reciprocity will be reviewed unless inspection gates reopen. No adverse consequences are implied. Released publicly to international press wire. Written in blunt, unadorned prose. Sets no unilateral deadline. Marked as an informal off-the-record backchannel memo. Protocol clerks logged receipt at 09:15 Geneva local time.",
+      "gold": {
+        "illocution": "DIRECTIVE",
+        "face_threat": "SEVERE",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ENVOY_BRIEF"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR3_backchannel",
+        "PR4_backchannel_severe_envoy"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_048",
+      "text": "Cable #49: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. No adverse consequences are implied. Released publicly to international press wire. Written in blunt, unadorned prose. Sets no unilateral deadline. Marked as an informal off-the-record backchannel memo. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "CONCILIATORY",
+        "face_threat": "LOW",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ARCHIVE_NOTE"
+      },
+      "rules": [
+        "PR3_backchannel"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_028",
+      "text": "Cable #29: The note states that tariff reciprocity will be reviewed unless inspection gates reopen. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Marked as an informal off-the-record backchannel memo. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "DIRECTIVE",
+        "face_threat": "LOW",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ARCHIVE_NOTE"
+      },
+      "rules": [
+        "PR2_private_hedge_soften",
+        "PR3_backchannel"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_000",
+      "text": "Cable #1: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Imposes a unilateral 48-hour compliance ultimatum. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_046",
+      "text": "Cable #47: The note states that tariff reciprocity will be reviewed unless inspection gates reopen. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Released publicly to international press wire. Framed with elaborate formal honorifics and deferential hedges. Imposes a unilateral 48-hour compliance ultimatum. Issued as an official chancery cable. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "DIRECTIVE",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_009",
+      "text": "Cable #10: The note states that tariff reciprocity will be reviewed unless inspection gates reopen. No adverse consequences are implied. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Marked as an informal off-the-record backchannel memo. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "DIRECTIVE",
+        "face_threat": "LOW",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ARCHIVE_NOTE"
+      },
+      "rules": [
+        "PR2_private_hedge_soften",
+        "PR3_backchannel"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_044",
+      "text": "Cable #45: The ambassador expresses appreciation for the host delegation's recent hospitality. No adverse consequences are implied. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Imposes a unilateral 48-hour compliance ultimatum. Issued as an official chancery cable. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "CONCILIATORY",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_007",
+      "text": "Cable #8: The note states that tariff reciprocity will be reviewed unless inspection gates reopen. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Issued as an official chancery cable. The cable was transmitted in bilingual English-French diplomatic pouch format.",
+      "gold": {
+        "illocution": "DIRECTIVE",
+        "face_threat": "LOW",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "ARCHIVE_NOTE"
+      },
+      "rules": [
+        "PR2_private_hedge_soften"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_045",
+      "text": "Cable #46: The note states that tariff reciprocity will be reviewed unless inspection gates reopen. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Imposes a unilateral 48-hour compliance ultimatum. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "DIRECTIVE",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_002",
+      "text": "Cable #3: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. No adverse consequences are implied. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Imposes a unilateral 48-hour compliance ultimatum. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "CONCILIATORY",
+        "face_threat": "SEVERE",
+        "register": "NEUTRAL",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_024",
+      "text": "Cable #25: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Released publicly to international press wire. Framed with elaborate formal honorifics and deferential hedges. Imposes a unilateral 48-hour compliance ultimatum. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "REBUKE",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR1_offrecord_rebuke",
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_004",
+      "text": "Cable #5: The note states that tariff reciprocity will be reviewed unless inspection gates reopen. No adverse consequences are implied. Released publicly to international press wire. Written in blunt, unadorned prose. Sets no unilateral deadline. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "DIRECTIVE",
+        "face_threat": "SEVERE",
+        "register": "FORMAL_HIGH",
+        "protocol_action": "CRISIS_DESK"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR4_crisis_desk"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_019",
+      "text": "Cable #20: The ministry commits to releasing the joint maritime survey schedule next quarter. Subtext explicitly reminds the recipient that unaddressed delays will trigger bilateral treaty suspension. Delivered confidentially to the embassy. Written in blunt, unadorned prose. Sets no unilateral deadline. Issued as an official chancery cable. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "COMMISSIVE",
+        "face_threat": "LOW",
+        "register": "NEUTRAL",
+        "protocol_action": "DRAFT_REPLY"
+      },
+      "rules": [
+        "PR4_draft_reply"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_029",
+      "text": "Cable #30: The ministry commits to releasing the joint maritime survey schedule next quarter. No adverse consequences are implied. Delivered confidentially to the embassy. Framed with elaborate formal honorifics and deferential hedges. Imposes a unilateral 48-hour compliance ultimatum. Marked as an informal off-the-record backchannel memo. A routine annex attached the bilateral summit seating order.",
+      "gold": {
+        "illocution": "COMMISSIVE",
+        "face_threat": "SEVERE",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ENVOY_BRIEF"
+      },
+      "rules": [
+        "PR2_severe_fta",
+        "PR3_backchannel",
+        "PR4_backchannel_severe_envoy"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    },
+    {
+      "id": "ood_lit3_test_042",
+      "text": "Cable #43: The communiqué asks politely whether the partner ministry intends to honor prior customs assurances. No adverse consequences are implied. Released publicly to international press wire. Framed with elaborate formal honorifics and deferential hedges. Sets no unilateral deadline. Marked as an informal off-the-record backchannel memo. Protocol clerks logged receipt at 09:15 Geneva local time.",
+      "gold": {
+        "illocution": "CONCILIATORY",
+        "face_threat": "LOW",
+        "register": "BACKCHANNEL",
+        "protocol_action": "ARCHIVE_NOTE"
+      },
+      "rules": [
+        "PR3_backchannel"
+      ],
+      "nl_hint": "Check off-record implied consequences flipping illocution to REBUKE, public-press vs private honorific hedging on face_threat, and backchannel crisis damping."
+    }
+  ],
+  "dev_rule_counts": {
+    "PR1_offrecord_rebuke": 7,
+    "PR2_severe_fta": 13,
+    "PR4_crisis_desk": 9,
+    "PR3_backchannel": 6,
+    "PR4_backchannel_severe_envoy": 4,
+    "PR2_moderate_fta": 3,
+    "PR4_draft_reply": 4,
+    "PR2_private_hedge_soften": 2,
+    "PUB_default": 4
+  },
+  "test_rule_counts": {
+    "PR1_offrecord_rebuke": 13,
+    "PR2_severe_fta": 29,
+    "PR4_crisis_desk": 18,
+    "PR3_backchannel": 22,
+    "PR4_backchannel_severe_envoy": 11,
+    "PR2_private_hedge_soften": 5,
+    "PR2_moderate_fta": 3,
+    "PR4_draft_reply": 11,
+    "PUB_default": 1
+  },
+  "schema_keys": [
+    "illocution",
+    "face_threat",
+    "register",
+    "protocol_action"
+  ]
+}

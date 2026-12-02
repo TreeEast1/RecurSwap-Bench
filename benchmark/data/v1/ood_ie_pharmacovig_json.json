@@ -1,0 +1,1161 @@
+{
+  "name": "ood_ie_pharmacovig_json",
+  "split_group": "meta_test_ood",
+  "domain_class": "C6_ie_sem",
+  "domain": "Pharmacovigilance Adverse-Event JSON IE",
+  "task_type": "json_schema",
+  "public_policy": "PUBLIC BASE SCHEMA (FDA/ICH E2A Pharmacovigilance Case Normalization):\nExtract a canonical 4-field JSON object:\n  - causality: DEFINITE | PROBABLE | UNLIKELY\n  - seriousness: SERIOUS | NON_SERIOUS\n  - expectedness: EXPECTED | UNEXPECTED\n  - report_window: EXPEDITED_7D | EXPEDITED_15D | PERIODIC_PSUR\nBaseline defaults: Map clinical narrative to causality, hospitalization/death to SERIOUS, label-listed events to EXPECTED, and routine cases to PERIODIC_PSUR.\nNOTE: Unpublished ICH/Naranjo pharmacovigilance rules govern rechallenge proof, confounder overrides, higher-grade severity shifting labeled events to UNEXPECTED, and 7-day vs 15-day SUSAR clocks.\nOutput ONLY a single JSON object on the final line as: JSON: {\"causality\": ..., \"seriousness\": ..., \"expectedness\": ..., \"report_window\": ...}",
+  "dev": [
+    {
+      "id": "ood_ie2_dev_008",
+      "text": "Safety Narrative #9: Event required inpatient hospitalization. Symptoms recurred upon accidental drug rechallenge. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_15D"
+      },
+      "rules": [
+        "PV1_rechallenge_def",
+        "PV2_unlisted_unexp",
+        "PV3_susar_15d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_000",
+      "text": "Safety Narrative #1: Event was acute life-threatening / fatal. No drug rechallenge was attempted. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV2_unlisted_unexp",
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_019",
+      "text": "Safety Narrative #20: Event required inpatient hospitalization. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term is NOT listed in the Investigator Brochure. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik",
+        "PV2_unlisted_unexp",
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_023",
+      "text": "Safety Narrative #24: Event required inpatient hospitalization. No drug rechallenge was attempted. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term appears in the Investigator Brochure at the exact severity grade observed. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "EXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_007",
+      "text": "Safety Narrative #8: Event required inpatient hospitalization. No drug rechallenge was attempted. No improvement observed after stopping drug. A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term is NOT listed in the Investigator Brochure. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik",
+        "PV2_unlisted_unexp",
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_014",
+      "text": "Safety Narrative #15: Event was acute life-threatening / fatal. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "PROBABLE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_7D"
+      },
+      "rules": [
+        "PV1_dechallenge_prob",
+        "PV2_grade_exceed_unexp",
+        "PV3_susar_7d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_011",
+      "text": "Safety Narrative #12: Event was acute life-threatening / fatal. Symptoms recurred upon accidental drug rechallenge. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_7D"
+      },
+      "rules": [
+        "PV1_rechallenge_def",
+        "PV2_unlisted_unexp",
+        "PV3_susar_7d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_021",
+      "text": "Safety Narrative #22: Managed outpatient without hospitalization or disability. Symptoms recurred upon accidental drug rechallenge. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_rechallenge_def",
+        "PV2_unlisted_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_001",
+      "text": "Safety Narrative #2: Managed outpatient without hospitalization or disability. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "PROBABLE",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_dechallenge_prob",
+        "PV2_unlisted_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_012",
+      "text": "Safety Narrative #13: Event required inpatient hospitalization. Symptoms recurred upon accidental drug rechallenge. Event subsided after drug discontinuation (positive dechallenge). A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term appears in the Investigator Brochure at the exact severity grade observed. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "SERIOUS",
+        "expectedness": "EXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_rechallenge_def"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_015",
+      "text": "Safety Narrative #16: Managed outpatient without hospitalization or disability. Symptoms recurred upon accidental drug rechallenge. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term appears in the Investigator Brochure at the exact severity grade observed. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "EXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_rechallenge_def"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_004",
+      "text": "Safety Narrative #5: Event was acute life-threatening / fatal. No drug rechallenge was attempted. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV2_grade_exceed_unexp",
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_013",
+      "text": "Safety Narrative #14: Managed outpatient without hospitalization or disability. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term appears in the Investigator Brochure at the exact severity grade observed. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "PROBABLE",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "EXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_dechallenge_prob"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_006",
+      "text": "Safety Narrative #7: Event required inpatient hospitalization. Symptoms recurred upon accidental drug rechallenge. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term appears in the Investigator Brochure at the exact severity grade observed. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "SERIOUS",
+        "expectedness": "EXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_rechallenge_def"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_002",
+      "text": "Safety Narrative #3: Managed outpatient without hospitalization or disability. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "PROBABLE",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_dechallenge_prob",
+        "PV2_grade_exceed_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_005",
+      "text": "Safety Narrative #6: Managed outpatient without hospitalization or disability. No drug rechallenge was attempted. No improvement observed after stopping drug. A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik",
+        "PV2_grade_exceed_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_010",
+      "text": "Safety Narrative #11: Event was acute life-threatening / fatal. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "PROBABLE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_7D"
+      },
+      "rules": [
+        "PV1_dechallenge_prob",
+        "PV2_grade_exceed_unexp",
+        "PV3_susar_7d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_003",
+      "text": "Safety Narrative #4: Managed outpatient without hospitalization or disability. Symptoms recurred upon accidental drug rechallenge. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_rechallenge_def",
+        "PV2_grade_exceed_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_020",
+      "text": "Safety Narrative #21: Managed outpatient without hospitalization or disability. Symptoms recurred upon accidental drug rechallenge. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_rechallenge_def",
+        "PV2_unlisted_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_018",
+      "text": "Safety Narrative #19: Event required inpatient hospitalization. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term appears in the Investigator Brochure at the exact severity grade observed. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "PROBABLE",
+        "seriousness": "SERIOUS",
+        "expectedness": "EXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_dechallenge_prob"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_017",
+      "text": "Safety Narrative #18: Managed outpatient without hospitalization or disability. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term appears in the Investigator Brochure at the exact severity grade observed. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "EXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_022",
+      "text": "Safety Narrative #23: Event required inpatient hospitalization. No drug rechallenge was attempted. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV2_unlisted_unexp",
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_016",
+      "text": "Safety Narrative #17: Event was acute life-threatening / fatal. No drug rechallenge was attempted. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term appears in the Investigator Brochure at the exact severity grade observed. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "EXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_dev_009",
+      "text": "Safety Narrative #10: Event required inpatient hospitalization. Symptoms recurred upon accidental drug rechallenge. Event subsided after drug discontinuation (positive dechallenge). A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term is NOT listed in the Investigator Brochure. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_15D"
+      },
+      "rules": [
+        "PV1_rechallenge_def",
+        "PV2_unlisted_unexp",
+        "PV3_susar_15d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    }
+  ],
+  "val": [],
+  "test": [
+    {
+      "id": "ood_ie2_test_001",
+      "text": "Safety Narrative #2: Event was acute life-threatening / fatal. No drug rechallenge was attempted. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV2_unlisted_unexp",
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_026",
+      "text": "Safety Narrative #27: Managed outpatient without hospitalization or disability. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term is NOT listed in the Investigator Brochure. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik",
+        "PV2_unlisted_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_007",
+      "text": "Safety Narrative #8: Managed outpatient without hospitalization or disability. No drug rechallenge was attempted. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV2_grade_exceed_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_031",
+      "text": "Safety Narrative #32: Event was acute life-threatening / fatal. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "PROBABLE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_7D"
+      },
+      "rules": [
+        "PV1_dechallenge_prob",
+        "PV2_unlisted_unexp",
+        "PV3_susar_7d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_021",
+      "text": "Safety Narrative #22: Event required inpatient hospitalization. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term appears in the Investigator Brochure at the exact severity grade observed. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "EXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik",
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_046",
+      "text": "Safety Narrative #47: Event was acute life-threatening / fatal. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term appears in the Investigator Brochure at the exact severity grade observed. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "EXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik",
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_044",
+      "text": "Safety Narrative #45: Event was acute life-threatening / fatal. Symptoms recurred upon accidental drug rechallenge. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term appears in the Investigator Brochure at the exact severity grade observed. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "SERIOUS",
+        "expectedness": "EXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_rechallenge_def"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_019",
+      "text": "Safety Narrative #20: Managed outpatient without hospitalization or disability. No drug rechallenge was attempted. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV2_unlisted_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_002",
+      "text": "Safety Narrative #3: Event was acute life-threatening / fatal. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term appears in the Investigator Brochure at the exact severity grade observed. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "PROBABLE",
+        "seriousness": "SERIOUS",
+        "expectedness": "EXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_dechallenge_prob"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_020",
+      "text": "Safety Narrative #21: Event was acute life-threatening / fatal. No drug rechallenge was attempted. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV2_grade_exceed_unexp",
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_042",
+      "text": "Safety Narrative #43: Managed outpatient without hospitalization or disability. No drug rechallenge was attempted. No improvement observed after stopping drug. A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term appears in the Investigator Brochure at the exact severity grade observed. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "EXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_023",
+      "text": "Safety Narrative #24: Event required inpatient hospitalization. No drug rechallenge was attempted. No improvement observed after stopping drug. A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term appears in the Investigator Brochure at the exact severity grade observed. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "EXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik",
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_014",
+      "text": "Safety Narrative #15: Event required inpatient hospitalization. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "PROBABLE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_15D"
+      },
+      "rules": [
+        "PV1_dechallenge_prob",
+        "PV2_grade_exceed_unexp",
+        "PV3_susar_15d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_006",
+      "text": "Safety Narrative #7: Managed outpatient without hospitalization or disability. Symptoms recurred upon accidental drug rechallenge. No improvement observed after stopping drug. A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term is NOT listed in the Investigator Brochure. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_rechallenge_def",
+        "PV2_unlisted_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_039",
+      "text": "Safety Narrative #40: Event required inpatient hospitalization. Symptoms recurred upon accidental drug rechallenge. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_15D"
+      },
+      "rules": [
+        "PV1_rechallenge_def",
+        "PV2_unlisted_unexp",
+        "PV3_susar_15d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_005",
+      "text": "Safety Narrative #6: Event required inpatient hospitalization. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik",
+        "PV2_grade_exceed_unexp",
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_024",
+      "text": "Safety Narrative #25: Managed outpatient without hospitalization or disability. No drug rechallenge was attempted. No improvement observed after stopping drug. A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term is NOT listed in the Investigator Brochure. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik",
+        "PV2_unlisted_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_013",
+      "text": "Safety Narrative #14: Managed outpatient without hospitalization or disability. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik",
+        "PV2_grade_exceed_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_033",
+      "text": "Safety Narrative #34: Event required inpatient hospitalization. No drug rechallenge was attempted. No improvement observed after stopping drug. A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term is NOT listed in the Investigator Brochure. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik",
+        "PV2_unlisted_unexp",
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_016",
+      "text": "Safety Narrative #17: Event required inpatient hospitalization. No drug rechallenge was attempted. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV2_grade_exceed_unexp",
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_035",
+      "text": "Safety Narrative #36: Event was acute life-threatening / fatal. No drug rechallenge was attempted. No improvement observed after stopping drug. A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term is NOT listed in the Investigator Brochure. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik",
+        "PV2_unlisted_unexp",
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_030",
+      "text": "Safety Narrative #31: Managed outpatient without hospitalization or disability. Symptoms recurred upon accidental drug rechallenge. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_rechallenge_def",
+        "PV2_unlisted_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_047",
+      "text": "Safety Narrative #48: Event was acute life-threatening / fatal. No drug rechallenge was attempted. No improvement observed after stopping drug. A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term is NOT listed in the Investigator Brochure. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik",
+        "PV2_unlisted_unexp",
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_025",
+      "text": "Safety Narrative #26: Event was acute life-threatening / fatal. No drug rechallenge was attempted. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term appears in the Investigator Brochure at the exact severity grade observed. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "EXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_004",
+      "text": "Safety Narrative #5: Managed outpatient without hospitalization or disability. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term is NOT listed in the Investigator Brochure. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik",
+        "PV2_unlisted_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_010",
+      "text": "Safety Narrative #11: Event required inpatient hospitalization. Symptoms recurred upon accidental drug rechallenge. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_15D"
+      },
+      "rules": [
+        "PV1_rechallenge_def",
+        "PV2_grade_exceed_unexp",
+        "PV3_susar_15d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_048",
+      "text": "Safety Narrative #49: Managed outpatient without hospitalization or disability. Symptoms recurred upon accidental drug rechallenge. No improvement observed after stopping drug. A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term is NOT listed in the Investigator Brochure. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_rechallenge_def",
+        "PV2_unlisted_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_015",
+      "text": "Safety Narrative #16: Event required inpatient hospitalization. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "PROBABLE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_15D"
+      },
+      "rules": [
+        "PV1_dechallenge_prob",
+        "PV2_unlisted_unexp",
+        "PV3_susar_15d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_012",
+      "text": "Safety Narrative #13: Event was acute life-threatening / fatal. Symptoms recurred upon accidental drug rechallenge. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_7D"
+      },
+      "rules": [
+        "PV1_rechallenge_def",
+        "PV2_grade_exceed_unexp",
+        "PV3_susar_7d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_032",
+      "text": "Safety Narrative #33: Event required inpatient hospitalization. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "PROBABLE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_15D"
+      },
+      "rules": [
+        "PV1_dechallenge_prob",
+        "PV2_unlisted_unexp",
+        "PV3_susar_15d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_008",
+      "text": "Safety Narrative #9: Event was acute life-threatening / fatal. No drug rechallenge was attempted. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV2_unlisted_unexp",
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_041",
+      "text": "Safety Narrative #42: Event required inpatient hospitalization. Symptoms recurred upon accidental drug rechallenge. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_15D"
+      },
+      "rules": [
+        "PV1_rechallenge_def",
+        "PV2_unlisted_unexp",
+        "PV3_susar_15d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_022",
+      "text": "Safety Narrative #23: Event was acute life-threatening / fatal. No drug rechallenge was attempted. No improvement observed after stopping drug. A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik",
+        "PV2_grade_exceed_unexp",
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_045",
+      "text": "Safety Narrative #46: Event was acute life-threatening / fatal. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term is NOT listed in the Investigator Brochure. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik",
+        "PV2_unlisted_unexp",
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_027",
+      "text": "Safety Narrative #28: Managed outpatient without hospitalization or disability. No drug rechallenge was attempted. No improvement observed after stopping drug. A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term is NOT listed in the Investigator Brochure. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik",
+        "PV2_unlisted_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_017",
+      "text": "Safety Narrative #18: Managed outpatient without hospitalization or disability. No drug rechallenge was attempted. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV2_unlisted_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_003",
+      "text": "Safety Narrative #4: Managed outpatient without hospitalization or disability. Symptoms recurred upon accidental drug rechallenge. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_rechallenge_def",
+        "PV2_grade_exceed_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_028",
+      "text": "Safety Narrative #29: Event was acute life-threatening / fatal. Symptoms recurred upon accidental drug rechallenge. Event subsided after drug discontinuation (positive dechallenge). A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_7D"
+      },
+      "rules": [
+        "PV1_rechallenge_def",
+        "PV2_grade_exceed_unexp",
+        "PV3_susar_7d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_011",
+      "text": "Safety Narrative #12: Event was acute life-threatening / fatal. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "PROBABLE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_7D"
+      },
+      "rules": [
+        "PV1_dechallenge_prob",
+        "PV2_unlisted_unexp",
+        "PV3_susar_7d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_009",
+      "text": "Safety Narrative #10: Managed outpatient without hospitalization or disability. Symptoms recurred upon accidental drug rechallenge. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_rechallenge_def",
+        "PV2_unlisted_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_036",
+      "text": "Safety Narrative #37: Event was acute life-threatening / fatal. No drug rechallenge was attempted. No improvement observed after stopping drug. A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_confounder_unlik",
+        "PV2_grade_exceed_unexp",
+        "PV3_unlikely_psur"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_000",
+      "text": "Safety Narrative #1: Event was acute life-threatening / fatal. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "PROBABLE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_7D"
+      },
+      "rules": [
+        "PV1_dechallenge_prob",
+        "PV2_unlisted_unexp",
+        "PV3_susar_7d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_038",
+      "text": "Safety Narrative #39: Event was acute life-threatening / fatal. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "PROBABLE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_7D"
+      },
+      "rules": [
+        "PV1_dechallenge_prob",
+        "PV2_unlisted_unexp",
+        "PV3_susar_7d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_043",
+      "text": "Safety Narrative #44: Event required inpatient hospitalization. Symptoms recurred upon accidental drug rechallenge. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term appears in the Investigator Brochure at the exact severity grade observed. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "SERIOUS",
+        "expectedness": "EXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_rechallenge_def"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_029",
+      "text": "Safety Narrative #30: Event required inpatient hospitalization. Symptoms recurred upon accidental drug rechallenge. Event subsided after drug discontinuation (positive dechallenge). A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_15D"
+      },
+      "rules": [
+        "PV1_rechallenge_def",
+        "PV2_grade_exceed_unexp",
+        "PV3_susar_15d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_018",
+      "text": "Safety Narrative #19: Managed outpatient without hospitalization or disability. No drug rechallenge was attempted. No improvement observed after stopping drug. No compelling alternative etiology identified. Event term appears in the Investigator Brochure at the exact severity grade observed. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "UNLIKELY",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "EXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_049",
+      "text": "Safety Narrative #50: Event required inpatient hospitalization. Symptoms recurred upon accidental drug rechallenge. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_15D"
+      },
+      "rules": [
+        "PV1_rechallenge_def",
+        "PV2_grade_exceed_unexp",
+        "PV3_susar_15d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_034",
+      "text": "Safety Narrative #35: Managed outpatient without hospitalization or disability. No drug rechallenge was attempted. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term is NOT listed in the Investigator Brochure. Batch lot number verified within cold-chain expiration window.",
+      "gold": {
+        "causality": "PROBABLE",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_dechallenge_prob",
+        "PV2_unlisted_unexp"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_040",
+      "text": "Safety Narrative #41: Event was acute life-threatening / fatal. Symptoms recurred upon accidental drug rechallenge. Event subsided after drug discontinuation (positive dechallenge). A compelling alternative cause (concurrent bacterial sepsis) fully explains the reaction. Event term appears in the Investigator Brochure, BUT actual severity (Grade 4) exceeds the mild Grade 1-2 profile listed. Case intake was transcribed from study site #412 electronic CRF.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "SERIOUS",
+        "expectedness": "UNEXPECTED",
+        "report_window": "EXPEDITED_7D"
+      },
+      "rules": [
+        "PV1_rechallenge_def",
+        "PV2_grade_exceed_unexp",
+        "PV3_susar_7d"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    },
+    {
+      "id": "ood_ie2_test_037",
+      "text": "Safety Narrative #38: Managed outpatient without hospitalization or disability. Symptoms recurred upon accidental drug rechallenge. Event subsided after drug discontinuation (positive dechallenge). No compelling alternative etiology identified. Event term appears in the Investigator Brochure at the exact severity grade observed. Patient attended scheduled Week-6 outpatient blood draw on time.",
+      "gold": {
+        "causality": "DEFINITE",
+        "seriousness": "NON_SERIOUS",
+        "expectedness": "EXPECTED",
+        "report_window": "PERIODIC_PSUR"
+      },
+      "rules": [
+        "PV1_rechallenge_def"
+      ],
+      "nl_hint": "Check positive rechallenge overriding confounders to DEFINITE, severity exceeding brochure shifting EXPECTED->UNEXPECTED, and SUSAR 7D (fatal/life-threatening) vs 15D (other serious unexpected related) windows."
+    }
+  ],
+  "dev_rule_counts": {
+    "PV2_unlisted_unexp": 10,
+    "PV3_unlikely_psur": 7,
+    "PV1_dechallenge_prob": 6,
+    "PV2_grade_exceed_unexp": 6,
+    "PV1_rechallenge_def": 9,
+    "PV1_confounder_unlik": 4,
+    "PV3_susar_15d": 2,
+    "PV3_susar_7d": 3
+  },
+  "test_rule_counts": {
+    "PV1_dechallenge_prob": 9,
+    "PV2_unlisted_unexp": 25,
+    "PV3_susar_7d": 7,
+    "PV3_unlikely_psur": 15,
+    "PV1_rechallenge_def": 16,
+    "PV2_grade_exceed_unexp": 15,
+    "PV1_confounder_unlik": 16,
+    "PV3_susar_15d": 8,
+    "PUB_default": 1
+  },
+  "schema_keys": [
+    "causality",
+    "seriousness",
+    "expectedness",
+    "report_window"
+  ]
+}

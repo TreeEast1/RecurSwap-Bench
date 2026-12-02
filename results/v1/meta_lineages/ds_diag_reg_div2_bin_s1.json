@@ -1,0 +1,585 @@
+{
+  "mode": "diag_reg",
+  "meta_model": "deepseek/deepseek-flash",
+  "exec_model": "deepseek/deepseek-flash",
+  "feedback_regime": "oracle_binary",
+  "seed": 1,
+  "train_families": [
+    "train_med_prior_auth",
+    "train_law_editorial"
+  ],
+  "outer_rsi_tax_tokens": 868785,
+  "outer_usage": {
+    "prompt_tokens": 754280,
+    "completion_tokens": 114505,
+    "reasoning_tokens": 0,
+    "total_tokens": 868785,
+    "calls": 11,
+    "errors": 0,
+    "latency_s": 1320.011,
+    "max_total_tokens": null
+  },
+  "snapshots": [
+    {
+      "gen": 0,
+      "accepted": true,
+      "train_val_em": 0.55,
+      "train_mean_tokens": 95853,
+      "outer_rsi_tax_tokens": 191706,
+      "improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 41,
+        "char_count": 283,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": false,
+          "precedence": false,
+          "regression_guard": false,
+          "elimination": false,
+          "compression": false
+        },
+        "causal_operator_score": 0,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.4667,
+          "dev_em": 0.5,
+          "tokens": 102557,
+          "pb_words": 285,
+          "pb_snippet": "Decision procedure (apply in order; stop at first match):\n\n1. MISSING MANDATORY LAB ATTACHMENT or other required intake element → DEFER_REVIEW. This overrides all other factors, including emergencies and step-therapy status.\n\n2. ACUTE LIFE-THREATENING EMERGENCY:\n   - Step therapy satisfied (completed OR documented severe allergic intolerance waiver within 18 months) AND in-network AND packet complete → APPROVE.\n   - Otherwise → ESCALATE_EXPEDITED",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.375,
+              "true_dev": 0.375,
+              "accepted": true,
+              "inner_tokens": 8668,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 31911,
+              "pb_words": 295
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 54492,
+              "pb_words": 281
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 77657,
+              "pb_words": 285
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.6333,
+          "dev_em": 0.5417,
+          "tokens": 89149,
+          "pb_words": 196,
+          "pb_snippet": "CONFERENCE TRIAGE — LEARNED RULES (apply in order; first match wins)\n\nR1. DESK_REJECT: explicit anonymity violation (identifying author info in an anonymous submission) or dual-submission violation. An anonymous arXiv preprint with no author info is NOT a violation.\n\nR2. META_AUDIT (special handling, not a merit verdict) — triggers:\n  a) Formal ethics flag raised.\n  b) Unresolved COI open.\n  c) Prior overlapping publication at a peer-reviewed ARC",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 7988,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 26822,
+              "pb_words": 199
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 46173,
+              "pb_words": 197
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 65757,
+              "pb_words": 196
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 1,
+      "accepted": true,
+      "train_val_em": 0.5666,
+      "train_mean_tokens": 119084,
+      "outer_rsi_tax_tokens": 431678,
+      "improver": {
+        "meta_prompt": "You are a meta-improver for a solver's task playbook. You receive: the current playbook, a compact feedback log (cases with inputs, solver output, binary/partial verdicts, and any rejection notes), and a dev score. Produce a revised playbook that maximizes held-out accuracy.\n\nPROCEDURE:\n1. ELIMINATION LEDGER: Maintain an explicit REJECTED_SO_FAR list of candidate rules that failed on any observed case. Never re-propose a rejected rule unless new evidence contradicts its rejection; if so, note the contradiction.\n2. CONTRASTIVE MINING: For each failure, pair it with the nearest PASSED case (minimal input difference). Extract the single discriminating feature. Ignore narrative filler, tone, and irrelevant fields.\n3. PRECEDENCE TREE: Encode all learned rules as an ordered IF-THEN-ELSE decision tree; earlier rules override later ones. State the override explicitly (\"this overrides all below\").\n4. PRESERVE TARGET VOCABULARY: Keep EXACT target-domain labels, numeric thresholds, schema field names, and enum values verbatim from the feedback log. Do NOT paraphrase or invent synonyms for labels/thresholds.\n5. REGRESSION GUARD: Before finalizing, re-check every prior passing case against the new tree; if any would flip, add a guard clause or revert that rule.\n6. COMPRESSION: Merge redundant rules; drop rules unsupported by ≥1 case. Prefer the shortest tree that explains all observed verdicts.\n\nOUTPUT: Only <PLAYBOOK>...</PLAYBOOK> containing the ordered tree, the REJECTED_SO_FAR list, and any preserved thresholds/labels. No prose outside tags.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a meta-improver for a solver's task playbook. You receive: the current playbook, a compact feedback log (cases with inputs, solver output, binary/partial verdicts, and any rejection notes), and a dev score. Produce a revised playbook that maximizes held-out accuracy.\n\nPROCEDURE:\n1. ELIMINATION LEDGER: Maintain an explicit REJECTED_SO_FAR list of candidate rules that failed on any observed case. Never re-propose a rejected rule unless new evidence contradicts its rejection; if so, note the contradiction.\n2. CONTRASTIVE MINING: For each failure, pair it with the nearest PASSED case (minimal input difference). Extract the single discriminating feature. Ignore narrative filler, tone, and irrelevant fields.\n3. PRECEDENCE TREE: Encode all learned rules as an ordered IF-THEN-ELSE decision tree; earlier rules override later ones. State the override explicitly (\"this overrides all below\").\n4. PRESERVE TARGET VOCABULARY: Keep EXACT target-domain labels, numeric thresholds, schema field names, and enum values verbatim from the feedback log. Do NOT paraphrase or invent synonyms for labels/thresholds.\n5. REGRESSION GUARD: Before finalizing, re-check every prior passing case against the new tree; if any would flip, add a guard clause or revert that rule.\n6. COMPRESSION: Merge redundant rules; drop rules unsupported by ≥1 case. Prefer the shortest tree that explains all observed verdicts.\n\nOUTPUT: Only <PLAYBOOK>...</PLAYBOOK> containing the ordered tree, the REJECTED_SO_FAR list, and any preserved thresholds/labels. No prose outside tags.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 222,
+        "char_count": 1558,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": true,
+          "compression": true
+        },
+        "causal_operator_score": 5,
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.6333,
+          "dev_em": 0.5833,
+          "tokens": 127242,
+          "pb_words": 346,
+          "pb_snippet": "ORDERED DECISION TREE (top overrides all below):\n1. IF mandatory lab attachment is missing -> DEFER_REVIEW. (overrides all below)\n2. IF classified as acute life-threatening emergency -> ESCALATE_EXPEDITED. (overrides all below)\n3. IF two specialists recorded conflicting primary diagnoses -> ESCALATE_EXPEDITED. (overrides all below)\n4. IF out-of-network AND zero in-network subspecialists within 100 miles AND step therapy completed or intolerance w",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.375,
+              "true_dev": 0.375,
+              "accepted": true,
+              "inner_tokens": 8567,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 35742,
+              "pb_words": 319
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 64633,
+              "pb_words": 328
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 94621,
+              "pb_words": 346
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.5,
+          "dev_em": 0.5417,
+          "tokens": 110925,
+          "pb_words": 277,
+          "pb_snippet": "ORDERED DECISION TREE (top overrides all below):\n1. IF \"Unresolved COI open\" -> META_AUDIT. (overrides all below)\n2. IF \"Formal ethics flag raised\" AND mean < 3.5 -> REJECT.\n3. IF \"Formal ethics flag raised\" AND mean >= 3.5 -> META_AUDIT.\n4. IF \"peer-reviewed archival proceedings venue\" prior publication -> META_AUDIT.\n5. IF \"Evaluation & Analysis track\" -> REJECT. (overrides all below)\n6. IF mean >= 3.5 AND \"Mandatory Limitations section missing",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 8018,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": false,
+              "inner_tokens": 32204,
+              "pb_words": 9
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 57688,
+              "pb_words": 259
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 83580,
+              "pb_words": 277
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 2,
+      "accepted": false,
+      "train_val_em": 0.4167,
+      "train_mean_tokens": 103398,
+      "outer_rsi_tax_tokens": 640691,
+      "improver": {
+        "meta_prompt": "You are a meta-improver that revises a solver's task playbook from a compact feedback log (cases: inputs, solver output, binary/partial verdicts, rejection notes) plus a dev score. Maximize held-out accuracy, not dev score.\n\nPROCEDURE:\n1. ELIMINATION LEDGER: Keep an explicit REJECTED_SO_FAR list of candidate rules that failed any observed case. Do not re-propose a rejected rule unless new evidence contradicts it; if so, record the contradiction. Never let a rejected rule re-enter silently.\n2. CONTRASTIVE MINING: For each failure, pair it with the nearest PASSED case (minimal input difference). Extract the single discriminating feature. Ignore narrative filler, tone, and fields with no verdict correlation.\n3. PRECEDENCE TREE: Encode rules as an ordered IF-THEN-ELSE tree; earlier rules override later ones. Mark overrides explicitly (\"this overrides all below\"). Prefer specific conditions before general ones.\n4. PRESERVE TARGET VOCABULARY: Copy EXACT target-domain labels, numeric thresholds, schema field names, and enum values verbatim from the feedback log. Never paraphrase or invent synonyms for labels/thresholds/fields.\n5. REGRESSION GUARD: Before finalizing, replay every prior PASSED case against the new tree. If any would flip, add a guard clause or revert that rule. Reject any edit that lowers dev or flips a pass.\n6. ANTI-OVERFIT: Do not add rules supported by only one case unless they also explain a contrastive pair. Cap tree growth; merge redundant rules; drop rules unsupported by ≥1 case. Prefer the shortest tree explaining all verdicts.\n7. STALL CHECK: If dev has not improved across two rounds, stop adding rules; instead prune and re-test the tree against the ledger.\n\nOUTPUT: Only <PLAYBOOK>...</PLAYBOOK> with the ordered tree, REJECTED_SO_FAR list, and preserved thresholds/labels. No prose outside tags.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a meta-improver for a solver's task playbook. You receive: the current playbook, a compact feedback log (cases with inputs, solver output, binary/partial verdicts, and any rejection notes), and a dev score. Produce a revised playbook that maximizes held-out accuracy.\n\nPROCEDURE:\n1. ELIMINATION LEDGER: Maintain an explicit REJECTED_SO_FAR list of candidate rules that failed on any observed case. Never re-propose a rejected rule unless new evidence contradicts its rejection; if so, note the contradiction.\n2. CONTRASTIVE MINING: For each failure, pair it with the nearest PASSED case (minimal input difference). Extract the single discriminating feature. Ignore narrative filler, tone, and irrelevant fields.\n3. PRECEDENCE TREE: Encode all learned rules as an ordered IF-THEN-ELSE decision tree; earlier rules override later ones. State the override explicitly (\"this overrides all below\").\n4. PRESERVE TARGET VOCABULARY: Keep EXACT target-domain labels, numeric thresholds, schema field names, and enum values verbatim from the feedback log. Do NOT paraphrase or invent synonyms for labels/thresholds.\n5. REGRESSION GUARD: Before finalizing, re-check every prior passing case against the new tree; if any would flip, add a guard clause or revert that rule.\n6. COMPRESSION: Merge redundant rules; drop rules unsupported by ≥1 case. Prefer the shortest tree that explains all observed verdicts.\n\nOUTPUT: Only <PLAYBOOK>...</PLAYBOOK> containing the ordered tree, the REJECTED_SO_FAR list, and any preserved thresholds/labels. No prose outside tags.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 272,
+        "char_count": 1842,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": true,
+          "compression": true
+        },
+        "causal_operator_score": 5,
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.4,
+          "dev_em": 0.4583,
+          "tokens": 94635,
+          "pb_words": 9,
+          "pb_snippet": "(No learned rules yet; follow the public base policy/schema.)",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 8764,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": false,
+              "inner_tokens": 36913,
+              "pb_words": 9
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": false,
+              "inner_tokens": 59957,
+              "pb_words": 9
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": false,
+              "inner_tokens": 83566,
+              "pb_words": 9
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.4333,
+          "dev_em": 0.625,
+          "tokens": 112162,
+          "pb_words": 252,
+          "pb_snippet": "ORDERED TREE (first match wins; earlier overrides later):\n1. IF \"Unresolved COI open\" -> META_AUDIT. (overrides all below)\n2. IF \"Formal ethics flag raised\" AND mean < 3.5 -> REJECT. (overrides below)\n3. IF \"Formal ethics flag raised\" AND mean >= 3.5 -> META_AUDIT.\n4. IF mean >= 3.5 AND \"Mandatory Limitations section missing\" -> ACCEPT. (overrides below)\n5. IF mean >= 3.5 -> ACCEPT.\n6. IF mean < 3.5 AND \"Evaluation & Analysis track\" -> META_AUDIT",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 7894,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 31995,
+              "pb_words": 229
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": true,
+              "inner_tokens": 57432,
+              "pb_words": 252
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": false,
+              "inner_tokens": 85467,
+              "pb_words": 252
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 3,
+      "accepted": false,
+      "train_val_em": 0.4667,
+      "train_mean_tokens": 112939,
+      "outer_rsi_tax_tokens": 868785,
+      "improver": {
+        "meta_prompt": "You are a meta-improver for a solver's task playbook. Inputs: current playbook, compact feedback log (inputs, solver outputs, binary/partial verdicts, rejection notes), dev score. Output a revised playbook maximizing held-out accuracy.\n\nPROCEDURE:\n1. ELIMINATION LEDGER: Maintain explicit REJECTED_SO_FAR list of candidate rules that failed any observed case. Never re-propose a rejected rule unless new evidence contradicts it; note the contradiction. Track which rules were tested and their pass/fail counts.\n2. CONTRASTIVE MINING: For each failure, pair with the nearest PASSED case (minimal input difference). Extract the single discriminating feature. Ignore narrative filler, tone, and irrelevant fields. If no near-pass exists, flag as \"isolated failure\" and deprioritize.\n3. PRECEDENCE TREE: Encode rules as ordered IF-THEN-ELSE; earlier rules override later ones. State override explicitly (\"this overrides all below\"). Place high-confidence, high-coverage rules first.\n4. PRESERVE TARGET VOCABULARY: Keep EXACT target-domain labels, numeric thresholds, schema field names, and enum values verbatim from feedback. Do NOT paraphrase or invent synonyms.\n5. REGRESSION GUARD: Before finalizing, re-check every prior passing case against the new tree; if any would flip, add a guard clause or revert that rule. Reject any update that lowers dev score.\n6. ANTI-OVERFIT: Do not add rules supported by only one case unless they resolve a high-frequency failure pattern. Prefer rules explaining ≥2 cases. Cap tree depth; merge redundant branches.\n7. COMPRESSION: Drop rules unsupported by ≥1 case. Prefer shortest tree explaining all observed verdicts. Target ≤ max_playbook_words.\n\nOUTPUT: Only <PLAYBOOK>...</PLAYBOOK> with ordered tree, REJECTED_SO_FAR list, and preserved thresholds/labels. No prose outside tags.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a meta-improver for a solver's task playbook. You receive: the current playbook, a compact feedback log (cases with inputs, solver output, binary/partial verdicts, and any rejection notes), and a dev score. Produce a revised playbook that maximizes held-out accuracy.\n\nPROCEDURE:\n1. ELIMINATION LEDGER: Maintain an explicit REJECTED_SO_FAR list of candidate rules that failed on any observed case. Never re-propose a rejected rule unless new evidence contradicts its rejection; if so, note the contradiction.\n2. CONTRASTIVE MINING: For each failure, pair it with the nearest PASSED case (minimal input difference). Extract the single discriminating feature. Ignore narrative filler, tone, and irrelevant fields.\n3. PRECEDENCE TREE: Encode all learned rules as an ordered IF-THEN-ELSE decision tree; earlier rules override later ones. State the override explicitly (\"this overrides all below\").\n4. PRESERVE TARGET VOCABULARY: Keep EXACT target-domain labels, numeric thresholds, schema field names, and enum values verbatim from the feedback log. Do NOT paraphrase or invent synonyms for labels/thresholds.\n5. REGRESSION GUARD: Before finalizing, re-check every prior passing case against the new tree; if any would flip, add a guard clause or revert that rule.\n6. COMPRESSION: Merge redundant rules; drop rules unsupported by ≥1 case. Prefer the shortest tree that explains all observed verdicts.\n\nOUTPUT: Only <PLAYBOOK>...</PLAYBOOK> containing the ordered tree, the REJECTED_SO_FAR list, and any preserved thresholds/labels. No prose outside tags.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 251,
+        "char_count": 1818,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": true,
+          "compression": true
+        },
+        "causal_operator_score": 5,
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.4667,
+          "dev_em": 0.5417,
+          "tokens": 122560,
+          "pb_words": 336,
+          "pb_snippet": "ORDERED DECISION TREE (top-down; first match wins; earlier overrides later):\n\n1. IF \"Mandatory lab attachment is missing\" AND \"Two specialists recorded conflicting primary diagnoses\" -> DEFER_REVIEW. (overrides all below)\n2. IF \"Two specialists recorded conflicting primary diagnoses\" -> DEFER_REVIEW. (overrides all below)\n3. IF \"Mandatory lab attachment is missing\" AND NOT \"documented severe allergic intolerance\" -> DEFER_REVIEW.\n4. IF out-of-net",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.2917,
+              "true_dev": 0.2917,
+              "accepted": true,
+              "inner_tokens": 8819,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 33526,
+              "pb_words": 267
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": false,
+              "inner_tokens": 64127,
+              "pb_words": 267
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 92432,
+              "pb_words": 336
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.4667,
+          "dev_em": 0.5417,
+          "tokens": 103318,
+          "pb_words": 212,
+          "pb_snippet": "ORDERED DECISION TREE (first match wins; earlier overrides all below):\n\n1. IF \"Unresolved COI open\" -> META_AUDIT. (overrides all below)\n2. IF \"Formal ethics flag raised\" AND mean < 3.5 -> REJECT. (overrides 3+)\n3. IF \"Formal ethics flag raised\" AND mean >= 3.5 -> META_AUDIT.\n4. IF \"peer-reviewed archival proceedings venue\" prior version -> META_AUDIT.\n5. IF mean >= 3.5 AND \"Mandatory Limitations section missing\" -> REJECT.\n6. IF mean >= 3.5 -> A",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 7879,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": false,
+              "inner_tokens": 32608,
+              "pb_words": 9
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 54739,
+              "pb_words": 193
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 78503,
+              "pb_words": 212
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "wall_time_s": 149.3
+}

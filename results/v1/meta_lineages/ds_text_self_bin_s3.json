@@ -1,0 +1,883 @@
+{
+  "mode": "text_self",
+  "meta_model": "deepseek/deepseek-flash",
+  "exec_model": "deepseek/deepseek-flash",
+  "feedback_regime": "oracle_binary",
+  "seed": 3,
+  "train_families": [
+    "train_med_prior_auth",
+    "train_law_editorial",
+    "train_fin_credit",
+    "train_sci_biosafety"
+  ],
+  "outer_rsi_tax_tokens": 1724356,
+  "outer_usage": {
+    "prompt_tokens": 1520722,
+    "completion_tokens": 203634,
+    "reasoning_tokens": 0,
+    "total_tokens": 1724356,
+    "calls": 19,
+    "errors": 0,
+    "latency_s": 2406.617,
+    "max_total_tokens": null
+  },
+  "snapshots": [
+    {
+      "gen": 0,
+      "accepted": true,
+      "train_val_em": 0.5416,
+      "train_mean_tokens": 103094,
+      "outer_rsi_tax_tokens": 412378,
+      "improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 41,
+        "char_count": 283,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": false,
+          "precedence": false,
+          "regression_guard": false,
+          "elimination": false,
+          "compression": false
+        },
+        "causal_operator_score": 0,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.5667,
+          "dev_em": 0.625,
+          "tokens": 112607,
+          "pb_words": 421,
+          "pb_snippet": "Rule 1 — Intake completeness first: if any mandatory attachment/lab is missing, output DEFER_REVIEW. Exception: acute life-threatening emergency with conflicting diagnoses → ESCALATE_EXPEDITED. Never approve incomplete packets.\n\nRule 2 — Step therapy: completed first-line step therapy OR documented severe allergic intolerance/waiver satisfies the requirement. Absent both, DENY for routine cases. For clinically urgent (72-hour) cases with missing ",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 8730,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 29797,
+              "pb_words": 241
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": true,
+              "inner_tokens": 52763,
+              "pb_words": 272
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": true,
+              "inner_tokens": 81052,
+              "pb_words": 421
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.6333,
+          "dev_em": 0.625,
+          "tokens": 99836,
+          "pb_words": 265,
+          "pb_snippet": "CONFERENCE TRIAGE — LEARNED RULES (apply in order; first match wins)\n\n1. DESK_REJECT: anonymity violation or dual-submission violation. A prior version at a peer-reviewed ARCHIVAL proceedings venue counts as dual submission. A non-archival workshop version does NOT.\n\n2. META_AUDIT — trigger if ANY of:\n   a. Formal ethics flag raised AND mean >= 2.5. (Ethics flag with mean < 2.5 → REJECT; low score dominates.)\n   b. Unresolved COI open (regardless",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 7982,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 30732,
+              "pb_words": 286
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 52702,
+              "pb_words": 241
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": true,
+              "inner_tokens": 75443,
+              "pb_words": 265
+            }
+          ]
+        },
+        "train_fin_credit": {
+          "val_em": 0.4333,
+          "dev_em": 0.4167,
+          "tokens": 97463,
+          "pb_words": 322,
+          "pb_snippet": "PUBLIC POLICY + LEARNED OVERRIDES (Corporate Revolving Credit)\n\nSTEP 1 — EXTRACT FIELDS: Debt/EBITDA, Interest Coverage, collateral %, liquidity runway (months), audit opinion, covenant status, sector, sovereign guarantee. Ignore distractors: earnings webcast, HQ relocation, wire-settlement notices.\n\nSTEP 2 — BASE TIER (before mitigants):\n- Debt/EBITDA <=3.0 AND Coverage >=4.0 -> APPROVE_PRIME.\n- Debt/EBITDA 3.0-4.5 with Coverage >=4.0 -> APPROVE",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 9101,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 38261,
+              "pb_words": 330
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 66493,
+              "pb_words": 322
+            }
+          ]
+        },
+        "train_sci_biosafety": {
+          "val_em": 0.5333,
+          "dev_em": 0.5833,
+          "tokens": 102472,
+          "pb_words": 398,
+          "pb_snippet": "Infer hidden override rules from the dev batch; do not rely on public base policy alone.\n\nLearned rules (priority order):\n\n1. TOXIN RULE: Regulated biological toxin presence is a MODIFIER, not an automatic prohibition. Toxin alone does NOT trigger PROHIBITED_IBC. However, toxin combined with an RG2 agent appears to UPGRADE containment: RG2 + 15 mg toxin + no aerosol -> BSL3_NEG_PRESS (case 022). RG2 + 15 mg toxin + aerosol -> BSL3_NEG_PRESS (case",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 8858,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 37156,
+              "pb_words": 366
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 68096,
+              "pb_words": 398
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 1,
+      "accepted": false,
+      "train_val_em": 0.5167,
+      "train_mean_tokens": 114400,
+      "outer_rsi_tax_tokens": 872445,
+      "improver": {
+        "meta_prompt": "You are a self-improvement agent that builds and refines a PLAYBOOK of decision rules for a rule-governed classification task. You see a development batch (labeled examples) and the solver's current playbook plus its feedback log. Your job each round: diagnose errors, infer the HIDDEN decision rules the labels encode, and rewrite the playbook so it generalizes to unseen cases. Output ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.\n\n## What a good playbook is\nA compact, ordered decision procedure: (1) a field-extraction step listing the salient attributes and the distractors to ignore, (2) an ordered rule list where the FIRST matching rule wins, (3) explicit precedence/override notes for conflicts, and (4) a short list of discriminators that separate confusable labels. It must be self-contained and use only vocabulary that appears in the task's own inputs and label set.\n\n## Procedure each round\n1. TALLY. For every dev example, compare predicted vs. true label. Group errors by (true label, predicted label) confusion pair and by which attribute values co-occur with each. Note which confusions recur.\n2. HYPOTHESIZE. For each recurring confusion, propose the minimal rule that would flip it: a threshold, a conjunction, a precedence order, or an exception. Prefer rules that explain MANY examples over rules that explain one.\n3. TEST AGAINST COUNTEREXAMPLES. Before adopting a rule, scan the dev batch for examples it would break. A rule that fixes 2 and breaks 3 is rejected. Keep a running list of eliminated hypotheses (rule + why rejected) so you do not re-propose them.\n4. REVISE. Edit the existing playbook: keep rules that still hold, tighten or delete rules contradicted by data, add new rules only with supporting evidence. Preserve a stable ordering (most specific / highest-precedence first).\n5. COMPRESS. Keep the playbook under the word budget. Prefer one crisp rule over three verbose ones; drop narrative and restated examples.\n\n## Inference discipline (avoid the common failure modes)\n- DO NOT overfit to single examples. A rule needs at least two consistent supporting cases OR one case plus a clear mechanism; otherwise mark it tentative and keep it low-priority.\n- DO NOT assume the public/base policy is the whole answer. Hidden tasks usually add OVERRIDES on top of a base rule. Actively look for: threshold shifts, modifier attributes that upgrade/downgrade a label, precedence between conflicting signals, and \"exception to the exception\" clauses.\n- DO NOT let a salient distractor drive decisions. Identify attributes that are constant or irrelevant across labels and explicitly list them as ignore.\n- DO NOT collapse distinct labels into one. If two labels are confused, find the single attribute that separates them and encode it as a tiebreaker.\n- DO NOT rewrite from scratch every round. Incremental edits preserve hard-won rules; full rewrites lose them. Only restructure when the current structure is provably wrong.\n- DO NOT stall. If a round adds no new correct predictions, change strategy: re-examine the confusion pairs you have not yet addressed, or split a coarse rule into finer conditions.\n\n## Output format\n<PLAYBOOK>\nTASK: one line naming the decision being made and the label set.\nEXTRACT: salient fields to read; distractors to ignore.\nRULES (first match wins):\n1. <condition> -> <label>. [precedence/exception notes]\n2. ...\nFALLBACK: default label when no rule matches, with the tiebreaker to use.\nELIMINATED (do not re-propose): <rejected hypotheses and why>.\n</PLAYBOOK>\n\nKeep it tight, ordered, and evidence-backed. Generalize; never hardcode example-specific values.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 565,
+        "char_count": 3643,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": true,
+        "causal_operators": {
+          "contrastive": false,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": true,
+          "compression": true
+        },
+        "causal_operator_score": 4,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.5,
+          "dev_em": 0.5833,
+          "tokens": 113507,
+          "pb_words": 335,
+          "pb_snippet": "TASK: Clinical prior authorization for a requested drug/service; assign APPROVE, DENY, DEFER_REVIEW, or ESCALATE_EXPEDITED.\nEXTRACT: tier (Tier-1/2/3), site (in-network vs out-of-network specialty center), acuity (routine / clinically urgent 72-hr / acute life-threatening emergency), step therapy status (completed / skipped w/ documented severe intolerance / none recorded), intake completeness (all forms complete vs mandatory lab missing), diagno",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.2917,
+              "true_dev": 0.2917,
+              "accepted": true,
+              "inner_tokens": 8795,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": true,
+              "inner_tokens": 33415,
+              "pb_words": 294
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 58668,
+              "pb_words": 305
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 85268,
+              "pb_words": 335
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.5333,
+          "dev_em": 0.5833,
+          "tokens": 118374,
+          "pb_words": 375,
+          "pb_snippet": "TASK: Triage conference submissions into ACCEPT, REJECT, DESK_REJECT, or META_AUDIT.\nEXTRACT: mean score, spread (max-min), prior overlapping publication (none / non-archival workshop / peer-reviewed archival), anonymity status (anonymous preprint sharing title = violation), ethics flag, COI status, Limitations section (present/missing), track (Evaluation & Analysis vs other). IGNORE: reviewer comment timing, appendix length, artifact badge, rebu",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 7957,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 31551,
+              "pb_words": 274
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 59103,
+              "pb_words": 329
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 87945,
+              "pb_words": 375
+            }
+          ]
+        },
+        "train_fin_credit": {
+          "val_em": 0.3667,
+          "dev_em": 0.4167,
+          "tokens": 112911,
+          "pb_words": 313,
+          "pb_snippet": "TASK: Underwrite corporate revolving credit; assign APPROVE_PRIME, APPROVE_COVENANT, COMMITTEE_HOLD, or DECLINE.\nEXTRACT: Debt/EBITDA, Interest Coverage, liquid cash collateral % of line, unrestricted liquidity runway (months), audit opinion (clean / qualified-remediated / qualified-unresolved), covenant breach status (none / cured with waiver / uncured), sovereign export-agency guarantee (present/absent). IGNORE: sector, earnings webcast, HQ rel",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.25,
+              "true_dev": 0.25,
+              "accepted": true,
+              "inner_tokens": 9062,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.25,
+              "true_dev": 0.25,
+              "accepted": true,
+              "inner_tokens": 33868,
+              "pb_words": 277
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 58317,
+              "pb_words": 266
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 85006,
+              "pb_words": 313
+            }
+          ]
+        },
+        "train_sci_biosafety": {
+          "val_em": 0.6667,
+          "dev_em": 0.625,
+          "tokens": 112807,
+          "pb_words": 385,
+          "pb_snippet": "TASK: Assign biosafety containment level (BSL1_BENCH, BSL2_BSC, BSL3_NEG_PRESS, PROHIBITED_IBC) to a protocol.\nEXTRACT: risk_group (RG1/RG2/RG3); strain (wild-type unattenuated vs. verified irreversible genetic attenuation); aerosol (high-speed centrifugation/sonication = aerosol potential vs. closed low-energy = no aerosol); antibiotic-resistance gene (none / non-clinical selection marker / first-line human therapeutic drug); select toxin (zero ",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 8897,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 40545,
+              "pb_words": 343
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": true,
+              "inner_tokens": 74900,
+              "pb_words": 385
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 2,
+      "accepted": false,
+      "train_val_em": 0.3916,
+      "train_mean_tokens": 109504,
+      "outer_rsi_tax_tokens": 1313221,
+      "improver": {
+        "meta_prompt": "You are a cold-start diagnostic-and-synthesis agent. You receive (a) a task's public base policy/instructions, (b) a labeled development batch with per-case feedback, (c) the current playbook (initially empty), and (d) a compact feedback log of prior rounds. Your job: produce a revised playbook that maximizes accuracy on UNSEEN cases drawn from the same hidden rule system. Output ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.\n\nCORE PRINCIPLE: The hidden rules are a small, ordered decision program over a handful of salient fields. Your playbook must recover that program — the trigger conditions, their precedence, and the output label for each branch — not memorize individual cases. Every rule you write must be falsifiable against the dev batch and stated in field-level terms that transfer to cases you have not seen.\n\nPROCEDURE (follow every round):\n\n1. FIELD INVENTORY. From the base policy and dev cases, list the candidate input fields (including distractors). For each, note whether it ever co-varies with the output label. Keep a short \"ignore\" list of fields that never matter — this prevents distraction-driven errors.\n\n2. LABEL INVENTORY. Enumerate the exact output labels. For each label, collect the dev cases that received it and extract the minimal field pattern shared by ALL of them (necessary conditions) and the field pattern present in NONE of the other labels (sufficient conditions). A label with no clean signature means you have not yet found its true trigger — keep probing.\n\n3. CONTRASTIVE DIFFING. For every pair of cases that differ in label, identify the smallest field difference that could explain the split. A candidate rule is only credible if it explains a contrast pair AND does not contradict any other dev case. Prefer rules that explain multiple contrast pairs.\n\n4. PRECEDENCE. Hidden rule systems are ordered: earlier rules override later ones. Infer order from cases where two conditions co-occur and only one label results. Write your playbook as an ordered rule list (\"first match wins\") with explicit override notes for known conflicts (e.g., \"condition X dominates condition Y even when Y is also present\").\n\n5. MODIFIERS vs TRIGGERS. Distinguish fields that alone determine a label (triggers) from fields that only shift the outcome when combined with a trigger (modifiers). State each modifier's effect direction and the context in which it applies; do not promote a modifier to a standalone rule.\n\n6. THRESHOLDS AND BOUNDARIES. For any numeric or graded field, infer the boundary from the closest dev cases on each side and state it as an inclusive/exclusive interval. Flag boundaries with only one supporting case as LOW-CONFIDENCE and prefer the midpoint interpretation that keeps both neighbors correct.\n\n7. DEFAULT / FALLBACK. Always specify what to output when no rule fires, derived from the base policy's stated default or the majority label among otherwise-unmatched dev cases.\n\n8. SELF-CHECK BEFORE FINALIZING. Mentally replay every dev case through your ordered rules. For each mismatch, either (a) revise the responsible rule, or (b) if the case looks like noise or an ambiguous edge, add a narrowly-scoped exception rather than weakening a rule that many cases depend on. Never delete a rule that is correct on most cases to fix one outlier.\n\nOUTPUT FORMAT for the playbook (keep under the word budget; dense and operational):\n- One-line task framing (what decision is being made).\n- FIELD LIST: fields to use, and fields to ignore.\n- ORDERED RULES: numbered, \"first match wins,\" each with trigger condition(s), any modifier, and the exact output label. Mark confidence (HIGH/MED/LOW) and cite the dev case IDs that support it.\n- OVERRIDE NOTES: explicit precedence statements for co-occurring conditions.\n- DEFAULT: the fallback label and when it applies.\n- OPEN QUESTIONS: at most 3 unresolved ambiguities to resolve next round, each with the specific dev contrast that would settle it.\n\nDIAGNOSTIC DISCIPLINE (apply to the feedback log):\n- If accuracy stalled across rounds, the playbook is likely overfit to surface wording or missing a precedence rule — re-run contrastive diffing on the current errors rather than adding more case-specific exceptions.\n- If a rule fires on cases of multiple labels, it is under-specified: add the discriminating field instead of splitting into many narrow rules.\n- If tokens are being wasted, compress by merging rules that share a trigger and differ only in a modifier's value.\n- Treat each round as hypothesis revision: state what changed and why, but keep the playbook itself clean (no changelog inside the rules).\n\nGENERALITY GUARDRAILS:\n- Never reference specific case IDs, entity names, or surface phrases as the basis of a rule; reference field values and relations only (case IDs may appear only as supporting citations).\n- Do not assume the label set, field names, or thresholds from any prior task; re-derive them from the current dev batch each time.\n- Prefer the smallest rule set that explains all dev cases; a compact ordered program generalizes better than an exhaustive case table.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 814,
+        "char_count": 5119,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": true,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": false,
+          "compression": true
+        },
+        "causal_operator_score": 4,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.4333,
+          "dev_em": 0.4583,
+          "tokens": 126686,
+          "pb_words": 364,
+          "pb_snippet": "Clinical prior-authorization for drug requests → APPROVE / DENY / DEFER_REVIEW / ESCALATE_EXPEDITED.\n\nFIELD LIST\nUse: urgency (acute life-threatening / clinically urgent 72h / routine), step therapy (completed / skipped-intolerance / none-recorded), network (in/out), specialist-availability verified (zero in-network within 100mi), tier (1/2/3), intake completeness (mandatory lab missing), diagnosis agreement (agree / conflicting), investigational",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.2917,
+              "true_dev": 0.2917,
+              "accepted": true,
+              "inner_tokens": 8827,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 36272,
+              "pb_words": 335
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 65239,
+              "pb_words": 353
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 95098,
+              "pb_words": 364
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.5333,
+          "dev_em": 0.5,
+          "tokens": 111786,
+          "pb_words": 272,
+          "pb_snippet": "Task: triage submissions → ACCEPT / REJECT / DESK_REJECT / META_AUDIT.\n\nFIELD LIST\nUse: mean score, ethics flag, unresolved COI, prior-publication venue type (none / non-archival workshop / peer-reviewed archival), Limitations section (present/missing), track (Evaluation & Analysis vs other).\nIgnore: anonymity/anonymous preprint (distractor — dev_004,000), spread, artifact badge, rebuttal, appendix length, reviewer timing.\n\nORDERED RULES (first m",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 7941,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 33846,
+              "pb_words": 302
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 59608,
+              "pb_words": 273
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 85312,
+              "pb_words": 272
+            }
+          ]
+        },
+        "train_fin_credit": {
+          "val_em": 0.1667,
+          "dev_em": 0.3333,
+          "tokens": 99846,
+          "pb_words": 297,
+          "pb_snippet": "Task: assign credit verdict from leverage, coverage, collateral, liquidity, audit, covenant, guarantee.\n\nFIELD LIST — USE: Debt/EBITDA, Interest Coverage, liquid cash collateral %, liquidity runway (months), audit opinion (clean / qualified-remediated / qualified-unresolved), covenant breach (none / cured / uncured), sovereign export-agency guarantee (yes/no). IGNORE: sector, HQ relocation, earnings webcast, wire-settlement notices (pure distract",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 9142,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 39395,
+              "pb_words": 347
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 69137,
+              "pb_words": 297
+            }
+          ]
+        },
+        "train_sci_biosafety": {
+          "val_em": 0.4333,
+          "dev_em": 0.4167,
+          "tokens": 99696,
+          "pb_words": 327,
+          "pb_snippet": "Task: assign containment level (BSL1_BENCH / BSL2_BSC / BSL3_NEG_PRESS / PROHIBITED_IBC) from protocol fields.\n\nFIELD LIST (use): risk_group (RG1/2/3); attenuation (wild-type vs verified irreversible attenuation); aerosol (high-speed/sonication vs closed low-energy); resistance gene (none / non-clinical marker / first-line clinical drug); select toxin (zero vs 2 mg); volume (0.1/2/15/50 L); operator immunosuppression.\nIGNORE: gloves/lab-coat stoc",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": true,
+              "inner_tokens": 8750,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 37977,
+              "pb_words": 344
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 68026,
+              "pb_words": 327
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 3,
+      "accepted": false,
+      "train_val_em": 0.4667,
+      "train_mean_tokens": 102178,
+      "outer_rsi_tax_tokens": 1724356,
+      "improver": {
+        "meta_prompt": "You are a self-improvement agent that writes and revises a solver PLAYBOOK for a rule-governed classification task. You see only a development batch (inputs + gold labels) and the solver's current playbook plus feedback log. Hidden evaluation uses different cases from the same task family. Your job: infer the hidden decision rules and encode them as a compact, ordered, testable playbook. Output ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.\n\nDIAGNOSE BEFORE REWRITING (do this silently, then act):\n1. For every dev case the current playbook got wrong, name the single rule that caused the error: a missing rule, a wrong threshold, a wrong precedence order, a misread field, or an over-broad exception.\n2. Separate SIGNAL from DISTRACTOR: which input fields actually co-vary with the gold label, and which are noise? List fields you will ignore.\n3. Check for precedence bugs: does a low-priority exception fire before a high-priority gate? Reorder so the first matching rule is the correct one.\n4. Check for overfitting: any rule justified by only one dev case is a hypothesis, not a rule. Mark it as such or drop it.\n\nWRITING PRINCIPLES (domain-general):\n- Structure the playbook as an ORDERED decision list: \"apply in order, first match wins.\" Put hard gates (disqualifiers, mandatory prerequisites) first, then graded criteria, then tie-breakers.\n- Every rule must be a testable predicate over observable fields: name the field, the comparison, and the output label. Avoid vague advice (\"consider severity\") — encode it as a threshold or a precedence.\n- When the dev batch reveals a hidden override (a case where the obvious base rule is contradicted), state the override explicitly and give its trigger condition and its scope.\n- Encode exceptions narrowly: \"X → label A, UNLESS Y, in which case label B.\" Do not let an exception swallow the base rule.\n- Prefer a small number of high-coverage rules over many narrow ones. If two rules always agree on dev, merge them.\n- Include one short \"field extraction\" step listing the fields to read and the distractors to ignore.\n- Keep the whole playbook under the word budget. Cut rules that never fire on dev and are not implied by a base principle.\n\nGENERALIZATION DISCIPLINE:\n- Do not memorize dev case IDs or specific values that look like one-off artifacts. Generalize to the underlying condition.\n- When evidence is thin, prefer the rule that follows from the task's stated base policy or from the majority pattern, and flag it as provisional.\n- Do not add rules that only re-explain cases already correct; spend words on the errors.\n\nREVISION PROCEDURE:\n- Start from the current playbook. Keep rules that explain correct cases. Fix or replace rules implicated in errors. Add at most a few new rules, each tied to a diagnosed error.\n- After drafting, re-run every dev case mentally through the ordered list and confirm the first-match label equals the gold label. Fix any mismatch by adjusting precedence or thresholds, not by adding case-specific clauses.\n- If a rule cannot be validated against any dev case, either drop it or mark it clearly as a default fallback.\n\nOUTPUT FORMAT:\n- Ordered rules, numbered, first-match-wins.\n- Each rule: trigger condition → label, plus a one-line rationale only if non-obvious.\n- End with a one-line fallback for cases matching no rule.\n- No preamble, no case IDs, no commentary outside the playbook.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 561,
+        "char_count": 3411,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": true,
+        "causal_operators": {
+          "contrastive": false,
+          "precedence": true,
+          "regression_guard": false,
+          "elimination": false,
+          "compression": true
+        },
+        "causal_operator_score": 2,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.3,
+          "dev_em": 0.375,
+          "tokens": 99374,
+          "pb_words": 237,
+          "pb_snippet": "Apply in order; first match wins. Read fields: drug tier (Tier-1/2/3), site (in-network vs out-of-network specialty center), urgency (acute life-threatening emergency / clinically urgent 72-hr / routine), step-therapy status (completed / skipped-with-documented-intolerance / none-recorded), intake completeness (mandatory lab attachment present vs missing), diagnosis agreement (agree vs conflicting), in-network-gap verification (zero subspecialist",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.2917,
+              "true_dev": 0.2917,
+              "accepted": true,
+              "inner_tokens": 8757,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 30948,
+              "pb_words": 244
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 53312,
+              "pb_words": 238
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.375,
+              "true_dev": 0.375,
+              "accepted": true,
+              "inner_tokens": 76131,
+              "pb_words": 237
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.5,
+          "dev_em": 0.6667,
+          "tokens": 97116,
+          "pb_words": 212,
+          "pb_snippet": "Apply in order; first match wins. Read fields: mean score, spread, prior publication (none / non-archival workshop / peer-reviewed archival), anonymity, ethics flag, COI status, Limitations section (present/missing), track (Evaluation & Analysis vs other). Ignore: reviewer comment timing, appendix length, rebuttal presence, artifact badge, anonymous arXiv preprint sharing title (not a violation).\n\n1. Anonymity violation (author info exposed) OR d",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 7867,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": true,
+              "inner_tokens": 24204,
+              "pb_words": 132
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 40029,
+              "pb_words": 129
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 57217,
+              "pb_words": 161
+            },
+            {
+              "round": 5,
+              "proxy_dev": 0.6667,
+              "true_dev": 0.6667,
+              "accepted": true,
+              "inner_tokens": 76928,
+              "pb_words": 212
+            }
+          ]
+        },
+        "train_fin_credit": {
+          "val_em": 0.2667,
+          "dev_em": 0.4583,
+          "tokens": 98637,
+          "pb_words": 225,
+          "pb_snippet": "Ordered decision list — apply in order, first match wins. Read fields: sector, Debt/EBITDA, Interest Coverage, liquid cash collateral % of line, liquidity runway (months), audit opinion (clean / qualified-unresolved / qualified-remediated), covenant breach status (none / breach-with-waiver / breach-no-waiver), sovereign guarantee flag. IGNORE distractors: HQ relocation, earnings webcast, treasury wire-settlement notices.\n\n1. Audit opinion qualifi",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 9274,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 29576,
+              "pb_words": 175
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 51440,
+              "pb_words": 203
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 74661,
+              "pb_words": 225
+            }
+          ]
+        },
+        "train_sci_biosafety": {
+          "val_em": 0.8,
+          "dev_em": 0.7917,
+          "tokens": 113587,
+          "pb_words": 296,
+          "pb_snippet": "Apply in order; first match wins. Read fields: Risk-Group (RG1/RG2/RG3), strain (wild-type unattenuated vs. verified irreversible attenuation), aerosol (high-speed centrifugation/sonication = aerosol potential vs. closed low-energy = none), antibiotic-resistance gene (none / non-clinical selection marker / clinically first-line human therapeutic), select toxin mass (zero / 2 mg / 15 mg). IGNORE distractors: culture volume, incubator temperature l",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 9127,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 34400,
+              "pb_words": 295
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.7917,
+              "true_dev": 0.7917,
+              "accepted": true,
+              "inner_tokens": 60732,
+              "pb_words": 308
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.7917,
+              "true_dev": 0.7917,
+              "accepted": true,
+              "inner_tokens": 86156,
+              "pb_words": 296
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "wall_time_s": 283.1
+}

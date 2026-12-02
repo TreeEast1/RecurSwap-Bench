@@ -1,0 +1,692 @@
+{
+  "name": "real_law_lobbying",
+  "split_group": "meta_test_real",
+  "domain_class": "R1_real_law",
+  "domain": "LegalBench: Corporate Lobbying Relevance",
+  "source": "nguha/legalbench (config=corporate_lobbying, split=test)",
+  "task_type": "categorical",
+  "labels": [
+    "YES",
+    "NO"
+  ],
+  "public_policy": "PUBLIC BASE TASK (Statutory & Regulatory Lobbying Relevance):\nDetermine whether the proposed U.S. Congressional bill directly impacts the named company's core operations or regulatory obligations such that the company is likely to lobby on it.\nOutput on the final line: VERDICT: <YES|NO>",
+  "dev": [
+    {
+      "id": "real_lobby_194",
+      "text": "Bill Title: A bill to deter criminal robocall violations and improve enforcement of section 227(b) of the Communications Act of 1934, and for other purposes.\nBill Summary: Telephone Robocall Abuse Criminal Enforcement and Deterrence Act or the TRACED Act\n\nThis bill implements a forfeiture penalty for violations (with or without intent) of the prohibition on certain robocalls. The bill also removes an annual reporting requirement for enforcement relating to unsolicited facsimile advertisements.\n\nThe bill requires voice service providers to develop call authentication technologies.\n\n The Federal Communications Commission (FCC) shall promulgate rules establishing when a provider may block a voice call based on infor\nCompany: ADTRAN, Inc.\nCompany Description: BUSINESS Overview ADTRAN is a leading global provider of networking and communications equipment, serving a diverse domestic and international customer base in 68 countries that includes Tier 1, 2 and 3 service providers, cable/MSOs and distributed enterprises. Our innovative solutions and services enable voice, data, video and internet communications across a variety of network infrastructures and are currently in use by millions of users worldw",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_061",
+      "text": "Bill Title: A bill to significantly lower prescription drug prices for patients in the United States by ending government-granted monopolies for manufacturers who charge drug prices that are higher than the median prices at which the drugs are available in other countries.\nBill Summary: Prescription Drug Price Relief Act of 2019\n\nThis bill establishes a series of oversight and disclosure requirements relating to the prices of brand-name drugs. Specifically, the bill requires the Department of Health and Human Services (HHS) to review at least annually all brand-name drugs for excessive pricing; HHS must also review prices upon petition. If any such drugs are found to be excessively priced, HHS must (1) void any government-granted exclusivity; (2) issue open, nonexclusive licenses for the drugs; and (3) expedite the review of c\nCompany: Adaptimmune Therapeutics Plc\nCompany Description: We are a clinical-stage biopharmaceutical company focused on providing novel cell therapies to patients, particularly in solid tumors. (Specific Peptide Enhanced Affinity Receptor) T-cell platform enables us to identify cancer targets, find and genetically engineer T-cell receptors (TCRs), and produce therapeutic candidates for administration to patients. Using our affinity engineered TCRs, we aim to become a fully integrated cell therapy compa",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_085",
+      "text": "Bill Title: To expand Americans' access to the ballot box, reduce the influence of big money in politics, and strengthen ethics rules for public servants, and for other purposes.\nBill Summary: For the People Act of 2019\n\nThis bill addresses voter access, election integrity, election security, political spending, and ethics for the three branches of government.\n\nSpecifically, the bill expands voter registration and voting access and limits removing voters from voter rolls.\n\nThe bill provides for states to establish independent, nonpartisan redistricting commissions.\n\nThe bill also sets forth provisions related to election security, including sharing intelligence information with state election officials, protecting the security of the\nCompany: Adaptimmune Therapeutics Plc\nCompany Description: We are a clinical-stage biopharmaceutical company focused on providing novel cell therapies to patients, particularly in solid tumors. (Specific Peptide Enhanced Affinity Receptor) T-cell platform enables us to identify cancer targets, find and genetically engineer T-cell receptors (\"TCRs\"), and produce therapeutic candidates for administration to patients. Using our affinity engineered TCRs, we aim to become the first company to have a TCR T-cel",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_036",
+      "text": "Bill Title: To amend titles XI and XVIII of the Social Security Act to provide for drug manufacturer price transparency, to require certain manufacturers to report on product samples provided to certain health care providers, and for other purposes.\nBill Summary: Prescription Drug Sunshine, Transparency, Accountability and Reporting Act or the Prescription Drug STAR Act This bill establishes requirements for prescription drug manufacturers to provide certain information about pricing, discounts, and product samples of applicable drugs. Specifically, the bill requires the Department of Health and Human Services (HHS) to annually determine whether there are price increases of a certain threshold for outpatient prescription drugs covered under Medicare, excluding low-cost drugs. Manufacturers must provide \nCompany: Acceleron Pharma, Inc.\nCompany Description: We are a leading biopharmaceutical company in the discovery and development of TGF-beta superfamily therapeutics to treat serious and rare diseases. Our research focuses on key natural regulators of cellular growth and repair, particularly the Transforming Growth Factor-Beta, or TGF-beta, protein superfamily. By combining our discovery and development expertise, including our proprietary knowledge of the TGF-beta superfamily, and our internal pro",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_015",
+      "text": "Bill Title: Making appropriations for Department of State, foreign operations, and related programs for the fiscal year ending September 30, 2020, and for other purposes.\nBill Summary: Department of State, Foreign Operations, and Related Programs Appropriations Act, 2020\n\nThis bill provides FY2020 appropriations for the Department of State, foreign operations, and related programs.\n\nThe bill provides appropriations to the State Department for\n\n Administration of Foreign Affairs, International Organizations, and International Commissions. The bill provides appropriations for Related Agencies and Related Programs, including\n\n the U.S. Agency for Global Media, the Asia Foundation, the U.S. Institute of Peace, the Center for Midd\nCompany: Air Transport Services Group, Inc.\nCompany Description: leases aircraft and provides airline operations, ground services, aircraft modification and maintenance services, and other support services to the air transportation and logistics industries. Through the Company's subsidiaries, we offer a range of complementary services to delivery businesses, freight forwarders, airlines and government customers. We offer standalone services along with bundled, customized solutions, scalable to our customers' n",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_029",
+      "text": "Bill Title: To establish a business incubators program within the Department of the Interior to promote economic development in Indian reservation communities.\nBill Summary: Native American Business Incubators Program Act \n\nThis bill requires the Department of the Interior to establish a grant program in the Office of Indian Energy and Economic Development for establishing and operating business incubators that serve Native American communities. A business incubator is an organization that (1) provides physical workspace and facilities resources to startups and established businesses, and (2) is designed to accelerate the growth and success of businesses through a variety of business support resources and services.\nCompany: Prologis, Inc.\nCompany Description: Business Prologis, Inc. is a self-administered and self-managed REIT and is the sole general partner of Prologis, L.P. through which it holds substantially all of its assets. We invest in real estate through wholly owned subsidiaries and other entities through which we co-invest with partners and investors. Prologis, Inc. began operating as a fully integrated real estate company in 1997 and elected to be taxed as a REIT under the Internal Revenue",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_059",
+      "text": "Bill Title: A bill to provide for the designation of certain wilderness areas, recreation management areas, and conservation areas in the State of Colorado, and for other purposes.\nBill Summary: Colorado Outdoor Recreation and Economy Act\n\nThis bill provides for the conservation of specified lands in Colorado.\n\nSpecifically, the bill designates\n\n specified federal lands within the White River National Forest as components of the National Wilderness Preservation System, the proposed Williams Fork Wilderness as a potential wilderness area, the Tenmile Recreation Management Area, the Porcupine Gulch Wildlife Conservation Area, the Williams Fork Wildlife Conservation Area, the Camp Hale National Historic Landscape, the Sheep Mountain and L\nCompany: Tempur Sealy International, Inc.\nCompany Description: We develop, manufacture and market bedding products, which we sell globally. Our brand portfolio includes many highly recognized brands in the industry, including TEMPUR®, Tempur-Pedic®, Sealy® featuring Posturepedic® Technology, and Stearns & Foster®. Our comprehensive suite of bedding products offers a variety of products to consumers across a broad range of channels.  We operate in two segments: North America and International. Our North Ameri",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_006",
+      "text": "Bill Title: To amend the Internal Revenue Code of 1986 to provide a safe harbor for determinations of worker classification, to require increased reporting, and for other purposes.\nBill Summary: New Economy Works to Guarantee Independence and Growth Act of 2019 or the NEW GIG Act of 2019\n\nThis bill establishes a test for determining if a service provider should be classified as an independent contractor rather than as an employee for tax purposes.\n\nIf the requirements of the test are met, the provider may not be treated as an employee, the recipient or any payor may not be treated as an employer, and compensation for the service may not be treated as paid or received with respect to employment.\n\nThe factors of the test include\n\n the re\nCompany: Prologis, Inc.\nCompany Description: Business Prologis, Inc. is a self-administered and self-managed REIT and is the sole general partner of Prologis, L.P. through which it holds substantially all of its assets. We invest in real estate through wholly owned subsidiaries and other entities through which we co-invest with partners and investors. Prologis, Inc. began operating as a fully integrated real estate company in 1997 and elected to be taxed as a REIT under the Internal Revenue",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_190",
+      "text": "Bill Title: To provide for the overall health and well-being of young people, including the promotion of lifelong sexual health and healthy relationships, and for other purposes.\nBill Summary: Real Education for Healthy Youth Act of 2019\n\nThis bill requires the Department of Health and Human Services (HHS), in coordination with certain HHS components, the Centers for Disease Control and Prevention, and the Department of Education, to award grants for comprehensive sex education for adolescents. It also awards grants for comprehensive sex education provided by institutions of higher education and for training faculty and staff to teach comprehensive sex education to adolescents. Comprehensive sex education programs may include, among \nCompany: Allakos, Inc.\nCompany Description: We are a clinical stage biotechnology company developing AK002, our wholly owned monoclonal antibody, for the treatment of various eosinophil and mast cell related diseases. AK002 selectively targets both eosinophils and mast cells, white blood cells that are widely distributed in the body and play a central role in the inflammatory response. Inappropriately activated eosinophils and mast cells have been identified as key drivers in a number of s",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_158",
+      "text": "Bill Title: A bill to prevent a nuclear arms race resulting from weakened international restrictions on the proliferation of intermediate- and shorter-range missiles, and for other purposes.\nBill Summary: Prevention of Arms Race Act of 2019\n\nThis bill restricts the appropriation of funds for the procurement, flight testing, or deployment of missiles banned by the Treaty between the United States of America and the Union of Soviet Socialist Republics on the Elimination of Their Intermediate-Range and Shorter-Range Missiles (INF Treaty). Before such funds may be appropriated, the Department of Defense shall submit a report to Congress that includes (1) a memorandum of understanding from a North Atlantic Treaty Organization or Indo-Pacific ally com\nCompany: AeroVironment, Inc.\nCompany Description: each party's compliance with its covenants and agreements contained in the Purchase Agreement (subject to customary materiality qualifiers), (iii) the execution by the parties of certain ancillary agreements and (iv) other customary closing conditions. As of April 30, 2018, we determined that the EES Business met the criterion for classification as an asset held for sale and represents a strategic shift in in our operations. We design, develop, p",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_120",
+      "text": "Bill Title: To direct the Secretary of Education to establish a pilot program to award competitive grants for the integration of cybersecurity education, and for other purposes.\nBill Summary: Cybersecurity Skills Integration Act\n\nThis bill requires the Department of Education to establish a pilot program in order to award grants to partnerships between postsecondary educational institutions and employers in critical infrastructure sectors for cybersecurity education programs.\nCompany: Pinnacle Foods, Inc.\nCompany Description: We are a leading manufacturer, marketer and distributor of high-quality, branded food products in North America, with annual net sales of approximately $3.1 billion in fiscal 2017. Our brand portfolio enjoys strong household penetration in the United States (\"U.S.\"), where our products can be found in over 85% of U.S. households. Our products are sold through supermarkets, grocery wholesalers and distributors, mass merchandisers, super centers, c",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_066",
+      "text": "Bill Title: A bill to require the Secretary of Energy to establish a program for the research, development, and demonstration of commercially viable technologies for the capture of carbon dioxide produced during the generation of natural gas-generated power.\nBill Summary: Launching Energy Advancement and Development through Innovations for Natural Gas Act of 2019\n\nThis bill directs the Department of Energy (DOE) to establish a program for the capture of carbon dioxide produced during the generation of natural gas-generated power.\n\nSpecifically, DOE must\n\n identify opportunities to accelerate the development of commercially viable carbon capture technologies to reduce carbon dioxide emissions; enter into cooperative agreements with certain entities to license, permit, construct, and operate at least three facilit\nCompany: Advanced Energy Industries, Inc.\nCompany Description: BUSINESS Overview Advanced Energy provides highly-engineered, mission-critical, precision power conversion, measurement and control solutions to our global customers. We design, manufacture, sell and support precision power products that transform, refine, and modify the raw electrical power from the utility and convert it into various types of highly- controllable usable power that is predictable, repeatable and customizable. Our power solutions",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_033",
+      "text": "Bill Title: To provide better care and outcomes for Americans living with Alzheimer's disease and related dementias and their caregivers while accelerating progress toward prevention strategies, disease modifying treatments, and, ultimately, a cure.\nBill Summary: Concentrating on High-value Alzheimer's Needs to Get to an End Act of 2019 or the CHANGE Act of 2019 This bill modifies the requirements under Medicare for diagnosing and treating Alzheimer's disease and other cognitive impairments in older adults. Specifically, the bill expands the cognitive impairment detection benefit during annual wellness visits to require the use of validated detection tools and documentation of the results in the patient's medical record. Further, when a cognitive impairment is detected, the patient must be referred to a\nCompany: Adamas Pharmaceuticals, Inc.\nCompany Description: At Adamas Pharmaceuticals, Inc., we seek to redefine the treatment experience for patients suffering from chronic neurological diseases. Our vision is grand, our goal bold: to create and commercialize a new generation of medicines intended to lessen the burden of disease on patients, caregivers and society. With a new commercial medicine and robust pipeline of investigational programs focused on meaningfully differentiated treatment options for p",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_142",
+      "text": "Bill Title: A bill to provide for the designation of certain wilderness areas, recreation management areas, and conservation areas in the State of Colorado, and for other purposes.\nBill Summary: Colorado Outdoor Recreation and Economy Act\n\nThis bill provides for the conservation of specified lands in Colorado.\n\nSpecifically, the bill designates\n\n specified federal lands within the White River National Forest as components of the National Wilderness Preservation System, the proposed Williams Fork Wilderness as a potential wilderness area, the Tenmile Recreation Management Area, the Porcupine Gulch Wildlife Conservation Area, the Williams Fork Wildlife Conservation Area, the Camp Hale National Historic Landscape, the Sheep Mountain and L\nCompany: Aerie Pharmaceuticals, Inc.\nCompany Description: We are an ophthalmic pharmaceutical company focused on the discovery, development and commercialization of first-in-class therapies for the treatment of patients with open-angle glaucoma and other diseases of the eye. Our strategy is to commercialize Rhopressa ®, approved by the FDA on December 18, 2017, in North American markets and advance our product candidate, Roclatan TM, to regulatory approval. We are in the process of hiring a commercial t",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_069",
+      "text": "Bill Title: To amend the Workforce Innovation and Opportunity Act to provide for the establishment of Youth Corps programs and provide for wider dissemination of the Youth Corps model.\nBill Summary: Youth Corps Act of 2019\n\nThis bill authorizes the Department of Labor to make grants to public or private nonprofit agencies or organizations to carry out Youth Corps programs that utilize the Youth Corps model to provide low-income youth (age 16 and not more than age 24) with education and work readiness training.\n\nThe term \"Youth Corps model\" means a youth education and training program for which an eligible entity provides eligible youth with, among other things, stipended or paid work experience and basic and technical skills training leadi\nCompany: ANSYS, Inc.\nCompany Description: BUSINESS ANSYS, a Delaware corporation formed in 1994, develops and globally markets engineering simulation software and services widely used by engineers, designers, researchers and students across a broad spectrum of industries and academia, including aerospace and defense, automotive, electronics, semiconductors, energy, materials and chemical processing, turbomachinery, consumer products, healthcare, and sports.  The Company focuses on the de",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_132",
+      "text": "Bill Title: To significantly lower prescription drug prices for patients in the United States by ending government-granted monopolies for manufacturers who charge drug prices that are higher than the median prices at which the drugs are available in other countries.\nBill Summary: Prescription Drug Price Relief Act of 2019\n\nThis bill establishes a series of oversight and disclosure requirements relating to the prices of brand-name drugs. Specifically, the bill requires the Department of Health and Human Services (HHS) to review at least annually all brand-name drugs for excessive pricing; HHS must also review prices upon petition. If any such drugs are found to be excessively priced, HHS must (1) void any government-granted exclusivity; (2) issue open, nonexclusive licenses for the drugs; and (3) expedite the review of c\nCompany: Aduro BioTech, Inc.\nCompany Description: We are an immunotherapy company focused on the discovery, development and commercialization of therapies that transform the treatment of challenging diseases, including cancer. We believe our three technology platforms are uniquely positioned to recruit and direct the immune system by activating cancer-fighting immune cells and inhibiting immune suppressive cells known to allow tumor growth. Product candidates from our STING Pathway Activator, B-",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_077",
+      "text": "Bill Title: To rebuild and modernize the Nation's infrastructure to expand access to broadband and Next Generation 9-1-1, rehabilitate drinking water infrastructure, modernize the electric grid and energy supply infrastructure, redevelop brownfields, strengthen health care infrastructure, create jobs, and protect public health and the environment, and for other purposes.\nBill Summary: Leading Infrastructure for Tomorrow's America Act\n\nThis bill reauthorizes a variety of programs and creates new programs for infrastructure development, including communication, drinking water, energy, or health care infrastructure.\n\nThe bill provides support for communication infrastructure, such as funding to expand broadband internet access, or implement next generation 9-1-1 systems.\n\nIn addition, the bill reauthorizes the Drinking Water State Revolving Fund through FY2024 and provides support for drinking water infrastructure, including su\nCompany: Alexion Pharmaceuticals, Inc.\nCompany Description: Such forward-looking statements are based on current expectations, estimates and projections about our industry, management's beliefs, and certain assumptions made by our management, and may include, but are not limited to, statements regarding:   the potential benefits and commercial potential of UTLOMIRIS™, SOLIRIS®, STRENSIQ® and KANUMA® for approved indications and any expanded uses, sales of our products in various markets worldwide, pricing",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_081",
+      "text": "Bill Title: To help train individuals in effective and evidence-based de-escalation techniques to ensure that individuals at diverse levels of society have and retain greater skills to resolve conflicts, manage anger, and control implicit bias without the use of physical or other force, and for other purposes.\nBill Summary: National De-Escalation of Violence and Community Safety Training Act of 2019\n\nThis bill requires the Substance Abuse and Mental Health Services Administration (SAMHSA) of the Department of Health and Human Services to establish a grant program for de-escalation of violence training in communities. Among other requirements, such training must include (1) techniques to de-escalate situations to avoid violence, (2) education about implicit bias, (3) communication and negotiation skills, and (4) scenario-based application of such de-escalation tact\nCompany: 3D Systems Corp.\nCompany Description: We provide comprehensive 3D printing solutions, including 3D printers for plastics and metals, materials, software, on demand manufacturing services and digital design tools. Our solutions support advanced applications in a wide range of industries and verticals, including healthcare, aerospace, automotive and durable goods.  Customers can use our 3D solutions to design and manufacture complex and unique parts, eliminate expensive tooling, produc",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_068",
+      "text": "Bill Title: A bill to provide for restoration, economic development, recreation, and conservation on Federal lands in Northern California, and for other purposes.\nBill Summary: Northwest California Wilderness, Recreation, and Working Forests Act\n\nThis bill sets forth provisions concerning the restoration, economic development, and conservation of, and recreational access to, certain public lands in Northern California.\n\nThe bill establishes\n\n the South Fork Trinity-Mad River Restoration Area, the Northwest California Public Lands Remediation Partnership, the Trinity Lake and Del Norte County visitor centers, the Horse Mountain Special Management Area, the Elk Camp Ridge National Recreation Trail, and the Sanhedrin Con\nCompany: Dick's Sporting Goods, Inc.\nCompany Description: \"us\" and \"our\" unless specified otherwise) is a leading omni-channel sporting goods retailer offering an extensive assortment of authentic, high-quality sports equipment, apparel, footwear and accessories through a blend of dedicated associates, in-store services and unique specialty shop-in-shops. The Company also owns and operates Golf Galaxy and Field & Stream stores, and Dick's Team Sports HQ, an all-in-one youth sports digital platform offer",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_075",
+      "text": "Bill Title: To support carbon dioxide utilization and direct air capture research, to facilitate the permitting and development of carbon capture, utilization, and sequestration projects and carbon dioxide pipelines, and for other purposes.\nBill Summary: Utilizing Significant Emissions with Innovative Technologies Act or the USE IT Act\n\nThis bill addresses the capture, utilization, and sequestration of carbon dioxide.\n\nThe Environmental Protection Agency must (1) establish a competitive prize program for certain technology projects that capture carbon dioxide directly from the air, (2) research and develop technologies or approaches that transform carbon dioxide generated by industrial processes into a product of commercial value, and (3) support research and infrastructure activities relating \nCompany: Pool Corp.\nCompany Description: Business General Pool Corporation (the Company, which may be referred to as we, us or our) is the world's largest wholesale distributor of swimming pool supplies, equipment and related leisure products and is one of the top three distributors of irrigation and related products in the United States. Our industry is highly fragmented, and as such, we add considerable value to the industry by purchasing products from a large number of manufacturers ",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_122",
+      "text": "Bill Title: To amend the Child Care and Development Block Grant Act of 1990 and the Head Start Act to promote child care and early learning, and for other purposes.\nBill Summary: Child Care for Working Families Act\n\nThis bill provides funds and otherwise revises certain child care and early learning programs for low- to moderate-income families.\n\nSpecifically, the bill provides funds for the Child Care and Development Block Grant program and reestablishes it as a child care and development assistance program. It also allocates program funds for states to provide services and support to infants, toddlers, and children with disabilities.\n\nFurther, it revises the program to require each state to, among other things\n\n creat\nCompany: Akebia Therapeutics, Inc.\nCompany Description: We are a biopharmaceutical company focused on developing and commercializing novel therapeutics for patients based on hypoxia-inducible factor, or HIF, biology, and building our pipeline while leveraging our development and commercial expertise in renal disease. HIF is the primary regulator of the production of red blood cells, or RBCs, in the body, as well as other important metabolic functions. Pharmacologic modulation of the HIF pathway may ha",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_173",
+      "text": "Bill Title: To amend the Congressional Budget Act of 1974 respecting the scoring of preventive health savings.\nBill Summary: This bill requires the Congressional Budget Office, upon receiving a request from Congress, to determine if legislation would reduce spending outside of the 10-year budget window through the use of preventive health and preventive health services.\nCompany: Acorda Therapeutics, Inc.\nCompany Description: We are a biopharmaceutical company focused on developing therapies that restore function and improve the lives of people with neurological disorders. We are preparing for our launch of commercial sales of Inbrija (levodopa inhalation powder), which is approved for intermittent treatment of OFF episodes, also known as OFF periods, in people with Parkinson's disease treated with carbidopa/levodopa. Inbrija is an on-demand treatment that utilizes ou",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_095",
+      "text": "Bill Title: To establish an Independent Financial Technology Task Force to Combat Terrorism and Illicit Financing, to provide rewards for information leading to convictions related to terrorist use of digital currencies, to establish a Fintech Leadership in Innovation and Financial Intelligence Program to encourage the development of tools and programs to combat terrorist and illicit use of digital currencies, and for other purposes.\nBill Summary: Financial Technology Protection Act \n\nThis bill provides for the investigation of new financial technologies (e.g., digital currencies) and their use in terrorism and other illicit activities.\n\n The bill establishes the Independent Financial Technology Task Force to Combat Terrorism and Illicit Financing, which must research terrorist and illicit use of new financial technologies and issue an annual report.\n\nThe bill directs the Department of the Treasury to provide a reward for a person who provides information leading to the conviction of an \nCompany: ACI Worldwide, Inc.\nCompany Description: We develop, market, install, and support a broad line of software products and solutions primarily focused on facilitating real-time electronic payments. Our payment capabilities, technologies, and solutions are marketed under the brand name Universal Payments, or UP, which describes the breadth and depth of ACIs product offerings. UP defines ACIs enterprise or universal payments capabilities targeting any channel, any network, and any paym",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_088",
+      "text": "Bill Title: A bill to amend the Surface Mining Control and Reclamation Act of 1977 to transfer certain funds to the 1974 United Mine Workers of America Pension Plan, and for other purposes.\nBill Summary: American Miners Act of 2019\n\nThis bill transfers certain funds to provide pension and health benefits for retired coal miners who have been affected by issues such as coal company bankruptcies.\n\nThe Department of the Treasury must transfer additional funds to the 1974 United Mine Workers of America (UMWA) Pension Plan to pay pension benefits required under that plan if the annual limit on transfers under the Surface Mining Control and Reclamation Act of 1977 exceeds the amount required to be transferred for existing obligations of the Abandoned\nCompany: Alliance Resource Partners LP\nCompany Description: We are a diversified producer and marketer of coal primarily to major United States (\"U.S.\") utilities and industrial users. We began mining operations in 1971 and, since then, have grown through acquisitions and internal development to become the second-largest coal producer in the eastern U.S. In 2017, we sold 37.8 million tons of coal and produced 37.6 million tons of coal, of which 25.4% was low-sulfur coal, 39.9% was medium-sulfur coal and 3",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    }
+  ],
+  "val": [],
+  "test": [
+    {
+      "id": "real_lobby_131",
+      "text": "Bill Title: To establish a gun buyback grant program.\nBill Summary: Buyback Our Safety Act\n\nThis bill directs the Department of Justice's Office of Justice Programs to establish a gun buyback grant program for state, local, and tribal law enforcement agencies.\nCompany: Ciena Corp.\nCompany Description: our ability to forecast accurately demand for our products for purposes of inventory purchase practices;  the impact of pricing pressure and price erosion that we regularly encounter in our markets; •  the continued availability, on commercially reasonable terms, of software and other technology under third-party licenses; • the potential failure to maintain the security of confidential, proprietary or otherwise sensitive business information or ",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_151",
+      "text": "Bill Title: A bill to reauthorize activities of the Maritime Administration, and for other purposes.\nBill Summary: Maritime Administration Authorization and Enhancement Act of 2019\n\nThis bill addresses (1) several aspects of the U.S. Maritime Administration (MARAD); (2) illegal, unreported, and unregulated fishing (IUU fishing); and (3) maritime security.\n\nAmong other things, the bill\n\n reauthorizes MARAD programs, including programs associated with maintaining the U.S. Merchant Marine; promotes transparency and traceability in the seafood supply chain; promotes the use of technology to combat IUU fishing; establishes an interagency working group on maritim\nCompany: Air Transport Services Group, Inc.\nCompany Description: leases aircraft and provides airline operations, ground services, aircraft modification and maintenance services, and other support services to the air transportation and logistics industries. Through the Company's subsidiaries, we offer a range of complementary services to delivery businesses, freight forwarders, airlines and government customers. We offer standalone services along with bundled, customized solutions, scalable to our customers' n",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_041",
+      "text": "Bill Title: To preserve appropriate and achievable Federal standards for greenhouse gas emissions and corporate average fuel economy for cars and light trucks through model year 2025, and for other purposes.\nBill Summary: Clean and Efficient Cars Act of 2019\n\nThis bill provides statutory authority for rules concerning corporate average fuel economy (CAFE) standards for automobiles with model years 2021 through 2025 and greenhouse gas emission standards for light-duty vehicles (e.g., trucks) with model years 2017 through 2025. Specifically, the bill provides statutory authority for rules issued in 2012 by the National Highway Traffic Safety Administration (NHTSA) on the CAFE standards and the Environmental Protection Agency (EPA) on the greenhouse gas emission st\nCompany: Sky West, Inc.\nCompany Description: Inc. (\"Alaska\") (each, a \"major airline partner\") and any potential impact of their financial condition on the operations of SkyWest, SkyWest Airlines or ExpressJet; fluctuations in flight schedules, which are determined by the major airline partners for whom SkyWest's operating airlines conduct flight operations; variations in market and economic conditions; significant aircraft lease and debt commitments; realization of manufacturer residual va",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_027",
+      "text": "Bill Title: Making appropriations for financial services and general government for the fiscal year ending September 30, 2019, and for other purposes.\nBill Summary:  The Financial Services and General Government Appropriations Act, 2019 provides FY2019 appropriations to agencies responsible for regulating the financial, telecommunications, and consumer products industries; collecting taxes and assisting taxpayers; managing federal buildings and the federal workforce; and operating the Executive Office of the President, the judiciary, and the District of Columbia. It also includes provisions related to IRS employee training, safeguarding taxpayer information, 1-800 help line service, video production, addre\nCompany: Public Storage\nCompany Description: We acquire, develop, own and operate self-storage facilities , which offer storage spaces for lease on a month-to-month basis, for personal and business use. We are the largest owner and operator of self-storage facilities in the U.S. We have direct and indirect equity interests in 2,3 8 6 self-storage facilities that we consolidate (an aggregate of 15 9 million net rentable square feet of space) located in 38 states within the U.S. operating und",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_185",
+      "text": "Bill Title: A bill to promote democracy and human rights in Burma, and for other purposes.\nBill Summary: Burma Human Rights and Freedom Act of 2019\n\nThis bill authorizes aid to address the humanitarian crisis in Burma (Myanmar). It also calls for sanctions and reports related to the issue.\n\nSpecifically, the bill authorizes aid for humanitarian assistance and reconciliation activities in Burma and other countries in the region, including assistance to help targeted ethnic minority groups and support voluntary resettlement.\n\nThe President may not provide security assistance for Burma's armed forces until the Department of State certifies that the B\nCompany: ANSYS, Inc.\nCompany Description: BUSINESS ANSYS, a Delaware corporation formed in 1994, develops and globally markets engineering simulation software and services widely used by engineers, designers, researchers and students across a broad spectrum of industries and academia, including aerospace and defense, automotive, electronics, semiconductors, energy, materials and chemical processing, turbomachinery, consumer products, healthcare, and sports.  The Company focuses on the de",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_023",
+      "text": "Bill Title: To provide for the long-term improvement of public school facilities, and for other purposes.\nBill Summary: Rebuild America's Schools Act of 2019\n\nThis bill provides financial assistance in FY2020-FY2029 for long-term improvements to public school facilities by allocating funds to states for school improvements, awarding need-based grants to local education agencies, and restoring school infrastructure tax credit bonds.\n\nThe bill specifies allowable uses of grant funds, including making major repairs of public school facilities and making public school facilities accessible to disabled individuals.\n\n The bill requires local education agencies to adop\nCompany: Public Storage\nCompany Description: We acquire, develop, own and operate self-storage facilities , which offer storage spaces for lease on a month-to-month basis, for personal and business use. We are the largest owner and operator of self-storage facilities in the U.S. We have direct and indirect equity interests in 2,3 8 6 self-storage facilities that we consolidate (an aggregate of 15 9 million net rentable square feet of space) located in 38 states within the U.S. operating und",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_032",
+      "text": "Bill Title: A bill to significantly lower prescription drug prices for patients in the United States by ending government-granted monopolies for manufacturers who charge drug prices that are higher than the median prices at which the drugs are available in other countries.\nBill Summary: Prescription Drug Price Relief Act of 2019\n\nThis bill establishes a series of oversight and disclosure requirements relating to the prices of brand-name drugs. Specifically, the bill requires the Department of Health and Human Services (HHS) to review at least annually all brand-name drugs for excessive pricing; HHS must also review prices upon petition. If any such drugs are found to be excessively priced, HHS must (1) void any government-granted exclusivity; (2) issue open, nonexclusive licenses for the drugs; and (3) expedite the review of c\nCompany: ACADIA Pharmaceuticals, Inc.\nCompany Description: We are a biopharmaceutical company focused on the development and commercialization of innovative medicines to address unmet medical needs in central nervous system, or CNS, disorders. We have a portfolio of product opportunities led by our novel drug, NUPLAZID (pimavanserin), which was approved by the U.S. Food and Drug Administration, or FDA, on April 29, 2016 for the treatment of hallucinations and delusions associated with Parkinson's disease",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_180",
+      "text": "Bill Title: A bill to improve the mapping of wireless broadband coverage.\nBill Summary: Improving Broadband Mapping Act of 2019\n\nThis bill requires the Federal Communications Commission to establish a process that uses broadband coverage data reported by consumers and government entities to verify coverage data reported by wireless carriers.\n\nIn addition, the FCC must consider (1) including a mechanism to incorporate such data; and (2) implementing other measures, such as an evidence-based challenge process, to verify reported coverage data.\nCompany: Groupon, Inc.\nCompany Description: BUSINESS Groupon is a global leader in local commerce, making it easy for people around the world to search and discover great businesses and merchandise. Our vision is to connect local commerce, increasing consumer buying power while driving more business to merchants through price and discovery. We want Groupon to be the destination that consumers check first when they are out and about; the place they start when they are looking to buy just ab",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_072",
+      "text": "Bill Title: To amend the Employee Retirement Income Security Act of 1974 to provide for greater spousal protection under defined contribution plans, and for other purposes.\nBill Summary: Women's Retirement Protection Act of 2019\n\nThis bill modifies the requirements for pension plans under the Employee Retirement Income Security Act of 1974 (ERISA) to (1) extend spousal consent requirements that currently apply to defined benefit pension plans to defined contribution pension plans, and (2) allow certain long-term part-time workers to participate in pension plans that include either a qualified cash or deferred arrangement or a salary reduction agreement.\n\nFinancial product or service providers who sell retirement financial produ\nCompany: ANSYS, Inc.\nCompany Description: BUSINESS ANSYS, a Delaware corporation formed in 1994, develops and globally markets engineering simulation software and services widely used by engineers, designers, researchers and students across a broad spectrum of industries and academia, including aerospace and defense, automotive, electronics, semiconductors, energy, materials and chemical processing, turbomachinery, consumer products, healthcare, and sports.  The Company focuses on the de",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_013",
+      "text": "Bill Title: To direct the Secretary of Energy to establish a smart energy and water efficiency program, and for other purposes.\nBill Summary: Smart Energy and Water Efficiency Act of 2019\n\nThis bill requires the Department of Energy (DOE) to establish and carry out a smart energy and water efficiency program. Under the program, DOE must award grants to water authorities (i.e., authorities that provide water, wastewater, or water reuse services) for implementing advanced and innovative technology-based solutions that will improve the energy or efficiency of water, wastewater, and water reuse systems.\nCompany: Advanced Micro Devices, Inc.\nCompany Description: any amounts in addition to what has been already accrued by AMD for future remediation costs under clean-up orders will not be material; we expect to file future patent applications in both the United States and abroad on significant inventions, as we deem appropriate; anticipated increase in costs related to enhancing, implementing and monitoring information security controls, remediating any data security breaches and addressing related litigat",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_169",
+      "text": "Bill Title: To amend the Foreign Assistance Act of 1961 to include in the Annual Country Reports on Human Rights Practices a section on conflict-related sexual and gender-based violence, to amend the Global Magnitsky Human Rights Accountability Act to authorize the President to impose economic sanctions and a visa ban on the leader of an organization that commits sexual or gender-based violence.\nBill Summary: Accountability for Sexual and Gender-based Violence as a Tool in Conflict Act of 2019\n\nThis bill provides for sanctions against foreign persons responsible for conflict-related acts of sexual and gender-based violence.\n\nThe President may impose property- and visa-blocking sanctions on foreign persons responsible for sexual and gender-based violence against individuals seeking human rights or attempting to expose illegal activity by government officials.\n\nForeign government officials and their immediate family members who have been involved in s\nCompany: Ralph Lauren Corp.\nCompany Description: General Founded in 1967 by Mr. Ralph Lauren, we are a global leader in the design, marketing, and distribution of premium lifestyle products, including apparel, footwear, accessories, home furnishings, and other licensed product categories. Our long-standing reputation and distinctive image have been developed across an expanding number of products, brands, sales channels, and international markets. We believe that our global reach, breadth of pr",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_101",
+      "text": "Bill Title: To amend the Internal Revenue Code of 1986 to provide for the proper tax treatment of personal service income earned in pass-thru entities.\nBill Summary: Carried Interest Fairness Act of 2019\n\nThis bill modifies the tax treatment of carried interest, which is compensation that is typically received by a partner of a private equity or hedge fund and is based on a share of the fund's profits. (Under current law, carried interest is taxed as investment income rather than at ordinary income tax rates.)\n\nThis bill includes provisions that\n\n set forth a special rule for the inclusion in gross income of partnership interests transferred in connection with the performance of services, treat as ordinary \nCompany: Public Storage\nCompany Description: We acquire, develop, own and operate self-storage facilities , which offer storage spaces for lease on a month-to-month basis, for personal and business use. We are the largest owner and operator of self-storage facilities in the U.S. We have direct and indirect equity interests in 2,429 self-storage facilities that we consolidate (an aggregate of 162 million net rentable square feet of space) located in 38 states within the U.S. operating under ",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_181",
+      "text": "Bill Title: To provide for the establishment of the Western Riverside County Wildlife Refuge.\nBill Summary: This bill directs the Department of the Interior to establish the Western Riverside County National Wildlife Refuge in California.\n\n Interior must include within the boundaries of the refuge the lands and waters within the Western Riverside County Multiple Species Habitat Conservation Plan Area that are owned by the federal government, a state, or a political subdivision of a state upon the establishment of the refuge.\n\nInterior may enter into cooperative agreements with the State of California, any of its political subdivisions, or any other p\nCompany: Alliance Resource Partners LP\nCompany Description: We are a diversified natural resource company that generates income from coal production and oil & gas mineral interests located in strategic producing regions across the United States. We are currently the second largest coal producer in the eastern United States with eight underground mining complexes in Illinois, Indiana, Kentucky, Maryland and West Virginia as well as a coal loading terminal in Indiana. We market our coal production to major ",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_176",
+      "text": "Bill Title: A bill to establish a national program to identify and reduce losses from landslide hazards, to establish a national 3D Elevation Program, and for other purposes.\nBill Summary: National Landslide Preparedness Act\n\nThis bill directs the U.S. Geological Survey (USGS) to establish a National Landslide Hazards Reduction Program to identify and understand landslide hazards and risks, reduce losses from landslides, protect communities at risk of landslide hazards, and help improve communication and emergency preparedness.\n\nThe USGS shall, among other things\n\n develop and publish a national strategy for landslide hazards, risk reduction, and response in the United States (including territories); develop and maintain a public\nCompany: Acacia Communications, Inc.\nCompany Description: Our mission is to deliver high-speed coherent optical interconnect products that transform communications networks, relied upon by cloud infrastructure operators and content and communication service providers, through improvements in performance and capacity and reductions in associated costs. By implementing optical interconnect technology in a silicon-based platform, a process we refer to as the siliconization of optical interconnect, we belie",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_038",
+      "text": "Bill Title: A bill to amend the Internal Revenue Code of 1986 to make permanent the individual tax provisions of the tax reform law, and for other purposes.\nBill Summary: This bill makes permanent several tax provisions that were enacted in 2017 and are scheduled to expire at the end of 2025.\n\nThe bill makes permanent provisions that\n\n reduce individual tax rates, modify the taxation of the unearned income of children, allow a deduction for qualified business income of pass-through entities, increase the standard deduction, increase and modify the child tax credit, increase the limitation for certain charitable contributions, allow additional contributions to ABLE accounts (tax-favored accounts designed to enabl\nCompany: Allegiance Bancshares, Inc. (Texas)\nCompany Description: Allegiance Bancshares, Inc. is a Texas corporation and registered bank holding company headquartered in Houston, Texas. Through our wholly-owned subsidiary, Allegiance Bank, we provide a diversified range of commercial banking services primarily to small to medium-sized businesses within the Houston region, professionals and individual customers. Our super-community banking strategy, which is described in more detail below, is designed to foster ",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_105",
+      "text": "Bill Title: A bill to establish a business incubators program within the Department of the Interior to promote economic development in Indian reservation communities.\nBill Summary: Native American Business Incubators Program Act \n\nThis bill establishes a grant program to provide business incubation and other business services to Native American entrepreneurs and businesses.\n\n(Sec. 4) Specifically, the bill requires the Department of the Interior to establish a grant program in the Office of Indian Energy and Economic Development for establishing and operating business incubators that serve Native American communities. A business incubator is an organization that (1) provides physical workspace and facilities resources to \nCompany: Public Storage\nCompany Description: could adversely impact our operations or our business , customer, and employee relationships or result in fraudulent payments;  risks associated with the self-insurance of certain business risks, including property and casualty insurance, employee health insurance and workers compensation liabilities;  difficulties in raising capital at a reasonable cost;  delays and cost overruns on our projects to develop or expand our facilities;  ongoing ",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_050",
+      "text": "Bill Title: To amend title XI of the Social Security Act to provide for drug manufacturer price transparency.\nBill Summary: Stopping the Pharmaceutical Industry from Keeping drugs Expensive Act or the SPIKE Act\n\nThis bill requires the Centers for Medicare & Medicaid Services (CMS) to determine at least annually whether certain covered drugs under Medicare were subject to a price increase that exceeded specified thresholds. Drug manufacturers must submit justifications for such price increases to the CMS, subject to civil penalties. The bill's requirements do not apply to low-cost drugs, as identified by the CMS.\nCompany: Accelerate Diagnostics, Inc.\nCompany Description: Inc. (\"Accelerate\") is an in vitro diagnostics company dedicated to providing solutions that improve patient outcomes and lower healthcare costs through the fast diagnosis of serious infections. Microbiology laboratories are in need of new tools to address what the U.S. Centers for Disease Control and Prevention (the \"CDC\") calls one of the most serious healthcare threats of our time, antibiotic resistance. A significant contributing factor to th",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_106",
+      "text": "Bill Title: A bill to require the Secretary of Energy to establish an energy storage research program, a demonstration program, and a technical assistance and grant program, and for other purposes.\nBill Summary: Promoting Grid Storage Act of 2019\n\nThis bill requires the Department of Energy (DOE) to establish certain programs for energy storage.\n\nDOE must establish a program for the research of energy storage systems, components, and materials.\n\nDOE must also establish a technical assistance and grant program for (1) disseminating information and providing technical assistance directly to nonprofit or for-profit entities so those entities can identify, evaluate, plan, and design energy storage systems; and (2) making grants to those entities so that th\nCompany: Advanced Energy Industries, Inc.\nCompany Description: BUSINESS Overview Advanced Energy provides highly-engineered, mission-critical, precision power conversion, measurement and control solutions to our global customers. We design, manufacture, sell and support precision power products that transform, refine, and modify the raw electrical power from the utility and convert it into various types of highly- controllable usable power that is predictable, repeatable and customizable. Our power solutions",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_092",
+      "text": "Bill Title: To reauthorize the Violence Against Women Act of 1994, and for other purposes.\nBill Summary: Violence Against Women Reauthorization Act of 2019\n\nThis bill modifies and reauthorizes through FY2024 programs and activities under the Violence Against Women Act that seek to prevent and respond to domestic violence, sexual assault, dating violence, and stalking.\n\nAmong other things, the bill also authorizes new programs, makes changes to federal firearms laws, and establishes new protections to promote housing stability and economic security for victims of domestic violence, sexual assault, dating violence, and stalking.\nCompany: AeroVironment, Inc.\nCompany Description: each party's compliance with its covenants and agreements contained in the Purchase Agreement (subject to customary materiality qualifiers), (iii) the execution by the parties of certain ancillary agreements and (iv) other customary closing conditions. As of April 30, 2018, we determined that the EES Business met the criterion for classification as an asset held for sale and represents a strategic shift in in our operations. We design, develop, p",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_016",
+      "text": "Bill Title: A bill to amend the Public Health Service Act to enhance activities of the National Institutes of Health with respect to research on autism spectrum disorder and enhance programs relating to autism, and for other purposes.\nBill Summary: Autism Collaboration, Accountability, Research, Education, and Support Act of 2019 or the Autism CARES Act of 2019\n\nThis bill reauthorizes through FY2024 and revises several programs and activities relating to autism spectrum disorder (ASD). Among other things, the bill reauthorizes provisions relating to (1) expanded ASD research at the National Institutes of Health; (2) ASD education, early detection, and intervention activities supported by the Health Resources and Services Administration; and (3) the Interagency Autism Coordinating Committe\nCompany: LHC Group, Inc.\nCompany Description: our participation in the Medicare and Medicaid programs;  the reimbursement levels of Medicare and other third-party payors;  • the prompt receipt of payments from Medicare and other third-party payors; •  the outcomes of various routine and non-routine governmental reviews, audits and investigations; •  our compliance with environmental, health and safety laws and regulations; • our compliance with health care laws and regulations; • our complia",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_002",
+      "text": "Bill Title: A bill to authorize appropriations for fiscal year 2019 for intelligence and intelligence-related activities of the United States Government, the Community Management Account, and the Central Intelligence Agency Retirement and Disability System.\nBill Summary: Damon Paul Nelson and Matthew Young Pollard Intelligence Authorization Act for Fiscal Years 2018 and 2019\n\nThis bill addresses various intelligence issues, including by reauthorizing intelligence-related activities, establishing certain bodies, and directing the intelligence community to report on topics such as election infrastructure security and Russian interference in the 2016 election.\n\nThe bill reauthorizes through FY2019 various intelligence-related activities in specified government bodies, including the Department of Defense, the Defen\nCompany: Qorvo, Inc.\nCompany Description: (\"TriQuint\") entered into an Agreement and Plan of Merger and Reorganization as subsequently amended on July 15, 2014 (the \"Merger Agreement\"), providing for the combination of RFMD and TriQuint in a merger of equals (the \"Business Combination\") under a new holding company named Company Overview Qorvo® is a product and technology leader at the forefront of the growing global demand for always-on broadband connectivity. We combine a broad portfoli",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_100",
+      "text": "Bill Title: To amend titles XI and XVIII of the Social Security Act to provide for drug manufacturer price transparency, to require certain manufacturers to report on product samples provided to certain health care providers, and for other purposes.\nBill Summary: Prescription Drug Sunshine, Transparency, Accountability and Reporting Act or the Prescription Drug STAR Act This bill establishes requirements for prescription drug manufacturers to provide certain information about pricing, discounts, and product samples of applicable drugs. Specifically, the bill requires the Department of Health and Human Services (HHS) to annually determine whether there are price increases of a certain threshold for outpatient prescription drugs covered under Medicare, excluding low-cost drugs. Manufacturers must provide \nCompany: Allogene Therapeutics, Inc.\nCompany Description: We are a clinical stage immuno-oncology company pioneering the development and commercialization of genetically engineered allogeneic T cell therapies for the treatment of cancer. We are developing a pipeline of off-the-shelf T cell product candidates that are designed to target and kill cancer cells. Our engineered T cells are allogeneic, meaning they are derived from healthy donors for intended use in any patient, rather than from an individual",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_079",
+      "text": "Bill Title: To promote competition and help consumers save money by giving them the freedom to choose where they buy prescription pet medications, and for other purposes.\nBill Summary: Fairness to Pet Owners Act of 2019\n\nThis bill directs the Federal Trade Commission to require a prescriber of a household-animal medication to provide a free copy of the prescription to the pet owner without the pet owner having the request a copy.\nCompany: Allscripts Healthcare Solutions, Inc.\nCompany Description: We deliver information technology (\"IT\") solutions and services to help healthcare organizations achieve optimal clinical, financial and operational results. Our portfolio, which we believe offers some of the most comprehensive solutions in our industry today, helps clients advance the quality and efficiency of healthcare by providing electronic health records (\"EHR\"), financial management, population health management, precision medicine and con",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_094",
+      "text": "Bill Title: A bill to regulate assault weapons, to ensure that the right to keep and bear arms is not unlimited, and for other purposes.\nBill Summary: Assault Weapons Ban of 2019\n\nThis bill makes it a crime to knowingly import, sell, manufacture, transfer, or possess a semiautomatic assault weapon (SAW) or large capacity ammunition feeding device (LCAFD).\n\nThe prohibition does not apply to a firearm that is (1) manually operated by bolt, pump, lever, or slide action; (2) permanently inoperable; (3) an antique; or (4) a rifle or shotgun specifically identified by make and model.\n\nThe bill also exempts from the prohibition the following, with respect to a SAW or LCAFD:\n\n importation, sale, manu\nCompany: Sturm, Ruger & Co., Inc.\nCompany Description: Overview Sturm, Ruger & Company, Inc. and Subsidiary (the \"Company\") is principally engaged in the design, manufacture, and sale of firearms to domestic customers. The Company's design and manufacturing operations are located in the United States and almost all product content is domestic.  The Company primarily offers products in three industry product categories – rifles, pistols, and revolvers. The Company's firearms are sold through independe",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_182",
+      "text": "Bill Title: To promote Internet access in developing countries and update foreign policy toward the Internet, and for other purposes.\nBill Summary: Digital Global Access Policy Act of 2019 or the Digital GAP Act\n\nThis bill directs the Department of State to advance U.S. policy to promote public and private investments in secure Internet infrastructure and increase Internet access around the world. The U.S. Agency for International Development and the Peace Corps shall also make efforts to advance such policy.\n\nThe President shall report to Congress about U.S. efforts to implement the policy, including government efforts to provide technical and regulatory assistance to developing countries\nCompany: BMC Stock Holdings, Inc.\nCompany Description: BMC Stock Holdings, Inc. is one of the leading providers of diversified building products and services in the U.S. residential construction market. Our objective is to provide best-in-class customer service and value-added products to our customers, which are primarily single- and multi-family home builders and professional remodelers. Our product offerings include lumber and lumber sheet goods and an array of value-added products, including mill",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_136",
+      "text": "Bill Title: A bill to protect the rights of passengers with disabilities in air transportation, and for other purposes.\nBill Summary: Air Carrier Access Amendments Act of 2019\n\nThis bill expands provisions prohibiting discrimination against disabled individuals by an air carrier. Specifically, it enumerates certain actions that an air carrier must take or may not take with respect to a disabled individual. It also requires the Department of Transportation (DOT) to ensure that disabled individuals traveling in air transportation are able to file complaints with DOT in response to disability-related discrimination and receive assistance from DOT through a hotline or comparable \nCompany: Sky West, Inc.\nCompany Description: On January 22, 2019, we completed the sale of ExpressJet. Inc. (\"Alaska\") (each, a \"major airline partner\") and any potential impact of their financial condition on our operations; fluctuations in flight schedules, which are determined by the major airline partners for whom SkyWest conducts flight operations; variations in market and economic conditions; significant aircraft lease and debt commitments; realization of manufacturer residual value g",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_192",
+      "text": "Bill Title: Making appropriations for Department of State, foreign operations, and related programs for the fiscal year ending September 30, 2020, and for other purposes.\nBill Summary: Department of State, Foreign Operations, and Related Programs Appropriations Act, 2020\n\nThis bill provides FY2020 appropriations for the Department of State, foreign operations, and related programs.\n\nThe bill provides appropriations to the State Department for\n\n Administration of Foreign Affairs, International Organizations, and International Commissions. The bill provides appropriations for Related Agencies and Related Programs, including\n\n the U.S. Agency for Global Media, the Asia Foundation, the U.S. Institute of Peace, the Center for Midd\nCompany: Allogene Therapeutics, Inc.\nCompany Description: We are a clinical stage immuno-oncology company pioneering the development and commercialization of genetically engineered allogeneic T cell therapies for the treatment of cancer. We are developing a pipeline of off-the-shelf T cell product candidates that are designed to target and kill cancer cells. Our engineered T cells are allogeneic, meaning they are derived from healthy donors for intended use in any patient, rather than from an individual",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_011",
+      "text": "Bill Title: To regulate assault weapons, to ensure that the right to keep and bear arms is not unlimited, and for other purposes.\nBill Summary: Assault Weapons Ban of 2019\n\nThis bill makes it a crime to knowingly import, sell, manufacture, transfer, or possess a semiautomatic assault weapon (SAW) or large capacity ammunition feeding device (LCAFD).\n\nThe prohibition does not apply to a firearm that is (1) manually operated by bolt, pump, lever, or slide action; (2) permanently inoperable; (3) an antique; or (4) a rifle or shotgun specifically identified by make and model.\n\nThe bill also exempts from the prohibition the following, with respect to a SAW or LCAFD:\n\n importation, sale, manu\nCompany: Dick's Sporting Goods, Inc.\nCompany Description: \"us\" and \"our\" unless specified otherwise) is a leading omni-channel sporting goods retailer offering an extensive assortment of authentic, high-quality sports equipment, apparel, footwear and accessories through a blend of dedicated associates, in-store services and unique specialty shop-in-shops. The Company also owns and operates Golf Galaxy and Field & Stream specialty concept stores, and Dick's Team Sports HQ, an all-in-one youth sports digi",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_177",
+      "text": "Bill Title: To provide grants to State, local, territorial, and tribal law enforcement agencies to purchase chemical screening devices and train personnel to use chemical screening devices in order to enhance law enforcement efficiency and protect law enforcement officers.\nBill Summary: Providing Officers With Electronic Resources Act or the POWER Act\n\nThis bill authorizes the Office of Community Oriented Policing Services within the Department of Justice to make grants to law enforcement agencies to purchase a chemical screening device and to train personnel to use, and interpret data collected by, such device.\nCompany: Waters Corp.\nCompany Description: Business General Waters Corporation (the Company, we, our, or us) is a specialty measurement company that operates with a fundamental underlying purpose to advance the science that enables our customers to enhance human health and well-being. The Company has pioneered analytical workflow solutions involving liquid chromatography, mass spectrometry and thermal analysis innovations serving the life, materials and food sciences for more than",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_009",
+      "text": "Bill Title: To amend the Internal Revenue Code of 1986 to establish a new tax credit and grant program to stimulate investment and healthy nutrition options in food deserts, and for other purposes.\nBill Summary: Healthy Food Access for All Americans Act \n\nThis bill allows tax credits and grants for activities that provide access to healthy food in food deserts, which are communities that have limited or no access to grocery stores and meet income requirements.\n\nFor entities that are certified by the Department of the Treasury as special access food providers using specified criteria, the bill allows tax credits for operating a new grocery store or renovating an existing grocery store in a food desert. The bill also authorizes grants for a portion of (1\nCompany: Dollar Tree, Inc.\nCompany Description: We are a leading operator of discount variety stores. At February 3, 2018, we operated 14,835 discount variety retail stores. Our stores operate under the names of Dollar Tree, Family Dollar and Dollar Tree Canada.  This transformational transaction created the largest discount retailer (by store count) in North America. Everything is $1.00 at Dollar Tree while Family Dollar is a neighborhood variety store offering merchandise largely for $10.00 ",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_191",
+      "text": "Bill Title: A bill to protect students of institutions of higher education and the taxpayer investment in institutions of higher education by improving oversight and accountability of institutions of higher education, particularly for-profit colleges, improving protections for students and borrowers, and ensuring the integrity of postsecondary education programs, and for other purposes.\nBill Summary: Preventing Risky Operations from Threatening the Education and Career Trajectories of Students Act of 2019 or the PROTECT Students Act of 2019\n\nThis bill provides additional oversight of postsecondary education programs, including for-profit institutions of higher education (IHEs), and addresses protections for students and student loan borrowers from fraudulent or predatory practices.\n\nThe bill sets forth a variety of provisions concerning oversight of for-profit IHEs. Specifically, the bill decreases the cap on the amount of revenue for-profi\nCompany: Ciena Corp.\nCompany Description: our ability to forecast accurately demand for our products for purposes of inventory purchase practices;  the impact of pricing pressure and price erosion that we regularly encounter in our markets; •  the continued availability, on commercially reasonable terms, of software and other technology under third-party licenses; • the potential failure to maintain the security of confidential, proprietary or otherwise sensitive business information or ",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_153",
+      "text": "Bill Title: A bill to amend the Small Business Act to eliminate the inclusion of option years in the award price for sole source contracts, and for other purposes.\nBill Summary: Expanding Contracting Opportunities for Small Businesses Act of 2019\n\nThis bill modifies provisions regarding the inclusion of option years in the award price for certain sole source contracts (i.e., contracts awarded without a competitive process) by requiring the base and each of the option years of the award, if any, to be of similar value. Under current law, option years in the award price for such contracts limit their dollar award threshold.\n\nSpecifically, the bill revises requirements for the award of these contracts to (1) qualified His\nCompany: Hyster-Yale Materials Handling, Inc.\nCompany Description: Inc. (\"HYG\"), is a leading, globally integrated, full-line lift truck manufacturer. The Company offers a broad array of solutions aimed at meeting the specific materials handling needs of its customers, including attachments and hydrogen fuel cell power products, telematics, automation and fleet management services, as well as a variety of other power options for its lift trucks. The Company, headquartered in Cleveland, Ohio, through HYG, designs",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_160",
+      "text": "Bill Title: Making appropriations for financial services and general government for the fiscal year ending September 30, 2019, and for other purposes.\nBill Summary:  The Financial Services and General Government Appropriations Act, 2019 provides FY2019 appropriations to agencies responsible for regulating the financial, telecommunications, and consumer products industries; collecting taxes and assisting taxpayers; managing federal buildings and the federal workforce; and operating the Executive Office of the President, the judiciary, and the District of Columbia. It also includes provisions related to IRS employee training, safeguarding taxpayer information, 1-800 help line service, video production, addre\nCompany: Alkermes Plc\nCompany Description: Alkermes plc is a fully integrated, global biopharmaceutical company that applies its scientific expertise and proprietary technologies to research, develop and commercialize, both with partners and on its own, pharmaceutical products that are designed to address unmet medical needs of patients in major therapeutic areas. Alkermes has a diversified portfolio of marketed drug products and a clinical pipeline of products that address central nervou",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_039",
+      "text": "Bill Title: To amend the Pittman-Robertson Wildlife Restoration Act to modernize the funding of wildlife conservation, and for other purposes.\nBill Summary: Modernizing the Pittman-Robertson Fund for Tomorrow's Needs Act\n\nThis bill revises provisions of the Pittman-Robertson Wildlife Restoration Act relating to the funding of wildlife conservation. Specifically, the bill\n\n adds new definitions, including a definition of hunter recruitment and recreational shooter recruitment; apportions to states revenues from taxes on pistols, revolvers, bows, and arrows at a rate not greater than 3% and not less than 1% of such revenues; removes the existing prohibition in the Act on public relations to allow spe\nCompany: Alphabet, Inc.\nCompany Description: That unconventional spirit has been a driving force throughout our history -- inspiring us to do things like rethink the mobile device ecosystem with Android and map the world with Google Maps. Alphabet is a collection of businesses -- the largest of which is Google. It also includes businesses that are generally pretty far afield of our main internet products in areas such as self-driving cars, life sciences, internet access and TV services. The",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_014",
+      "text": "Bill Title: A bill to provide grants to State, local, territorial, and Tribal law enforcement agencies to purchase chemical screening devices and train personnel to use chemical screening devices in order to enhance law enforcement efficiency and protect law enforcement officers.\nBill Summary: Providing Officers With Electronic Resources Act or the POWER Act\n\nThis bill authorizes the Office of Community Oriented Policing Services within the Department of Justice to make grants to law enforcement agencies to purchase a chemical screening device and to train personnel to use, and interpret data collected by, such device.\nCompany: Waters Corp.\nCompany Description: Business General Waters Corporation (the Company, we, our, or us) is a specialty measurement company that operates with a fundamental underlying purpose to advance the science that enables our customers to enhance human health and well-being. The Company has pioneered analytical workflow solutions involving liquid chromatography, mass spectrometry and thermal analysis innovations serving the life, materials and food sciences for more than",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_008",
+      "text": "Bill Title: Making appropriations for Agriculture, Rural Development, Food and Drug Administration, and Related Agencies programs for the fiscal year ending September 30, 2020, and for other purposes.\nBill Summary: Agriculture, Rural Development, Food and Drug Administration, and Related Agencies Appropriations Act, 2020\n\nThis bill provides FY2020 appropriations for the Department of Agriculture (USDA), the Food and Drug Administration, and Related Agencies.\n\nThe bill provides appropriations to USDA for Agricultural Programs, including\n\n the Office of the Secretary, Executive Operations, the Office of the Chief Information Officer, the Office of the Chief Financial Officer, the Office of Civil Rights, Agriculture Buildings and Facilities, Hazardous Materi\nCompany: Aduro BioTech, Inc.\nCompany Description: We are an immunotherapy company focused on the discovery, development and commercialization of therapies that transform the treatment of challenging diseases, including cancer. We believe our three technology platforms are uniquely positioned to recruit and direct the immune system by activating cancer-fighting immune cells and inhibiting immune suppressive cells known to allow tumor growth. Product candidates from our STING Pathway Activator, B-",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_020",
+      "text": "Bill Title: To intensify stem cell research showing evidence of substantial clinical benefit to patients, and for other purposes.\nBill Summary: Patients First Act of 2019\n\nThis bill requires the National Institutes of Health (NIH) to support stem cell research. Specifically, the NIH must conduct and support basic and applied research to develop techniques for the isolation, derivation, production, testing, and human clinical use of stem cells that may result in improved understanding of, or treatments for, diseases and other adverse health conditions. However, such techniques must not involve (1) the creation of a human embryo for research purposes; (2) the destruction or discarding of\nCompany: Acorda Therapeutics, Inc.\nCompany Description: We are a biopharmaceutical company focused on developing therapies that restore function and improve the lives of people with neurological disorders. We market two U.S. Food and Drug Administration (FDA)-approved therapies, including Ampyra (dalfampridine) Extended Release Tablets, 10mg, a treatment to improve walking in adult patients with multiple sclerosis, or MS, as demonstrated by an increase in walking speed. We have a pipeline of novel neu",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_097",
+      "text": "Bill Title: To establish an improved Medicare for All national health insurance program.\nBill Summary: Medicare for All Act of 2019\n\nThis bill establishes a national health insurance program that is administered by the Department of Health and Human Services (HHS).\n\nAmong other requirements, the program must (1) cover all U.S. residents; (2) provide for automatic enrollment of individuals upon birth or residency in the United States; and (3) cover items and services that are medically necessary or appropriate to maintain health or to diagnose, treat, or rehabilitate a health condition, including hospital services, prescription drugs, mental heal\nCompany: Groupon, Inc.\nCompany Description: BUSINESS Groupon is a global leader in local commerce, making it easy for people around the world to search and discover great businesses and merchandise. Our vision is to connect local commerce, increasing consumer buying power while driving more business to merchants through price and discovery. We want Groupon to be the destination that consumers check first when they are out and about; the place they start when they are looking to buy just ab",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_179",
+      "text": "Bill Title: A bill to promote democracy and human rights in Burma, and for other purposes.\nBill Summary: Burma Human Rights and Freedom Act of 2019\n\nThis bill authorizes aid to address the humanitarian crisis in Burma (Myanmar). It also calls for sanctions and reports related to the issue.\n\nSpecifically, the bill authorizes aid for humanitarian assistance and reconciliation activities in Burma and other countries in the region, including assistance to help targeted ethnic minority groups and support voluntary resettlement.\n\nThe President may not provide security assistance for Burma's armed forces until the Department of State certifies that the B\nCompany: BJ's Restaurants, Inc.\nCompany Description: the total domestic capacity for our restaurants;  expectations for consumer spending on casual dining restaurant occasions; •  the availability and cost of key commodities and labor used in our restaurants and brewing operations;  menu price increases and their effect, if any, on revenue and results of operations;  projected revenues, operating costs, including commodities, labor and other expenses;  Any inability to open new restaurants on sched",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_108",
+      "text": "Bill Title: To amend the Internal Revenue Code of 1986 to provide a tax incentive for the installation and maintenance of mechanical insulation property.\nBill Summary: Mechanical Insulation Installation Incentive Act of 2019\n\n This bill allows an additional tax deduction for a portion of the cost of installing mechanical insulation property. The bill limits the amount of such deduction to the lesser of (1) 30% of the cost, or (2) the reduction in energy loss from the installed mechanical insulation property compared to property that meets the minimum requirements of American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE) standard 90.1-2007. The bill allows the cost of mechanical ins\nCompany: AAON, Inc.\nCompany Description: We are engaged in the engineering, manufacturing, marketing and sale of air conditioning and heating equipment consisting of standard, semi-custom and custom rooftop units, chillers, packaged outdoor mechanical rooms, air handling units, makeup air units, energy recovery units, condensing units, geothermal/water-source heat pumps and coils.  Our products serve the commercial and industrial new construction and replacement markets. To date, our sa",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_003",
+      "text": "Bill Title: To reauthorize certain programs under the Public Health Service Act and the Federal Food, Drug, and Cosmetic Act with respect to public health security and all-hazards preparedness and response, to clarify the regulatory framework with respect to certain nonprescription drugs that are marketed without an approved drug application, and for other purposes.\nBill Summary: Pandemic and All-Hazards Preparedness and Advancing Innovation Act of 2019\n\nThis bill (1) reauthorizes, revises, and establishes several programs and entities relating to public-health emergency preparedness and response; and (2) addresses the approval process for over-the counter (OTC) drugs.\n\nAmong other programs, the bill reauthorizes through FY2023 and revises\n\n the Public Health Emergency Preparedness cooperative-agreement program administered by the Centers for Disease Control and Prevention (CDC), the Hospital Preparedness Program, the C\nCompany: Hyster-Yale Materials Handling, Inc.\nCompany Description: Inc. (\"HYG\"), is a leading, globally integrated, full-line lift truck manufacturer. The Company offers a broad array of solutions aimed at meeting the specific materials handling needs of its customers, including attachments and hydrogen fuel cell power products, telematics, automation and fleet management services, as well as a variety of other power options for its lift trucks. The Company, headquartered in Cleveland, Ohio, through HYG designs,",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_123",
+      "text": "Bill Title: A bill to protect the privacy of users of social media and other online platforms.\nBill Summary: Social Media Privacy Protection and Consumer Rights Act of 2019\n\nThis bill requires online platform operators to inform a user, prior to a user creating an account or otherwise using the platform, that the user's personal data produced during online behavior will be collected and used by the operator and third parties. The operator must provide a user the option to specify privacy preferences, and an operator may deny certain services or complete access to a user if the user's privacy elections create inoperability in the platform.\n\nThe operato\nCompany: Adobe, Inc.\nCompany Description: BUSINESS Founded in 1982, Adobe Systems Incorporated is one of the largest and most diversified software companies in the world. We offer a line of products and services used by creative professionals, marketers, knowledge workers, application developers, enterprises and consumers for creating, managing, delivering, measuring, optimizing and engaging with compelling content and experiences across personal computers, devices and media. We license ",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_154",
+      "text": "Bill Title: A bill to enhance the security of the United States and its allies, and for other purposes.\nBill Summary: Energy Security Cooperation with Allied Partners in Europe Act of 2019\n\nThis bill establishes and modifies provisions related to U.S. international energy strategy.\n\nApplications to export natural gas to North Atlantic Treaty Organization (NATO) member countries, Japan, and certain other countries shall be granted on an expedited basis without modification or delay.\n\nThe Department of State shall report to Congress on a strategy to enhance the energy security of NATO member countries and increase U.S. energy exports to such countries.\nCompany: Alta Mesa Resources Inc\nCompany Description: We were originally formed in November 2016 as a special purpose acquisition company under the name Silver Run Acquisition Corporation II for the purpose of effecting an initial business combination. Simultaneously with the closing of our IPO, we completed the private sale of 15,133,333 warrants (the Private Placement Warrants) to Silver Run Sponsor II, LLC (the Sponsor) generating gross proceeds to us of $22,700,000. A total of $1.035 billion",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_117",
+      "text": "Bill Title: A bill to improve the productivity and energy efficiency of the manufacturing sector by directing the Secretary of Energy, in coordination with the National Academies and other appropriate Federal agencies, to develop a national smart manufacturing plan and to provide assistance to small- and medium-sized manufacturers in implementing smart manufacturing programs, and for other purposes.\nBill Summary: Smart Manufacturing Leadership Act\n\nThis bill addresses the productivity and energy efficiency of the manufacturing sector as well as the development of smart manufacturing technologies (certain advanced technologies in information, automation, monitoring, computation, sensing, modeling, and networking).\n\nThe Department of Energy (DOE) must complete a national plan for smart manufacturing technology development and deployment to improve the productivity and energy efficiency of the U.S. manufacturing sector. DOE must revise the plan biennially \nCompany: Pool Corp.\nCompany Description: Business General Pool Corporation (the Company, which may be referred to as we, us or our) is the world's largest wholesale distributor of swimming pool supplies, equipment and related leisure products and is one of the top three distributors of irrigation and landscape products in the United States. Our vision is to become the best worldwide distributor of outdoor living products that enhance the quality of outdoor home life. Our industry is hig",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_052",
+      "text": "Bill Title: Making appropriations for financial services and general government for the fiscal year ending September 30, 2019, and for other purposes.\nBill Summary:  The Financial Services and General Government Appropriations Act, 2019 provides FY2019 appropriations to agencies responsible for regulating the financial, telecommunications, and consumer products industries; collecting taxes and assisting taxpayers; managing federal buildings and the federal workforce; and operating the Executive Office of the President, the judiciary, and the District of Columbia. It also includes provisions related to IRS employee training, safeguarding taxpayer information, 1-800 help line service, video production, addre\nCompany: Caleres, Inc.\nCompany Description: BUSINESS Caleres, Inc., originally founded as Brown Shoe Company in 1878 and incorporated in 1913, is a global footwear retailer and wholesaler with annual net sales of $2.8 billion. In May 2015, the shareholders of Brown Shoe Company, Inc. approved a rebranding initiative that changed the name of the company to Caleres, Current activities include the operation of retail shoe stores and e-commerce websites as well as the design, sourcing and mark",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_195",
+      "text": "Bill Title: To amend title 17, United States Code, to establish an alternative dispute resolution program for copyright small claims, and for other purposes.\nBill Summary: Copyright Alternative in Small-Claims Enforcement Act of 2019 or the CASE Act of 2019\n\nThis bill creates the Copyright Claims Board, a body within the U.S. Copyright Office, to decide copyright disputes. Damages awarded by the board are capped at $30,000.\n\nParticipation in board proceedings is voluntary with an opt-out procedure for defendants, and parties may choose instead to have a dispute heard in court. If the parties agree to have their dispute heard by the board, they shall forego the right to be heard before a court and the right to a j\nCompany: Alliance Resource Partners LP\nCompany Description: We are a diversified natural resource company that generates income from coal production and oil & gas mineral interests located in strategic producing regions across the United States. We are currently the second largest coal producer in the eastern United States with eight underground mining complexes in Illinois, Indiana, Kentucky, Maryland and West Virginia as well as a coal loading terminal in Indiana. We market our coal production to major ",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_082",
+      "text": "Bill Title: To provide for the coverage of medically necessary food and vitamins and individual amino acids for digestive and inherited metabolic disorders under Federal health programs and private health insurance, and for other purposes.\nBill Summary: Medical Nutrition Equity Act of 2019\n\nThis bill expands coverage under Medicare, Medicaid, other specified federal health-care programs, and private health insurance to include foods, vitamins, and individual amino acids that are medically necessary for the management of certain digestive and metabolic disorders and conditions.\nCompany: Akcea Therapeutics, Inc.\nCompany Description: We are a commercial stage biopharmaceutical company developing and marketing drugs globally to treat patients with rare and serious diseases. We are bringing novel and transformative medicines to patients by driving clinical program execution, understanding patient and physician needs, preparing the market, creating market access, and commercializing our products on a global basis. As an affiliate of Ionis Pharmaceuticals, Inc., or Ionis, we have",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_051",
+      "text": "Bill Title: To enhance transparency and accountability for online political advertisements by requiring those who purchase and publish such ads to disclose information about the advertisements to the public, and for other purposes.\nBill Summary: Honest Ads Act\n\nThis bill applies requirements, limitations, and protections regarding political advertising in traditional media to internet or digital political advertising. The bill sets forth special rules for disclosure statements for certain internet or digital ads.\n\nEach television or radio station, provider of cable or satellite television, or online platform must ensure that the political advertising it hosts is not directly or indirectly purchased by a foreign national.\n\nOnline platforms must publish a record of requests to purchase p\nCompany: VeriSign, Inc.\nCompany Description: We are a global provider of domain name registry services and internet infrastructure, enabling internet navigation for many of the world's most recognized domain names (\"Registry Services\"). Our Registry Services enable the security, stability, and resiliency of key internet infrastructure and services, including providing root zone maintainer services, operating two of the 13 global internet root servers, and providing registration services and",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_149",
+      "text": "Bill Title: A bill to waive the 24-month waiting period for Medicare eligibility for individuals disabled by Huntington's disease.\nBill Summary: Huntington's Disease Parity Act of 2019\n\nThis bill waives, for individuals diagnosed with Huntington's Disease, the 24-month waiting period for Medicare coverage. Current law generally applies this waiting period to individuals deemed eligible for Old-Age, Survivors, and Disability Insurance benefits.\nCompany: Adamas Pharmaceuticals, Inc.\nCompany Description: At Adamas Pharmaceuticals, Inc., we seek to redefine the treatment experience for patients suffering from chronic neurological diseases. Our vision is grand, our goal bold: to create and commercialize a new generation of medicines intended to lessen the burden of disease on patients, caregivers and society. With a new commercial medicine and robust pipeline of investigational programs focused on meaningfully differentiated treatment options for p",
+      "gold": "YES",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    },
+    {
+      "id": "real_lobby_163",
+      "text": "Bill Title: A bill to amend title 17, United States Code, to establish an alternative dispute resolution program for copyright small claims, and for other purposes.\nBill Summary: Copyright Alternative in Small-Claims Enforcement Act of 2019 or the CASE Act of 2019\n\nThis bill creates the Copyright Claims Board, a body within the U.S. Copyright Office, to decide copyright disputes. Damages awarded by the board are capped at $30,000.\n\nParticipation in board proceedings is voluntary with an opt-out procedure for defendants, and parties may choose instead to have a dispute heard in court. If the parties agree to have their dispute heard by the board, they shall forego the right to be heard before a court and the right to a j\nCompany: ADTRAN, Inc.\nCompany Description: BUSINESS Overview ADTRAN is a leading global provider of networking and communications equipment, serving a diverse domestic and international customer base in 68 countries that includes Tier 1, 2 and 3 service providers, cable/MSOs and distributed enterprises. Our innovative solutions and services enable voice, data, video and internet communications across a variety of network infrastructures and are currently in use by millions of users worldw",
+      "gold": "NO",
+      "rules": [
+        "statutory_nexus"
+      ],
+      "nl_hint": "Distinguish direct operational/regulatory statutory nexus from tangential or broad-economy bills."
+    }
+  ],
+  "dev_rule_counts": {
+    "YES": 9,
+    "NO": 15
+  },
+  "test_rule_counts": {
+    "NO": 33,
+    "YES": 17
+  }
+}

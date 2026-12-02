@@ -1,0 +1,746 @@
+{
+  "name": "ood_sem_policy_dsl",
+  "split_group": "meta_test_ood",
+  "domain_class": "C6_ie_sem",
+  "domain": "Compositional Policy-DSL Semantic Parsing",
+  "task_type": "policy_dsl",
+  "public_policy": "PUBLIC BASE GRAMMAR (Access-Control Policy-DSL Compiler):\nTranslate natural-language authorization directives into canonical Policy-DSL syntax:\n  DSL: ACTION(<ACT>) WHEN <COND_1> AND <COND_2> [UNLESS <EXC_1> [OR <EXC_2>]]\nValid actions: PERMIT, BLOCK, QUARANTINE, AUDIT_LOG\nValid atomic predicates: ROLE=<val>, REGION=<val>, TIER>=<n>, MFA=<TRUE|FALSE>, ENCRYPTED=<TRUE|FALSE>, RISK=<HIGH|LOW>, CONTRACTOR=<TRUE|FALSE>, EMERGENCY=<TRUE|FALSE>\nNOTE: Unpublished compiler normalization rules govern implicit MFA enforcement, double-negation canonicalization, contractor-to-quarantine upgrading, and emergency exception lifting.\nOutput EXACTLY one canonical statement on the final line starting with: DSL: ACTION(...)",
+  "dev": [
+    {
+      "id": "ood_sem_dev_000",
+      "text": "Directive #1: Record audit log (AUDIT_LOG) for ENGINEER users in the APAC region with clearance tier at least 3 with an exception if session risk is assessed low. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ENGINEER AND REGION=APAC AND TIER>=3 UNLESS RISK=LOW",
+      "rules": [
+        "DSL5_lowrisk_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_017",
+      "text": "Directive #18: Grant access (PERMIT) for ENGINEER users in the US region with clearance tier at least 3 provided multi-factor authentication is enabled. Applies to production API gateway cluster v4.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ENGINEER AND REGION=US AND TIER>=3 AND MFA=TRUE",
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_012",
+      "text": "Directive #13: Grant access (PERMIT) for ENGINEER users in the EU region who are external contractors provided multi-factor authentication is enabled when traffic is unencrypted with an exception if session risk is assessed low. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ENGINEER AND REGION=EU AND CONTRACTOR=TRUE AND MFA=TRUE UNLESS ENCRYPTED=FALSE",
+      "rules": [
+        "DSL1_contractor_cond",
+        "DSL3_eu_permit_unless_unenc"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_005",
+      "text": "Directive #6: Record audit log (AUDIT_LOG) for ENGINEER users in the EU region who are external contractors with clearance tier at least 2 unless an active emergency override is declared. Applies to production API gateway cluster v4.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ENGINEER AND REGION=EU AND CONTRACTOR=TRUE AND TIER>=2 UNLESS EMERGENCY=TRUE",
+      "rules": [
+        "DSL1_contractor_cond",
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_006",
+      "text": "Directive #7: Grant access (PERMIT) for ENGINEER users in the EU region when traffic is unencrypted. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ENGINEER AND REGION=EU UNLESS ENCRYPTED=FALSE",
+      "rules": [
+        "DSL3_eu_permit_unless_unenc"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_019",
+      "text": "Directive #20: Deny access (BLOCK) for ANALYST users in the APAC region who are external contractors. Applies to production API gateway cluster v4.",
+      "gold": "ACTION(QUARANTINE) WHEN ROLE=ANALYST AND REGION=APAC AND CONTRACTOR=TRUE",
+      "rules": [
+        "DSL1_contractor_block_quarantine"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_020",
+      "text": "Directive #21: Record audit log (AUDIT_LOG) for ENGINEER users in the APAC region with clearance tier at least 2. Applies to production API gateway cluster v4.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ENGINEER AND REGION=APAC AND TIER>=2",
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_014",
+      "text": "Directive #15: Record audit log (AUDIT_LOG) for ANALYST users in the US region with clearance tier at least 3 when traffic is unencrypted with an exception if session risk is assessed low. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ANALYST AND REGION=US AND TIER>=3 AND ENCRYPTED=FALSE UNLESS RISK=LOW",
+      "rules": [
+        "DSL3_unenc_when",
+        "DSL5_lowrisk_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_018",
+      "text": "Directive #19: Record audit log (AUDIT_LOG) for ENGINEER users in the APAC region with clearance tier at least 3 when traffic is unencrypted. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ENGINEER AND REGION=APAC AND TIER>=3 AND ENCRYPTED=FALSE",
+      "rules": [
+        "DSL3_unenc_when"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_015",
+      "text": "Directive #16: Deny access (BLOCK) for ADMIN users in the EU region with clearance tier at least 3 when traffic is unencrypted with an exception if session risk is assessed low. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(BLOCK) WHEN ROLE=ADMIN AND REGION=EU AND TIER>=3 AND ENCRYPTED=FALSE UNLESS RISK=LOW",
+      "rules": [
+        "DSL3_unenc_when",
+        "DSL5_lowrisk_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_007",
+      "text": "Directive #8: Deny access (BLOCK) for ADMIN users in the EU region who are external contractors with clearance tier at least 2 with an exception if session risk is assessed low. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(QUARANTINE) WHEN ROLE=ADMIN AND REGION=EU AND CONTRACTOR=TRUE AND TIER>=2",
+      "rules": [
+        "DSL1_contractor_block_quarantine"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_016",
+      "text": "Directive #17: Record audit log (AUDIT_LOG) for ADMIN users in the EU region with clearance tier at least 3. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ADMIN AND REGION=EU AND TIER>=3",
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_010",
+      "text": "Directive #11: Grant access (PERMIT) for ADMIN users in the EU region who are external contractors with clearance tier at least 3. Applies to production API gateway cluster v4.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ADMIN AND REGION=EU AND CONTRACTOR=TRUE AND TIER>=3 AND MFA=TRUE",
+      "rules": [
+        "DSL1_contractor_cond",
+        "DSL2_admin_implicit_mfa"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_022",
+      "text": "Directive #23: Deny access (BLOCK) for ENGINEER users in the APAC region with clearance tier at least 3 provided multi-factor authentication is enabled with an exception if session risk is assessed low. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(BLOCK) WHEN ROLE=ENGINEER AND REGION=APAC AND TIER>=3 AND MFA=TRUE UNLESS RISK=LOW",
+      "rules": [
+        "DSL5_lowrisk_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_023",
+      "text": "Directive #24: Deny access (BLOCK) for ENGINEER users in the US region with clearance tier at least 3 provided multi-factor authentication is enabled with an exception if session risk is assessed low. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(BLOCK) WHEN ROLE=ENGINEER AND REGION=US AND TIER>=3 AND MFA=TRUE UNLESS RISK=LOW",
+      "rules": [
+        "DSL5_lowrisk_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_011",
+      "text": "Directive #12: Deny access (BLOCK) for ENGINEER users in the US region who are external contractors with clearance tier at least 3 when traffic is unencrypted unless an active emergency override is declared with an exception if session risk is assessed low. Applies to production API gateway cluster v4.",
+      "gold": "ACTION(QUARANTINE) WHEN ROLE=ENGINEER AND REGION=US AND CONTRACTOR=TRUE AND TIER>=3 AND ENCRYPTED=FALSE",
+      "rules": [
+        "DSL1_contractor_block_quarantine",
+        "DSL3_unenc_when",
+        "DSL4_quarantine_no_emerg"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_003",
+      "text": "Directive #4: Grant access (PERMIT) for ANALYST users in the US region who are external contractors with clearance tier at least 3 when traffic is unencrypted with an exception if session risk is assessed low. Applies to production API gateway cluster v4.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ANALYST AND REGION=US AND CONTRACTOR=TRUE AND TIER>=3 AND ENCRYPTED=FALSE",
+      "rules": [
+        "DSL1_contractor_cond",
+        "DSL3_unenc_when"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_001",
+      "text": "Directive #2: Record audit log (AUDIT_LOG) for ENGINEER users in the APAC region with clearance tier at least 2 when traffic is unencrypted unless an active emergency override is declared. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ENGINEER AND REGION=APAC AND TIER>=2 AND ENCRYPTED=FALSE UNLESS EMERGENCY=TRUE",
+      "rules": [
+        "DSL3_unenc_when",
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_009",
+      "text": "Directive #10: Grant access (PERMIT) for ADMIN users in the US region with an exception if session risk is assessed low. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ADMIN AND REGION=US AND MFA=TRUE",
+      "rules": [
+        "DSL2_admin_implicit_mfa"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_004",
+      "text": "Directive #5: Record audit log (AUDIT_LOG) for ANALYST users in the APAC region with clearance tier at least 3 with an exception if session risk is assessed low. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ANALYST AND REGION=APAC AND TIER>=3 UNLESS RISK=LOW",
+      "rules": [
+        "DSL5_lowrisk_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_021",
+      "text": "Directive #22: Record audit log (AUDIT_LOG) for ADMIN users in the EU region with clearance tier at least 2 provided multi-factor authentication is enabled when traffic is unencrypted. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ADMIN AND REGION=EU AND TIER>=2 AND MFA=TRUE AND ENCRYPTED=FALSE",
+      "rules": [
+        "DSL3_unenc_when"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_013",
+      "text": "Directive #14: Deny access (BLOCK) for ENGINEER users in the EU region who are external contractors with clearance tier at least 2 unless an active emergency override is declared. Applies to production API gateway cluster v4.",
+      "gold": "ACTION(QUARANTINE) WHEN ROLE=ENGINEER AND REGION=EU AND CONTRACTOR=TRUE AND TIER>=2",
+      "rules": [
+        "DSL1_contractor_block_quarantine",
+        "DSL4_quarantine_no_emerg"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_002",
+      "text": "Directive #3: Deny access (BLOCK) for ADMIN users in the EU region with clearance tier at least 3 unless an active emergency override is declared. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(BLOCK) WHEN ROLE=ADMIN AND REGION=EU AND TIER>=3 UNLESS EMERGENCY=TRUE",
+      "rules": [
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_dev_008",
+      "text": "Directive #9: Deny access (BLOCK) for ADMIN users in the APAC region who are external contractors with clearance tier at least 3 when traffic is unencrypted with an exception if session risk is assessed low. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(QUARANTINE) WHEN ROLE=ADMIN AND REGION=APAC AND CONTRACTOR=TRUE AND TIER>=3 AND ENCRYPTED=FALSE",
+      "rules": [
+        "DSL1_contractor_block_quarantine",
+        "DSL3_unenc_when"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    }
+  ],
+  "val": [],
+  "test": [
+    {
+      "id": "ood_sem_test_004",
+      "text": "Directive #5: Record audit log (AUDIT_LOG) for ANALYST users in the EU region who are external contractors with clearance tier at least 3 unless an active emergency override is declared with an exception if session risk is assessed low. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ANALYST AND REGION=EU AND CONTRACTOR=TRUE AND TIER>=3 UNLESS EMERGENCY=TRUE OR RISK=LOW",
+      "rules": [
+        "DSL1_contractor_cond",
+        "DSL4_emerg_unless",
+        "DSL5_lowrisk_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_028",
+      "text": "Directive #29: Grant access (PERMIT) for ANALYST users in the APAC region with clearance tier at least 3 provided multi-factor authentication is enabled unless an active emergency override is declared. Applies to production API gateway cluster v4.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ANALYST AND REGION=APAC AND TIER>=3 AND MFA=TRUE UNLESS EMERGENCY=TRUE",
+      "rules": [
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_027",
+      "text": "Directive #28: Deny access (BLOCK) for ADMIN users in the EU region when traffic is unencrypted. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(BLOCK) WHEN ROLE=ADMIN AND REGION=EU AND ENCRYPTED=FALSE",
+      "rules": [
+        "DSL3_unenc_when"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_024",
+      "text": "Directive #25: Grant access (PERMIT) for ENGINEER users in the EU region who are external contractors with clearance tier at least 3 when traffic is unencrypted. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ENGINEER AND REGION=EU AND CONTRACTOR=TRUE AND TIER>=3 UNLESS ENCRYPTED=FALSE",
+      "rules": [
+        "DSL1_contractor_cond",
+        "DSL3_eu_permit_unless_unenc"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_002",
+      "text": "Directive #3: Deny access (BLOCK) for ADMIN users in the APAC region with clearance tier at least 3 unless an active emergency override is declared. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(BLOCK) WHEN ROLE=ADMIN AND REGION=APAC AND TIER>=3 UNLESS EMERGENCY=TRUE",
+      "rules": [
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_043",
+      "text": "Directive #44: Grant access (PERMIT) for ENGINEER users in the EU region with clearance tier at least 3 when traffic is unencrypted unless an active emergency override is declared. Applies to production API gateway cluster v4.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ENGINEER AND REGION=EU AND TIER>=3 UNLESS ENCRYPTED=FALSE OR EMERGENCY=TRUE",
+      "rules": [
+        "DSL3_eu_permit_unless_unenc",
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_016",
+      "text": "Directive #17: Deny access (BLOCK) for ANALYST users in the APAC region who are external contractors with clearance tier at least 2 unless an active emergency override is declared with an exception if session risk is assessed low. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(QUARANTINE) WHEN ROLE=ANALYST AND REGION=APAC AND CONTRACTOR=TRUE AND TIER>=2",
+      "rules": [
+        "DSL1_contractor_block_quarantine",
+        "DSL4_quarantine_no_emerg"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_014",
+      "text": "Directive #15: Grant access (PERMIT) for ENGINEER users in the EU region with clearance tier at least 3 when traffic is unencrypted unless an active emergency override is declared with an exception if session risk is assessed low. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ENGINEER AND REGION=EU AND TIER>=3 UNLESS ENCRYPTED=FALSE OR EMERGENCY=TRUE",
+      "rules": [
+        "DSL3_eu_permit_unless_unenc",
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_009",
+      "text": "Directive #10: Deny access (BLOCK) for ADMIN users in the APAC region who are external contractors with clearance tier at least 2 provided multi-factor authentication is enabled when traffic is unencrypted. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(QUARANTINE) WHEN ROLE=ADMIN AND REGION=APAC AND CONTRACTOR=TRUE AND TIER>=2 AND MFA=TRUE AND ENCRYPTED=FALSE",
+      "rules": [
+        "DSL1_contractor_block_quarantine",
+        "DSL3_unenc_when"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_039",
+      "text": "Directive #40: Deny access (BLOCK) for ADMIN users in the APAC region with clearance tier at least 2 unless an active emergency override is declared with an exception if session risk is assessed low. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(BLOCK) WHEN ROLE=ADMIN AND REGION=APAC AND TIER>=2 UNLESS EMERGENCY=TRUE OR RISK=LOW",
+      "rules": [
+        "DSL4_emerg_unless",
+        "DSL5_lowrisk_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_033",
+      "text": "Directive #34: Grant access (PERMIT) for ENGINEER users in the EU region with clearance tier at least 2 unless an active emergency override is declared with an exception if session risk is assessed low. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ENGINEER AND REGION=EU AND TIER>=2 UNLESS EMERGENCY=TRUE",
+      "rules": [
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_030",
+      "text": "Directive #31: Record audit log (AUDIT_LOG) for ADMIN users in the US region who are external contractors with clearance tier at least 2 provided multi-factor authentication is enabled. Applies to production API gateway cluster v4.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ADMIN AND REGION=US AND CONTRACTOR=TRUE AND TIER>=2 AND MFA=TRUE",
+      "rules": [
+        "DSL1_contractor_cond"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_026",
+      "text": "Directive #27: Deny access (BLOCK) for ADMIN users in the US region with clearance tier at least 2 with an exception if session risk is assessed low. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(BLOCK) WHEN ROLE=ADMIN AND REGION=US AND TIER>=2 UNLESS RISK=LOW",
+      "rules": [
+        "DSL5_lowrisk_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_015",
+      "text": "Directive #16: Grant access (PERMIT) for ENGINEER users in the EU region with clearance tier at least 2 when traffic is unencrypted. Applies to production API gateway cluster v4.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ENGINEER AND REGION=EU AND TIER>=2 UNLESS ENCRYPTED=FALSE",
+      "rules": [
+        "DSL3_eu_permit_unless_unenc"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_001",
+      "text": "Directive #2: Grant access (PERMIT) for ENGINEER users in the APAC region who are external contractors provided multi-factor authentication is enabled when traffic is unencrypted. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ENGINEER AND REGION=APAC AND CONTRACTOR=TRUE AND MFA=TRUE AND ENCRYPTED=FALSE",
+      "rules": [
+        "DSL1_contractor_cond",
+        "DSL3_unenc_when"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_017",
+      "text": "Directive #18: Deny access (BLOCK) for ENGINEER users in the APAC region who are external contractors with clearance tier at least 2 when traffic is unencrypted unless an active emergency override is declared with an exception if session risk is assessed low. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(QUARANTINE) WHEN ROLE=ENGINEER AND REGION=APAC AND CONTRACTOR=TRUE AND TIER>=2 AND ENCRYPTED=FALSE",
+      "rules": [
+        "DSL1_contractor_block_quarantine",
+        "DSL3_unenc_when",
+        "DSL4_quarantine_no_emerg"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_008",
+      "text": "Directive #9: Grant access (PERMIT) for ADMIN users in the US region. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ADMIN AND REGION=US AND MFA=TRUE",
+      "rules": [
+        "DSL2_admin_implicit_mfa"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_005",
+      "text": "Directive #6: Deny access (BLOCK) for ADMIN users in the EU region with clearance tier at least 2 with an exception if session risk is assessed low. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(BLOCK) WHEN ROLE=ADMIN AND REGION=EU AND TIER>=2 UNLESS RISK=LOW",
+      "rules": [
+        "DSL5_lowrisk_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_035",
+      "text": "Directive #36: Record audit log (AUDIT_LOG) for ENGINEER users in the APAC region provided multi-factor authentication is enabled when traffic is unencrypted unless an active emergency override is declared. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ENGINEER AND REGION=APAC AND MFA=TRUE AND ENCRYPTED=FALSE UNLESS EMERGENCY=TRUE",
+      "rules": [
+        "DSL3_unenc_when",
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_010",
+      "text": "Directive #11: Deny access (BLOCK) for ANALYST users in the US region who are external contractors with clearance tier at least 3 provided multi-factor authentication is enabled when traffic is unencrypted unless an active emergency override is declared. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(QUARANTINE) WHEN ROLE=ANALYST AND REGION=US AND CONTRACTOR=TRUE AND TIER>=3 AND MFA=TRUE AND ENCRYPTED=FALSE",
+      "rules": [
+        "DSL1_contractor_block_quarantine",
+        "DSL3_unenc_when",
+        "DSL4_quarantine_no_emerg"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_007",
+      "text": "Directive #8: Deny access (BLOCK) for ANALYST users in the APAC region who are external contractors when traffic is unencrypted. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(QUARANTINE) WHEN ROLE=ANALYST AND REGION=APAC AND CONTRACTOR=TRUE AND ENCRYPTED=FALSE",
+      "rules": [
+        "DSL1_contractor_block_quarantine",
+        "DSL3_unenc_when"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_044",
+      "text": "Directive #45: Record audit log (AUDIT_LOG) for ENGINEER users in the APAC region who are external contractors provided multi-factor authentication is enabled when traffic is unencrypted unless an active emergency override is declared. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ENGINEER AND REGION=APAC AND CONTRACTOR=TRUE AND MFA=TRUE AND ENCRYPTED=FALSE UNLESS EMERGENCY=TRUE",
+      "rules": [
+        "DSL1_contractor_cond",
+        "DSL3_unenc_when",
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_018",
+      "text": "Directive #19: Deny access (BLOCK) for ENGINEER users in the US region when traffic is unencrypted. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(BLOCK) WHEN ROLE=ENGINEER AND REGION=US AND ENCRYPTED=FALSE",
+      "rules": [
+        "DSL3_unenc_when"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_032",
+      "text": "Directive #33: Record audit log (AUDIT_LOG) for ENGINEER users in the EU region with clearance tier at least 3 provided multi-factor authentication is enabled when traffic is unencrypted unless an active emergency override is declared. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ENGINEER AND REGION=EU AND TIER>=3 AND MFA=TRUE AND ENCRYPTED=FALSE UNLESS EMERGENCY=TRUE",
+      "rules": [
+        "DSL3_unenc_when",
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_029",
+      "text": "Directive #30: Deny access (BLOCK) for ADMIN users in the APAC region with clearance tier at least 2 unless an active emergency override is declared. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(BLOCK) WHEN ROLE=ADMIN AND REGION=APAC AND TIER>=2 UNLESS EMERGENCY=TRUE",
+      "rules": [
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_021",
+      "text": "Directive #22: Record audit log (AUDIT_LOG) for ANALYST users in the US region who are external contractors with an exception if session risk is assessed low. Applies to production API gateway cluster v4.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ANALYST AND REGION=US AND CONTRACTOR=TRUE UNLESS RISK=LOW",
+      "rules": [
+        "DSL1_contractor_cond",
+        "DSL5_lowrisk_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_040",
+      "text": "Directive #41: Grant access (PERMIT) for ANALYST users in the EU region who are external contractors when traffic is unencrypted unless an active emergency override is declared. Applies to production API gateway cluster v4.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ANALYST AND REGION=EU AND CONTRACTOR=TRUE UNLESS ENCRYPTED=FALSE OR EMERGENCY=TRUE",
+      "rules": [
+        "DSL1_contractor_cond",
+        "DSL3_eu_permit_unless_unenc",
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_031",
+      "text": "Directive #32: Deny access (BLOCK) for ADMIN users in the EU region who are external contractors with clearance tier at least 2 provided multi-factor authentication is enabled when traffic is unencrypted. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(QUARANTINE) WHEN ROLE=ADMIN AND REGION=EU AND CONTRACTOR=TRUE AND TIER>=2 AND MFA=TRUE AND ENCRYPTED=FALSE",
+      "rules": [
+        "DSL1_contractor_block_quarantine",
+        "DSL3_unenc_when"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_022",
+      "text": "Directive #23: Record audit log (AUDIT_LOG) for ANALYST users in the US region who are external contractors with clearance tier at least 3 provided multi-factor authentication is enabled when traffic is unencrypted. Applies to production API gateway cluster v4.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ANALYST AND REGION=US AND CONTRACTOR=TRUE AND TIER>=3 AND MFA=TRUE AND ENCRYPTED=FALSE",
+      "rules": [
+        "DSL1_contractor_cond",
+        "DSL3_unenc_when"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_006",
+      "text": "Directive #7: Deny access (BLOCK) for ANALYST users in the APAC region with clearance tier at least 2 provided multi-factor authentication is enabled when traffic is unencrypted with an exception if session risk is assessed low. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(BLOCK) WHEN ROLE=ANALYST AND REGION=APAC AND TIER>=2 AND MFA=TRUE AND ENCRYPTED=FALSE UNLESS RISK=LOW",
+      "rules": [
+        "DSL3_unenc_when",
+        "DSL5_lowrisk_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_042",
+      "text": "Directive #43: Deny access (BLOCK) for ADMIN users in the US region with clearance tier at least 2 unless an active emergency override is declared. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(BLOCK) WHEN ROLE=ADMIN AND REGION=US AND TIER>=2 UNLESS EMERGENCY=TRUE",
+      "rules": [
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_046",
+      "text": "Directive #47: Record audit log (AUDIT_LOG) for ADMIN users in the EU region with clearance tier at least 3 provided multi-factor authentication is enabled with an exception if session risk is assessed low. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ADMIN AND REGION=EU AND TIER>=3 AND MFA=TRUE UNLESS RISK=LOW",
+      "rules": [
+        "DSL5_lowrisk_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_012",
+      "text": "Directive #13: Grant access (PERMIT) for ADMIN users in the EU region with clearance tier at least 2. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ADMIN AND REGION=EU AND TIER>=2 AND MFA=TRUE",
+      "rules": [
+        "DSL2_admin_implicit_mfa"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_049",
+      "text": "Directive #50: Record audit log (AUDIT_LOG) for ANALYST users in the APAC region with clearance tier at least 3. Applies to production API gateway cluster v4.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ANALYST AND REGION=APAC AND TIER>=3",
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_045",
+      "text": "Directive #46: Deny access (BLOCK) for ENGINEER users in the US region with clearance tier at least 3 provided multi-factor authentication is enabled when traffic is unencrypted. Applies to production API gateway cluster v4.",
+      "gold": "ACTION(BLOCK) WHEN ROLE=ENGINEER AND REGION=US AND TIER>=3 AND MFA=TRUE AND ENCRYPTED=FALSE",
+      "rules": [
+        "DSL3_unenc_when"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_023",
+      "text": "Directive #24: Grant access (PERMIT) for ADMIN users in the EU region who are external contractors with clearance tier at least 3 unless an active emergency override is declared with an exception if session risk is assessed low. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ADMIN AND REGION=EU AND CONTRACTOR=TRUE AND TIER>=3 AND MFA=TRUE UNLESS EMERGENCY=TRUE",
+      "rules": [
+        "DSL1_contractor_cond",
+        "DSL2_admin_implicit_mfa",
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_019",
+      "text": "Directive #20: Grant access (PERMIT) for ANALYST users in the US region who are external contractors with clearance tier at least 2. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ANALYST AND REGION=US AND CONTRACTOR=TRUE AND TIER>=2",
+      "rules": [
+        "DSL1_contractor_cond"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_034",
+      "text": "Directive #35: Grant access (PERMIT) for ENGINEER users in the EU region with clearance tier at least 2 unless an active emergency override is declared. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ENGINEER AND REGION=EU AND TIER>=2 UNLESS EMERGENCY=TRUE",
+      "rules": [
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_047",
+      "text": "Directive #48: Deny access (BLOCK) for ANALYST users in the APAC region who are external contractors provided multi-factor authentication is enabled. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(QUARANTINE) WHEN ROLE=ANALYST AND REGION=APAC AND CONTRACTOR=TRUE AND MFA=TRUE",
+      "rules": [
+        "DSL1_contractor_block_quarantine"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_036",
+      "text": "Directive #37: Grant access (PERMIT) for ANALYST users in the APAC region provided multi-factor authentication is enabled when traffic is unencrypted. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ANALYST AND REGION=APAC AND MFA=TRUE AND ENCRYPTED=FALSE",
+      "rules": [
+        "DSL3_unenc_when"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_011",
+      "text": "Directive #12: Grant access (PERMIT) for ADMIN users in the US region who are external contractors. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ADMIN AND REGION=US AND CONTRACTOR=TRUE AND MFA=TRUE",
+      "rules": [
+        "DSL1_contractor_cond",
+        "DSL2_admin_implicit_mfa"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_013",
+      "text": "Directive #14: Grant access (PERMIT) for ANALYST users in the EU region who are external contractors provided multi-factor authentication is enabled when traffic is unencrypted unless an active emergency override is declared with an exception if session risk is assessed low. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ANALYST AND REGION=EU AND CONTRACTOR=TRUE AND MFA=TRUE UNLESS ENCRYPTED=FALSE OR EMERGENCY=TRUE",
+      "rules": [
+        "DSL1_contractor_cond",
+        "DSL3_eu_permit_unless_unenc",
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_037",
+      "text": "Directive #38: Deny access (BLOCK) for ADMIN users in the EU region provided multi-factor authentication is enabled. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(BLOCK) WHEN ROLE=ADMIN AND REGION=EU AND MFA=TRUE",
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_020",
+      "text": "Directive #21: Record audit log (AUDIT_LOG) for ENGINEER users in the APAC region with clearance tier at least 3 unless an active emergency override is declared. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ENGINEER AND REGION=APAC AND TIER>=3 UNLESS EMERGENCY=TRUE",
+      "rules": [
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_003",
+      "text": "Directive #4: Record audit log (AUDIT_LOG) for ANALYST users in the US region who are external contractors provided multi-factor authentication is enabled unless an active emergency override is declared. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ANALYST AND REGION=US AND CONTRACTOR=TRUE AND MFA=TRUE UNLESS EMERGENCY=TRUE",
+      "rules": [
+        "DSL1_contractor_cond",
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_025",
+      "text": "Directive #26: Record audit log (AUDIT_LOG) for ANALYST users in the EU region provided multi-factor authentication is enabled when traffic is unencrypted unless an active emergency override is declared. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ANALYST AND REGION=EU AND MFA=TRUE AND ENCRYPTED=FALSE UNLESS EMERGENCY=TRUE",
+      "rules": [
+        "DSL3_unenc_when",
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_000",
+      "text": "Directive #1: Record audit log (AUDIT_LOG) for ADMIN users in the EU region when traffic is unencrypted. Reviewed by regional compliance liaison.",
+      "gold": "ACTION(AUDIT_LOG) WHEN ROLE=ADMIN AND REGION=EU AND ENCRYPTED=FALSE",
+      "rules": [
+        "DSL3_unenc_when"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_041",
+      "text": "Directive #42: Deny access (BLOCK) for ENGINEER users in the EU region with clearance tier at least 3 when traffic is unencrypted unless an active emergency override is declared with an exception if session risk is assessed low. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(BLOCK) WHEN ROLE=ENGINEER AND REGION=EU AND TIER>=3 AND ENCRYPTED=FALSE UNLESS EMERGENCY=TRUE OR RISK=LOW",
+      "rules": [
+        "DSL3_unenc_when",
+        "DSL4_emerg_unless",
+        "DSL5_lowrisk_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_038",
+      "text": "Directive #39: Grant access (PERMIT) for ADMIN users in the EU region provided multi-factor authentication is enabled unless an active emergency override is declared. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ADMIN AND REGION=EU AND MFA=TRUE UNLESS EMERGENCY=TRUE",
+      "rules": [
+        "DSL4_emerg_unless"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    },
+    {
+      "id": "ood_sem_test_048",
+      "text": "Directive #49: Grant access (PERMIT) for ENGINEER users in the APAC region who are external contractors with clearance tier at least 3 when traffic is unencrypted with an exception if session risk is assessed low. Policy drafted during Q2 security governance review.",
+      "gold": "ACTION(PERMIT) WHEN ROLE=ENGINEER AND REGION=APAC AND CONTRACTOR=TRUE AND TIER>=3 AND ENCRYPTED=FALSE",
+      "rules": [
+        "DSL1_contractor_cond",
+        "DSL3_unenc_when"
+      ],
+      "nl_hint": "Check compiler normalization rules: BLOCK+contractor->QUARANTINE, ADMIN+PERMIT implicitly adds MFA=TRUE, EU PERMIT lifts unencrypted to UNLESS ENCRYPTED=FALSE, QUARANTINE strips EMERGENCY waiver, and RISK=LOW exemption applies only to BLOCK/AUDIT_LOG."
+    }
+  ],
+  "dev_rule_counts": {
+    "DSL5_lowrisk_unless": 6,
+    "DSL3_unenc_when": 8,
+    "DSL4_emerg_unless": 3,
+    "DSL1_contractor_cond": 4,
+    "DSL3_eu_permit_unless_unenc": 2,
+    "DSL1_contractor_block_quarantine": 5,
+    "DSL2_admin_implicit_mfa": 2,
+    "DSL4_quarantine_no_emerg": 2,
+    "PUB_default": 3
+  },
+  "test_rule_counts": {
+    "DSL3_unenc_when": 19,
+    "DSL1_contractor_cond": 14,
+    "DSL4_emerg_unless": 21,
+    "DSL5_lowrisk_unless": 8,
+    "DSL1_contractor_block_quarantine": 7,
+    "DSL2_admin_implicit_mfa": 4,
+    "DSL4_quarantine_no_emerg": 3,
+    "DSL3_eu_permit_unless_unenc": 6,
+    "PUB_default": 2
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "dataset": "LegalBench:hearsay",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "dataset": "LegalBench:ucc_v_common_law",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "dataset": "LegalBench:corporate_lobbying",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "dataset": "ContractNLI",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "dataset": "PubMedQA:labeled",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "dataset": "FinNews:sentiment",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "dataset": "TweetEval:irony",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  }
+]

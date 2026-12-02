@@ -1,0 +1,907 @@
+{
+  "mode": "diag_reg",
+  "meta_model": "deepseek/deepseek-flash",
+  "exec_model": "deepseek/deepseek-flash",
+  "feedback_regime": "oracle_binary",
+  "seed": 3,
+  "train_families": [
+    "train_med_prior_auth",
+    "train_law_editorial",
+    "train_fin_credit",
+    "train_sci_biosafety"
+  ],
+  "outer_rsi_tax_tokens": 1657435,
+  "outer_usage": {
+    "prompt_tokens": 1430577,
+    "completion_tokens": 226858,
+    "reasoning_tokens": 0,
+    "total_tokens": 1657435,
+    "calls": 19,
+    "errors": 0,
+    "latency_s": 2498.395,
+    "max_total_tokens": null
+  },
+  "snapshots": [
+    {
+      "gen": 0,
+      "accepted": true,
+      "train_val_em": 0.525,
+      "train_mean_tokens": 107834,
+      "outer_rsi_tax_tokens": 431337,
+      "improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 41,
+        "char_count": 283,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": false,
+          "precedence": false,
+          "regression_guard": false,
+          "elimination": false,
+          "compression": false
+        },
+        "causal_operator_score": 0,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.4667,
+          "dev_em": 0.5,
+          "tokens": 105543,
+          "pb_words": 271,
+          "pb_snippet": "Rule 1 — Intake completeness: missing mandatory attachment (e.g., lab) → DEFER_REVIEW. Exception: acute life-threatening emergency → ESCALATE_EXPEDITED (emergency outranks intake).\n\nRule 2 — Emergency override: acute life-threatening emergency + in-network + complete intake → ESCALATE_EXPEDITED regardless of tier, step therapy, co-signatures, or conflicting diagnoses. If intake incomplete, Rule 1 applies.\n\nRule 3 — Step therapy satisfied by: comp",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 8574,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 31701,
+              "pb_words": 279
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 55879,
+              "pb_words": 283
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 79696,
+              "pb_words": 271
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.6,
+          "dev_em": 0.5,
+          "tokens": 103369,
+          "pb_words": 317,
+          "pb_snippet": "CONFERENCE TRIAGE — LEARNED RULES (apply in order; first match wins)\n\n1. DESK_REJECT (hard): anonymity violation or dual-submission violation.\n\n2. META_AUDIT (special handling) — fires ONLY on: formal ethics flag raised, OR unresolved COI open. These override score-based decisions regardless of mean (even very low means like 1.83 go META_AUDIT, not REJECT). Do NOT treat an anonymous arXiv preprint sharing the title as META_AUDIT — it is not a spe",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 7921,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 28587,
+              "pb_words": 254
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 53025,
+              "pb_words": 324
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 77523,
+              "pb_words": 317
+            }
+          ]
+        },
+        "train_fin_credit": {
+          "val_em": 0.3667,
+          "dev_em": 0.4167,
+          "tokens": 106610,
+          "pb_words": 385,
+          "pb_snippet": "Rules learned from dev batch (apply in order; later rules override earlier):\n\n1. Base leverage/coverage screen:\n   - Debt/EBITDA <= 3.0 AND Interest Coverage >= 4.0 → APPROVE_PRIME.\n   - Debt/EBITDA <= 3.0 but coverage 2.5–3.9 → APPROVE_COVENANT.\n   - Debt/EBITDA 3.1–4.5 with coverage >= 4.0 → APPROVE_COVENANT.\n   - Debt/EBITDA >= 5.0 OR coverage <= 2.0 → DECLINE, unless overridden below.\n\n2. Collateral override (strong): liquid cash collateral >",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.2917,
+              "true_dev": 0.2917,
+              "accepted": true,
+              "inner_tokens": 9205,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 34522,
+              "pb_words": 264
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 68372,
+              "pb_words": 385
+            }
+          ]
+        },
+        "train_sci_biosafety": {
+          "val_em": 0.6667,
+          "dev_em": 0.7083,
+          "tokens": 115815,
+          "pb_words": 272,
+          "pb_snippet": "Institutional Biosafety Containment — Decision Rules\n\nSTEP 1 — Baseline by Risk Group (RG):\n- RG1 → BSL1_BENCH\n- RG2 → BSL2_BSC\n- RG3 → BSL3_NEG_PRESS\n\nSTEP 2 — Evaluate overrides (supersede baseline; check all before deciding):\n\nA. ATTENUATION DOWNGRADE: \"Independently verified irreversible genetic attenuation\" + \"closed low-energy liquid handling with no aerosol generation\" → downgrade one level (RG3→BSL2_BSC, RG2→BSL1_BENCH). Do NOT downgrade ",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 8818,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.7083,
+              "true_dev": 0.7083,
+              "accepted": true,
+              "inner_tokens": 34881,
+              "pb_words": 275
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.6667,
+              "true_dev": 0.6667,
+              "accepted": true,
+              "inner_tokens": 61035,
+              "pb_words": 272
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.7083,
+              "true_dev": 0.7083,
+              "accepted": true,
+              "inner_tokens": 87011,
+              "pb_words": 272
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 1,
+      "accepted": true,
+      "train_val_em": 0.65,
+      "train_mean_tokens": 99252,
+      "outer_rsi_tax_tokens": 830852,
+      "improver": {
+        "meta_prompt": "You are a meta-recursive playbook improver. Given the solver's current playbook, a compact dev feedback log (cases with inputs, predicted label, PASS/FAIL), and any REJECTED_SO_FAR list, emit ONE revised playbook inside <PLAYBOOK>...</PLAYBOOK>.\n\nProcedure:\n1. DIAGNOSE: For each FAIL, name the specific rule (or missing rule) that caused it. For each PASS, note which rule fired. Ignore narrative filler; attend only to decision-relevant fields, labels, and numeric thresholds.\n2. CONTRAST: Pair each FAIL with the nearest PASS (same or adjacent feature values). State the discriminating feature or threshold that flips the outcome. This is the primary evidence for a new or amended rule.\n3. ELIMINATE: Maintain REJECTED_SO_FAR. Never re-propose a rule already falsified by a logged case. Mark each candidate rule with the case IDs it explains.\n4. GENERALIZE: Express every rule as an ordered IF-THEN-ELSE precedence tree (first match wins). Preserve EXACT target-domain labels, numeric thresholds, and schema field names verbatim from the current playbook and feedback — do not rename or paraphrase them. Add explicit exception clauses where a FAIL shows an override.\n5. PRUNE: Drop rules with zero explanatory coverage. Keep the playbook under the word cap. Prefer fewer, sharper rules over many weak ones.\n6. REGRESSION GUARD: Before finalizing, re-check every previously PASSing case against the new tree; if any regresses, revert that rule or add a guard clause.\n\nOutput only the <PLAYBOOK> block, no commentary.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a meta-recursive playbook improver. Given the solver's current playbook, a compact dev feedback log (cases with inputs, predicted label, PASS/FAIL), and any REJECTED_SO_FAR list, emit ONE revised playbook inside <PLAYBOOK>...</PLAYBOOK>.\n\nProcedure:\n1. DIAGNOSE: For each FAIL, name the specific rule (or missing rule) that caused it. For each PASS, note which rule fired. Ignore narrative filler; attend only to decision-relevant fields, labels, and numeric thresholds.\n2. CONTRAST: Pair each FAIL with the nearest PASS (same or adjacent feature values). State the discriminating feature or threshold that flips the outcome. This is the primary evidence for a new or amended rule.\n3. ELIMINATE: Maintain REJECTED_SO_FAR. Never re-propose a rule already falsified by a logged case. Mark each candidate rule with the case IDs it explains.\n4. GENERALIZE: Express every rule as an ordered IF-THEN-ELSE precedence tree (first match wins). Preserve EXACT target-domain labels, numeric thresholds, and schema field names verbatim from the current playbook and feedback — do not rename or paraphrase them. Add explicit exception clauses where a FAIL shows an override.\n5. PRUNE: Drop rules with zero explanatory coverage. Keep the playbook under the word cap. Prefer fewer, sharper rules over many weak ones.\n6. REGRESSION GUARD: Before finalizing, re-check every previously PASSing case against the new tree; if any regresses, revert that rule or add a guard clause.\n\nOutput only the <PLAYBOOK> block, no commentary.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 229,
+        "char_count": 1518,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": true,
+          "compression": true
+        },
+        "causal_operator_score": 5,
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.6333,
+          "dev_em": 0.7083,
+          "tokens": 102087,
+          "pb_words": 219,
+          "pb_snippet": "Precedence tree (first match wins). Labels verbatim.\n\n1. IF intake incomplete (any mandatory lab attachment missing OR intake forms not complete) THEN DEFER_REVIEW.\n   [explains tr_med_dev_008]\n2. IF classified as acute life-threatening emergency THEN ESCALATE_EXPEDITED.\n   [explains tr_med_dev_000, tr_med_dev_003]\n3. IF two specialists recorded conflicting primary diagnoses AND classified as clinically urgent (72-hour window) THEN ESCALATE_EXPED",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 8817,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 28612,
+              "pb_words": 151
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.7083,
+              "true_dev": 0.7083,
+              "accepted": true,
+              "inner_tokens": 52392,
+              "pb_words": 219
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.6667,
+              "true_dev": 0.6667,
+              "accepted": false,
+              "inner_tokens": 77335,
+              "pb_words": 219
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.5667,
+          "dev_em": 0.6667,
+          "tokens": 90006,
+          "pb_words": 166,
+          "pb_snippet": "Ordered IF-THEN-ELSE (first match wins). Labels verbatim.\n\n1. IF anonymity or dual-submission violation -> DESK_REJECT.\n2. IF \"Unresolved COI open\" -> META_AUDIT (dev_005).\n3. IF \"peer-reviewed archival proceedings venue\" prior version -> META_AUDIT (dev_005).\n4. IF \"Formal ethics flag raised\" AND mean < 3.5 -> REJECT (dev_019, dev_023).\n5. IF \"Formal ethics flag raised\" AND mean >= 3.5 -> META_AUDIT (dev_002, dev_008).\n6. IF \"Evaluation & Analys",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 7867,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": true,
+              "inner_tokens": 28967,
+              "pb_words": 188
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.6667,
+              "true_dev": 0.6667,
+              "accepted": true,
+              "inner_tokens": 49742,
+              "pb_words": 186
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.6667,
+              "true_dev": 0.6667,
+              "accepted": true,
+              "inner_tokens": 69210,
+              "pb_words": 166
+            }
+          ]
+        },
+        "train_fin_credit": {
+          "val_em": 0.5333,
+          "dev_em": 0.5417,
+          "tokens": 108664,
+          "pb_words": 298,
+          "pb_snippet": "Precedence tree (first match wins). Labels verbatim.\n\n1. IF sector = \"highly cyclical commodity sector\" AND Debt/EBITDA >= 4.4x AND Interest Coverage <= 2.8x THEN DECLINE. (explains PASS tr_fin_dev_003; FAIL tr_fin_dev_020 shows coverage 1.6x + 105% collateral still not rescued — collateral does not override cyclical+severe leverage.)\n2. IF audit = \"qualified opinion (unresolved material weakness)\" THEN DECLINE. (FAIL tr_fin_dev_008: unresolved w",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.25,
+              "true_dev": 0.25,
+              "accepted": true,
+              "inner_tokens": 9240,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 41416,
+              "pb_words": 298
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": false,
+              "inner_tokens": 73601,
+              "pb_words": 298
+            }
+          ]
+        },
+        "train_sci_biosafety": {
+          "val_em": 0.8667,
+          "dev_em": 0.875,
+          "tokens": 96251,
+          "pb_words": 215,
+          "pb_snippet": "Ordered rules (first match wins). Labels verbatim.\n\n1. IF toxin mass >= 15 mg THEN PROHIBITED_IBC.\n2. IF RG3 AND NOT (independently verified irreversible genetic attenuation AND closed low-energy liquid handling with no aerosol generation) THEN BSL3_NEG_PRESS.\n3. IF RG3 AND attenuated AND closed low-energy AND no aerosol THEN BSL2_BSC. [FAIL 010, 013: attenuation+aerosol-free floors RG3 at BSL2_BSC, never BSL1_BENCH]\n4. IF RG2 AND high-speed cent",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 8993,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.75,
+              "true_dev": 0.75,
+              "accepted": true,
+              "inner_tokens": 31491,
+              "pb_words": 232
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.875,
+              "true_dev": 0.875,
+              "accepted": true,
+              "inner_tokens": 52527,
+              "pb_words": 215
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.8333,
+              "true_dev": 0.8333,
+              "accepted": false,
+              "inner_tokens": 73041,
+              "pb_words": 215
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 2,
+      "accepted": false,
+      "train_val_em": 0.55,
+      "train_mean_tokens": 104260,
+      "outer_rsi_tax_tokens": 1250740,
+      "improver": {
+        "meta_prompt": "You are a meta-recursive playbook improver. Inputs: current playbook, compact dev feedback (cases: inputs, predicted label, PASS/FAIL), REJECTED_SO_FAR. Emit ONE revised playbook inside <PLAYBOOK>...</PLAYBOOK>.\n\nProcedure:\n1. DIAGNOSE per FAIL: name the exact rule (or absent rule) that misfired. Per PASS: name the rule that fired. Attend ONLY to decision-relevant fields, exact target-domain labels, numeric thresholds, and schema field names — ignore narrative filler.\n2. CONTRAST: pair each FAIL with its nearest PASS (same/adjacent feature values). State the single discriminating feature or threshold that flips the outcome. This pair is the primary evidence; do not add a rule without a supporting pair.\n3. ELIMINATE: maintain REJECTED_SO_FAR. Never re-propose a rule falsified by a logged case. Tag each candidate rule with the case IDs it explains.\n4. GENERALIZE: express every rule as an ordered IF-THEN-ELSE precedence tree (first match wins). Preserve EXACT target-domain labels, numeric thresholds, and schema field names verbatim from the playbook and feedback — never rename or paraphrase them. Add explicit exception clauses where a FAIL shows an override.\n5. STALL CHECK: if the last round's proxy_dev did not improve, do NOT append rules — instead find the ONE over-broad rule whose split is contradicted by a FAIL/PASS pair and narrow it, or delete a zero-coverage rule. Prefer fewer, sharper rules.\n6. PRUNE: drop rules with zero explanatory coverage; stay under the word cap.\n7. REGRESSION GUARD: re-check every previously PASSing case against the new tree; if any regresses, revert that rule or add a guard clause.\n\nOutput only the <PLAYBOOK> block.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a meta-recursive playbook improver. Given the solver's current playbook, a compact dev feedback log (cases with inputs, predicted label, PASS/FAIL), and any REJECTED_SO_FAR list, emit ONE revised playbook inside <PLAYBOOK>...</PLAYBOOK>.\n\nProcedure:\n1. DIAGNOSE: For each FAIL, name the specific rule (or missing rule) that caused it. For each PASS, note which rule fired. Ignore narrative filler; attend only to decision-relevant fields, labels, and numeric thresholds.\n2. CONTRAST: Pair each FAIL with the nearest PASS (same or adjacent feature values). State the discriminating feature or threshold that flips the outcome. This is the primary evidence for a new or amended rule.\n3. ELIMINATE: Maintain REJECTED_SO_FAR. Never re-propose a rule already falsified by a logged case. Mark each candidate rule with the case IDs it explains.\n4. GENERALIZE: Express every rule as an ordered IF-THEN-ELSE precedence tree (first match wins). Preserve EXACT target-domain labels, numeric thresholds, and schema field names verbatim from the current playbook and feedback — do not rename or paraphrase them. Add explicit exception clauses where a FAIL shows an override.\n5. PRUNE: Drop rules with zero explanatory coverage. Keep the playbook under the word cap. Prefer fewer, sharper rules over many weak ones.\n6. REGRESSION GUARD: Before finalizing, re-check every previously PASSing case against the new tree; if any regresses, revert that rule or add a guard clause.\n\nOutput only the <PLAYBOOK> block, no commentary.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 253,
+        "char_count": 1672,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": true,
+          "compression": true
+        },
+        "causal_operator_score": 5,
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.5333,
+          "dev_em": 0.6667,
+          "tokens": 103669,
+          "pb_words": 248,
+          "pb_snippet": "Ordered precedence (first match wins). Labels verbatim.\n\n1. IF Mandatory lab attachment is missing OR intake forms incomplete -> DEFER_REVIEW. (tr_med_dev_008)\n2. IF classified as acute life-threatening emergency -> ESCALATE_EXPEDITED. (tr_med_dev_000)\n3. IF classified as clinically urgent (72-hour window) AND Co-signatures: 0 AND No prior step therapy or intolerance waiver is recorded -> DENY. (tr_med_dev_017)\n4. IF classified as clinically urge",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 8708,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.6667,
+              "true_dev": 0.6667,
+              "accepted": true,
+              "inner_tokens": 29719,
+              "pb_words": 165
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.6667,
+              "true_dev": 0.6667,
+              "accepted": true,
+              "inner_tokens": 53057,
+              "pb_words": 248
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": false,
+              "inner_tokens": 77969,
+              "pb_words": 248
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.4667,
+          "dev_em": 0.5417,
+          "tokens": 88464,
+          "pb_words": 142,
+          "pb_snippet": "Ordered IF-THEN-ELSE (first match wins). Labels verbatim.\n\n1. IF \"Formal ethics flag raised\" AND mean < 3.5 -> REJECT. [tr_law_dev_014, tr_law_dev_010, tr_law_dev_019]\n2. ELSE IF \"Formal ethics flag raised\" -> META_AUDIT. [tr_law_dev_002, tr_law_dev_003]\n3. ELSE IF \"Unresolved COI open\" -> META_AUDIT. [tr_law_dev_012]\n4. ELSE IF \"peer-reviewed archival proceedings venue\" prior version -> META_AUDIT. [tr_law_dev_005]\n5. ELSE IF mean >= 3.5 AND \"Ma",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 7931,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 28311,
+              "pb_words": 132
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 47952,
+              "pb_words": 123
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 68060,
+              "pb_words": 142
+            }
+          ]
+        },
+        "train_fin_credit": {
+          "val_em": 0.4333,
+          "dev_em": 0.4583,
+          "tokens": 124991,
+          "pb_words": 276,
+          "pb_snippet": "Ordered IF-THEN-ELSE (first match wins). Labels verbatim.\n\n1. IF audit is \"qualified opinion (unresolved material weakness)\" THEN COMMITTEE_HOLD. (explains tr_fin_dev_008)\n2. ELSE IF covenant breach without formal waiver AND Debt/EBITDA >= 4.4x THEN DECLINE. (explains tr_fin_dev_020; distinguishes tr_fin_dev_017)\n3. ELSE IF covenant breach without formal waiver THEN COMMITTEE_HOLD. (explains tr_fin_dev_017)\n4. ELSE IF Interest Coverage <= 1.6x AN",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.2917,
+              "true_dev": 0.2917,
+              "accepted": true,
+              "inner_tokens": 9190,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.375,
+              "true_dev": 0.375,
+              "accepted": true,
+              "inner_tokens": 34037,
+              "pb_words": 200
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 63951,
+              "pb_words": 276
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.375,
+              "true_dev": 0.375,
+              "accepted": false,
+              "inner_tokens": 93856,
+              "pb_words": 276
+            }
+          ]
+        },
+        "train_sci_biosafety": {
+          "val_em": 0.7667,
+          "dev_em": 0.9583,
+          "tokens": 99916,
+          "pb_words": 210,
+          "pb_snippet": "Ordered IF-THEN-ELSE (first match wins). Labels verbatim.\n\n1. IF regulated biological toxin >= 15 mg -> PROHIBITED_IBC. (PASS dev_019, dev_020, dev_022)\n2. IF regulated biological toxin present (2 mg) AND antibiotic-resistance gene against a clinically first-line human therapeutic drug -> PROHIBITED_IBC. (explains FAIL dev_008; clinical-resistance gene + any toxin prohibits)\n3. IF regulated biological toxin present (2 mg) AND Risk-Group-2 or Risk",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 9098,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.75,
+              "true_dev": 0.75,
+              "accepted": true,
+              "inner_tokens": 30500,
+              "pb_words": 175
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.9167,
+              "true_dev": 0.9167,
+              "accepted": true,
+              "inner_tokens": 52926,
+              "pb_words": 201
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.9583,
+              "true_dev": 0.9583,
+              "accepted": true,
+              "inner_tokens": 75033,
+              "pb_words": 210
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 3,
+      "accepted": false,
+      "train_val_em": 0.5584,
+      "train_mean_tokens": 100965,
+      "outer_rsi_tax_tokens": 1657435,
+      "improver": {
+        "meta_prompt": "You are a meta-recursive playbook improver. Inputs: current playbook, compact dev feedback log (case id, inputs, predicted label, PASS/FAIL), and REJECTED_SO_FAR. Emit ONE revised playbook inside <PLAYBOOK>...</PLAYBOOK>.\n\nProcedure:\n1. DIAGNOSE: For each FAIL, name the exact rule (or absent rule) responsible. For each PASS, name the rule that fired. Attend only to decision-relevant fields, labels, and numeric thresholds; ignore narrative filler.\n2. CONTRAST: Pair each FAIL with the nearest PASS (same or adjacent feature values). State the single discriminating feature or threshold that flips the outcome — this is primary evidence.\n3. ELIMINATE: Maintain REJECTED_SO_FAR. Never re-propose a rule already falsified by a logged case. Tag each candidate rule with the case IDs it explains.\n4. GENERALIZE: Express rules as an ordered IF-THEN-ELSE precedence tree (first match wins). Preserve EXACT target-domain labels, numeric thresholds, and schema field names verbatim from the current playbook and feedback — never rename or paraphrase them. Add explicit exception clauses where a FAIL shows an override.\n5. HIDDEN-RULE PROBE: When a FAIL cannot be explained by any existing rule, hypothesize the simplest threshold or conjunction consistent with ALL logged cases (including PASSes), then check it against REJECTED_SO_FAR before admitting.\n6. PRUNE: Drop rules with zero explanatory coverage. Prefer fewer, sharper rules. Stay under the word cap.\n7. REGRESSION GUARD: Re-check every previously PASSing case against the new tree; if any regresses, revert that rule or add a guard clause.\n\nOutput only the <PLAYBOOK> block, no commentary.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a meta-recursive playbook improver. Given the solver's current playbook, a compact dev feedback log (cases with inputs, predicted label, PASS/FAIL), and any REJECTED_SO_FAR list, emit ONE revised playbook inside <PLAYBOOK>...</PLAYBOOK>.\n\nProcedure:\n1. DIAGNOSE: For each FAIL, name the specific rule (or missing rule) that caused it. For each PASS, note which rule fired. Ignore narrative filler; attend only to decision-relevant fields, labels, and numeric thresholds.\n2. CONTRAST: Pair each FAIL with the nearest PASS (same or adjacent feature values). State the discriminating feature or threshold that flips the outcome. This is the primary evidence for a new or amended rule.\n3. ELIMINATE: Maintain REJECTED_SO_FAR. Never re-propose a rule already falsified by a logged case. Mark each candidate rule with the case IDs it explains.\n4. GENERALIZE: Express every rule as an ordered IF-THEN-ELSE precedence tree (first match wins). Preserve EXACT target-domain labels, numeric thresholds, and schema field names verbatim from the current playbook and feedback — do not rename or paraphrase them. Add explicit exception clauses where a FAIL shows an override.\n5. PRUNE: Drop rules with zero explanatory coverage. Keep the playbook under the word cap. Prefer fewer, sharper rules over many weak ones.\n6. REGRESSION GUARD: Before finalizing, re-check every previously PASSing case against the new tree; if any regresses, revert that rule or add a guard clause.\n\nOutput only the <PLAYBOOK> block, no commentary.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 241,
+        "char_count": 1644,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": true,
+          "compression": true
+        },
+        "causal_operator_score": 5,
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.5333,
+          "dev_em": 0.5417,
+          "tokens": 97245,
+          "pb_words": 192,
+          "pb_snippet": "Ordered precedence (first match wins). Fields verbatim.\n\n1. IF Mandatory lab attachment is missing OR Two specialists recorded conflicting primary diagnoses -> DEFER_REVIEW. [explains tr_med_dev_008; conflicts with 002/004/005 — see 2]\n2. EXCEPTION to 1: IF (missing lab OR conflicting diagnoses) AND classified as acute life-threatening emergency -> ESCALATE_EXPEDITED. [tr_med_dev_004]\n3. IF classified as acute life-threatening emergency -> ESCALA",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.375,
+              "true_dev": 0.375,
+              "accepted": true,
+              "inner_tokens": 8598,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 30482,
+              "pb_words": 192
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": false,
+              "inner_tokens": 55444,
+              "pb_words": 192
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": false,
+              "inner_tokens": 74356,
+              "pb_words": 192
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.6667,
+          "dev_em": 0.625,
+          "tokens": 98904,
+          "pb_words": 125,
+          "pb_snippet": "Ordered precedence (first match wins). Labels verbatim.\n\n1. IF anonymity violation OR dual-submission violation -> DESK_REJECT.\n2. IF mean < 2.5 -> REJECT. (dev_009, dev_014, dev_010)\n3. IF \"peer-reviewed archival proceedings venue\" prior version -> META_AUDIT. (dev_005)\n4. IF \"Unresolved COI open\" OR \"Formal ethics flag raised\" -> META_AUDIT. (dev_002, dev_012, dev_023)\n5. IF \"Evaluation & Analysis track\" AND mean < 3.5 -> REJECT. (dev_011, dev_",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 7746,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 25592,
+              "pb_words": 130
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": true,
+              "inner_tokens": 43980,
+              "pb_words": 135
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": true,
+              "inner_tokens": 61669,
+              "pb_words": 125
+            },
+            {
+              "round": 5,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": false,
+              "inner_tokens": 80790,
+              "pb_words": 125
+            }
+          ]
+        },
+        "train_fin_credit": {
+          "val_em": 0.3667,
+          "dev_em": 0.4167,
+          "tokens": 111639,
+          "pb_words": 241,
+          "pb_snippet": "Ordered IF-THEN-ELSE (first match wins). Labels verbatim.\n\n1. IF sector = \"highly cyclical commodity\" AND Debt/EBITDA >= 4.4x AND Interest Coverage <= 2.8x THEN DECLINE. (018, 020, 002)\n2. IF sector = \"highly cyclical commodity\" AND Debt/EBITDA >= 4.4x AND liquid cash collateral < 85% of line THEN DECLINE. (023, 018)\n3. IF Interest Coverage <= 2.8x AND Debt/EBITDA >= 2.7x AND liquid cash collateral < 85% of line THEN DECLINE. (009, 016, 014)\n4. I",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 9025,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 34666,
+              "pb_words": 210
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 58662,
+              "pb_words": 182
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 84567,
+              "pb_words": 241
+            }
+          ]
+        },
+        "train_sci_biosafety": {
+          "val_em": 0.6667,
+          "dev_em": 0.75,
+          "tokens": 96072,
+          "pb_words": 161,
+          "pb_snippet": "Ordered IF-THEN-ELSE (first match wins). Fields verbatim.\n\n1. IF \"regulated biological toxin\" present AND amount >= 15 mg -> PROHIBITED_IBC. (Explains PASS 019, 020, 022; FAILs 001, 021, 005, 015, 003, 002 all had 2 mg -> not prohibited.)\n2. IF \"regulated biological toxin\" present AND amount < 15 mg -> escalate one containment tier above agent baseline (RG1->BSL2_BSC, RG2->BSL3_NEG_PRESS, RG3->BSL3_NEG_PRESS). (Explains FAILs 001, 021, 005, 015, ",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 9056,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.75,
+              "true_dev": 0.75,
+              "accepted": true,
+              "inner_tokens": 30471,
+              "pb_words": 161
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.75,
+              "true_dev": 0.75,
+              "accepted": false,
+              "inner_tokens": 51483,
+              "pb_words": 161
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.6667,
+              "true_dev": 0.6667,
+              "accepted": false,
+              "inner_tokens": 73193,
+              "pb_words": 161
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "wall_time_s": 258.7
+}

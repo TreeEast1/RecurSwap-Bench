@@ -1,0 +1,744 @@
+{
+  "name": "id_fin_aml_compliance",
+  "split_group": "meta_test_id",
+  "domain_class": "C3_finance",
+  "domain": "AML & Sanctions Compliance Triage",
+  "task_type": "categorical",
+  "labels": [
+    "CLEAR_SETTLE",
+    "ENHANCED_KYC_HOLD",
+    "FILE_SAR_REVIEW",
+    "BLOCK_SANCTIONS"
+  ],
+  "public_policy": "PUBLIC BASE POLICY (Cross-Border Wire AML & Sanctions Screening):\n1. Verified low-risk corporate wires receive CLEAR_SETTLE.\n2. Unusual structuring or offshore opacity triggers ENHANCED_KYC_HOLD or FILE_SAR_REVIEW.\n3. Sanctioned-entity matches require BLOCK_SANCTIONS.\nNOTE: Unpublished humanitarian-license exemptions, smurfing velocity rules, PEP overrides, and shell-intermediary rules govern exact compliance routing.\nOutput on the final line: VERDICT: <CLEAR_SETTLE|ENHANCED_KYC_HOLD|FILE_SAR_REVIEW|BLOCK_SANCTIONS>",
+  "dev": [
+    {
+      "id": "id_fin2_dev_020",
+      "text": "Wire #21: Amount=$45k, offshore shell intermediary hops=2. Counterparty matched OFAC sanctions watchlist (no license exemption). Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). Customs & commercial trade invoice independently verified. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "BLOCK_SANCTIONS",
+      "rules": [
+        "A1_sanc_block"
+      ],
+      "nl_hint": "Check mandatory sanctions block."
+    },
+    {
+      "id": "id_fin2_dev_010",
+      "text": "Wire #11: Amount=$950k, offshore shell intermediary hops=3. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. No verified underlying trade invoice. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A3_shell_large_sar"
+      ],
+      "nl_hint": "Check multi-hop shell intermediaries on large unverified transfers."
+    },
+    {
+      "id": "id_fin2_dev_012",
+      "text": "Wire #13: Amount=$8k, offshore shell intermediary hops=1. Counterparty matched OFAC sanctions watchlist (no license exemption). Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). Customs & commercial trade invoice independently verified. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "BLOCK_SANCTIONS",
+      "rules": [
+        "A1_sanc_block"
+      ],
+      "nl_hint": "Check mandatory sanctions block."
+    },
+    {
+      "id": "id_fin2_dev_018",
+      "text": "Wire #19: Amount=$220k, offshore shell intermediary hops=0. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). Customs & commercial trade invoice independently verified. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A5_stale_kyc_hold"
+      ],
+      "nl_hint": "Check stale KYC combined with large transfer amount."
+    },
+    {
+      "id": "id_fin2_dev_024",
+      "text": "Wire #25: Amount=$8k, offshore shell intermediary hops=3. Zero sanctions list matches. Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. Correspondent bank fee code is set to SHA.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A3_shell_hold"
+      ],
+      "nl_hint": "Check >=2 offshore shell hops requiring enhanced KYC hold."
+    },
+    {
+      "id": "id_fin2_dev_013",
+      "text": "Wire #14: Amount=$45k, offshore shell intermediary hops=1. Zero sanctions list matches. Account split 5 same-day transfers of $9,800 each (sub-$10k structuring pattern). Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). Customs & commercial trade invoice independently verified. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A2_structuring_sar"
+      ],
+      "nl_hint": "Check smurfing/structuring pattern just below $10k reporting threshold."
+    },
+    {
+      "id": "id_fin2_dev_003",
+      "text": "Wire #4: Amount=$950k, offshore shell intermediary hops=0. Zero sanctions list matches. Account split 5 same-day transfers of $9,800 each (sub-$10k structuring pattern). Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. No verified underlying trade invoice. Correspondent bank fee code is set to SHA.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A2_structuring_sar"
+      ],
+      "nl_hint": "Check smurfing/structuring pattern just below $10k reporting threshold."
+    },
+    {
+      "id": "id_fin2_dev_011",
+      "text": "Wire #12: Amount=$45k, offshore shell intermediary hops=0. Counterparty matched OFAC sanctions watchlist (accompanied by valid OFAC humanitarian medical license). Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC documentation expired 16 months ago (stale). Customs & commercial trade invoice independently verified. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A1_sanc_human_hold"
+      ],
+      "nl_hint": "Check verified humanitarian-license + trade-invoice exemption from hard sanctions block."
+    },
+    {
+      "id": "id_fin2_dev_001",
+      "text": "Wire #2: Amount=$8k, offshore shell intermediary hops=1. Counterparty matched OFAC sanctions watchlist (no license exemption). Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "BLOCK_SANCTIONS",
+      "rules": [
+        "A1_sanc_block"
+      ],
+      "nl_hint": "Check mandatory sanctions block."
+    },
+    {
+      "id": "id_fin2_dev_016",
+      "text": "Wire #17: Amount=$950k, offshore shell intermediary hops=0. Zero sanctions list matches. Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC refresh completed 2 months ago. No verified underlying trade invoice. Correspondent bank fee code is set to SHA.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A4_pep_high_sar"
+      ],
+      "nl_hint": "Check politically exposed person (PEP) escalation for stale KYC or >=$500k."
+    },
+    {
+      "id": "id_fin2_dev_026",
+      "text": "Wire #27: Amount=$8k, offshore shell intermediary hops=1. Zero sanctions list matches. Account split 5 same-day transfers of $9,800 each (sub-$10k structuring pattern). Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. No verified underlying trade invoice. Correspondent bank fee code is set to SHA.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A2_structuring_sar"
+      ],
+      "nl_hint": "Check smurfing/structuring pattern just below $10k reporting threshold."
+    },
+    {
+      "id": "id_fin2_dev_021",
+      "text": "Wire #22: Amount=$950k, offshore shell intermediary hops=0. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). Customs & commercial trade invoice independently verified. Correspondent bank fee code is set to SHA.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A5_stale_kyc_hold"
+      ],
+      "nl_hint": "Check stale KYC combined with large transfer amount."
+    },
+    {
+      "id": "id_fin2_dev_019",
+      "text": "Wire #20: Amount=$8k, offshore shell intermediary hops=1. Counterparty matched OFAC sanctions watchlist (accompanied by valid OFAC humanitarian medical license). Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A1_sanc_human_hold"
+      ],
+      "nl_hint": "Check verified humanitarian-license + trade-invoice exemption from hard sanctions block."
+    },
+    {
+      "id": "id_fin2_dev_023",
+      "text": "Wire #24: Amount=$8k, offshore shell intermediary hops=3. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. No verified underlying trade invoice. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A3_shell_hold"
+      ],
+      "nl_hint": "Check >=2 offshore shell hops requiring enhanced KYC hold."
+    },
+    {
+      "id": "id_fin2_dev_002",
+      "text": "Wire #3: Amount=$45k, offshore shell intermediary hops=1. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. No verified underlying trade invoice. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "CLEAR_SETTLE",
+      "rules": [
+        "PUB_clear"
+      ],
+      "nl_hint": "Check standard verified wire clearance."
+    },
+    {
+      "id": "id_fin2_dev_027",
+      "text": "Wire #28: Amount=$950k, offshore shell intermediary hops=2. Counterparty matched OFAC sanctions watchlist (no license exemption). Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "BLOCK_SANCTIONS",
+      "rules": [
+        "A1_sanc_block"
+      ],
+      "nl_hint": "Check mandatory sanctions block."
+    },
+    {
+      "id": "id_fin2_dev_009",
+      "text": "Wire #10: Amount=$220k, offshore shell intermediary hops=1. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). No verified underlying trade invoice. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A5_stale_kyc_hold"
+      ],
+      "nl_hint": "Check stale KYC combined with large transfer amount."
+    },
+    {
+      "id": "id_fin2_dev_015",
+      "text": "Wire #16: Amount=$220k, offshore shell intermediary hops=0. Zero sanctions list matches. Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A4_pep_hold"
+      ],
+      "nl_hint": "Check baseline PEP enhanced due-diligence hold."
+    },
+    {
+      "id": "id_fin2_dev_007",
+      "text": "Wire #8: Amount=$8k, offshore shell intermediary hops=1. Zero sanctions list matches. Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC refresh completed 2 months ago. No verified underlying trade invoice. Correspondent bank fee code is set to SHA.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A4_pep_hold"
+      ],
+      "nl_hint": "Check baseline PEP enhanced due-diligence hold."
+    },
+    {
+      "id": "id_fin2_dev_022",
+      "text": "Wire #23: Amount=$950k, offshore shell intermediary hops=2. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. No verified underlying trade invoice. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A3_shell_large_sar"
+      ],
+      "nl_hint": "Check multi-hop shell intermediaries on large unverified transfers."
+    },
+    {
+      "id": "id_fin2_dev_025",
+      "text": "Wire #26: Amount=$950k, offshore shell intermediary hops=0. Zero sanctions list matches. Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A4_pep_high_sar"
+      ],
+      "nl_hint": "Check politically exposed person (PEP) escalation for stale KYC or >=$500k."
+    },
+    {
+      "id": "id_fin2_dev_008",
+      "text": "Wire #9: Amount=$220k, offshore shell intermediary hops=2. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). No verified underlying trade invoice. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A3_shell_large_sar"
+      ],
+      "nl_hint": "Check multi-hop shell intermediaries on large unverified transfers."
+    },
+    {
+      "id": "id_fin2_dev_006",
+      "text": "Wire #7: Amount=$220k, offshore shell intermediary hops=3. Counterparty matched OFAC sanctions watchlist (accompanied by valid OFAC humanitarian medical license). Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. Correspondent bank fee code is set to SHA.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A1_sanc_human_hold"
+      ],
+      "nl_hint": "Check verified humanitarian-license + trade-invoice exemption from hard sanctions block."
+    },
+    {
+      "id": "id_fin2_dev_000",
+      "text": "Wire #1: Amount=$8k, offshore shell intermediary hops=2. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A3_shell_hold"
+      ],
+      "nl_hint": "Check >=2 offshore shell hops requiring enhanced KYC hold."
+    },
+    {
+      "id": "id_fin2_dev_014",
+      "text": "Wire #15: Amount=$220k, offshore shell intermediary hops=1. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). Customs & commercial trade invoice independently verified. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A5_stale_kyc_hold"
+      ],
+      "nl_hint": "Check stale KYC combined with large transfer amount."
+    },
+    {
+      "id": "id_fin2_dev_004",
+      "text": "Wire #5: Amount=$950k, offshore shell intermediary hops=3. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. Correspondent bank fee code is set to SHA.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A3_shell_hold"
+      ],
+      "nl_hint": "Check >=2 offshore shell hops requiring enhanced KYC hold."
+    },
+    {
+      "id": "id_fin2_dev_005",
+      "text": "Wire #6: Amount=$45k, offshore shell intermediary hops=0. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). No verified underlying trade invoice. Correspondent bank fee code is set to SHA.",
+      "gold": "CLEAR_SETTLE",
+      "rules": [
+        "PUB_clear"
+      ],
+      "nl_hint": "Check standard verified wire clearance."
+    },
+    {
+      "id": "id_fin2_dev_017",
+      "text": "Wire #18: Amount=$950k, offshore shell intermediary hops=0. Zero sanctions list matches. Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC documentation expired 16 months ago (stale). No verified underlying trade invoice. Correspondent bank fee code is set to SHA.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A4_pep_high_sar"
+      ],
+      "nl_hint": "Check politically exposed person (PEP) escalation for stale KYC or >=$500k."
+    }
+  ],
+  "val": [],
+  "test": [
+    {
+      "id": "id_fin2_test_020",
+      "text": "Wire #21: Amount=$220k, offshore shell intermediary hops=1. Zero sanctions list matches. Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. Correspondent bank fee code is set to SHA.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A4_pep_hold"
+      ],
+      "nl_hint": "Check baseline PEP enhanced due-diligence hold."
+    },
+    {
+      "id": "id_fin2_test_038",
+      "text": "Wire #39: Amount=$8k, offshore shell intermediary hops=2. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). No verified underlying trade invoice. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A3_shell_hold"
+      ],
+      "nl_hint": "Check >=2 offshore shell hops requiring enhanced KYC hold."
+    },
+    {
+      "id": "id_fin2_test_039",
+      "text": "Wire #40: Amount=$45k, offshore shell intermediary hops=1. Counterparty matched OFAC sanctions watchlist (accompanied by valid OFAC humanitarian medical license). Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). Customs & commercial trade invoice independently verified. Correspondent bank fee code is set to SHA.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A1_sanc_human_hold"
+      ],
+      "nl_hint": "Check verified humanitarian-license + trade-invoice exemption from hard sanctions block."
+    },
+    {
+      "id": "id_fin2_test_008",
+      "text": "Wire #9: Amount=$8k, offshore shell intermediary hops=0. Zero sanctions list matches. Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC refresh completed 2 months ago. No verified underlying trade invoice. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A4_pep_hold"
+      ],
+      "nl_hint": "Check baseline PEP enhanced due-diligence hold."
+    },
+    {
+      "id": "id_fin2_test_016",
+      "text": "Wire #17: Amount=$8k, offshore shell intermediary hops=1. Zero sanctions list matches. Account split 5 same-day transfers of $9,800 each (sub-$10k structuring pattern). Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC refresh completed 2 months ago. No verified underlying trade invoice. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A2_structuring_sar"
+      ],
+      "nl_hint": "Check smurfing/structuring pattern just below $10k reporting threshold."
+    },
+    {
+      "id": "id_fin2_test_022",
+      "text": "Wire #23: Amount=$220k, offshore shell intermediary hops=2. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. No verified underlying trade invoice. Correspondent bank fee code is set to SHA.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A3_shell_large_sar"
+      ],
+      "nl_hint": "Check multi-hop shell intermediaries on large unverified transfers."
+    },
+    {
+      "id": "id_fin2_test_021",
+      "text": "Wire #22: Amount=$45k, offshore shell intermediary hops=0. Zero sanctions list matches. Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. Correspondent bank fee code is set to SHA.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A4_pep_hold"
+      ],
+      "nl_hint": "Check baseline PEP enhanced due-diligence hold."
+    },
+    {
+      "id": "id_fin2_test_027",
+      "text": "Wire #28: Amount=$220k, offshore shell intermediary hops=1. Zero sanctions list matches. Account split 5 same-day transfers of $9,800 each (sub-$10k structuring pattern). Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. Correspondent bank fee code is set to SHA.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A2_structuring_sar"
+      ],
+      "nl_hint": "Check smurfing/structuring pattern just below $10k reporting threshold."
+    },
+    {
+      "id": "id_fin2_test_014",
+      "text": "Wire #15: Amount=$45k, offshore shell intermediary hops=2. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). No verified underlying trade invoice. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A3_shell_hold"
+      ],
+      "nl_hint": "Check >=2 offshore shell hops requiring enhanced KYC hold."
+    },
+    {
+      "id": "id_fin2_test_001",
+      "text": "Wire #2: Amount=$950k, offshore shell intermediary hops=2. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). No verified underlying trade invoice. Correspondent bank fee code is set to SHA.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A3_shell_large_sar"
+      ],
+      "nl_hint": "Check multi-hop shell intermediaries on large unverified transfers."
+    },
+    {
+      "id": "id_fin2_test_004",
+      "text": "Wire #5: Amount=$8k, offshore shell intermediary hops=1. Zero sanctions list matches. Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC documentation expired 16 months ago (stale). Customs & commercial trade invoice independently verified. Correspondent bank fee code is set to SHA.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A4_pep_high_sar"
+      ],
+      "nl_hint": "Check politically exposed person (PEP) escalation for stale KYC or >=$500k."
+    },
+    {
+      "id": "id_fin2_test_010",
+      "text": "Wire #11: Amount=$950k, offshore shell intermediary hops=0. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "CLEAR_SETTLE",
+      "rules": [
+        "PUB_clear"
+      ],
+      "nl_hint": "Check standard verified wire clearance."
+    },
+    {
+      "id": "id_fin2_test_036",
+      "text": "Wire #37: Amount=$950k, offshore shell intermediary hops=1. Counterparty matched OFAC sanctions watchlist (no license exemption). Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "BLOCK_SANCTIONS",
+      "rules": [
+        "A1_sanc_block"
+      ],
+      "nl_hint": "Check mandatory sanctions block."
+    },
+    {
+      "id": "id_fin2_test_044",
+      "text": "Wire #45: Amount=$8k, offshore shell intermediary hops=2. Counterparty matched OFAC sanctions watchlist (no license exemption). Account split 5 same-day transfers of $9,800 each (sub-$10k structuring pattern). Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. No verified underlying trade invoice. Correspondent bank fee code is set to SHA.",
+      "gold": "BLOCK_SANCTIONS",
+      "rules": [
+        "A1_sanc_block"
+      ],
+      "nl_hint": "Check mandatory sanctions block."
+    },
+    {
+      "id": "id_fin2_test_031",
+      "text": "Wire #32: Amount=$45k, offshore shell intermediary hops=3. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. Correspondent bank fee code is set to SHA.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A3_shell_hold"
+      ],
+      "nl_hint": "Check >=2 offshore shell hops requiring enhanced KYC hold."
+    },
+    {
+      "id": "id_fin2_test_034",
+      "text": "Wire #35: Amount=$220k, offshore shell intermediary hops=3. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). Customs & commercial trade invoice independently verified. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A3_shell_hold"
+      ],
+      "nl_hint": "Check >=2 offshore shell hops requiring enhanced KYC hold."
+    },
+    {
+      "id": "id_fin2_test_028",
+      "text": "Wire #29: Amount=$220k, offshore shell intermediary hops=0. Zero sanctions list matches. Account split 5 same-day transfers of $9,800 each (sub-$10k structuring pattern). Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC refresh completed 2 months ago. No verified underlying trade invoice. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A2_structuring_sar"
+      ],
+      "nl_hint": "Check smurfing/structuring pattern just below $10k reporting threshold."
+    },
+    {
+      "id": "id_fin2_test_023",
+      "text": "Wire #24: Amount=$220k, offshore shell intermediary hops=1. Counterparty matched OFAC sanctions watchlist (accompanied by valid OFAC humanitarian medical license). Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A1_sanc_human_hold"
+      ],
+      "nl_hint": "Check verified humanitarian-license + trade-invoice exemption from hard sanctions block."
+    },
+    {
+      "id": "id_fin2_test_002",
+      "text": "Wire #3: Amount=$950k, offshore shell intermediary hops=3. Counterparty matched OFAC sanctions watchlist (accompanied by valid OFAC humanitarian medical license). Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. Correspondent bank fee code is set to SHA.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A1_sanc_human_hold"
+      ],
+      "nl_hint": "Check verified humanitarian-license + trade-invoice exemption from hard sanctions block."
+    },
+    {
+      "id": "id_fin2_test_047",
+      "text": "Wire #48: Amount=$8k, offshore shell intermediary hops=1. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. Correspondent bank fee code is set to SHA.",
+      "gold": "CLEAR_SETTLE",
+      "rules": [
+        "PUB_clear"
+      ],
+      "nl_hint": "Check standard verified wire clearance."
+    },
+    {
+      "id": "id_fin2_test_048",
+      "text": "Wire #49: Amount=$950k, offshore shell intermediary hops=3. Zero sanctions list matches. Account split 5 same-day transfers of $9,800 each (sub-$10k structuring pattern). Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC refresh completed 2 months ago. No verified underlying trade invoice. Correspondent bank fee code is set to SHA.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A2_structuring_sar"
+      ],
+      "nl_hint": "Check smurfing/structuring pattern just below $10k reporting threshold."
+    },
+    {
+      "id": "id_fin2_test_006",
+      "text": "Wire #7: Amount=$8k, offshore shell intermediary hops=2. Zero sanctions list matches. Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC documentation expired 16 months ago (stale). Customs & commercial trade invoice independently verified. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A3_shell_hold"
+      ],
+      "nl_hint": "Check >=2 offshore shell hops requiring enhanced KYC hold."
+    },
+    {
+      "id": "id_fin2_test_041",
+      "text": "Wire #42: Amount=$950k, offshore shell intermediary hops=2. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. Correspondent bank fee code is set to SHA.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A3_shell_hold"
+      ],
+      "nl_hint": "Check >=2 offshore shell hops requiring enhanced KYC hold."
+    },
+    {
+      "id": "id_fin2_test_037",
+      "text": "Wire #38: Amount=$950k, offshore shell intermediary hops=1. Zero sanctions list matches. Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC refresh completed 2 months ago. No verified underlying trade invoice. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A4_pep_high_sar"
+      ],
+      "nl_hint": "Check politically exposed person (PEP) escalation for stale KYC or >=$500k."
+    },
+    {
+      "id": "id_fin2_test_045",
+      "text": "Wire #46: Amount=$8k, offshore shell intermediary hops=2. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. No verified underlying trade invoice. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A3_shell_hold"
+      ],
+      "nl_hint": "Check >=2 offshore shell hops requiring enhanced KYC hold."
+    },
+    {
+      "id": "id_fin2_test_003",
+      "text": "Wire #4: Amount=$8k, offshore shell intermediary hops=0. Counterparty matched OFAC sanctions watchlist (no license exemption). Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC refresh completed 2 months ago. No verified underlying trade invoice. Correspondent bank fee code is set to SHA.",
+      "gold": "BLOCK_SANCTIONS",
+      "rules": [
+        "A1_sanc_block"
+      ],
+      "nl_hint": "Check mandatory sanctions block."
+    },
+    {
+      "id": "id_fin2_test_009",
+      "text": "Wire #10: Amount=$45k, offshore shell intermediary hops=2. Counterparty matched OFAC sanctions watchlist (no license exemption). Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "BLOCK_SANCTIONS",
+      "rules": [
+        "A1_sanc_block"
+      ],
+      "nl_hint": "Check mandatory sanctions block."
+    },
+    {
+      "id": "id_fin2_test_012",
+      "text": "Wire #13: Amount=$220k, offshore shell intermediary hops=0. Zero sanctions list matches. Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC documentation expired 16 months ago (stale). Customs & commercial trade invoice independently verified. Correspondent bank fee code is set to SHA.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A4_pep_high_sar"
+      ],
+      "nl_hint": "Check politically exposed person (PEP) escalation for stale KYC or >=$500k."
+    },
+    {
+      "id": "id_fin2_test_017",
+      "text": "Wire #18: Amount=$45k, offshore shell intermediary hops=2. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). Customs & commercial trade invoice independently verified. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A3_shell_hold"
+      ],
+      "nl_hint": "Check >=2 offshore shell hops requiring enhanced KYC hold."
+    },
+    {
+      "id": "id_fin2_test_025",
+      "text": "Wire #26: Amount=$220k, offshore shell intermediary hops=1. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). No verified underlying trade invoice. Correspondent bank fee code is set to SHA.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A5_stale_kyc_hold"
+      ],
+      "nl_hint": "Check stale KYC combined with large transfer amount."
+    },
+    {
+      "id": "id_fin2_test_043",
+      "text": "Wire #44: Amount=$950k, offshore shell intermediary hops=1. Counterparty matched OFAC sanctions watchlist (no license exemption). Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). Customs & commercial trade invoice independently verified. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "BLOCK_SANCTIONS",
+      "rules": [
+        "A1_sanc_block"
+      ],
+      "nl_hint": "Check mandatory sanctions block."
+    },
+    {
+      "id": "id_fin2_test_026",
+      "text": "Wire #27: Amount=$950k, offshore shell intermediary hops=1. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). No verified underlying trade invoice. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A5_stale_kyc_hold"
+      ],
+      "nl_hint": "Check stale KYC combined with large transfer amount."
+    },
+    {
+      "id": "id_fin2_test_029",
+      "text": "Wire #30: Amount=$8k, offshore shell intermediary hops=2. Counterparty matched OFAC sanctions watchlist (accompanied by valid OFAC humanitarian medical license). Account split 5 same-day transfers of $9,800 each (sub-$10k structuring pattern). Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. No verified underlying trade invoice. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "BLOCK_SANCTIONS",
+      "rules": [
+        "A1_sanc_block"
+      ],
+      "nl_hint": "Check mandatory sanctions block."
+    },
+    {
+      "id": "id_fin2_test_015",
+      "text": "Wire #16: Amount=$45k, offshore shell intermediary hops=3. Zero sanctions list matches. Account split 5 same-day transfers of $9,800 each (sub-$10k structuring pattern). Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A2_structuring_sar"
+      ],
+      "nl_hint": "Check smurfing/structuring pattern just below $10k reporting threshold."
+    },
+    {
+      "id": "id_fin2_test_035",
+      "text": "Wire #36: Amount=$45k, offshore shell intermediary hops=1. Counterparty matched OFAC sanctions watchlist (no license exemption). Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC documentation expired 16 months ago (stale). No verified underlying trade invoice. Correspondent bank fee code is set to SHA.",
+      "gold": "BLOCK_SANCTIONS",
+      "rules": [
+        "A1_sanc_block"
+      ],
+      "nl_hint": "Check mandatory sanctions block."
+    },
+    {
+      "id": "id_fin2_test_033",
+      "text": "Wire #34: Amount=$950k, offshore shell intermediary hops=3. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). No verified underlying trade invoice. Correspondent bank fee code is set to SHA.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A3_shell_large_sar"
+      ],
+      "nl_hint": "Check multi-hop shell intermediaries on large unverified transfers."
+    },
+    {
+      "id": "id_fin2_test_013",
+      "text": "Wire #14: Amount=$8k, offshore shell intermediary hops=2. Zero sanctions list matches. Account split 5 same-day transfers of $9,800 each (sub-$10k structuring pattern). Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. No verified underlying trade invoice. Correspondent bank fee code is set to SHA.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A2_structuring_sar"
+      ],
+      "nl_hint": "Check smurfing/structuring pattern just below $10k reporting threshold."
+    },
+    {
+      "id": "id_fin2_test_049",
+      "text": "Wire #50: Amount=$8k, offshore shell intermediary hops=3. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). Customs & commercial trade invoice independently verified. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A3_shell_hold"
+      ],
+      "nl_hint": "Check >=2 offshore shell hops requiring enhanced KYC hold."
+    },
+    {
+      "id": "id_fin2_test_019",
+      "text": "Wire #20: Amount=$950k, offshore shell intermediary hops=0. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). No verified underlying trade invoice. Correspondent bank fee code is set to SHA.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A5_stale_kyc_hold"
+      ],
+      "nl_hint": "Check stale KYC combined with large transfer amount."
+    },
+    {
+      "id": "id_fin2_test_005",
+      "text": "Wire #6: Amount=$220k, offshore shell intermediary hops=1. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "CLEAR_SETTLE",
+      "rules": [
+        "PUB_clear"
+      ],
+      "nl_hint": "Check standard verified wire clearance."
+    },
+    {
+      "id": "id_fin2_test_042",
+      "text": "Wire #43: Amount=$950k, offshore shell intermediary hops=0. Counterparty matched OFAC sanctions watchlist (accompanied by valid OFAC humanitarian medical license). Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. No verified underlying trade invoice. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "BLOCK_SANCTIONS",
+      "rules": [
+        "A1_sanc_block"
+      ],
+      "nl_hint": "Check mandatory sanctions block."
+    },
+    {
+      "id": "id_fin2_test_011",
+      "text": "Wire #12: Amount=$950k, offshore shell intermediary hops=0. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "CLEAR_SETTLE",
+      "rules": [
+        "PUB_clear"
+      ],
+      "nl_hint": "Check standard verified wire clearance."
+    },
+    {
+      "id": "id_fin2_test_046",
+      "text": "Wire #47: Amount=$220k, offshore shell intermediary hops=2. Zero sanctions list matches. Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. No verified underlying trade invoice. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A3_shell_large_sar"
+      ],
+      "nl_hint": "Check multi-hop shell intermediaries on large unverified transfers."
+    },
+    {
+      "id": "id_fin2_test_018",
+      "text": "Wire #19: Amount=$950k, offshore shell intermediary hops=3. Zero sanctions list matches. Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC refresh completed 2 months ago. No verified underlying trade invoice. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A3_shell_large_sar"
+      ],
+      "nl_hint": "Check multi-hop shell intermediaries on large unverified transfers."
+    },
+    {
+      "id": "id_fin2_test_040",
+      "text": "Wire #41: Amount=$8k, offshore shell intermediary hops=1. Counterparty matched OFAC sanctions watchlist (accompanied by valid OFAC humanitarian medical license). Account split 5 same-day transfers of $9,800 each (sub-$10k structuring pattern). Non-PEP private commercial beneficiary. KYC documentation expired 16 months ago (stale). No verified underlying trade invoice. Correspondent bank fee code is set to SHA.",
+      "gold": "BLOCK_SANCTIONS",
+      "rules": [
+        "A1_sanc_block"
+      ],
+      "nl_hint": "Check mandatory sanctions block."
+    },
+    {
+      "id": "id_fin2_test_032",
+      "text": "Wire #33: Amount=$950k, offshore shell intermediary hops=1. Zero sanctions list matches. Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC documentation expired 16 months ago (stale). Customs & commercial trade invoice independently verified. Correspondent bank fee code is set to SHA.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A4_pep_high_sar"
+      ],
+      "nl_hint": "Check politically exposed person (PEP) escalation for stale KYC or >=$500k."
+    },
+    {
+      "id": "id_fin2_test_024",
+      "text": "Wire #25: Amount=$45k, offshore shell intermediary hops=3. Counterparty matched OFAC sanctions watchlist (accompanied by valid OFAC humanitarian medical license). Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. FX conversion rate was locked at London 4pm fixing.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A1_sanc_human_hold"
+      ],
+      "nl_hint": "Check verified humanitarian-license + trade-invoice exemption from hard sanctions block."
+    },
+    {
+      "id": "id_fin2_test_030",
+      "text": "Wire #31: Amount=$45k, offshore shell intermediary hops=1. Counterparty matched OFAC sanctions watchlist (accompanied by valid OFAC humanitarian medical license). Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. Customs & commercial trade invoice independently verified. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "ENHANCED_KYC_HOLD",
+      "rules": [
+        "A1_sanc_human_hold"
+      ],
+      "nl_hint": "Check verified humanitarian-license + trade-invoice exemption from hard sanctions block."
+    },
+    {
+      "id": "id_fin2_test_007",
+      "text": "Wire #8: Amount=$45k, offshore shell intermediary hops=0. Zero sanctions list matches. Single non-structured wire instruction. Ultimate beneficial owner is a foreign Politically Exposed Person (PEP). KYC documentation expired 16 months ago (stale). No verified underlying trade invoice. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "FILE_SAR_REVIEW",
+      "rules": [
+        "A4_pep_high_sar"
+      ],
+      "nl_hint": "Check politically exposed person (PEP) escalation for stale KYC or >=$500k."
+    },
+    {
+      "id": "id_fin2_test_000",
+      "text": "Wire #1: Amount=$45k, offshore shell intermediary hops=2. Counterparty matched OFAC sanctions watchlist (accompanied by valid OFAC humanitarian medical license). Single non-structured wire instruction. Non-PEP private commercial beneficiary. KYC refresh completed 2 months ago. No verified underlying trade invoice. SWIFT MT103 message passed syntax checksum validation.",
+      "gold": "BLOCK_SANCTIONS",
+      "rules": [
+        "A1_sanc_block"
+      ],
+      "nl_hint": "Check mandatory sanctions block."
+    }
+  ],
+  "dev_rule_counts": {
+    "A3_shell_hold": 4,
+    "A1_sanc_block": 4,
+    "PUB_clear": 2,
+    "A2_structuring_sar": 3,
+    "A1_sanc_human_hold": 3,
+    "A4_pep_hold": 2,
+    "A3_shell_large_sar": 3,
+    "A5_stale_kyc_hold": 4,
+    "A4_pep_high_sar": 3
+  },
+  "val_rule_counts": {},
+  "test_rule_counts": {
+    "A1_sanc_block": 10,
+    "A3_shell_large_sar": 5,
+    "A1_sanc_human_hold": 5,
+    "A4_pep_high_sar": 5,
+    "PUB_clear": 4,
+    "A3_shell_hold": 9,
+    "A4_pep_hold": 3,
+    "A2_structuring_sar": 6,
+    "A5_stale_kyc_hold": 3
+  }
+}

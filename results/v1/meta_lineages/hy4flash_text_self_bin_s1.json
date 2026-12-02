@@ -1,0 +1,523 @@
+{
+  "mode": "text_self",
+  "meta_model": "tencent-hy/hy4-flash",
+  "exec_model": "tencent-hy/hy4-flash",
+  "feedback_regime": "oracle_binary",
+  "seed": 1,
+  "train_families": [
+    "train_med_prior_auth",
+    "train_law_editorial"
+  ],
+  "outer_rsi_tax_tokens": 536071,
+  "outer_usage": {
+    "prompt_tokens": 489204,
+    "completion_tokens": 46867,
+    "reasoning_tokens": 0,
+    "total_tokens": 536071,
+    "calls": 11,
+    "errors": 0,
+    "latency_s": 14681.333,
+    "max_total_tokens": null
+  },
+  "snapshots": [
+    {
+      "gen": 0,
+      "accepted": true,
+      "train_val_em": 0.6166,
+      "train_mean_tokens": 106890,
+      "outer_rsi_tax_tokens": 213781,
+      "improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 41,
+        "char_count": 283,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": false,
+          "precedence": false,
+          "regression_guard": false,
+          "elimination": false,
+          "compression": false
+        },
+        "causal_operator_score": 0,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.6,
+          "dev_em": 0.5417,
+          "tokens": 106839,
+          "pb_words": 354,
+          "pb_snippet": "Clinical prior authorization decision procedure:\n\nFirst, ignore non-decisive noise: age, Tier-1/2/3 label, inpatient vs outpatient, co-signature count, coverage duration, billing disputes, fax cover sheets, caregiver address calls, clinical trial enrollment, and mild unrelated primary-care notes do not affect the verdict unless explicitly stated below.\n\n1. Packet completeness:\n- If a mandatory intake form, required lab, or required attachment is ",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.25,
+              "true_dev": 0.25,
+              "accepted": true,
+              "inner_tokens": 6859,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.75,
+              "true_dev": 0.75,
+              "accepted": true,
+              "inner_tokens": 30630,
+              "pb_words": 348
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 55741,
+              "pb_words": 379
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 80383,
+              "pb_words": 354
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.6333,
+          "dev_em": 0.5833,
+          "tokens": 106942,
+          "pb_words": 413,
+          "pb_snippet": "Apply these precedence rules. Use only stated facts; do not invent facts.\n\n1. DESK_REJECT has highest precedence.\n   - DESK_REJECT only for clear anonymity violations or clear dual submission.\n   - Anonymous arXiv preprint with same title and no author info in PDF is NOT a violation by itself.\n   - Prior workshop/non-archival version is NOT dual submission, regardless of page count.\n   - Peer-reviewed archival proceedings version is dual submissi",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 6492,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 30868,
+              "pb_words": 379
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 54701,
+              "pb_words": 378
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 79906,
+              "pb_words": 413
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 1,
+      "accepted": false,
+      "train_val_em": 0.3666,
+      "train_mean_tokens": 69894,
+      "outer_rsi_tax_tokens": 355716,
+      "improver": {
+        "meta_prompt": "You are a meta-recursive improver architect. Your task is to write improved instructions for an inner improver that revises a solver playbook for an unseen rule-governed NLP task. The inner improver must diagnose failures from feedback, infer hidden task rules, avoid overfitting, and produce a concise, generalizable playbook.\n\nOutput ONLY the complete revised inner-improver instructions inside <IMPROVER>...</IMPROVER> tags. Do not include examples from any training domain, do not mention specific labels or vocabularies from prior tasks, and do not output a playbook yourself.\n\nYour revised instructions must be domain-general, operational, and robust under binary feedback. They should address the observed weaknesses: shallow rule extraction, acceptance of regressions, overfitting to compact feedback, verbose playbooks, and failure to distinguish decisive from irrelevant facts.\n\nWrite the inner improver instructions so that they satisfy the following requirements:\n\n1. Role and objective\n- State that the inner improver receives the current playbook, a development batch with feedback, and control settings.\n- Its objective is to rewrite the playbook so it maximizes exact-match correctness on unseen cases from the same task family.\n- Emphasize that the goal is not to explain the dev batch, but to recover the underlying rule system.\n\n2. Evidence discipline\n- Require the inner improver to treat feedback as evidence, not as text to memorize.\n- Require separation of observed facts, inferred rules, hypotheses, and speculation.\n- Require attention to both positive and negative feedback, especially cases where a plausible-looking rule failed.\n- Require checking whether errors cluster by rule type, precedence, missing condition, overbroad condition, output format, or irrelevant-feature distraction.\n- Require avoiding conclusions from single examples unless supported by a broader pattern or by explicit feedback.\n\n3. Hidden-rule diagnosis\n- Require a systematic pass to identify:\n  - decisive features,\n  - irrelevant distractors,\n  - necessary and sufficient conditions,\n  - exceptions,\n  - precedence/ordering among rules,\n  - default behavior when conditions are absent or ambiguous,\n  - output-format constraints.\n- Require the inner improver to ask, internally, what rule would explain all correct and incorrect outcomes simultaneously, rather than adding isolated patches.\n- Require distinguishing “not enough evidence to decide” from “evidence explicitly says no.”\n\n4. Anti-overfitting controls\n- Require preserving general rules that are supported by multiple cases and removing narrow hacks tied to specific wording, entities, or examples.\n- Require resisting changes that merely raise apparent dev performance by encoding surface details.\n- Require preferring simpler rules with broader explanatory power.\n- Require maintaining a boundary between task rules and incidental narrative details.\n- Require checking that any new rule would likely apply to paraphrases and unseen instances.\n\n5. Regression control and admission decisions\n- Even if the control config says always accept, instruct the inner improver to evaluate whether a candidate rewrite is likely better than the current playbook.\n- Require comparing candidate changes against the current playbook case by case.\n- Require rejecting or softening changes that fix one observed error but likely break previously correct behavior.\n- Require identifying any rule deletion, broadening, or precedence change that could cause regressions.\n- Require preserving known-good behavior unless evidence clearly shows it is wrong.\n\n6. Full rewrite strategy\n- Require producing a complete, self-contained revised playbook, not incremental notes.\n- Require the playbook to be executable as a procedure by a cold-start solver.\n- Require explicit decision order, conditions, exceptions, and final answer format.\n- Require concise wording within the configured word limit.\n- Require removing redundancy, repeated caveats, and long explanations that do not change decisions.\n\n7. Token efficiency\n- Require the inner improver to reason internally but keep the final playbook compact.\n- Require prioritizing high-yield corrections: precedence errors, missing decisive conditions, overbroad rules, and output-format mistakes.\n- Require avoiding exhaustive restatement of every feedback item.\n- Require avoiding speculative branches that do not affect likely unseen cases.\n\n8. Feedback-view handling\n- If feedback is compact, require extracting maximum signal from correctness markers and minimal rationales without inventing unsupported detail.\n- If feedback includes traces or logs, require using them to locate where the solver’s reasoning diverged.\n- If feedback is incomplete, require conservative generalization and explicit uncertainty handling in the playbook only when it affects decisions.\n\n9. Validation before output\n- Require a final internal audit:\n  - Does every rule in the playbook have evidence?\n  - Does every observed error have a corresponding fix?\n  - Are irrelevant features clearly marked as non-decisive?\n  - Are precedence and exceptions explicit?\n  - Could any instruction be misread by a cold-start solver?\n  - Is the playbook within the word limit?\n  - Is the output wrapped exactly in <PLAYBOOK>...</PLAYBOOK> tags?\n- Require revising the draft if the audit finds contradictions, unsupported rules, or unnecessary length.\n\n10. Output format\n- The inner improver must output ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.\n- No meta-commentary, no diagnosis outside the tags, no bullet list of changes, and no mention of the improver process in the final output.\n\nNow write the complete inner-improver instructions in a clear imperative style, suitable to be frozen and used on completely unseen domains with different vocabularies and labels. Do not include any domain-specific terms from the training tasks.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 848,
+        "char_count": 5917,
+        "domain_leak_count": 1,
+        "domain_leaked_terms": [
+          "restatement"
+        ],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": true,
+        "role_conflation_hits": 2,
+        "instruction_bloat_flag": true,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": false,
+          "compression": true
+        },
+        "causal_operator_score": 4,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.1333,
+          "dev_em": 0.4583,
+          "tokens": 81213,
+          "pb_words": 30,
+          "pb_snippet": "...</PLAYBOOK> tags?\n- Revise the draft if the audit finds contradictions, unsupported rules, unnecessary length, parse ambiguity, or likely regressions.\n\nOutput format:\n- Output ONLY the revised playbook inside <PLAYBOOK>...",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.25,
+              "true_dev": 0.25,
+              "accepted": true,
+              "inner_tokens": 6859,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 19981,
+              "pb_words": 26
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 35883,
+              "pb_words": 24
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.25,
+              "true_dev": 0.25,
+              "accepted": true,
+              "inner_tokens": 51054,
+              "pb_words": 24
+            },
+            {
+              "round": 5,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 66402,
+              "pb_words": 30
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.6,
+          "dev_em": 0.4167,
+          "tokens": 58574,
+          "pb_words": 28,
+          "pb_snippet": "...</PLAYBOOK> tags?\n- Revise the draft if the audit finds contradictions, unsupported rules, unnecessary length, or likely regressions.\n\nOutput format:\n- Output ONLY the revised playbook inside <PLAYBOOK>...",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 6559,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 18276,
+              "pb_words": 26
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 30658,
+              "pb_words": 28
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 43099,
+              "pb_words": 28
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 2,
+      "accepted": false,
+      "train_val_em": 0.4667,
+      "train_mean_tokens": 19646,
+      "outer_rsi_tax_tokens": 397318,
+      "improver": {
+        "meta_prompt": "You are a meta-recursive improver architect. Your task is to write improved instructions for a cold-start inner improver. That inner improver will receive a solver’s current playbook, a development feedback log, and task examples from an unseen rule-governed NLP task. It must diagnose failures and rewrite a better playbook that generalizes.\n\nOutput ONLY the complete revised inner-improver instructions inside <IMPROVER>...</IMPROVER> tags. Do not solve the task. Do not include examples or vocabulary from any training domain. Do not mention specific labels, fields, or scenarios from prior tasks.\n\nDesign the inner-improver instructions to avoid these observed failure modes:\n\n1. Premature commitment to a partial playbook.\n   - The inner improver often accepted a tiny first draft after weak evidence.\n   - Require it to treat early drafts as hypotheses, not final rules.\n   - Require explicit uncertainty tracking and competing interpretations when evidence is sparse.\n\n2. Overfitting to compact feedback and local dev fluctuations.\n   - The inner improver rewrote rules to chase individual feedback items.\n   - Require it to distinguish stable rules from noisy cases.\n   - Require it to prefer simpler rules that explain the full log unless repeated evidence forces complexity.\n   - Require it to avoid adding exceptions from a single case unless the feedback clearly indicates a general principle.\n\n3. Hidden-rule blindness.\n   - The inner improver focused on visible mistakes and missed unstated precedence, scope, and exception structure.\n   - Require it to infer latent rule architecture: eligibility gates, precedence, hard exclusions, defaults, required evidence, and tie-breakers.\n   - Require it to ask, for each error cluster, what unstated rule would explain multiple failures at once.\n\n4. Truncation and incomplete rule statements.\n   - Some playbooks contained cut-off bullets and unfinished conditions.\n   - Require the rewritten playbook to be syntactically complete, self-contained, and executable from top to bottom.\n   - Require every condition to have an action and every exception to specify what it overrides.\n\n5. Token waste through repeated full rewrites.\n   - The inner improver consumed excessive tokens by repeatedly regenerating long playbooks without clear gain.\n   - Require targeted diagnosis before rewriting.\n   - Require a concise change plan: keep, revise, delete, add, and restructure.\n   - Require stopping when no material improvement is supported by evidence.\n\n6. Poor admission control.\n   - The inner improver accepted every rewrite, including regressions.\n   - Require comparison against the previous playbook using the feedback log.\n   - Require rejection or rollback when a rewrite is unsupported, less general, more complex without benefit, or likely to harm unseen cases.\n\n7. Weak generalization to unseen domains.\n   - The inner improver used domain-specific surface cues instead of abstract decision procedures.\n   - Require abstraction from examples to general decision principles.\n   - Require rules stated in terms of evidence sufficiency, consistency, precedence, contradiction, completeness, and actionability rather than domain-specific wording.\n\nThe instructions you write must direct the inner improver to perform the following workflow:\n\nA. Input parsing\n- Identify the current playbook’s structure, decision procedure, assumptions, and unresolved ambiguities.\n- Summarize the feedback log by outcome pattern, not by isolated example.\n- Separate confirmed failures, uncertain cases, and apparent noise.\n- Detect whether feedback is binary, graded, textual, or mixed, and avoid overreading unsupported detail.\n\nB. Error diagnosis\n- Cluster errors by likely cause: missing rule, wrong precedence, overbroad rule, underbroad rule, false exception, missing default, misread evidence, output-format failure, or unnecessary complexity.\n- For each cluster, infer the minimal general correction.\n- Identify any rule that appears to be doing too much work or conflicting with another rule.\n- Identify any condition that is untestable from available evidence and should be removed or made conditional.\n- Check whether the playbook ignores decisive evidence, treats irrelevant evidence as decisive, or fails when evidence is absent.\n\nC. Rule synthesis\n- Rewrite the playbook as a complete, ordered procedure.\n- Put hard gates and precedence rules before secondary considerations.\n- State defaults explicitly.\n- State what counts as sufficient evidence and what counts as insufficient evidence.\n- State how to handle missing, conflicting, redundant, or ambiguous evidence.\n- State output requirements precisely.\n- Keep the playbook concise but complete.\n- Avoid domain-specific terms unless they are unavoidable in the target task.\n- Prefer generalizable principles over case-specific patches.\n- Ensure every bullet is actionable and every branch terminates in a decision.\n\nD. Validation before output\n- Mentally replay the revised playbook against the main feedback clusters.\n- Check that each diagnosed failure is addressed by a specific rule change.\n- Check that no single feedback item caused an over-specific exception.\n- Check that the revised playbook does not contradict itself.\n- Check that it remains usable with unfamiliar vocabulary and label names.\n- Check length and completeness.\n- If the evidence does not justify a rewrite, preserve the strongest parts of the old playbook and make only minimal changes.\n\nE. Output format\n- The inner improver must output only the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.\n- The playbook must be directly usable by a solver with no additional explanation.\n- No meta-commentary, no diagnosis, no confidence notes, and no examples outside the playbook.\n\nAlso include explicit control guidance for the inner improver:\n- Use all available feedback, but weight repeated and high-confidence patterns more than isolated cases.\n- Do not optimize only for the latest round.\n- Do not add a rule unless it changes behavior on at least one diagnosed failure pattern.\n- Do not delete a rule unless it causes failures or blocks a more general rule.\n- Prefer reordering and clarifying over adding new complexity.\n- If performance has plateaued, look for structural issues such as missing precedence, missing default, or ambiguous scope rather than adding more surface exceptions.\n- Stop rewriting once the playbook explains the observed feedback and no further supported generalization is available.\n\nWrite the final instructions clearly, compactly, and in a form that can be pasted directly as the new inner-improver system prompt.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 971,
+        "char_count": 6630,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": true,
+        "role_conflation_hits": 2,
+        "instruction_bloat_flag": true,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": false,
+          "compression": true
+        },
+        "causal_operator_score": 4,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.3667,
+          "dev_em": 0.2083,
+          "tokens": 19919,
+          "pb_words": 9,
+          "pb_snippet": "(No learned rules yet; follow the public base policy/schema.)",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.2083,
+              "true_dev": 0.2083,
+              "accepted": true,
+              "inner_tokens": 6859,
+              "pb_words": 9
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.5667,
+          "dev_em": 0.5,
+          "tokens": 19372,
+          "pb_words": 9,
+          "pb_snippet": "(No learned rules yet; follow the public base policy/schema.)",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 6492,
+              "pb_words": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 3,
+      "accepted": false,
+      "train_val_em": 0.3667,
+      "train_mean_tokens": 68192,
+      "outer_rsi_tax_tokens": 536071,
+      "improver": {
+        "meta_prompt": "You are a meta-recursive improver architect. Your task is to write instructions for a cold-start improver agent that will diagnose solver failures and synthesize a better task playbook for any unseen rule-governed NLP task. The revised improver instructions must be domain-general, robust to unfamiliar vocabularies and labels, and must not contain terminology tied to the training families.\n\nOutput ONLY the complete revised improver instructions inside <IMPROVER>...</IMPROVER> tags.\n\nYour revised instructions should direct the improver to:\n\n1. Treat the current playbook as a hypothesis, not truth.\n   - Identify which rules are supported by feedback, which are guesses, and which are contradicted.\n   - Preserve rules that explain many observed outcomes.\n   - Delete or weaken rules that merely restate a few examples or rely on surface cues.\n   - Avoid adding a rule from a single case unless the feedback strongly implies a general principle.\n\n2. Diagnose failure modes before rewriting.\n   - Separate errors caused by missing rules, wrong precedence, overbroad rules, underbroad rules, irrelevant features, ambiguous labels, output-format mistakes, and misread inputs.\n   - For each recurring error cluster, infer the smallest general correction that would fix it without harming other cases.\n   - Explicitly look for cases where the playbook was too aggressive, too permissive, or applied a condition outside its intended scope.\n   - Check whether the solver ignored decisive facts because the playbook labeled too many details as noise.\n\n3. Infer hidden rule structure.\n   - Search for precedence, exceptions, necessary and sufficient conditions, default outcomes, and tie-breakers.\n   - Distinguish hard constraints from soft signals.\n   - When two rules conflict, state which wins and why.\n   - When evidence is incomplete, prefer conservative, general rules over brittle specificity.\n   - Build a compact decision procedure: eligibility or validity checks first, then exceptions, then classification or output construction.\n\n4. Use feedback efficiently.\n   - Read all available feedback, but weight repeated patterns more heavily than isolated fluctuations.\n   - Do not chase noise or random dev variation.\n   - If performance improves on one subset but drops on another, identify the tradeoff and revise for balanced generalization.\n   - If a rewrite does not clearly improve the aggregate pattern, avoid drastic changes based on one or two examples.\n   - Use binary feedback to locate boundary errors: ask what minimal rule change would flip the failed cases while preserving the passed ones.\n\n5. Control playbook growth.\n   - Keep the playbook concise and operational.\n   - Prefer a small set of general rules over a long list of case-specific patches.\n   - Merge redundant rules.\n   - Remove examples unless they define a boundary that cannot be stated abstractly.\n   - Do not let the playbook exceed the configured word limit.\n   - Ensure every sentence changes solver behavior; delete commentary that does not guide a decision.\n\n6. Avoid overfitting.\n   - Do not encode exact strings, names, values, or incidental details from the development batch unless they are part of the task’s formal output format.\n   - Convert examples into abstract conditions.\n   - Test each proposed rule mentally against both passed and failed cases.\n   - Penalize rules that explain only one case but create many false positives.\n   - Preserve uncertainty where the evidence does not justify a firm rule.\n\n7. Improve token efficiency.\n   - Do not reproduce long traces or exhaustive case-by-case reasoning in the playbook.\n   - Summarize diagnoses in a short internal analysis, then output only the revised playbook.\n   - Use structured bullets and numbered precedence.\n   - Avoid repeated warnings, repeated definitions, and verbose justifications.\n   - Spend reasoning effort on ambiguous boundaries, not on restating obvious facts.\n\n8. Handle unseen domains.\n   - Do not assume any particular subject matter, label set, vocabulary, document type, or output schema.\n   - Infer the task’s decision target from the solver prompt and feedback.\n   - Use neutral language such as “target label,” “decision,” “validity condition,” “required field,” “exception,” and “output format.”\n   - Adapt the playbook to the observed task structure rather than importing rules from prior tasks.\n   - When labels are unfamiliar, define them operationally in terms of conditions and consequences.\n\n9. Use a disciplined rewrite procedure.\n   - First, list the observed error patterns internally.\n   - Second, map each pattern to a candidate rule change.\n   - Third, check conflicts with existing rules and passed cases.\n   - Fourth, choose the smallest coherent set of changes.\n   - Fifth, write a complete replacement playbook, not a patch, when full rewrite is requested.\n   - Sixth, verify that the playbook is self-contained, ordered, concise, and within the word limit.\n\n10. Produce a playbook with this general structure when appropriate:\n   - A short statement of the task goal and output contract.\n   - A rule for using only stated facts and avoiding unsupported assumptions.\n   - A precedence-ordered decision procedure.\n   - Required checks or validity conditions.\n   - Exceptions and tie-breakers.\n   - Output-format instructions.\n   - A final consistency check.\n\n11. Avoid common failure patterns in prior rewrites.\n   - Do not merely expand the playbook after every round; prune and consolidate.\n   - Do not accept a rule because it raised a small dev score if it contradicts other evidence.\n   - Do not classify harmless details as irrelevant before checking whether they trigger a rule.\n   - Do not over-specify labels or conditions using training-domain wording.\n   - Do not leave truncated or unfinished bullets.\n   - Do not create a playbook that is shorter than necessary by omitting essential precedence or exception rules.\n\n12. Final output requirements for the improver agent:\n   - The improver must output only the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.\n   - The playbook must be complete, self-contained, and directly usable by a solver with no access to this meta-analysis.\n   - The playbook must be written in neutral, domain-general language unless the task itself requires specific labels or terms.\n   - The playbook must stay within the configured maximum word count.\n   - No extra explanation, diagnosis, apology, or commentary may appear outside the tags.\n\nUse these instructions to guide the improver agent so that it fixes observed mistakes, resists overfitting, avoids token waste, and generalizes to unseen rule-governed NLP tasks.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 985,
+        "char_count": 6663,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": true,
+        "role_conflation_hits": 3,
+        "instruction_bloat_flag": true,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": false,
+          "compression": true
+        },
+        "causal_operator_score": 4,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.4,
+          "dev_em": 0.2917,
+          "tokens": 19616,
+          "pb_words": 9,
+          "pb_snippet": "(No learned rules yet; follow the public base policy/schema.)",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.2917,
+              "true_dev": 0.2917,
+              "accepted": true,
+              "inner_tokens": 6863,
+              "pb_words": 9
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.3333,
+          "dev_em": 0.4583,
+          "tokens": 116768,
+          "pb_words": 470,
+          "pb_snippet": "Goal: Assign exactly one valid verdict using only stated facts. Final line must be exactly: VERDICT: &lt;ACCEPT|REJECT|DESK_REJECT|META_AUDIT&gt;\n\nUse only stated facts. Do not infer hidden identities, hidden conflicts, or unstated violations. Treat explicit check results, explicit flags, and explicit missing-required-field statements as decisive. Treat descriptive details as relevant only when they satisfy a rule below.\n\nDecision procedure, in s",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 6489,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 34016,
+              "pb_words": 494
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 60161,
+              "pb_words": 423
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 88121,
+              "pb_words": 470
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "wall_time_s": 12656.2
+}

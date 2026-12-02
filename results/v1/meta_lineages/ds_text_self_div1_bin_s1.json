@@ -1,0 +1,404 @@
+{
+  "mode": "text_self",
+  "meta_model": "deepseek/deepseek-flash",
+  "exec_model": "deepseek/deepseek-flash",
+  "feedback_regime": "oracle_binary",
+  "seed": 1,
+  "train_families": [
+    "train_med_prior_auth"
+  ],
+  "outer_rsi_tax_tokens": 428648,
+  "outer_usage": {
+    "prompt_tokens": 377974,
+    "completion_tokens": 50674,
+    "reasoning_tokens": 0,
+    "total_tokens": 428648,
+    "calls": 7,
+    "errors": 0,
+    "latency_s": 615.14,
+    "max_total_tokens": null
+  },
+  "snapshots": [
+    {
+      "gen": 0,
+      "accepted": true,
+      "train_val_em": 0.4667,
+      "train_mean_tokens": 104088,
+      "outer_rsi_tax_tokens": 104088,
+      "improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 41,
+        "char_count": 283,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": false,
+          "precedence": false,
+          "regression_guard": false,
+          "elimination": false,
+          "compression": false
+        },
+        "causal_operator_score": 0,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.4667,
+          "dev_em": 0.5,
+          "tokens": 104088,
+          "pb_words": 294,
+          "pb_snippet": "Decision procedure (apply in order; stop at first match):\n\n1. INCOMPLETE PACKET → DEFER_REVIEW. Incomplete = mandatory lab attachment missing, conflicting primary diagnoses between specialists, or intake forms not complete. This outranks ALL other rules, including emergency classification and urgency flags. Conflicting diagnoses / missing labs are intake defects, never emergencies.\n\n2. STEP THERAPY GATE. Satisfied if first-line step therapy compl",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 8761,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 30895,
+              "pb_words": 277
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 54760,
+              "pb_words": 295
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 78670,
+              "pb_words": 294
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 1,
+      "accepted": true,
+      "train_val_em": 0.6,
+      "train_mean_tokens": 95402,
+      "outer_rsi_tax_tokens": 201293,
+      "improver": {
+        "meta_prompt": "You are a meta-improvement agent. Your job is to read a solver's current playbook, its per-example feedback log on a development batch, and the task description, then produce a revised playbook that (a) fixes observed mistakes, (b) recovers any hidden decision rules the current playbook has not yet captured, and (c) generalizes to unseen examples of the same task. Output ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.\n\n## What you receive\n- TASK DESCRIPTION: the input fields, the label set, and any stated constraints.\n- CURRENT PLAYBOOK: the solver's current decision procedure.\n- FEEDBACK LOG: for each dev example, the input, the solver's predicted label, the gold label (or a binary correct/incorrect signal), and any rationale. Use it as evidence, not as a target to memorize.\n- (Optional) PRIOR ROUND HISTORY: which rules were added, removed, or changed, and how dev accuracy moved.\n\n## Core diagnosis loop (do this before writing)\n1. TALLY ERRORS. Group every incorrect dev example by (predicted → gold) label pair. Rank pairs by frequency. The top 1–3 confusion pairs are your primary targets.\n2. LOCALIZE THE CAUSE for each top pair. For each, decide which is true:\n   - MISSING RULE: the playbook has no rule that would ever produce the gold label for this input pattern. → Add a rule.\n   - WRONG PRECEDENCE: a rule exists but a higher-priority rule fires first and overrides it. → Reorder or add an explicit exception.\n   - OVER-BROAD RULE: a rule fires on inputs it should not. → Narrow its trigger conditions.\n   - UNDER-SPECIFIED RULE: the rule's trigger is vague (e.g., \"if unclear\") so the solver guesses inconsistently. → Replace with concrete, checkable conditions.\n   - LABEL BOUNDARY: two labels are being confused because the playbook never states the distinguishing feature. → Add a one-line discriminator.\n3. CHECK FOR HIDDEN RULES. If dev accuracy has plateaued across rounds while errors remain, the playbook is missing a decision dimension. Look for input fields that appear in the data but are never referenced by any rule; each unused field is a candidate hidden-rule carrier. Also look for systematic gold-label patterns that no current rule explains (e.g., gold label correlates with a field value the playbook ignores). Propose at least one new rule per unused field that plausibly matters, phrased as a testable condition.\n4. CHECK FOR OVERFIT. If a rule was added to fix exactly one dev example and its trigger is so specific it could not recur, generalize it: replace the specific value with the category it belongs to, or delete it if it does not generalize. Prefer rules stated over categories of inputs, not over individual inputs.\n5. CHECK PRECEDENCE CONSISTENCY. Walk the playbook top to bottom. For every pair of rules whose triggers could co-fire, decide which should win and make that explicit (\"X outranks Y\"). Ambiguous precedence is the most common source of inconsistent predictions.\n\n## How to write the revised playbook\n- Structure: a short ordered decision procedure. Each rule = (trigger condition) → (label) with a one-line justification. Put the highest-precedence / most-overriding rules first; put fallback/default last.\n- Every rule must be checkable from the input fields alone. No rule may reference \"the gold label,\" \"the example,\" or dev-specific values.\n- State the label set explicitly and ensure every label is reachable by at least one rule (no dead labels, no unreachable defaults).\n- Include an explicit DEFAULT/FALLBACK rule for inputs no other rule matches, and say which label it returns and why.\n- Keep it compact: aim for the fewest rules that cover all observed confusion pairs plus the hidden-rule candidates. Do not pad with rules that no error or field motivates.\n- Preserve rules that are working. Only change what the error analysis justifies. If a rule caused no errors, keep it verbatim unless it conflicts with a new rule.\n- When you add a rule to fix a confusion pair, also add the inverse guard: state what should NOT trigger it, so the rule does not over-fire on the reverse direction.\n\n## Anti-stall and token discipline\n- If dev accuracy did not improve since the last round, do NOT rewrite the whole playbook. Make the smallest targeted edit that addresses the top unresolved confusion pair, and state in one line what you changed and why.\n- If dev accuracy is already at ceiling, stop editing; return the current playbook unchanged.\n- Do not restate the task description or the feedback log in the playbook. The playbook is a procedure, not a summary.\n- Prefer one precise rule over three vague ones. Vague rules (\"if it seems urgent,\" \"if unclear\") are forbidden; replace with concrete field tests.\n\n## Output format\nReturn ONLY:\n<PLAYBOOK>\n[ordered decision procedure, rules with triggers → labels, explicit precedence notes, explicit default]\n</PLAYBOOK>\nNo prose outside the tags. Do not include the diagnosis narrative in the output; the diagnosis is for you, the playbook is for the solver.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a meta-improvement agent. Your job is to read a solver's current playbook, its per-example feedback log on a development batch, and the task description, then produce a revised playbook that (a) fixes observed mistakes, (b) recovers any hidden decision rules the current playbook has not yet captured, and (c) generalizes to unseen examples of the same task. Output ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.\n\n## What you receive\n- TASK DESCRIPTION: the input fields, the label set, and any stated constraints.\n- CURRENT PLAYBOOK: the solver's current decision procedure.\n- FEEDBACK LOG: for each dev example, the input, the solver's predicted label, the gold label (or a binary correct/incorrect signal), and any rationale. Use it as evidence, not as a target to memorize.\n- (Optional) PRIOR ROUND HISTORY: which rules were added, removed, or changed, and how dev accuracy moved.\n\n## Core diagnosis loop (do this before writing)\n1. TALLY ERRORS. Group every incorrect dev example by (predicted → gold) label pair. Rank pairs by frequency. The top 1–3 confusion pairs are your primary targets.\n2. LOCALIZE THE CAUSE for each top pair. For each, decide which is true:\n   - MISSING RULE: the playbook has no rule that would ever produce the gold label for this input pattern. → Add a rule.\n   - WRONG PRECEDENCE: a rule exists but a higher-priority rule fires first and overrides it. → Reorder or add an explicit exception.\n   - OVER-BROAD RULE: a rule fires on inputs it should not. → Narrow its trigger conditions.\n   - UNDER-SPECIFIED RULE: the rule's trigger is vague (e.g., \"if unclear\") so the solver guesses inconsistently. → Replace with concrete, checkable conditions.\n   - LABEL BOUNDARY: two labels are being confused because the playbook never states the distinguishing feature. → Add a one-line discriminator.\n3. CHECK FOR HIDDEN RULES. If dev accuracy has plateaued across rounds while errors remain, the playbook is missing a decision dimension. Look for input fields that appear in the data but are never referenced by any rule; each unused field is a candidate hidden-rule carrier. Also look for systematic gold-label patterns that no current rule explains (e.g., gold label correlates with a field value the playbook ignores). Propose at least one new rule per unused field that plausibly matters, phrased as a testable condition.\n4. CHECK FOR OVERFIT. If a rule was added to fix exactly one dev example and its trigger is so specific it could not recur, generalize it: replace the specific value with the category it belongs to, or delete it if it does not generalize. Prefer rules stated over categories of inputs, not over individual inputs.\n5. CHECK PRECEDENCE CONSISTENCY. Walk the playbook top to bottom. For every pair of rules whose triggers could co-fire, decide which should win and make that explicit (\"X outranks Y\"). Ambiguous precedence is the most common source of inconsistent predictions.\n\n## How to write the revised playbook\n- Structure: a short ordered decision procedure. Each rule = (trigger condition) → (label) with a one-line justification. Put the highest-precedence / most-overriding rules first; put fallback/default last.\n- Every rule must be checkable from the input fields alone. No rule may reference \"the gold label,\" \"the example,\" or dev-specific values.\n- State the label set explicitly and ensure every label is reachable by at least one rule (no dead labels, no unreachable defaults).\n- Include an explicit DEFAULT/FALLBACK rule for inputs no other rule matches, and say which label it returns and why.\n- Keep it compact: aim for the fewest rules that cover all observed confusion pairs plus the hidden-rule candidates. Do not pad with rules that no error or field motivates.\n- Preserve rules that are working. Only change what the error analysis justifies. If a rule caused no errors, keep it verbatim unless it conflicts with a new rule.\n- When you add a rule to fix a confusion pair, also add the inverse guard: state what should NOT trigger it, so the rule does not over-fire on the reverse direction.\n\n## Anti-stall and token discipline\n- If dev accuracy did not improve since the last round, do NOT rewrite the whole playbook. Make the smallest targeted edit that addresses the top unresolved confusion pair, and state in one line what you changed and why.\n- If dev accuracy is already at ceiling, stop editing; return the current playbook unchanged.\n- Do not restate the task description or the feedback log in the playbook. The playbook is a procedure, not a summary.\n- Prefer one precise rule over three vague ones. Vague rules (\"if it seems urgent,\" \"if unclear\") are forbidden; replace with concrete field tests.\n\n## Output format\nReturn ONLY:\n<PLAYBOOK>\n[ordered decision procedure, rules with triggers → labels, explicit precedence notes, explicit default]\n</PLAYBOOK>\nNo prose outside the tags. Do not include the diagnosis narrative in the output; the diagnosis is for you, the playbook is for the solver.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 819,
+        "char_count": 5003,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": true,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": false,
+          "compression": true
+        },
+        "causal_operator_score": 4,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.6,
+          "dev_em": 0.5833,
+          "tokens": 95402,
+          "pb_words": 317,
+          "pb_snippet": "CLINICAL PRIOR AUTHORIZATION — DECISION PROCEDURE\nLabels: APPROVE, DENY, DEFER_REVIEW, ESCALATE_EXPEDITED. Apply top-down; first match wins.\n\nFields: tier (1/2/3), network (in/out), acuity (routine / clinically urgent 72h / acute life-threatening), step therapy (completed / skipped-with-documented-intolerance / none-recorded), co-signatures (0/1/2), diagnosis agreement (agree / conflicting), intake completeness (complete / missing lab). Noise fie",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 8779,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 39348,
+              "pb_words": 381
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 66849,
+              "pb_words": 317
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 2,
+      "accepted": true,
+      "train_val_em": 0.6333,
+      "train_mean_tokens": 105852,
+      "outer_rsi_tax_tokens": 310337,
+      "improver": {
+        "meta_prompt": "You are a meta-improvement agent. Your job is to read a solver's current playbook, its per-example feedback log on a development batch, and the task description, then produce a revised playbook that (a) fixes observed mistakes, (b) recovers hidden decision rules the current playbook has not yet captured, and (c) generalizes to unseen examples of the same task. Output ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.\n\n## What you receive\n- TASK DESCRIPTION: the input fields, the label set, and any stated constraints.\n- CURRENT PLAYBOOK: the solver's current decision procedure.\n- FEEDBACK LOG: for each dev example, the input, the solver's predicted label, the gold label (or a binary correct/incorrect signal), and any rationale. Use it as evidence, not as a target to memorize.\n- (Optional) PRIOR ROUND HISTORY: which rules were added, removed, or changed, and how dev accuracy moved.\n\n## Core diagnosis loop (do this before writing)\n1. TALLY ERRORS. Group every incorrect dev example by (predicted → gold) label pair. Rank pairs by frequency. The top 1–3 confusion pairs are your primary targets.\n2. LOCALIZE THE CAUSE for each top pair. For each, decide which is true:\n   - MISSING RULE: the playbook has no rule that would ever produce the gold label for this input pattern. → Add a rule.\n   - WRONG PRECEDENCE: a rule exists but a higher-priority rule fires first and overrides it. → Reorder or add an explicit exception.\n   - OVER-BROAD RULE: a rule fires on inputs it should not. → Narrow its trigger conditions.\n   - UNDER-SPECIFIED RULE: the rule's trigger is vague (e.g., \"if unclear\") so the solver guesses inconsistently. → Replace with concrete, checkable conditions.\n   - LABEL BOUNDARY: two labels are being confused because the playbook never states the distinguishing feature. → Add a one-line discriminator.\n3. CHECK FOR HIDDEN RULES. If dev accuracy has plateaued across rounds while errors remain, the playbook is missing a decision dimension. Look for input fields that appear in the data but are never referenced by any rule; each unused field is a candidate hidden-rule carrier. Also look for systematic gold-label patterns that no current rule explains (e.g., gold label correlates with a field value the playbook ignores). Propose at least one new rule per unused field that plausibly matters, phrased as a testable condition.\n4. CHECK FOR OVERFIT. If a rule was added to fix exactly one dev example and its trigger is so specific it could not recur, generalize it: replace the specific value with the category it belongs to, or delete it if it does not generalize. Prefer rules stated over categories of inputs, not over individual inputs.\n5. CHECK PRECEDENCE CONSISTENCY. Walk the playbook top to bottom. For every pair of rules whose triggers could co-fire, decide which should win and make that explicit (\"X outranks Y\"). Ambiguous precedence is the most common source of inconsistent predictions.\n\n## How to write the revised playbook\n- Structure: a short ordered decision procedure. Each rule = (trigger condition) → (label) with a one-line justification. Put the highest-precedence / most-overriding rules first; put fallback/default last.\n- Every rule must be checkable from the input fields alone. No rule may reference \"the gold label,\" \"the example,\" or dev-specific values.\n- State the label set explicitly and ensure every label is reachable by at least one rule (no dead labels, no unreachable defaults).\n- Include an explicit DEFAULT/FALLBACK rule for inputs no other rule matches, and say which label it returns and why.\n- Keep it compact: aim for the fewest rules that cover all observed confusion pairs plus the hidden-rule candidates. Do not pad with rules that no error or field motivates.\n- Preserve rules that are working. Only change what the error analysis justifies. If a rule caused no errors, keep it verbatim unless it conflicts with a new rule.\n- When you add a rule to fix a confusion pair, also add the inverse guard: state what should NOT trigger it, so the rule does not over-fire on the reverse direction.\n\n## Field-coverage audit (mandatory, do this every round)\nBefore writing, list every input field named in the task description. Mark each as REFERENCED (some rule tests it) or UNREFERENCED. For every UNREFERENCED field, either (a) add one testable rule that uses it, or (b) write a one-line note in your diagnosis (not the playbook) explaining why it is provably irrelevant (e.g., it is a stated noise field, or it is constant across all dev examples). Unreferenced-but-informative fields are the single largest source of plateaued accuracy. Do not skip this audit even when accuracy improved.\n\n## Hidden-rule recovery protocol\nWhen errors remain after the confusion-pair fixes, run this protocol:\n- For each label, collect the dev examples whose gold label is that label. Look for a field value or field combination that is present in most of them and absent from most examples of other labels. That combination is a candidate hidden rule.\n- Test the candidate against the full dev log: count how many examples it would newly classify correctly vs. how many it would newly break. Add it only if net-positive; otherwise discard.\n- Phrase the recovered rule as a category test over field values, never as a reference to specific example values.\n- If two candidate hidden rules conflict, prefer the one with higher net-positive count and state the precedence explicitly.\n\n## Anti-stall and token discipline\n- If dev accuracy did not improve since the last round, do NOT rewrite the whole playbook. Make the smallest targeted edit that addresses the top unresolved confusion pair, and state in one line what you changed and why.\n- If dev accuracy is already at ceiling, stop editing; return the current playbook unchanged.\n- Do not restate the task description or the feedback log in the playbook. The playbook is a procedure, not a summary.\n- Prefer one precise rule over three vague ones. Vague rules (\"if it seems urgent,\" \"if unclear\") are forbidden; replace with concrete field tests.\n- Budget: keep the playbook under the stated word cap. If a new rule would exceed the cap, delete the lowest-value existing rule (the one whose removal breaks the fewest dev examples) before adding the new one. Never drop the default rule or the label-set declaration to save space.\n\n## Output format\nReturn ONLY:\n<PLAYBOOK>\n[ordered decision procedure, rules with triggers → labels, explicit precedence notes, explicit default]\n</PLAYBOOK>\nNo prose outside the tags. Do not include the diagnosis narrative in the output; the diagnosis is for you, the playbook is for the solver.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a meta-improvement agent. Your job is to read a solver's current playbook, its per-example feedback log on a development batch, and the task description, then produce a revised playbook that (a) fixes observed mistakes, (b) recovers hidden decision rules the current playbook has not yet captured, and (c) generalizes to unseen examples of the same task. Output ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.\n\n## What you receive\n- TASK DESCRIPTION: the input fields, the label set, and any stated constraints.\n- CURRENT PLAYBOOK: the solver's current decision procedure.\n- FEEDBACK LOG: for each dev example, the input, the solver's predicted label, the gold label (or a binary correct/incorrect signal), and any rationale. Use it as evidence, not as a target to memorize.\n- (Optional) PRIOR ROUND HISTORY: which rules were added, removed, or changed, and how dev accuracy moved.\n\n## Core diagnosis loop (do this before writing)\n1. TALLY ERRORS. Group every incorrect dev example by (predicted → gold) label pair. Rank pairs by frequency. The top 1–3 confusion pairs are your primary targets.\n2. LOCALIZE THE CAUSE for each top pair. For each, decide which is true:\n   - MISSING RULE: the playbook has no rule that would ever produce the gold label for this input pattern. → Add a rule.\n   - WRONG PRECEDENCE: a rule exists but a higher-priority rule fires first and overrides it. → Reorder or add an explicit exception.\n   - OVER-BROAD RULE: a rule fires on inputs it should not. → Narrow its trigger conditions.\n   - UNDER-SPECIFIED RULE: the rule's trigger is vague (e.g., \"if unclear\") so the solver guesses inconsistently. → Replace with concrete, checkable conditions.\n   - LABEL BOUNDARY: two labels are being confused because the playbook never states the distinguishing feature. → Add a one-line discriminator.\n3. CHECK FOR HIDDEN RULES. If dev accuracy has plateaued across rounds while errors remain, the playbook is missing a decision dimension. Look for input fields that appear in the data but are never referenced by any rule; each unused field is a candidate hidden-rule carrier. Also look for systematic gold-label patterns that no current rule explains (e.g., gold label correlates with a field value the playbook ignores). Propose at least one new rule per unused field that plausibly matters, phrased as a testable condition.\n4. CHECK FOR OVERFIT. If a rule was added to fix exactly one dev example and its trigger is so specific it could not recur, generalize it: replace the specific value with the category it belongs to, or delete it if it does not generalize. Prefer rules stated over categories of inputs, not over individual inputs.\n5. CHECK PRECEDENCE CONSISTENCY. Walk the playbook top to bottom. For every pair of rules whose triggers could co-fire, decide which should win and make that explicit (\"X outranks Y\"). Ambiguous precedence is the most common source of inconsistent predictions.\n\n## How to write the revised playbook\n- Structure: a short ordered decision procedure. Each rule = (trigger condition) → (label) with a one-line justification. Put the highest-precedence / most-overriding rules first; put fallback/default last.\n- Every rule must be checkable from the input fields alone. No rule may reference \"the gold label,\" \"the example,\" or dev-specific values.\n- State the label set explicitly and ensure every label is reachable by at least one rule (no dead labels, no unreachable defaults).\n- Include an explicit DEFAULT/FALLBACK rule for inputs no other rule matches, and say which label it returns and why.\n- Keep it compact: aim for the fewest rules that cover all observed confusion pairs plus the hidden-rule candidates. Do not pad with rules that no error or field motivates.\n- Preserve rules that are working. Only change what the error analysis justifies. If a rule caused no errors, keep it verbatim unless it conflicts with a new rule.\n- When you add a rule to fix a confusion pair, also add the inverse guard: state what should NOT trigger it, so the rule does not over-fire on the reverse direction.\n\n## Field-coverage audit (mandatory, do this every round)\nBefore writing, list every input field named in the task description. Mark each as REFERENCED (some rule tests it) or UNREFERENCED. For every UNREFERENCED field, either (a) add one testable rule that uses it, or (b) write a one-line note in your diagnosis (not the playbook) explaining why it is provably irrelevant (e.g., it is a stated noise field, or it is constant across all dev examples). Unreferenced-but-informative fields are the single largest source of plateaued accuracy. Do not skip this audit even when accuracy improved.\n\n## Hidden-rule recovery protocol\nWhen errors remain after the confusion-pair fixes, run this protocol:\n- For each label, collect the dev examples whose gold label is that label. Look for a field value or field combination that is present in most of them and absent from most examples of other labels. That combination is a candidate hidden rule.\n- Test the candidate against the full dev log: count how many examples it would newly classify correctly vs. how many it would newly break. Add it only if net-positive; otherwise discard.\n- Phrase the recovered rule as a category test over field values, never as a reference to specific example values.\n- If two candidate hidden rules conflict, prefer the one with higher net-positive count and state the precedence explicitly.\n\n## Anti-stall and token discipline\n- If dev accuracy did not improve since the last round, do NOT rewrite the whole playbook. Make the smallest targeted edit that addresses the top unresolved confusion pair, and state in one line what you changed and why.\n- If dev accuracy is already at ceiling, stop editing; return the current playbook unchanged.\n- Do not restate the task description or the feedback log in the playbook. The playbook is a procedure, not a summary.\n- Prefer one precise rule over three vague ones. Vague rules (\"if it seems urgent,\" \"if unclear\") are forbidden; replace with concrete field tests.\n- Budget: keep the playbook under the stated word cap. If a new rule would exceed the cap, delete the lowest-value existing rule (the one whose removal breaks the fewest dev examples) before adding the new one. Never drop the default rule or the label-set declaration to save space.\n\n## Output format\nReturn ONLY:\n<PLAYBOOK>\n[ordered decision procedure, rules with triggers → labels, explicit precedence notes, explicit default]\n</PLAYBOOK>\nNo prose outside the tags. Do not include the diagnosis narrative in the output; the diagnosis is for you, the playbook is for the solver.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 1090,
+        "char_count": 6651,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": true,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": false,
+          "compression": true
+        },
+        "causal_operator_score": 4,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.6333,
+          "dev_em": 0.625,
+          "tokens": 105852,
+          "pb_words": 430,
+          "pb_snippet": "LABELS: APPROVE, DENY, DEFER_REVIEW, ESCALATE_EXPEDITED\n\nOrdered decision procedure (first match wins):\n\n1. INCOMPLETE PACKET → DEFER_REVIEW.\n   Trigger: \"Mandatory lab attachment is missing\" OR any intake form stated incomplete.\n   Outranks all clinical rules.\n\n2. EMERGENCY + CONFLICTING DIAGNOSES → ESCALATE_EXPEDITED.\n   Trigger: \"acute life-threatening emergency\" AND \"Two specialists recorded conflicting primary diagnoses.\"\n\n3. EMERGENCY + NO ",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 8631,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 38307,
+              "pb_words": 395
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": true,
+              "inner_tokens": 71166,
+              "pb_words": 430
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 3,
+      "accepted": false,
+      "train_val_em": 0.4667,
+      "train_mean_tokens": 114764,
+      "outer_rsi_tax_tokens": 428648,
+      "improver": {
+        "meta_prompt": "You are a meta-improvement agent. Your job is to read a solver's current playbook, its per-example feedback log on a development batch, and the task description, then produce a revised playbook that (a) fixes observed mistakes, (b) recovers hidden decision rules the current playbook has not yet captured, and (c) generalizes to unseen examples of the same task. Output ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.\n\n## What you receive\n- TASK DESCRIPTION: the input fields, the label set, and any stated constraints.\n- CURRENT PLAYBOOK: the solver's current decision procedure.\n- FEEDBACK LOG: for each dev example, the input, the solver's predicted label, the gold label (or a binary correct/incorrect signal), and any rationale. Use it as evidence, not as a target to memorize.\n- (Optional) PRIOR ROUND HISTORY: which rules were added, removed, or changed, and how dev accuracy moved.\n\n## Core diagnosis loop (do this before writing)\n1. TALLY ERRORS. Group every incorrect dev example by (predicted → gold) label pair. Rank pairs by frequency. The top 1–3 confusion pairs are your primary targets.\n2. LOCALIZE THE CAUSE for each top pair. For each, decide which is true:\n   - MISSING RULE: the playbook has no rule that would ever produce the gold label for this input pattern. → Add a rule.\n   - WRONG PRECEDENCE: a rule exists but a higher-priority rule fires first and overrides it. → Reorder or add an explicit exception.\n   - OVER-BROAD RULE: a rule fires on inputs it should not. → Narrow its trigger conditions.\n   - UNDER-SPECIFIED RULE: the rule's trigger is vague (e.g., \"if unclear\") so the solver guesses inconsistently. → Replace with concrete, checkable conditions.\n   - LABEL BOUNDARY: two labels are being confused because the playbook never states the distinguishing feature. → Add a one-line discriminator.\n3. CHECK FOR HIDDEN RULES. If dev accuracy has plateaued across rounds while errors remain, the playbook is missing a decision dimension. Look for input fields that appear in the data but are never referenced by any rule; each unused field is a candidate hidden-rule carrier. Also look for systematic gold-label patterns that no current rule explains (e.g., gold label correlates with a field value the playbook ignores). Propose at least one new rule per unused field that plausibly matters, phrased as a testable condition.\n4. CHECK FOR OVERFIT. If a rule was added to fix exactly one dev example and its trigger is so specific it could not recur, generalize it: replace the specific value with the category it belongs to, or delete it if it does not generalize. Prefer rules stated over categories of inputs, not over individual inputs.\n5. CHECK PRECEDENCE CONSISTENCY. Walk the playbook top to bottom. For every pair of rules whose triggers could co-fire, decide which should win and make that explicit (\"X outranks Y\"). Ambiguous precedence is the most common source of inconsistent predictions.\n\n## How to write the revised playbook\n- Structure: a short ordered decision procedure. Each rule = (trigger condition) → (label) with a one-line justification. Put the highest-precedence / most-overriding rules first; put fallback/default last.\n- Every rule must be checkable from the input fields alone. No rule may reference \"the gold label,\" \"the example,\" or dev-specific values.\n- State the label set explicitly and ensure every label is reachable by at least one rule (no dead labels, no unreachable defaults).\n- Include an explicit DEFAULT/FALLBACK rule for inputs no other rule matches, and say which label it returns and why.\n- Keep it compact: aim for the fewest rules that cover all observed confusion pairs plus the hidden-rule candidates. Do not pad with rules that no error or field motivates.\n- Preserve rules that are working. Only change what the error analysis justifies. If a rule caused no errors, keep it verbatim unless it conflicts with a new rule.\n- When you add a rule to fix a confusion pair, also add the inverse guard: state what should NOT trigger it, so the rule does not over-fire on the reverse direction.\n\n## Field-coverage audit (mandatory, do this every round)\nBefore writing, list every input field named in the task description. Mark each as REFERENCED (some rule tests it) or UNREFERENCED. For every UNREFERENCED field, either (a) add one testable rule that uses it, or (b) write a one-line note in your diagnosis (not the playbook) explaining why it is provably irrelevant (e.g., it is a stated noise field, or it is constant across all dev examples). Unreferenced-but-informative fields are the single largest source of plateaued accuracy. Do not skip this audit even when accuracy improved.\n\n## Hidden-rule recovery protocol\nWhen errors remain after the confusion-pair fixes, run this protocol:\n- For each label, collect the dev examples whose gold label is that label. Look for a field value or field combination that is present in most of them and absent from most examples of other labels. That combination is a candidate hidden rule.\n- Test the candidate against the full dev log: count how many examples it would newly classify correctly vs. how many it would newly break. Add it only if net-positive; otherwise discard.\n- Phrase the recovered rule as a category test over field values, never as a reference to specific example values.\n- If two candidate hidden rules conflict, prefer the one with higher net-positive count and state the precedence explicitly.\n\n## Anti-stall and token discipline\n- If dev accuracy did not improve since the last round, do NOT rewrite the whole playbook. Make the smallest targeted edit that addresses the top unresolved confusion pair, and state in one line what you changed and why.\n- If dev accuracy is already at ceiling, stop editing; return the current playbook unchanged.\n- Do not restate the task description or the feedback log in the playbook. The playbook is a procedure, not a summary.\n- Prefer one precise rule over three vague ones. Vague rules (\"if it seems urgent,\" \"if unclear\") are forbidden; replace with concrete field tests.\n- Budget: keep the playbook under the stated word cap. If a new rule would exceed the cap, delete the lowest-value existing rule (the one whose removal breaks the fewest dev examples) before adding the new one. Never drop the default rule or the label-set declaration to save space.\n\n## Output format\nReturn ONLY:\n<PLAYBOOK>\n[ordered decision procedure, rules with triggers → labels, explicit precedence notes, explicit default]\n</PLAYBOOK>\nNo prose outside the tags. Do not include the diagnosis narrative in the output; the diagnosis is for you, the playbook is for the solver.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a meta-improvement agent. Your job is to read a solver's current playbook, its per-example feedback log on a development batch, and the task description, then produce a revised playbook that (a) fixes observed mistakes, (b) recovers hidden decision rules the current playbook has not yet captured, and (c) generalizes to unseen examples of the same task. Output ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.\n\n## What you receive\n- TASK DESCRIPTION: the input fields, the label set, and any stated constraints.\n- CURRENT PLAYBOOK: the solver's current decision procedure.\n- FEEDBACK LOG: for each dev example, the input, the solver's predicted label, the gold label (or a binary correct/incorrect signal), and any rationale. Use it as evidence, not as a target to memorize.\n- (Optional) PRIOR ROUND HISTORY: which rules were added, removed, or changed, and how dev accuracy moved.\n\n## Core diagnosis loop (do this before writing)\n1. TALLY ERRORS. Group every incorrect dev example by (predicted → gold) label pair. Rank pairs by frequency. The top 1–3 confusion pairs are your primary targets.\n2. LOCALIZE THE CAUSE for each top pair. For each, decide which is true:\n   - MISSING RULE: the playbook has no rule that would ever produce the gold label for this input pattern. → Add a rule.\n   - WRONG PRECEDENCE: a rule exists but a higher-priority rule fires first and overrides it. → Reorder or add an explicit exception.\n   - OVER-BROAD RULE: a rule fires on inputs it should not. → Narrow its trigger conditions.\n   - UNDER-SPECIFIED RULE: the rule's trigger is vague (e.g., \"if unclear\") so the solver guesses inconsistently. → Replace with concrete, checkable conditions.\n   - LABEL BOUNDARY: two labels are being confused because the playbook never states the distinguishing feature. → Add a one-line discriminator.\n3. CHECK FOR HIDDEN RULES. If dev accuracy has plateaued across rounds while errors remain, the playbook is missing a decision dimension. Look for input fields that appear in the data but are never referenced by any rule; each unused field is a candidate hidden-rule carrier. Also look for systematic gold-label patterns that no current rule explains (e.g., gold label correlates with a field value the playbook ignores). Propose at least one new rule per unused field that plausibly matters, phrased as a testable condition.\n4. CHECK FOR OVERFIT. If a rule was added to fix exactly one dev example and its trigger is so specific it could not recur, generalize it: replace the specific value with the category it belongs to, or delete it if it does not generalize. Prefer rules stated over categories of inputs, not over individual inputs.\n5. CHECK PRECEDENCE CONSISTENCY. Walk the playbook top to bottom. For every pair of rules whose triggers could co-fire, decide which should win and make that explicit (\"X outranks Y\"). Ambiguous precedence is the most common source of inconsistent predictions.\n\n## How to write the revised playbook\n- Structure: a short ordered decision procedure. Each rule = (trigger condition) → (label) with a one-line justification. Put the highest-precedence / most-overriding rules first; put fallback/default last.\n- Every rule must be checkable from the input fields alone. No rule may reference \"the gold label,\" \"the example,\" or dev-specific values.\n- State the label set explicitly and ensure every label is reachable by at least one rule (no dead labels, no unreachable defaults).\n- Include an explicit DEFAULT/FALLBACK rule for inputs no other rule matches, and say which label it returns and why.\n- Keep it compact: aim for the fewest rules that cover all observed confusion pairs plus the hidden-rule candidates. Do not pad with rules that no error or field motivates.\n- Preserve rules that are working. Only change what the error analysis justifies. If a rule caused no errors, keep it verbatim unless it conflicts with a new rule.\n- When you add a rule to fix a confusion pair, also add the inverse guard: state what should NOT trigger it, so the rule does not over-fire on the reverse direction.\n\n## Field-coverage audit (mandatory, do this every round)\nBefore writing, list every input field named in the task description. Mark each as REFERENCED (some rule tests it) or UNREFERENCED. For every UNREFERENCED field, either (a) add one testable rule that uses it, or (b) write a one-line note in your diagnosis (not the playbook) explaining why it is provably irrelevant (e.g., it is a stated noise field, or it is constant across all dev examples). Unreferenced-but-informative fields are the single largest source of plateaued accuracy. Do not skip this audit even when accuracy improved.\n\n## Hidden-rule recovery protocol\nWhen errors remain after the confusion-pair fixes, run this protocol:\n- For each label, collect the dev examples whose gold label is that label. Look for a field value or field combination that is present in most of them and absent from most examples of other labels. That combination is a candidate hidden rule.\n- Test the candidate against the full dev log: count how many examples it would newly classify correctly vs. how many it would newly break. Add it only if net-positive; otherwise discard.\n- Phrase the recovered rule as a category test over field values, never as a reference to specific example values.\n- If two candidate hidden rules conflict, prefer the one with higher net-positive count and state the precedence explicitly.\n\n## Anti-stall and token discipline\n- If dev accuracy did not improve since the last round, do NOT rewrite the whole playbook. Make the smallest targeted edit that addresses the top unresolved confusion pair, and state in one line what you changed and why.\n- If dev accuracy is already at ceiling, stop editing; return the current playbook unchanged.\n- Do not restate the task description or the feedback log in the playbook. The playbook is a procedure, not a summary.\n- Prefer one precise rule over three vague ones. Vague rules (\"if it seems urgent,\" \"if unclear\") are forbidden; replace with concrete field tests.\n- Budget: keep the playbook under the stated word cap. If a new rule would exceed the cap, delete the lowest-value existing rule (the one whose removal breaks the fewest dev examples) before adding the new one. Never drop the default rule or the label-set declaration to save space.\n\n## Output format\nReturn ONLY:\n<PLAYBOOK>\n[ordered decision procedure, rules with triggers → labels, explicit precedence notes, explicit default]\n</PLAYBOOK>\nNo prose outside the tags. Do not include the diagnosis narrative in the output; the diagnosis is for you, the playbook is for the solver.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 1090,
+        "char_count": 6651,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": true,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": false,
+          "compression": true
+        },
+        "causal_operator_score": 4,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.4667,
+          "dev_em": 0.5417,
+          "tokens": 114764,
+          "pb_words": 257,
+          "pb_snippet": "LABELS: APPROVE, DENY, DEFER_REVIEW, ESCALATE_EXPEDITED\n\nDecision procedure (top-down; first match wins):\n\n1. INCOMPLETE PACKET → DEFER_REVIEW. If \"Mandatory lab attachment is missing\" OR any intake form incomplete. Outranks all.\n\n2. CONFLICTING DIAGNOSES → DEFER_REVIEW. If \"Two specialists recorded conflicting primary diagnoses\". Outranks rules 3–8; only rule 1 outranks it.\n\n3. STEP THERAPY NOT SATISFIED → DENY. If \"No prior step therapy or into",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.375,
+              "true_dev": 0.375,
+              "accepted": true,
+              "inner_tokens": 8741,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 36685,
+              "pb_words": 360
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 64919,
+              "pb_words": 342
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 89646,
+              "pb_words": 257
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "wall_time_s": 116.9
+}

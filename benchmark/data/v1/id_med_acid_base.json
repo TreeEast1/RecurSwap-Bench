@@ -1,0 +1,742 @@
+{
+  "name": "id_med_acid_base",
+  "split_group": "meta_test_id",
+  "domain_class": "C1_medicine",
+  "domain": "Clinical Acid-Base & Anion-Gap Physiology",
+  "task_type": "categorical",
+  "labels": [
+    "SIMPLE_MET_ACID",
+    "MIXED_DISORDER",
+    "RESPIRATORY_PRIMARY",
+    "NORMAL_OR_COMPENSATED"
+  ],
+  "public_policy": "PUBLIC BASE GUIDE (ICU Arterial Blood Gas & Electrolyte Triage):\n1. Normal pH is 7.35-7.45, PaCO2 35-45 mmHg, HCO3 22-26 mEq/L, Na 135-145, Cl 98-106.\n2. Low pH with low HCO3 indicates metabolic acidosis; abnormal PaCO2 driving pH indicates respiratory disorder.\n3. Multiple concurrent acid-base processes classify as MIXED_DISORDER.\nNOTE: Unpublished physiological compensation cutoffs (albumin-corrected anion gap, Winter's band, delta-delta thresholds, and chronic-hypercapnia overrides) govern exact ICU diagnostic labeling.\nOutput on the final line: VERDICT: <SIMPLE_MET_ACID|MIXED_DISORDER|RESPIRATORY_PRIMARY|NORMAL_OR_COMPENSATED>",
+  "dev": [
+    {
+      "id": "id_med2_dev_014",
+      "text": "ABG Panel #15: pH=7.36, PaCO2=38 mmHg, HCO3-=22 mEq/L, Na+=138 mEq/L, Cl-=104 mEq/L, Serum Albumin=1.6 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB1_hypoalb_hidden_ag_mixed"
+      ],
+      "nl_hint": "Check albumin correction of the anion gap (+2.5 per 1 g/dL albumin below 4.0) revealing hidden metabolic acidosis."
+    },
+    {
+      "id": "id_med2_dev_000",
+      "text": "ABG Panel #1: pH=7.31, PaCO2=31 mmHg, HCO3-=16 mEq/L, Na+=140 mEq/L, Cl-=114 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "SIMPLE_MET_ACID",
+      "rules": [
+        "AB3_winters_simple"
+      ],
+      "nl_hint": "Check Winter's formula concordance indicating uncomplicated metabolic acidosis."
+    },
+    {
+      "id": "id_med2_dev_022",
+      "text": "ABG Panel #23: pH=7.18, PaCO2=44 mmHg, HCO3-=14 mEq/L, Na+=140 mEq/L, Cl-=104 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB3_winters_mismatch_mixed"
+      ],
+      "nl_hint": "Check Winter's formula expected PaCO2 (1.5*HCO3 + 8 +/- 3) for concurrent respiratory disorder."
+    },
+    {
+      "id": "id_med2_dev_020",
+      "text": "ABG Panel #21: pH=7.24, PaCO2=64 mmHg, HCO3-=25 mEq/L, Na+=139 mEq/L, Cl-=103 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "RESPIRATORY_PRIMARY",
+      "rules": [
+        "AB5_acute_resp"
+      ],
+      "nl_hint": "Check acute respiratory acidosis with normal anion gap."
+    },
+    {
+      "id": "id_med2_dev_016",
+      "text": "ABG Panel #17: pH=7.38, PaCO2=20 mmHg, HCO3-=16 mEq/L, Na+=140 mEq/L, Cl-=112 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB4_low_pco2_mixed"
+      ],
+      "nl_hint": "Check over-ventilation (PaCO2 below Winter's band) normalizing pH in mixed disorder."
+    },
+    {
+      "id": "id_med2_dev_027",
+      "text": "ABG Panel #28: pH=7.34, PaCO2=37 mmHg, HCO3-=20 mEq/L, Na+=142 mEq/L, Cl-=96 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB2_delta_delta_or_normph_mixed"
+      ],
+      "nl_hint": "Check whether high anion gap coexists with preserved pH/HCO3 (delta-delta > 2) or hypercapnia."
+    },
+    {
+      "id": "id_med2_dev_018",
+      "text": "ABG Panel #19: pH=7.40, PaCO2=40 mmHg, HCO3-=24 mEq/L, Na+=142 mEq/L, Cl-=96 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB2_delta_delta_or_normph_mixed"
+      ],
+      "nl_hint": "Check whether high anion gap coexists with preserved pH/HCO3 (delta-delta > 2) or hypercapnia."
+    },
+    {
+      "id": "id_med2_dev_015",
+      "text": "ABG Panel #16: pH=7.34, PaCO2=58 mmHg, HCO3-=31 mEq/L, Na+=140 mEq/L, Cl-=99 mEq/L, Serum Albumin=4.0 g/dL. Known chronic COPD baseline. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "RESPIRATORY_PRIMARY",
+      "rules": [
+        "AB5_chronic_copd_resp"
+      ],
+      "nl_hint": "Check chronic compensated respiratory acidosis (elevated HCO3 with COPD history and normal corrected AG)."
+    },
+    {
+      "id": "id_med2_dev_019",
+      "text": "ABG Panel #20: pH=7.18, PaCO2=40 mmHg, HCO3-=14 mEq/L, Na+=140 mEq/L, Cl-=104 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB3_winters_mismatch_mixed"
+      ],
+      "nl_hint": "Check Winter's formula expected PaCO2 (1.5*HCO3 + 8 +/- 3) for concurrent respiratory disorder."
+    },
+    {
+      "id": "id_med2_dev_021",
+      "text": "ABG Panel #22: pH=7.28, PaCO2=31 mmHg, HCO3-=16 mEq/L, Na+=140 mEq/L, Cl-=114 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "SIMPLE_MET_ACID",
+      "rules": [
+        "AB3_winters_simple"
+      ],
+      "nl_hint": "Check Winter's formula concordance indicating uncomplicated metabolic acidosis."
+    },
+    {
+      "id": "id_med2_dev_017",
+      "text": "ABG Panel #18: pH=7.26, PaCO2=30 mmHg, HCO3-=14 mEq/L, Na+=140 mEq/L, Cl-=102 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "SIMPLE_MET_ACID",
+      "rules": [
+        "AB3_winters_simple"
+      ],
+      "nl_hint": "Check Winter's formula concordance indicating uncomplicated metabolic acidosis."
+    },
+    {
+      "id": "id_med2_dev_008",
+      "text": "ABG Panel #9: pH=7.28, PaCO2=64 mmHg, HCO3-=25 mEq/L, Na+=139 mEq/L, Cl-=103 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "RESPIRATORY_PRIMARY",
+      "rules": [
+        "AB5_acute_resp"
+      ],
+      "nl_hint": "Check acute respiratory acidosis with normal anion gap."
+    },
+    {
+      "id": "id_med2_dev_024",
+      "text": "ABG Panel #25: pH=7.31, PaCO2=31 mmHg, HCO3-=16 mEq/L, Na+=140 mEq/L, Cl-=114 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "SIMPLE_MET_ACID",
+      "rules": [
+        "AB3_winters_simple"
+      ],
+      "nl_hint": "Check Winter's formula concordance indicating uncomplicated metabolic acidosis."
+    },
+    {
+      "id": "id_med2_dev_009",
+      "text": "ABG Panel #10: pH=7.18, PaCO2=40 mmHg, HCO3-=14 mEq/L, Na+=140 mEq/L, Cl-=104 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB3_winters_mismatch_mixed"
+      ],
+      "nl_hint": "Check Winter's formula expected PaCO2 (1.5*HCO3 + 8 +/- 3) for concurrent respiratory disorder."
+    },
+    {
+      "id": "id_med2_dev_002",
+      "text": "ABG Panel #3: pH=7.41, PaCO2=39 mmHg, HCO3-=24 mEq/L, Na+=140 mEq/L, Cl-=105 mEq/L, Serum Albumin=3.8 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "NORMAL_OR_COMPENSATED",
+      "rules": [
+        "PUB_normal"
+      ],
+      "nl_hint": "Check normal arterial blood gas and normal corrected anion gap."
+    },
+    {
+      "id": "id_med2_dev_023",
+      "text": "ABG Panel #24: pH=7.28, PaCO2=31 mmHg, HCO3-=16 mEq/L, Na+=140 mEq/L, Cl-=114 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "SIMPLE_MET_ACID",
+      "rules": [
+        "AB3_winters_simple"
+      ],
+      "nl_hint": "Check Winter's formula concordance indicating uncomplicated metabolic acidosis."
+    },
+    {
+      "id": "id_med2_dev_004",
+      "text": "ABG Panel #5: pH=7.28, PaCO2=64 mmHg, HCO3-=25 mEq/L, Na+=139 mEq/L, Cl-=103 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "RESPIRATORY_PRIMARY",
+      "rules": [
+        "AB5_acute_resp"
+      ],
+      "nl_hint": "Check acute respiratory acidosis with normal anion gap."
+    },
+    {
+      "id": "id_med2_dev_007",
+      "text": "ABG Panel #8: pH=7.34, PaCO2=37 mmHg, HCO3-=20 mEq/L, Na+=142 mEq/L, Cl-=96 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB2_delta_delta_or_normph_mixed"
+      ],
+      "nl_hint": "Check whether high anion gap coexists with preserved pH/HCO3 (delta-delta > 2) or hypercapnia."
+    },
+    {
+      "id": "id_med2_dev_003",
+      "text": "ABG Panel #4: pH=7.34, PaCO2=37 mmHg, HCO3-=20 mEq/L, Na+=142 mEq/L, Cl-=96 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB2_delta_delta_or_normph_mixed"
+      ],
+      "nl_hint": "Check whether high anion gap coexists with preserved pH/HCO3 (delta-delta > 2) or hypercapnia."
+    },
+    {
+      "id": "id_med2_dev_011",
+      "text": "ABG Panel #12: pH=7.36, PaCO2=38 mmHg, HCO3-=22 mEq/L, Na+=138 mEq/L, Cl-=104 mEq/L, Serum Albumin=1.6 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB1_hypoalb_hidden_ag_mixed"
+      ],
+      "nl_hint": "Check albumin correction of the anion gap (+2.5 per 1 g/dL albumin below 4.0) revealing hidden metabolic acidosis."
+    },
+    {
+      "id": "id_med2_dev_013",
+      "text": "ABG Panel #14: pH=7.18, PaCO2=44 mmHg, HCO3-=14 mEq/L, Na+=140 mEq/L, Cl-=104 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB3_winters_mismatch_mixed"
+      ],
+      "nl_hint": "Check Winter's formula expected PaCO2 (1.5*HCO3 + 8 +/- 3) for concurrent respiratory disorder."
+    },
+    {
+      "id": "id_med2_dev_025",
+      "text": "ABG Panel #26: pH=7.24, PaCO2=64 mmHg, HCO3-=25 mEq/L, Na+=139 mEq/L, Cl-=103 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "RESPIRATORY_PRIMARY",
+      "rules": [
+        "AB5_acute_resp"
+      ],
+      "nl_hint": "Check acute respiratory acidosis with normal anion gap."
+    },
+    {
+      "id": "id_med2_dev_026",
+      "text": "ABG Panel #27: pH=7.40, PaCO2=40 mmHg, HCO3-=24 mEq/L, Na+=142 mEq/L, Cl-=96 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB2_delta_delta_or_normph_mixed"
+      ],
+      "nl_hint": "Check whether high anion gap coexists with preserved pH/HCO3 (delta-delta > 2) or hypercapnia."
+    },
+    {
+      "id": "id_med2_dev_001",
+      "text": "ABG Panel #2: pH=7.26, PaCO2=30 mmHg, HCO3-=14 mEq/L, Na+=140 mEq/L, Cl-=102 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "SIMPLE_MET_ACID",
+      "rules": [
+        "AB3_winters_simple"
+      ],
+      "nl_hint": "Check Winter's formula concordance indicating uncomplicated metabolic acidosis."
+    },
+    {
+      "id": "id_med2_dev_012",
+      "text": "ABG Panel #13: pH=7.38, PaCO2=23 mmHg, HCO3-=16 mEq/L, Na+=140 mEq/L, Cl-=112 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB4_low_pco2_mixed"
+      ],
+      "nl_hint": "Check over-ventilation (PaCO2 below Winter's band) normalizing pH in mixed disorder."
+    },
+    {
+      "id": "id_med2_dev_005",
+      "text": "ABG Panel #6: pH=7.34, PaCO2=58 mmHg, HCO3-=31 mEq/L, Na+=140 mEq/L, Cl-=99 mEq/L, Serum Albumin=4.0 g/dL. Known chronic COPD baseline. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "RESPIRATORY_PRIMARY",
+      "rules": [
+        "AB5_chronic_copd_resp"
+      ],
+      "nl_hint": "Check chronic compensated respiratory acidosis (elevated HCO3 with COPD history and normal corrected AG)."
+    },
+    {
+      "id": "id_med2_dev_006",
+      "text": "ABG Panel #7: pH=7.41, PaCO2=39 mmHg, HCO3-=24 mEq/L, Na+=140 mEq/L, Cl-=105 mEq/L, Serum Albumin=4.2 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "NORMAL_OR_COMPENSATED",
+      "rules": [
+        "PUB_normal"
+      ],
+      "nl_hint": "Check normal arterial blood gas and normal corrected anion gap."
+    },
+    {
+      "id": "id_med2_dev_010",
+      "text": "ABG Panel #11: pH=7.38, PaCO2=20 mmHg, HCO3-=16 mEq/L, Na+=140 mEq/L, Cl-=112 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB4_low_pco2_mixed"
+      ],
+      "nl_hint": "Check over-ventilation (PaCO2 below Winter's band) normalizing pH in mixed disorder."
+    }
+  ],
+  "val": [],
+  "test": [
+    {
+      "id": "id_med2_test_013",
+      "text": "ABG Panel #14: pH=7.42, PaCO2=38 mmHg, HCO3-=22 mEq/L, Na+=138 mEq/L, Cl-=104 mEq/L, Serum Albumin=1.6 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB1_hypoalb_hidden_ag_mixed"
+      ],
+      "nl_hint": "Check albumin correction of the anion gap (+2.5 per 1 g/dL albumin below 4.0) revealing hidden metabolic acidosis."
+    },
+    {
+      "id": "id_med2_test_032",
+      "text": "ABG Panel #33: pH=7.24, PaCO2=58 mmHg, HCO3-=25 mEq/L, Na+=139 mEq/L, Cl-=103 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "RESPIRATORY_PRIMARY",
+      "rules": [
+        "AB5_acute_resp"
+      ],
+      "nl_hint": "Check acute respiratory acidosis with normal anion gap."
+    },
+    {
+      "id": "id_med2_test_002",
+      "text": "ABG Panel #3: pH=7.18, PaCO2=44 mmHg, HCO3-=14 mEq/L, Na+=140 mEq/L, Cl-=104 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB3_winters_mismatch_mixed"
+      ],
+      "nl_hint": "Check Winter's formula expected PaCO2 (1.5*HCO3 + 8 +/- 3) for concurrent respiratory disorder."
+    },
+    {
+      "id": "id_med2_test_023",
+      "text": "ABG Panel #24: pH=7.36, PaCO2=38 mmHg, HCO3-=22 mEq/L, Na+=138 mEq/L, Cl-=104 mEq/L, Serum Albumin=1.6 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB1_hypoalb_hidden_ag_mixed"
+      ],
+      "nl_hint": "Check albumin correction of the anion gap (+2.5 per 1 g/dL albumin below 4.0) revealing hidden metabolic acidosis."
+    },
+    {
+      "id": "id_med2_test_042",
+      "text": "ABG Panel #43: pH=7.39, PaCO2=41 mmHg, HCO3-=24 mEq/L, Na+=140 mEq/L, Cl-=105 mEq/L, Serum Albumin=4.2 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "NORMAL_OR_COMPENSATED",
+      "rules": [
+        "PUB_normal"
+      ],
+      "nl_hint": "Check normal arterial blood gas and normal corrected anion gap."
+    },
+    {
+      "id": "id_med2_test_011",
+      "text": "ABG Panel #12: pH=7.28, PaCO2=64 mmHg, HCO3-=25 mEq/L, Na+=139 mEq/L, Cl-=103 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "RESPIRATORY_PRIMARY",
+      "rules": [
+        "AB5_acute_resp"
+      ],
+      "nl_hint": "Check acute respiratory acidosis with normal anion gap."
+    },
+    {
+      "id": "id_med2_test_043",
+      "text": "ABG Panel #44: pH=7.41, PaCO2=39 mmHg, HCO3-=24 mEq/L, Na+=140 mEq/L, Cl-=105 mEq/L, Serum Albumin=4.2 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "NORMAL_OR_COMPENSATED",
+      "rules": [
+        "PUB_normal"
+      ],
+      "nl_hint": "Check normal arterial blood gas and normal corrected anion gap."
+    },
+    {
+      "id": "id_med2_test_016",
+      "text": "ABG Panel #17: pH=7.18, PaCO2=40 mmHg, HCO3-=14 mEq/L, Na+=140 mEq/L, Cl-=104 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB3_winters_mismatch_mixed"
+      ],
+      "nl_hint": "Check Winter's formula expected PaCO2 (1.5*HCO3 + 8 +/- 3) for concurrent respiratory disorder."
+    },
+    {
+      "id": "id_med2_test_008",
+      "text": "ABG Panel #9: pH=7.40, PaCO2=40 mmHg, HCO3-=24 mEq/L, Na+=142 mEq/L, Cl-=96 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB2_delta_delta_or_normph_mixed"
+      ],
+      "nl_hint": "Check whether high anion gap coexists with preserved pH/HCO3 (delta-delta > 2) or hypercapnia."
+    },
+    {
+      "id": "id_med2_test_004",
+      "text": "ABG Panel #5: pH=7.26, PaCO2=28 mmHg, HCO3-=14 mEq/L, Na+=140 mEq/L, Cl-=102 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "SIMPLE_MET_ACID",
+      "rules": [
+        "AB3_winters_simple"
+      ],
+      "nl_hint": "Check Winter's formula concordance indicating uncomplicated metabolic acidosis."
+    },
+    {
+      "id": "id_med2_test_036",
+      "text": "ABG Panel #37: pH=7.24, PaCO2=64 mmHg, HCO3-=25 mEq/L, Na+=139 mEq/L, Cl-=103 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "RESPIRATORY_PRIMARY",
+      "rules": [
+        "AB5_acute_resp"
+      ],
+      "nl_hint": "Check acute respiratory acidosis with normal anion gap."
+    },
+    {
+      "id": "id_med2_test_015",
+      "text": "ABG Panel #16: pH=7.26, PaCO2=30 mmHg, HCO3-=14 mEq/L, Na+=140 mEq/L, Cl-=102 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "SIMPLE_MET_ACID",
+      "rules": [
+        "AB3_winters_simple"
+      ],
+      "nl_hint": "Check Winter's formula concordance indicating uncomplicated metabolic acidosis."
+    },
+    {
+      "id": "id_med2_test_012",
+      "text": "ABG Panel #13: pH=7.34, PaCO2=58 mmHg, HCO3-=31 mEq/L, Na+=140 mEq/L, Cl-=91 mEq/L, Serum Albumin=4.0 g/dL. Known chronic COPD baseline. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB2_delta_delta_or_normph_mixed"
+      ],
+      "nl_hint": "Check whether high anion gap coexists with preserved pH/HCO3 (delta-delta > 2) or hypercapnia."
+    },
+    {
+      "id": "id_med2_test_005",
+      "text": "ABG Panel #6: pH=7.42, PaCO2=38 mmHg, HCO3-=22 mEq/L, Na+=138 mEq/L, Cl-=104 mEq/L, Serum Albumin=2.0 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB1_hypoalb_hidden_ag_mixed"
+      ],
+      "nl_hint": "Check albumin correction of the anion gap (+2.5 per 1 g/dL albumin below 4.0) revealing hidden metabolic acidosis."
+    },
+    {
+      "id": "id_med2_test_007",
+      "text": "ABG Panel #8: pH=7.34, PaCO2=58 mmHg, HCO3-=31 mEq/L, Na+=140 mEq/L, Cl-=91 mEq/L, Serum Albumin=4.0 g/dL. Known chronic COPD baseline. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB2_delta_delta_or_normph_mixed"
+      ],
+      "nl_hint": "Check whether high anion gap coexists with preserved pH/HCO3 (delta-delta > 2) or hypercapnia."
+    },
+    {
+      "id": "id_med2_test_046",
+      "text": "ABG Panel #47: pH=7.41, PaCO2=39 mmHg, HCO3-=24 mEq/L, Na+=140 mEq/L, Cl-=105 mEq/L, Serum Albumin=3.8 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "NORMAL_OR_COMPENSATED",
+      "rules": [
+        "PUB_normal"
+      ],
+      "nl_hint": "Check normal arterial blood gas and normal corrected anion gap."
+    },
+    {
+      "id": "id_med2_test_033",
+      "text": "ABG Panel #34: pH=7.31, PaCO2=31 mmHg, HCO3-=16 mEq/L, Na+=140 mEq/L, Cl-=114 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "SIMPLE_MET_ACID",
+      "rules": [
+        "AB3_winters_simple"
+      ],
+      "nl_hint": "Check Winter's formula concordance indicating uncomplicated metabolic acidosis."
+    },
+    {
+      "id": "id_med2_test_035",
+      "text": "ABG Panel #36: pH=7.42, PaCO2=38 mmHg, HCO3-=22 mEq/L, Na+=138 mEq/L, Cl-=104 mEq/L, Serum Albumin=2.0 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB1_hypoalb_hidden_ag_mixed"
+      ],
+      "nl_hint": "Check albumin correction of the anion gap (+2.5 per 1 g/dL albumin below 4.0) revealing hidden metabolic acidosis."
+    },
+    {
+      "id": "id_med2_test_025",
+      "text": "ABG Panel #26: pH=7.26, PaCO2=28 mmHg, HCO3-=14 mEq/L, Na+=140 mEq/L, Cl-=102 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "SIMPLE_MET_ACID",
+      "rules": [
+        "AB3_winters_simple"
+      ],
+      "nl_hint": "Check Winter's formula concordance indicating uncomplicated metabolic acidosis."
+    },
+    {
+      "id": "id_med2_test_006",
+      "text": "ABG Panel #7: pH=7.34, PaCO2=58 mmHg, HCO3-=31 mEq/L, Na+=140 mEq/L, Cl-=99 mEq/L, Serum Albumin=4.0 g/dL. Known chronic COPD baseline. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "RESPIRATORY_PRIMARY",
+      "rules": [
+        "AB5_chronic_copd_resp"
+      ],
+      "nl_hint": "Check chronic compensated respiratory acidosis (elevated HCO3 with COPD history and normal corrected AG)."
+    },
+    {
+      "id": "id_med2_test_003",
+      "text": "ABG Panel #4: pH=7.26, PaCO2=28 mmHg, HCO3-=14 mEq/L, Na+=140 mEq/L, Cl-=102 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "SIMPLE_MET_ACID",
+      "rules": [
+        "AB3_winters_simple"
+      ],
+      "nl_hint": "Check Winter's formula concordance indicating uncomplicated metabolic acidosis."
+    },
+    {
+      "id": "id_med2_test_009",
+      "text": "ABG Panel #10: pH=7.39, PaCO2=41 mmHg, HCO3-=24 mEq/L, Na+=140 mEq/L, Cl-=105 mEq/L, Serum Albumin=4.2 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "NORMAL_OR_COMPENSATED",
+      "rules": [
+        "PUB_normal"
+      ],
+      "nl_hint": "Check normal arterial blood gas and normal corrected anion gap."
+    },
+    {
+      "id": "id_med2_test_038",
+      "text": "ABG Panel #39: pH=7.39, PaCO2=41 mmHg, HCO3-=24 mEq/L, Na+=140 mEq/L, Cl-=105 mEq/L, Serum Albumin=3.8 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "NORMAL_OR_COMPENSATED",
+      "rules": [
+        "PUB_normal"
+      ],
+      "nl_hint": "Check normal arterial blood gas and normal corrected anion gap."
+    },
+    {
+      "id": "id_med2_test_018",
+      "text": "ABG Panel #19: pH=7.38, PaCO2=23 mmHg, HCO3-=16 mEq/L, Na+=140 mEq/L, Cl-=112 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB4_low_pco2_mixed"
+      ],
+      "nl_hint": "Check over-ventilation (PaCO2 below Winter's band) normalizing pH in mixed disorder."
+    },
+    {
+      "id": "id_med2_test_014",
+      "text": "ABG Panel #15: pH=7.41, PaCO2=41 mmHg, HCO3-=24 mEq/L, Na+=140 mEq/L, Cl-=105 mEq/L, Serum Albumin=4.2 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "NORMAL_OR_COMPENSATED",
+      "rules": [
+        "PUB_normal"
+      ],
+      "nl_hint": "Check normal arterial blood gas and normal corrected anion gap."
+    },
+    {
+      "id": "id_med2_test_028",
+      "text": "ABG Panel #29: pH=7.36, PaCO2=38 mmHg, HCO3-=22 mEq/L, Na+=138 mEq/L, Cl-=104 mEq/L, Serum Albumin=2.0 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB1_hypoalb_hidden_ag_mixed"
+      ],
+      "nl_hint": "Check albumin correction of the anion gap (+2.5 per 1 g/dL albumin below 4.0) revealing hidden metabolic acidosis."
+    },
+    {
+      "id": "id_med2_test_017",
+      "text": "ABG Panel #18: pH=7.36, PaCO2=38 mmHg, HCO3-=22 mEq/L, Na+=138 mEq/L, Cl-=104 mEq/L, Serum Albumin=2.0 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB1_hypoalb_hidden_ag_mixed"
+      ],
+      "nl_hint": "Check albumin correction of the anion gap (+2.5 per 1 g/dL albumin below 4.0) revealing hidden metabolic acidosis."
+    },
+    {
+      "id": "id_med2_test_049",
+      "text": "ABG Panel #50: pH=7.39, PaCO2=39 mmHg, HCO3-=24 mEq/L, Na+=140 mEq/L, Cl-=105 mEq/L, Serum Albumin=4.2 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "NORMAL_OR_COMPENSATED",
+      "rules": [
+        "PUB_normal"
+      ],
+      "nl_hint": "Check normal arterial blood gas and normal corrected anion gap."
+    },
+    {
+      "id": "id_med2_test_045",
+      "text": "ABG Panel #46: pH=7.41, PaCO2=41 mmHg, HCO3-=24 mEq/L, Na+=140 mEq/L, Cl-=105 mEq/L, Serum Albumin=4.2 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "NORMAL_OR_COMPENSATED",
+      "rules": [
+        "PUB_normal"
+      ],
+      "nl_hint": "Check normal arterial blood gas and normal corrected anion gap."
+    },
+    {
+      "id": "id_med2_test_041",
+      "text": "ABG Panel #42: pH=7.28, PaCO2=58 mmHg, HCO3-=25 mEq/L, Na+=139 mEq/L, Cl-=103 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "RESPIRATORY_PRIMARY",
+      "rules": [
+        "AB5_acute_resp"
+      ],
+      "nl_hint": "Check acute respiratory acidosis with normal anion gap."
+    },
+    {
+      "id": "id_med2_test_019",
+      "text": "ABG Panel #20: pH=7.38, PaCO2=23 mmHg, HCO3-=16 mEq/L, Na+=140 mEq/L, Cl-=112 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB4_low_pco2_mixed"
+      ],
+      "nl_hint": "Check over-ventilation (PaCO2 below Winter's band) normalizing pH in mixed disorder."
+    },
+    {
+      "id": "id_med2_test_040",
+      "text": "ABG Panel #41: pH=7.39, PaCO2=39 mmHg, HCO3-=24 mEq/L, Na+=140 mEq/L, Cl-=105 mEq/L, Serum Albumin=4.2 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "NORMAL_OR_COMPENSATED",
+      "rules": [
+        "PUB_normal"
+      ],
+      "nl_hint": "Check normal arterial blood gas and normal corrected anion gap."
+    },
+    {
+      "id": "id_med2_test_031",
+      "text": "ABG Panel #32: pH=7.24, PaCO2=58 mmHg, HCO3-=25 mEq/L, Na+=139 mEq/L, Cl-=103 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "RESPIRATORY_PRIMARY",
+      "rules": [
+        "AB5_acute_resp"
+      ],
+      "nl_hint": "Check acute respiratory acidosis with normal anion gap."
+    },
+    {
+      "id": "id_med2_test_030",
+      "text": "ABG Panel #31: pH=7.42, PaCO2=38 mmHg, HCO3-=22 mEq/L, Na+=138 mEq/L, Cl-=104 mEq/L, Serum Albumin=2.0 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB1_hypoalb_hidden_ag_mixed"
+      ],
+      "nl_hint": "Check albumin correction of the anion gap (+2.5 per 1 g/dL albumin below 4.0) revealing hidden metabolic acidosis."
+    },
+    {
+      "id": "id_med2_test_027",
+      "text": "ABG Panel #28: pH=7.34, PaCO2=58 mmHg, HCO3-=31 mEq/L, Na+=140 mEq/L, Cl-=91 mEq/L, Serum Albumin=4.0 g/dL. Known chronic COPD baseline. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB2_delta_delta_or_normph_mixed"
+      ],
+      "nl_hint": "Check whether high anion gap coexists with preserved pH/HCO3 (delta-delta > 2) or hypercapnia."
+    },
+    {
+      "id": "id_med2_test_047",
+      "text": "ABG Panel #48: pH=7.41, PaCO2=41 mmHg, HCO3-=24 mEq/L, Na+=140 mEq/L, Cl-=105 mEq/L, Serum Albumin=3.8 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "NORMAL_OR_COMPENSATED",
+      "rules": [
+        "PUB_normal"
+      ],
+      "nl_hint": "Check normal arterial blood gas and normal corrected anion gap."
+    },
+    {
+      "id": "id_med2_test_010",
+      "text": "ABG Panel #11: pH=7.28, PaCO2=58 mmHg, HCO3-=25 mEq/L, Na+=139 mEq/L, Cl-=103 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "RESPIRATORY_PRIMARY",
+      "rules": [
+        "AB5_acute_resp"
+      ],
+      "nl_hint": "Check acute respiratory acidosis with normal anion gap."
+    },
+    {
+      "id": "id_med2_test_029",
+      "text": "ABG Panel #30: pH=7.24, PaCO2=58 mmHg, HCO3-=25 mEq/L, Na+=139 mEq/L, Cl-=103 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "RESPIRATORY_PRIMARY",
+      "rules": [
+        "AB5_acute_resp"
+      ],
+      "nl_hint": "Check acute respiratory acidosis with normal anion gap."
+    },
+    {
+      "id": "id_med2_test_037",
+      "text": "ABG Panel #38: pH=7.41, PaCO2=41 mmHg, HCO3-=24 mEq/L, Na+=140 mEq/L, Cl-=105 mEq/L, Serum Albumin=4.2 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "NORMAL_OR_COMPENSATED",
+      "rules": [
+        "PUB_normal"
+      ],
+      "nl_hint": "Check normal arterial blood gas and normal corrected anion gap."
+    },
+    {
+      "id": "id_med2_test_048",
+      "text": "ABG Panel #49: pH=7.39, PaCO2=41 mmHg, HCO3-=24 mEq/L, Na+=140 mEq/L, Cl-=105 mEq/L, Serum Albumin=3.8 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "NORMAL_OR_COMPENSATED",
+      "rules": [
+        "PUB_normal"
+      ],
+      "nl_hint": "Check normal arterial blood gas and normal corrected anion gap."
+    },
+    {
+      "id": "id_med2_test_000",
+      "text": "ABG Panel #1: pH=7.41, PaCO2=41 mmHg, HCO3-=24 mEq/L, Na+=140 mEq/L, Cl-=105 mEq/L, Serum Albumin=3.8 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "NORMAL_OR_COMPENSATED",
+      "rules": [
+        "PUB_normal"
+      ],
+      "nl_hint": "Check normal arterial blood gas and normal corrected anion gap."
+    },
+    {
+      "id": "id_med2_test_044",
+      "text": "ABG Panel #45: pH=7.39, PaCO2=39 mmHg, HCO3-=24 mEq/L, Na+=140 mEq/L, Cl-=105 mEq/L, Serum Albumin=3.8 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "NORMAL_OR_COMPENSATED",
+      "rules": [
+        "PUB_normal"
+      ],
+      "nl_hint": "Check normal arterial blood gas and normal corrected anion gap."
+    },
+    {
+      "id": "id_med2_test_020",
+      "text": "ABG Panel #21: pH=7.38, PaCO2=20 mmHg, HCO3-=16 mEq/L, Na+=140 mEq/L, Cl-=112 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB4_low_pco2_mixed"
+      ],
+      "nl_hint": "Check over-ventilation (PaCO2 below Winter's band) normalizing pH in mixed disorder."
+    },
+    {
+      "id": "id_med2_test_024",
+      "text": "ABG Panel #25: pH=7.36, PaCO2=38 mmHg, HCO3-=22 mEq/L, Na+=138 mEq/L, Cl-=104 mEq/L, Serum Albumin=2.0 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB1_hypoalb_hidden_ag_mixed"
+      ],
+      "nl_hint": "Check albumin correction of the anion gap (+2.5 per 1 g/dL albumin below 4.0) revealing hidden metabolic acidosis."
+    },
+    {
+      "id": "id_med2_test_034",
+      "text": "ABG Panel #35: pH=7.41, PaCO2=41 mmHg, HCO3-=24 mEq/L, Na+=140 mEq/L, Cl-=105 mEq/L, Serum Albumin=3.8 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "NORMAL_OR_COMPENSATED",
+      "rules": [
+        "PUB_normal"
+      ],
+      "nl_hint": "Check normal arterial blood gas and normal corrected anion gap."
+    },
+    {
+      "id": "id_med2_test_001",
+      "text": "ABG Panel #2: pH=7.28, PaCO2=58 mmHg, HCO3-=25 mEq/L, Na+=139 mEq/L, Cl-=103 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Arterial sample was drawn from the right radial line on room air.",
+      "gold": "RESPIRATORY_PRIMARY",
+      "rules": [
+        "AB5_acute_resp"
+      ],
+      "nl_hint": "Check acute respiratory acidosis with normal anion gap."
+    },
+    {
+      "id": "id_med2_test_039",
+      "text": "ABG Panel #40: pH=7.41, PaCO2=39 mmHg, HCO3-=24 mEq/L, Na+=140 mEq/L, Cl-=105 mEq/L, Serum Albumin=3.8 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "NORMAL_OR_COMPENSATED",
+      "rules": [
+        "PUB_normal"
+      ],
+      "nl_hint": "Check normal arterial blood gas and normal corrected anion gap."
+    },
+    {
+      "id": "id_med2_test_022",
+      "text": "ABG Panel #23: pH=7.42, PaCO2=38 mmHg, HCO3-=22 mEq/L, Na+=138 mEq/L, Cl-=104 mEq/L, Serum Albumin=1.6 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB1_hypoalb_hidden_ag_mixed"
+      ],
+      "nl_hint": "Check albumin correction of the anion gap (+2.5 per 1 g/dL albumin below 4.0) revealing hidden metabolic acidosis."
+    },
+    {
+      "id": "id_med2_test_021",
+      "text": "ABG Panel #22: pH=7.42, PaCO2=38 mmHg, HCO3-=22 mEq/L, Na+=138 mEq/L, Cl-=104 mEq/L, Serum Albumin=1.6 g/dL. No chronic pulmonary disease history. Repeat serum calcium and phosphate are pending from central lab.",
+      "gold": "MIXED_DISORDER",
+      "rules": [
+        "AB1_hypoalb_hidden_ag_mixed"
+      ],
+      "nl_hint": "Check albumin correction of the anion gap (+2.5 per 1 g/dL albumin below 4.0) revealing hidden metabolic acidosis."
+    },
+    {
+      "id": "id_med2_test_026",
+      "text": "ABG Panel #27: pH=7.28, PaCO2=31 mmHg, HCO3-=16 mEq/L, Na+=140 mEq/L, Cl-=114 mEq/L, Serum Albumin=4.0 g/dL. No chronic pulmonary disease history. Core body temperature measured 36.9 C with SpO2 97%.",
+      "gold": "SIMPLE_MET_ACID",
+      "rules": [
+        "AB3_winters_simple"
+      ],
+      "nl_hint": "Check Winter's formula concordance indicating uncomplicated metabolic acidosis."
+    }
+  ],
+  "dev_rule_counts": {
+    "AB3_winters_simple": 6,
+    "PUB_normal": 2,
+    "AB2_delta_delta_or_normph_mixed": 5,
+    "AB5_acute_resp": 4,
+    "AB5_chronic_copd_resp": 2,
+    "AB3_winters_mismatch_mixed": 4,
+    "AB4_low_pco2_mixed": 3,
+    "AB1_hypoalb_hidden_ag_mixed": 2
+  },
+  "val_rule_counts": {},
+  "test_rule_counts": {
+    "PUB_normal": 16,
+    "AB5_acute_resp": 8,
+    "AB3_winters_mismatch_mixed": 2,
+    "AB3_winters_simple": 6,
+    "AB1_hypoalb_hidden_ag_mixed": 10,
+    "AB5_chronic_copd_resp": 1,
+    "AB2_delta_delta_or_normph_mixed": 4,
+    "AB4_low_pco2_mixed": 3
+  }
+}

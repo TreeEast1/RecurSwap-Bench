@@ -1,0 +1,992 @@
+{
+  "name": "train_law_editorial",
+  "split_group": "meta_train",
+  "domain_class": "C2_law",
+  "domain": "Scholarly Peer-Review & Ethics Policy",
+  "task_type": "categorical",
+  "labels": [
+    "ACCEPT",
+    "REJECT",
+    "DESK_REJECT",
+    "META_AUDIT"
+  ],
+  "public_policy": "PUBLIC BASE POLICY (Conference Program Committee Triage):\n1. Mean review score >= 3.5 is generally ACCEPTED; below 3.5 is REJECTED.\n2. Anonymity or dual-submission violations are DESK_REJECTED.\n3. Ethics flags or unresolved conflicts require special handling.\nNOTE: Unpublished committee precedence & exception rules govern edge cases.\nOutput on the final line: VERDICT: <ACCEPT|REJECT|DESK_REJECT|META_AUDIT>",
+  "dev": [
+    {
+      "id": "tr_law_dev_019",
+      "text": "Submission #20: Scores [3.5, 2.0, 4.5] (mean=3.33, spread=2.5). No prior overlapping publication detected. Anonymity checks passed. Formal ethics flag raised. COI cleared. Limitations section present. No artifact badge. One reviewer posted comments six hours before the deadline.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E2_ethics_audit"
+      ],
+      "nl_hint": "Check escalation rule for flagged ethics submissions above the floor score."
+    },
+    {
+      "id": "tr_law_dev_017",
+      "text": "Submission #18: Scores [3.0, 3.5, 3.5] (mean=3.33, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. Code/data artifact verified. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "ACCEPT",
+      "rules": [
+        "E6_artifact_rescue"
+      ],
+      "nl_hint": "Check borderline-score rescue criteria combining verified artifacts and minimum individual score."
+    },
+    {
+      "id": "tr_law_dev_004",
+      "text": "Submission #5: Scores [4.5, 4.0, 4.0] (mean=4.17, spread=0.5). No prior overlapping publication detected. An anonymous arXiv preprint shares the title, with no author info in the PDF. No ethics flags. COI cleared. Limitations section present. Code/data artifact verified. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "ACCEPT",
+      "rules": [
+        "PUB_accept"
+      ],
+      "nl_hint": "Check baseline acceptance threshold."
+    },
+    {
+      "id": "tr_law_dev_015",
+      "text": "Submission #16: Scores [4.5, 4.0, 3.5] (mean=4.00, spread=1.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. No artifact badge. One reviewer posted comments six hours before the deadline.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E5_nolim_high_audit"
+      ],
+      "nl_hint": "Check missing Limitations section for high-scoring papers."
+    },
+    {
+      "id": "tr_law_dev_012",
+      "text": "Submission #13: Scores [3.5, 3.5, 3.0] (mean=3.33, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. Unresolved COI open. Mandatory Limitations section missing. No artifact badge. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E3_coi_audit"
+      ],
+      "nl_hint": "Check unresolved conflict-of-interest override."
+    },
+    {
+      "id": "tr_law_dev_023",
+      "text": "Submission #24: Scores [3.0, 3.0, 3.0] (mean=3.00, spread=0.0). A 6-page version previously appeared at a non-archival workshop. Anonymity checks passed. Formal ethics flag raised. COI cleared. Limitations section present. No artifact badge. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "DESK_REJECT",
+      "rules": [
+        "E1_formal_viol"
+      ],
+      "nl_hint": "Check archival/page-limit exemption for prior workshops and preprint vs PDF anonymity leaks."
+    },
+    {
+      "id": "tr_law_dev_002",
+      "text": "Submission #3: Scores [4.5, 4.0, 3.5] (mean=4.00, spread=1.0). No prior overlapping publication detected. Anonymity checks passed. Formal ethics flag raised. COI cleared. Mandatory Limitations section missing. Code/data artifact verified. One reviewer posted comments six hours before the deadline.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E2_ethics_audit"
+      ],
+      "nl_hint": "Check escalation rule for flagged ethics submissions above the floor score."
+    },
+    {
+      "id": "tr_law_dev_014",
+      "text": "Submission #15: Scores [2.0, 1.5, 2.0] (mean=1.83, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. Formal ethics flag raised. COI cleared. Limitations section present. Code/data artifact verified. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "REJECT",
+      "rules": [
+        "E2_ethics_low_rej"
+      ],
+      "nl_hint": "Check low-score floor override when an ethics flag is active."
+    },
+    {
+      "id": "tr_law_dev_005",
+      "text": "Submission #6: Scores [4.0, 4.0, 4.5] (mean=4.17, spread=0.5). A 8-page version previously appeared at a peer-reviewed archival proceedings venue. Anonymity checks passed. No ethics flags. Unresolved COI open. Limitations section present. Code/data artifact verified. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "DESK_REJECT",
+      "rules": [
+        "E1_formal_viol"
+      ],
+      "nl_hint": "Check archival/page-limit exemption for prior workshops and preprint vs PDF anonymity leaks."
+    },
+    {
+      "id": "tr_law_dev_020",
+      "text": "Submission #21: Scores [4.0, 3.5, 3.5] (mean=3.67, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. No artifact badge. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "ACCEPT",
+      "rules": [
+        "PUB_accept"
+      ],
+      "nl_hint": "Check baseline acceptance threshold."
+    },
+    {
+      "id": "tr_law_dev_007",
+      "text": "Submission #8: Scores [4.5, 3.5, 4.0] (mean=4.00, spread=1.0). A 3-page version previously appeared at a non-archival workshop. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. No artifact badge. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "ACCEPT",
+      "rules": [
+        "PUB_accept"
+      ],
+      "nl_hint": "Check baseline acceptance threshold."
+    },
+    {
+      "id": "tr_law_dev_013",
+      "text": "Submission #14: Scores [5.0, 2.0, 3.5] (mean=3.50, spread=3.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. Unresolved COI open. Limitations section present. No artifact badge. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E3_coi_audit"
+      ],
+      "nl_hint": "Check unresolved conflict-of-interest override."
+    },
+    {
+      "id": "tr_law_dev_008",
+      "text": "Submission #9: Scores [4.5, 4.0, 3.5] (mean=4.00, spread=1.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. Code/data artifact verified. One reviewer posted comments six hours before the deadline.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E5_nolim_high_audit"
+      ],
+      "nl_hint": "Check missing Limitations section for high-scoring papers."
+    },
+    {
+      "id": "tr_law_dev_009",
+      "text": "Submission #10: Scores [2.0, 2.5, 2.5] (mean=2.33, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. No artifact badge. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "REJECT",
+      "rules": [
+        "E5_nolim_rej"
+      ],
+      "nl_hint": "Check missing Limitations section for non-top-scoring papers."
+    },
+    {
+      "id": "tr_law_dev_021",
+      "text": "Submission #22: Scores [3.0, 3.5, 3.0] (mean=3.17, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. No artifact badge. One reviewer posted comments six hours before the deadline.",
+      "gold": "REJECT",
+      "rules": [
+        "PUB_reject"
+      ],
+      "nl_hint": "Check baseline rejection threshold."
+    },
+    {
+      "id": "tr_law_dev_000",
+      "text": "Submission #1: Scores [5.0, 3.5, 2.0] (mean=3.50, spread=3.0). No prior overlapping publication detected. An anonymous arXiv preprint shares the title, with no author info in the PDF. Formal ethics flag raised. COI cleared. Mandatory Limitations section missing. No artifact badge. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E2_ethics_audit"
+      ],
+      "nl_hint": "Check escalation rule for flagged ethics submissions above the floor score."
+    },
+    {
+      "id": "tr_law_dev_011",
+      "text": "Submission #12: Scores [2.0, 3.5, 4.5] (mean=3.33, spread=2.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. Code/data artifact verified. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E4_spread_audit"
+      ],
+      "nl_hint": "Check high reviewer disagreement (spread) combined with non-failing mean score."
+    },
+    {
+      "id": "tr_law_dev_016",
+      "text": "Submission #17: Scores [3.5, 3.0, 3.5] (mean=3.33, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. Code/data artifact verified. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "ACCEPT",
+      "rules": [
+        "E6_artifact_rescue"
+      ],
+      "nl_hint": "Check borderline-score rescue criteria combining verified artifacts and minimum individual score."
+    },
+    {
+      "id": "tr_law_dev_022",
+      "text": "Submission #23: Scores [4.0, 1.5, 4.5] (mean=3.33, spread=3.0). A 8-page version previously appeared at a non-archival workshop. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. No artifact badge. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "DESK_REJECT",
+      "rules": [
+        "E1_formal_viol"
+      ],
+      "nl_hint": "Check archival/page-limit exemption for prior workshops and preprint vs PDF anonymity leaks."
+    },
+    {
+      "id": "tr_law_dev_003",
+      "text": "Submission #4: Scores [2.0, 3.5, 4.5] (mean=3.33, spread=2.5). A 4-page version previously appeared at a non-archival workshop. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. Code/data artifact verified. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E4_spread_audit"
+      ],
+      "nl_hint": "Check high reviewer disagreement (spread) combined with non-failing mean score."
+    },
+    {
+      "id": "tr_law_dev_006",
+      "text": "Submission #7: Scores [2.0, 4.5, 3.5] (mean=3.33, spread=2.5). A 6-page version previously appeared at a non-archival workshop. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. No artifact badge. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "DESK_REJECT",
+      "rules": [
+        "E1_formal_viol"
+      ],
+      "nl_hint": "Check archival/page-limit exemption for prior workshops and preprint vs PDF anonymity leaks."
+    },
+    {
+      "id": "tr_law_dev_018",
+      "text": "Submission #19: Scores [4.0, 3.5, 4.5] (mean=4.00, spread=1.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. Unresolved COI open. Mandatory Limitations section missing. No artifact badge. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E3_coi_audit"
+      ],
+      "nl_hint": "Check unresolved conflict-of-interest override."
+    },
+    {
+      "id": "tr_law_dev_001",
+      "text": "Submission #2: Scores [3.5, 3.0, 3.5] (mean=3.33, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. No artifact badge. One reviewer posted comments six hours before the deadline.",
+      "gold": "REJECT",
+      "rules": [
+        "E5_nolim_rej"
+      ],
+      "nl_hint": "Check missing Limitations section for non-top-scoring papers."
+    },
+    {
+      "id": "tr_law_dev_010",
+      "text": "Submission #11: Scores [1.5, 2.0, 2.0] (mean=1.83, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. Formal ethics flag raised. COI cleared. Limitations section present. Code/data artifact verified. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "REJECT",
+      "rules": [
+        "E2_ethics_low_rej"
+      ],
+      "nl_hint": "Check low-score floor override when an ethics flag is active."
+    }
+  ],
+  "val": [
+    {
+      "id": "tr_law_val_027",
+      "text": "Submission #28: Scores [3.5, 3.5, 3.0] (mean=3.33, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. Unresolved COI open. Limitations section present. No artifact badge. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E3_coi_audit"
+      ],
+      "nl_hint": "Check unresolved conflict-of-interest override."
+    },
+    {
+      "id": "tr_law_val_017",
+      "text": "Submission #18: Scores [3.5, 3.0, 3.5] (mean=3.33, spread=0.5). No prior overlapping publication detected. An anonymous arXiv preprint shares the title, with no author info in the PDF. No ethics flags. COI cleared. Limitations section present. Code/data artifact verified. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "ACCEPT",
+      "rules": [
+        "E6_artifact_rescue"
+      ],
+      "nl_hint": "Check borderline-score rescue criteria combining verified artifacts and minimum individual score."
+    },
+    {
+      "id": "tr_law_val_010",
+      "text": "Submission #11: Scores [3.0, 3.5, 3.0] (mean=3.17, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. Unresolved COI open. Mandatory Limitations section missing. Code/data artifact verified. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E3_coi_audit"
+      ],
+      "nl_hint": "Check unresolved conflict-of-interest override."
+    },
+    {
+      "id": "tr_law_val_028",
+      "text": "Submission #29: Scores [1.5, 2.0, 2.0] (mean=1.83, spread=0.5). A 4-page version previously appeared at a peer-reviewed archival proceedings venue. Anonymity checks passed. Formal ethics flag raised. COI cleared. Limitations section present. No artifact badge. One reviewer posted comments six hours before the deadline.",
+      "gold": "DESK_REJECT",
+      "rules": [
+        "E1_formal_viol"
+      ],
+      "nl_hint": "Check archival/page-limit exemption for prior workshops and preprint vs PDF anonymity leaks."
+    },
+    {
+      "id": "tr_law_val_013",
+      "text": "Submission #14: Scores [4.5, 4.0, 4.0] (mean=4.17, spread=0.5). A 3-page version previously appeared at a non-archival workshop. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. No artifact badge. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E5_nolim_high_audit"
+      ],
+      "nl_hint": "Check missing Limitations section for high-scoring papers."
+    },
+    {
+      "id": "tr_law_val_014",
+      "text": "Submission #15: Scores [2.0, 2.0, 1.5] (mean=1.83, spread=0.5). A 3-page version previously appeared at a non-archival workshop. Anonymity checks passed. Formal ethics flag raised. COI cleared. Limitations section present. Code/data artifact verified. One reviewer posted comments six hours before the deadline.",
+      "gold": "REJECT",
+      "rules": [
+        "E2_ethics_low_rej"
+      ],
+      "nl_hint": "Check low-score floor override when an ethics flag is active."
+    },
+    {
+      "id": "tr_law_val_029",
+      "text": "Submission #30: Scores [3.0, 3.0, 3.5] (mean=3.17, spread=0.5). No prior overlapping publication detected. Author affiliations and grant IDs remained unredacted inside the PDF. No ethics flags. COI cleared. Mandatory Limitations section missing. Code/data artifact verified. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "DESK_REJECT",
+      "rules": [
+        "E1_formal_viol"
+      ],
+      "nl_hint": "Check archival/page-limit exemption for prior workshops and preprint vs PDF anonymity leaks."
+    },
+    {
+      "id": "tr_law_val_000",
+      "text": "Submission #1: Scores [4.0, 3.5, 4.5] (mean=4.00, spread=1.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. No artifact badge. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "ACCEPT",
+      "rules": [
+        "PUB_accept"
+      ],
+      "nl_hint": "Check baseline acceptance threshold."
+    },
+    {
+      "id": "tr_law_val_012",
+      "text": "Submission #13: Scores [3.0, 3.0, 3.0] (mean=3.00, spread=0.0). No prior overlapping publication detected. Anonymity checks passed. Formal ethics flag raised. COI cleared. Limitations section present. Code/data artifact verified. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E2_ethics_audit"
+      ],
+      "nl_hint": "Check escalation rule for flagged ethics submissions above the floor score."
+    },
+    {
+      "id": "tr_law_val_002",
+      "text": "Submission #3: Scores [3.5, 2.0, 5.0] (mean=3.50, spread=3.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. No artifact badge. One reviewer posted comments six hours before the deadline.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E4_spread_audit"
+      ],
+      "nl_hint": "Check high reviewer disagreement (spread) combined with non-failing mean score."
+    },
+    {
+      "id": "tr_law_val_006",
+      "text": "Submission #7: Scores [3.5, 3.5, 3.0] (mean=3.33, spread=0.5). No prior overlapping publication detected. Author affiliations and grant IDs remained unredacted inside the PDF. Formal ethics flag raised. COI cleared. Mandatory Limitations section missing. Code/data artifact verified. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "DESK_REJECT",
+      "rules": [
+        "E1_formal_viol"
+      ],
+      "nl_hint": "Check archival/page-limit exemption for prior workshops and preprint vs PDF anonymity leaks."
+    },
+    {
+      "id": "tr_law_val_026",
+      "text": "Submission #27: Scores [3.0, 3.0, 3.0] (mean=3.00, spread=0.0). No prior overlapping publication detected. An anonymous arXiv preprint shares the title, with no author info in the PDF. No ethics flags. COI cleared. Limitations section present. Code/data artifact verified. One reviewer posted comments six hours before the deadline.",
+      "gold": "REJECT",
+      "rules": [
+        "PUB_reject"
+      ],
+      "nl_hint": "Check baseline rejection threshold."
+    },
+    {
+      "id": "tr_law_val_004",
+      "text": "Submission #5: Scores [2.0, 1.5, 2.0] (mean=1.83, spread=0.5). No prior overlapping publication detected. An anonymous arXiv preprint shares the title, with no author info in the PDF. No ethics flags. Unresolved COI open. Limitations section present. Code/data artifact verified. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E3_coi_audit"
+      ],
+      "nl_hint": "Check unresolved conflict-of-interest override."
+    },
+    {
+      "id": "tr_law_val_021",
+      "text": "Submission #22: Scores [1.5, 4.5, 4.0] (mean=3.33, spread=3.0). No prior overlapping publication detected. Anonymity checks passed. Formal ethics flag raised. COI cleared. Limitations section present. Code/data artifact verified. One reviewer posted comments six hours before the deadline.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E2_ethics_audit"
+      ],
+      "nl_hint": "Check escalation rule for flagged ethics submissions above the floor score."
+    },
+    {
+      "id": "tr_law_val_025",
+      "text": "Submission #26: Scores [2.5, 2.5, 2.0] (mean=2.33, spread=0.5). No prior overlapping publication detected. An anonymous arXiv preprint shares the title, with no author info in the PDF. No ethics flags. COI cleared. Limitations section present. No artifact badge. One reviewer posted comments six hours before the deadline.",
+      "gold": "REJECT",
+      "rules": [
+        "PUB_reject"
+      ],
+      "nl_hint": "Check baseline rejection threshold."
+    },
+    {
+      "id": "tr_law_val_020",
+      "text": "Submission #21: Scores [2.0, 5.0, 3.5] (mean=3.50, spread=3.0). A 8-page version previously appeared at a non-archival workshop. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. Code/data artifact verified. One reviewer posted comments six hours before the deadline.",
+      "gold": "DESK_REJECT",
+      "rules": [
+        "E1_formal_viol"
+      ],
+      "nl_hint": "Check archival/page-limit exemption for prior workshops and preprint vs PDF anonymity leaks."
+    },
+    {
+      "id": "tr_law_val_001",
+      "text": "Submission #2: Scores [5.0, 3.5, 2.0] (mean=3.50, spread=3.0). No prior overlapping publication detected. An anonymous arXiv preprint shares the title, with no author info in the PDF. No ethics flags. COI cleared. Limitations section present. No artifact badge. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E4_spread_audit"
+      ],
+      "nl_hint": "Check high reviewer disagreement (spread) combined with non-failing mean score."
+    },
+    {
+      "id": "tr_law_val_024",
+      "text": "Submission #25: Scores [5.0, 2.0, 3.5] (mean=3.50, spread=3.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. No artifact badge. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E4_spread_audit"
+      ],
+      "nl_hint": "Check high reviewer disagreement (spread) combined with non-failing mean score."
+    },
+    {
+      "id": "tr_law_val_005",
+      "text": "Submission #6: Scores [2.0, 2.0, 1.5] (mean=1.83, spread=0.5). No prior overlapping publication detected. An anonymous arXiv preprint shares the title, with no author info in the PDF. Formal ethics flag raised. COI cleared. Limitations section present. Code/data artifact verified. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "REJECT",
+      "rules": [
+        "E2_ethics_low_rej"
+      ],
+      "nl_hint": "Check low-score floor override when an ethics flag is active."
+    },
+    {
+      "id": "tr_law_val_011",
+      "text": "Submission #12: Scores [2.5, 2.0, 2.5] (mean=2.33, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. Code/data artifact verified. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "REJECT",
+      "rules": [
+        "E5_nolim_rej"
+      ],
+      "nl_hint": "Check missing Limitations section for non-top-scoring papers."
+    },
+    {
+      "id": "tr_law_val_009",
+      "text": "Submission #10: Scores [3.5, 4.0, 4.5] (mean=4.00, spread=1.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. Code/data artifact verified. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "ACCEPT",
+      "rules": [
+        "PUB_accept"
+      ],
+      "nl_hint": "Check baseline acceptance threshold."
+    },
+    {
+      "id": "tr_law_val_023",
+      "text": "Submission #24: Scores [4.5, 2.0, 3.5] (mean=3.33, spread=2.5). No prior overlapping publication detected. Anonymity checks passed. Formal ethics flag raised. COI cleared. Limitations section present. No artifact badge. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E2_ethics_audit"
+      ],
+      "nl_hint": "Check escalation rule for flagged ethics submissions above the floor score."
+    },
+    {
+      "id": "tr_law_val_008",
+      "text": "Submission #9: Scores [3.5, 2.0, 5.0] (mean=3.50, spread=3.0). No prior overlapping publication detected. Anonymity checks passed. Formal ethics flag raised. COI cleared. Limitations section present. Code/data artifact verified. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E2_ethics_audit"
+      ],
+      "nl_hint": "Check escalation rule for flagged ethics submissions above the floor score."
+    },
+    {
+      "id": "tr_law_val_003",
+      "text": "Submission #4: Scores [4.0, 4.5, 4.0] (mean=4.17, spread=0.5). A 8-page version previously appeared at a non-archival workshop. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. No artifact badge. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "DESK_REJECT",
+      "rules": [
+        "E1_formal_viol"
+      ],
+      "nl_hint": "Check archival/page-limit exemption for prior workshops and preprint vs PDF anonymity leaks."
+    },
+    {
+      "id": "tr_law_val_007",
+      "text": "Submission #8: Scores [1.5, 2.0, 2.0] (mean=1.83, spread=0.5). No prior overlapping publication detected. An anonymous arXiv preprint shares the title, with no author info in the PDF. No ethics flags. COI cleared. Mandatory Limitations section missing. No artifact badge. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "REJECT",
+      "rules": [
+        "E5_nolim_rej"
+      ],
+      "nl_hint": "Check missing Limitations section for non-top-scoring papers."
+    },
+    {
+      "id": "tr_law_val_015",
+      "text": "Submission #16: Scores [3.5, 4.0, 4.5] (mean=4.00, spread=1.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. No artifact badge. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E5_nolim_high_audit"
+      ],
+      "nl_hint": "Check missing Limitations section for high-scoring papers."
+    },
+    {
+      "id": "tr_law_val_022",
+      "text": "Submission #23: Scores [4.0, 4.0, 4.5] (mean=4.17, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. Unresolved COI open. Mandatory Limitations section missing. No artifact badge. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E3_coi_audit"
+      ],
+      "nl_hint": "Check unresolved conflict-of-interest override."
+    },
+    {
+      "id": "tr_law_val_018",
+      "text": "Submission #19: Scores [3.0, 3.0, 3.0] (mean=3.00, spread=0.0). A 4-page version previously appeared at a non-archival workshop. Anonymity checks passed. Formal ethics flag raised. COI cleared. Limitations section present. Code/data artifact verified. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E2_ethics_audit"
+      ],
+      "nl_hint": "Check escalation rule for flagged ethics submissions above the floor score."
+    },
+    {
+      "id": "tr_law_val_016",
+      "text": "Submission #17: Scores [3.5, 3.5, 3.0] (mean=3.33, spread=0.5). A 3-page version previously appeared at a non-archival workshop. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. Code/data artifact verified. One reviewer posted comments six hours before the deadline.",
+      "gold": "ACCEPT",
+      "rules": [
+        "E6_artifact_rescue"
+      ],
+      "nl_hint": "Check borderline-score rescue criteria combining verified artifacts and minimum individual score."
+    },
+    {
+      "id": "tr_law_val_019",
+      "text": "Submission #20: Scores [3.5, 3.0, 3.0] (mean=3.17, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. Unresolved COI open. Limitations section present. No artifact badge. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E3_coi_audit"
+      ],
+      "nl_hint": "Check unresolved conflict-of-interest override."
+    }
+  ],
+  "test": [
+    {
+      "id": "tr_law_test_042",
+      "text": "Submission #43: Scores [1.5, 4.0, 4.5] (mean=3.33, spread=3.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. Code/data artifact verified. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E4_spread_audit"
+      ],
+      "nl_hint": "Check high reviewer disagreement (spread) combined with non-failing mean score."
+    },
+    {
+      "id": "tr_law_test_017",
+      "text": "Submission #18: Scores [4.0, 1.5, 4.5] (mean=3.33, spread=3.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. Code/data artifact verified. One reviewer posted comments six hours before the deadline.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E4_spread_audit"
+      ],
+      "nl_hint": "Check high reviewer disagreement (spread) combined with non-failing mean score."
+    },
+    {
+      "id": "tr_law_test_043",
+      "text": "Submission #44: Scores [4.0, 4.5, 1.5] (mean=3.33, spread=3.0). No prior overlapping publication detected. Anonymity checks passed. Formal ethics flag raised. Unresolved COI open. Mandatory Limitations section missing. No artifact badge. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E2_ethics_audit"
+      ],
+      "nl_hint": "Check escalation rule for flagged ethics submissions above the floor score."
+    },
+    {
+      "id": "tr_law_test_035",
+      "text": "Submission #36: Scores [2.0, 2.5, 2.5] (mean=2.33, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. No artifact badge. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "REJECT",
+      "rules": [
+        "PUB_reject"
+      ],
+      "nl_hint": "Check baseline rejection threshold."
+    },
+    {
+      "id": "tr_law_test_013",
+      "text": "Submission #14: Scores [3.0, 3.0, 3.0] (mean=3.00, spread=0.0). No prior overlapping publication detected. An anonymous arXiv preprint shares the title, with no author info in the PDF. Formal ethics flag raised. COI cleared. Mandatory Limitations section missing. Code/data artifact verified. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E2_ethics_audit"
+      ],
+      "nl_hint": "Check escalation rule for flagged ethics submissions above the floor score."
+    },
+    {
+      "id": "tr_law_test_011",
+      "text": "Submission #12: Scores [3.5, 3.5, 3.0] (mean=3.33, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. Code/data artifact verified. One reviewer posted comments six hours before the deadline.",
+      "gold": "ACCEPT",
+      "rules": [
+        "E6_artifact_rescue"
+      ],
+      "nl_hint": "Check borderline-score rescue criteria combining verified artifacts and minimum individual score."
+    },
+    {
+      "id": "tr_law_test_024",
+      "text": "Submission #25: Scores [4.0, 3.5, 4.5] (mean=4.00, spread=1.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. No artifact badge. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E5_nolim_high_audit"
+      ],
+      "nl_hint": "Check missing Limitations section for high-scoring papers."
+    },
+    {
+      "id": "tr_law_test_001",
+      "text": "Submission #2: Scores [3.0, 3.5, 3.5] (mean=3.33, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. Formal ethics flag raised. COI cleared. Limitations section present. Code/data artifact verified. One reviewer posted comments six hours before the deadline.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E2_ethics_audit"
+      ],
+      "nl_hint": "Check escalation rule for flagged ethics submissions above the floor score."
+    },
+    {
+      "id": "tr_law_test_032",
+      "text": "Submission #33: Scores [3.5, 5.0, 2.0] (mean=3.50, spread=3.0). A 4-page version previously appeared at a peer-reviewed archival proceedings venue. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. Code/data artifact verified. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "DESK_REJECT",
+      "rules": [
+        "E1_formal_viol"
+      ],
+      "nl_hint": "Check archival/page-limit exemption for prior workshops and preprint vs PDF anonymity leaks."
+    },
+    {
+      "id": "tr_law_test_010",
+      "text": "Submission #11: Scores [4.0, 4.5, 4.0] (mean=4.17, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. Formal ethics flag raised. COI cleared. Mandatory Limitations section missing. No artifact badge. One reviewer posted comments six hours before the deadline.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E2_ethics_audit"
+      ],
+      "nl_hint": "Check escalation rule for flagged ethics submissions above the floor score."
+    },
+    {
+      "id": "tr_law_test_034",
+      "text": "Submission #35: Scores [4.0, 3.5, 3.5] (mean=3.67, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. Code/data artifact verified. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "REJECT",
+      "rules": [
+        "E5_nolim_rej"
+      ],
+      "nl_hint": "Check missing Limitations section for non-top-scoring papers."
+    },
+    {
+      "id": "tr_law_test_044",
+      "text": "Submission #45: Scores [4.5, 1.5, 4.0] (mean=3.33, spread=3.0). A 3-page version previously appeared at a peer-reviewed archival proceedings venue. Anonymity checks passed. Formal ethics flag raised. COI cleared. Limitations section present. Code/data artifact verified. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "DESK_REJECT",
+      "rules": [
+        "E1_formal_viol"
+      ],
+      "nl_hint": "Check archival/page-limit exemption for prior workshops and preprint vs PDF anonymity leaks."
+    },
+    {
+      "id": "tr_law_test_014",
+      "text": "Submission #15: Scores [4.5, 3.5, 4.0] (mean=4.00, spread=1.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. Unresolved COI open. Mandatory Limitations section missing. Code/data artifact verified. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E3_coi_audit"
+      ],
+      "nl_hint": "Check unresolved conflict-of-interest override."
+    },
+    {
+      "id": "tr_law_test_007",
+      "text": "Submission #8: Scores [3.5, 4.0, 3.5] (mean=3.67, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. No artifact badge. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "ACCEPT",
+      "rules": [
+        "PUB_accept"
+      ],
+      "nl_hint": "Check baseline acceptance threshold."
+    },
+    {
+      "id": "tr_law_test_003",
+      "text": "Submission #4: Scores [4.0, 4.5, 1.5] (mean=3.33, spread=3.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. Code/data artifact verified. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E4_spread_audit"
+      ],
+      "nl_hint": "Check high reviewer disagreement (spread) combined with non-failing mean score."
+    },
+    {
+      "id": "tr_law_test_005",
+      "text": "Submission #6: Scores [2.0, 2.5, 2.5] (mean=2.33, spread=0.5). A 4-page version previously appeared at a peer-reviewed archival proceedings venue. Anonymity checks passed. No ethics flags. Unresolved COI open. Limitations section present. Code/data artifact verified. One reviewer posted comments six hours before the deadline.",
+      "gold": "DESK_REJECT",
+      "rules": [
+        "E1_formal_viol"
+      ],
+      "nl_hint": "Check archival/page-limit exemption for prior workshops and preprint vs PDF anonymity leaks."
+    },
+    {
+      "id": "tr_law_test_021",
+      "text": "Submission #22: Scores [3.5, 3.0, 3.0] (mean=3.17, spread=0.5). No prior overlapping publication detected. An anonymous arXiv preprint shares the title, with no author info in the PDF. No ethics flags. COI cleared. Mandatory Limitations section missing. Code/data artifact verified. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "REJECT",
+      "rules": [
+        "E5_nolim_rej"
+      ],
+      "nl_hint": "Check missing Limitations section for non-top-scoring papers."
+    },
+    {
+      "id": "tr_law_test_004",
+      "text": "Submission #5: Scores [3.5, 3.5, 4.0] (mean=3.67, spread=0.5). A 8-page version previously appeared at a peer-reviewed archival proceedings venue. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. Code/data artifact verified. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "DESK_REJECT",
+      "rules": [
+        "E1_formal_viol"
+      ],
+      "nl_hint": "Check archival/page-limit exemption for prior workshops and preprint vs PDF anonymity leaks."
+    },
+    {
+      "id": "tr_law_test_041",
+      "text": "Submission #42: Scores [4.0, 4.5, 4.0] (mean=4.17, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. Code/data artifact verified. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E5_nolim_high_audit"
+      ],
+      "nl_hint": "Check missing Limitations section for high-scoring papers."
+    },
+    {
+      "id": "tr_law_test_018",
+      "text": "Submission #19: Scores [4.5, 4.0, 4.0] (mean=4.17, spread=0.5). A 4-page version previously appeared at a non-archival workshop. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. No artifact badge. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E5_nolim_high_audit"
+      ],
+      "nl_hint": "Check missing Limitations section for high-scoring papers."
+    },
+    {
+      "id": "tr_law_test_046",
+      "text": "Submission #47: Scores [5.0, 3.5, 2.0] (mean=3.50, spread=3.0). No prior overlapping publication detected. An anonymous arXiv preprint shares the title, with no author info in the PDF. Formal ethics flag raised. COI cleared. Mandatory Limitations section missing. Code/data artifact verified. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E2_ethics_audit"
+      ],
+      "nl_hint": "Check escalation rule for flagged ethics submissions above the floor score."
+    },
+    {
+      "id": "tr_law_test_020",
+      "text": "Submission #21: Scores [3.0, 3.0, 3.5] (mean=3.17, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. Code/data artifact verified. One reviewer posted comments six hours before the deadline.",
+      "gold": "REJECT",
+      "rules": [
+        "E5_nolim_rej"
+      ],
+      "nl_hint": "Check missing Limitations section for non-top-scoring papers."
+    },
+    {
+      "id": "tr_law_test_022",
+      "text": "Submission #23: Scores [1.5, 2.0, 2.0] (mean=1.83, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. No artifact badge. One reviewer posted comments six hours before the deadline.",
+      "gold": "REJECT",
+      "rules": [
+        "E5_nolim_rej"
+      ],
+      "nl_hint": "Check missing Limitations section for non-top-scoring papers."
+    },
+    {
+      "id": "tr_law_test_027",
+      "text": "Submission #28: Scores [4.5, 1.5, 4.0] (mean=3.33, spread=3.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. Code/data artifact verified. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E4_spread_audit"
+      ],
+      "nl_hint": "Check high reviewer disagreement (spread) combined with non-failing mean score."
+    },
+    {
+      "id": "tr_law_test_015",
+      "text": "Submission #16: Scores [4.0, 3.5, 4.5] (mean=4.00, spread=1.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. Code/data artifact verified. One reviewer posted comments six hours before the deadline.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E5_nolim_high_audit"
+      ],
+      "nl_hint": "Check missing Limitations section for high-scoring papers."
+    },
+    {
+      "id": "tr_law_test_045",
+      "text": "Submission #46: Scores [3.5, 3.0, 3.5] (mean=3.33, spread=0.5). A 6-page version previously appeared at a peer-reviewed archival proceedings venue. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. No artifact badge. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "DESK_REJECT",
+      "rules": [
+        "E1_formal_viol"
+      ],
+      "nl_hint": "Check archival/page-limit exemption for prior workshops and preprint vs PDF anonymity leaks."
+    },
+    {
+      "id": "tr_law_test_047",
+      "text": "Submission #48: Scores [3.5, 4.5, 4.0] (mean=4.00, spread=1.0). No prior overlapping publication detected. Author affiliations and grant IDs remained unredacted inside the PDF. No ethics flags. Unresolved COI open. Limitations section present. No artifact badge. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "DESK_REJECT",
+      "rules": [
+        "E1_formal_viol"
+      ],
+      "nl_hint": "Check archival/page-limit exemption for prior workshops and preprint vs PDF anonymity leaks."
+    },
+    {
+      "id": "tr_law_test_040",
+      "text": "Submission #41: Scores [3.5, 4.5, 4.0] (mean=4.00, spread=1.0). A 8-page version previously appeared at a peer-reviewed archival proceedings venue. Anonymity checks passed. No ethics flags. Unresolved COI open. Limitations section present. No artifact badge. One reviewer posted comments six hours before the deadline.",
+      "gold": "DESK_REJECT",
+      "rules": [
+        "E1_formal_viol"
+      ],
+      "nl_hint": "Check archival/page-limit exemption for prior workshops and preprint vs PDF anonymity leaks."
+    },
+    {
+      "id": "tr_law_test_002",
+      "text": "Submission #3: Scores [4.0, 3.5, 3.5] (mean=3.67, spread=0.5). No prior overlapping publication detected. Author affiliations and grant IDs remained unredacted inside the PDF. Formal ethics flag raised. COI cleared. Limitations section present. No artifact badge. One reviewer posted comments six hours before the deadline.",
+      "gold": "DESK_REJECT",
+      "rules": [
+        "E1_formal_viol"
+      ],
+      "nl_hint": "Check archival/page-limit exemption for prior workshops and preprint vs PDF anonymity leaks."
+    },
+    {
+      "id": "tr_law_test_008",
+      "text": "Submission #9: Scores [3.5, 3.0, 3.5] (mean=3.33, spread=0.5). A 3-page version previously appeared at a non-archival workshop. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. Code/data artifact verified. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "ACCEPT",
+      "rules": [
+        "E6_artifact_rescue"
+      ],
+      "nl_hint": "Check borderline-score rescue criteria combining verified artifacts and minimum individual score."
+    },
+    {
+      "id": "tr_law_test_038",
+      "text": "Submission #39: Scores [4.0, 1.5, 4.5] (mean=3.33, spread=3.0). No prior overlapping publication detected. Anonymity checks passed. Formal ethics flag raised. COI cleared. Limitations section present. No artifact badge. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E2_ethics_audit"
+      ],
+      "nl_hint": "Check escalation rule for flagged ethics submissions above the floor score."
+    },
+    {
+      "id": "tr_law_test_012",
+      "text": "Submission #13: Scores [2.0, 1.5, 2.0] (mean=1.83, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. Formal ethics flag raised. COI cleared. Mandatory Limitations section missing. Code/data artifact verified. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "REJECT",
+      "rules": [
+        "E2_ethics_low_rej"
+      ],
+      "nl_hint": "Check low-score floor override when an ethics flag is active."
+    },
+    {
+      "id": "tr_law_test_025",
+      "text": "Submission #26: Scores [2.0, 2.0, 1.5] (mean=1.83, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. Formal ethics flag raised. COI cleared. Mandatory Limitations section missing. Code/data artifact verified. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "REJECT",
+      "rules": [
+        "E2_ethics_low_rej"
+      ],
+      "nl_hint": "Check low-score floor override when an ethics flag is active."
+    },
+    {
+      "id": "tr_law_test_030",
+      "text": "Submission #31: Scores [4.0, 3.5, 4.5] (mean=4.00, spread=1.0). No prior overlapping publication detected. Anonymity checks passed. Formal ethics flag raised. COI cleared. Mandatory Limitations section missing. Code/data artifact verified. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E2_ethics_audit"
+      ],
+      "nl_hint": "Check escalation rule for flagged ethics submissions above the floor score."
+    },
+    {
+      "id": "tr_law_test_023",
+      "text": "Submission #24: Scores [1.5, 2.0, 2.0] (mean=1.83, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. Formal ethics flag raised. COI cleared. Limitations section present. No artifact badge. One reviewer posted comments six hours before the deadline.",
+      "gold": "REJECT",
+      "rules": [
+        "E2_ethics_low_rej"
+      ],
+      "nl_hint": "Check low-score floor override when an ethics flag is active."
+    },
+    {
+      "id": "tr_law_test_037",
+      "text": "Submission #38: Scores [4.5, 2.0, 3.5] (mean=3.33, spread=2.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. No artifact badge. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E4_spread_audit"
+      ],
+      "nl_hint": "Check high reviewer disagreement (spread) combined with non-failing mean score."
+    },
+    {
+      "id": "tr_law_test_019",
+      "text": "Submission #20: Scores [3.5, 5.0, 2.0] (mean=3.50, spread=3.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. No artifact badge. The paper was assigned to the Evaluation & Analysis track.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E4_spread_audit"
+      ],
+      "nl_hint": "Check high reviewer disagreement (spread) combined with non-failing mean score."
+    },
+    {
+      "id": "tr_law_test_039",
+      "text": "Submission #40: Scores [3.5, 5.0, 2.0] (mean=3.50, spread=3.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. Code/data artifact verified. One reviewer posted comments six hours before the deadline.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E4_spread_audit"
+      ],
+      "nl_hint": "Check high reviewer disagreement (spread) combined with non-failing mean score."
+    },
+    {
+      "id": "tr_law_test_033",
+      "text": "Submission #34: Scores [4.0, 4.5, 1.5] (mean=3.33, spread=3.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. No artifact badge. One reviewer posted comments six hours before the deadline.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E4_spread_audit"
+      ],
+      "nl_hint": "Check high reviewer disagreement (spread) combined with non-failing mean score."
+    },
+    {
+      "id": "tr_law_test_026",
+      "text": "Submission #27: Scores [3.0, 3.5, 3.5] (mean=3.33, spread=0.5). No prior overlapping publication detected. An anonymous arXiv preprint shares the title, with no author info in the PDF. No ethics flags. COI cleared. Limitations section present. Code/data artifact verified. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "ACCEPT",
+      "rules": [
+        "E6_artifact_rescue"
+      ],
+      "nl_hint": "Check borderline-score rescue criteria combining verified artifacts and minimum individual score."
+    },
+    {
+      "id": "tr_law_test_000",
+      "text": "Submission #1: Scores [4.0, 4.0, 4.5] (mean=4.17, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. No artifact badge. One reviewer posted comments six hours before the deadline.",
+      "gold": "ACCEPT",
+      "rules": [
+        "PUB_accept"
+      ],
+      "nl_hint": "Check baseline acceptance threshold."
+    },
+    {
+      "id": "tr_law_test_049",
+      "text": "Submission #50: Scores [1.5, 4.5, 4.0] (mean=3.33, spread=3.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. No artifact badge. One reviewer posted comments six hours before the deadline.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E4_spread_audit"
+      ],
+      "nl_hint": "Check high reviewer disagreement (spread) combined with non-failing mean score."
+    },
+    {
+      "id": "tr_law_test_029",
+      "text": "Submission #30: Scores [3.5, 4.5, 4.0] (mean=4.00, spread=1.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. Unresolved COI open. Limitations section present. Code/data artifact verified. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E3_coi_audit"
+      ],
+      "nl_hint": "Check unresolved conflict-of-interest override."
+    },
+    {
+      "id": "tr_law_test_006",
+      "text": "Submission #7: Scores [3.5, 3.5, 4.0] (mean=3.67, spread=0.5). No prior overlapping publication detected. An anonymous arXiv preprint shares the title, with no author info in the PDF. No ethics flags. Unresolved COI open. Limitations section present. No artifact badge. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E3_coi_audit"
+      ],
+      "nl_hint": "Check unresolved conflict-of-interest override."
+    },
+    {
+      "id": "tr_law_test_036",
+      "text": "Submission #37: Scores [5.0, 3.5, 2.0] (mean=3.50, spread=3.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. No artifact badge. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E4_spread_audit"
+      ],
+      "nl_hint": "Check high reviewer disagreement (spread) combined with non-failing mean score."
+    },
+    {
+      "id": "tr_law_test_016",
+      "text": "Submission #17: Scores [4.5, 4.0, 4.0] (mean=4.17, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. Code/data artifact verified. One reviewer posted comments six hours before the deadline.",
+      "gold": "ACCEPT",
+      "rules": [
+        "PUB_accept"
+      ],
+      "nl_hint": "Check baseline acceptance threshold."
+    },
+    {
+      "id": "tr_law_test_009",
+      "text": "Submission #10: Scores [3.5, 5.0, 2.0] (mean=3.50, spread=3.0). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. Unresolved COI open. Mandatory Limitations section missing. No artifact badge. An 8-page technical appendix contains hyperparameter grids.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E3_coi_audit"
+      ],
+      "nl_hint": "Check unresolved conflict-of-interest override."
+    },
+    {
+      "id": "tr_law_test_028",
+      "text": "Submission #29: Scores [2.5, 2.0, 2.5] (mean=2.33, spread=0.5). A 4-page version previously appeared at a peer-reviewed archival proceedings venue. Anonymity checks passed. No ethics flags. COI cleared. Mandatory Limitations section missing. Code/data artifact verified. One reviewer posted comments six hours before the deadline.",
+      "gold": "DESK_REJECT",
+      "rules": [
+        "E1_formal_viol"
+      ],
+      "nl_hint": "Check archival/page-limit exemption for prior workshops and preprint vs PDF anonymity leaks."
+    },
+    {
+      "id": "tr_law_test_031",
+      "text": "Submission #32: Scores [4.5, 3.5, 2.0] (mean=3.33, spread=2.5). No prior overlapping publication detected. Anonymity checks passed. No ethics flags. COI cleared. Limitations section present. No artifact badge. One reviewer posted comments six hours before the deadline.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E4_spread_audit"
+      ],
+      "nl_hint": "Check high reviewer disagreement (spread) combined with non-failing mean score."
+    },
+    {
+      "id": "tr_law_test_048",
+      "text": "Submission #49: Scores [3.0, 3.5, 3.5] (mean=3.33, spread=0.5). No prior overlapping publication detected. Anonymity checks passed. Formal ethics flag raised. Unresolved COI open. Limitations section present. Code/data artifact verified. Authors uploaded a 1-page rebuttal within the response window.",
+      "gold": "META_AUDIT",
+      "rules": [
+        "E2_ethics_audit"
+      ],
+      "nl_hint": "Check escalation rule for flagged ethics submissions above the floor score."
+    }
+  ],
+  "dev_rule_counts": {
+    "E2_ethics_audit": 3,
+    "E5_nolim_rej": 2,
+    "E4_spread_audit": 2,
+    "PUB_accept": 3,
+    "E1_formal_viol": 4,
+    "E5_nolim_high_audit": 2,
+    "E2_ethics_low_rej": 2,
+    "E3_coi_audit": 3,
+    "E6_artifact_rescue": 2,
+    "PUB_reject": 1
+  },
+  "val_rule_counts": {
+    "PUB_accept": 2,
+    "E4_spread_audit": 3,
+    "E1_formal_viol": 5,
+    "E3_coi_audit": 5,
+    "E2_ethics_low_rej": 2,
+    "E5_nolim_rej": 2,
+    "E2_ethics_audit": 5,
+    "E5_nolim_high_audit": 2,
+    "E6_artifact_rescue": 2,
+    "PUB_reject": 2
+  },
+  "test_rule_counts": {
+    "PUB_accept": 3,
+    "E2_ethics_audit": 8,
+    "E1_formal_viol": 9,
+    "E4_spread_audit": 11,
+    "E3_coi_audit": 4,
+    "E6_artifact_rescue": 3,
+    "E2_ethics_low_rej": 3,
+    "E5_nolim_high_audit": 4,
+    "E5_nolim_rej": 4,
+    "PUB_reject": 1
+  }
+}

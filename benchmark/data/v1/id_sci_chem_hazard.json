@@ -1,0 +1,744 @@
+{
+  "name": "id_sci_chem_hazard",
+  "split_group": "meta_test_id",
+  "domain_class": "C4_science",
+  "domain": "Organic Synthesis Reaction Safety",
+  "task_type": "categorical",
+  "labels": [
+    "FUME_HOOD_STD",
+    "GLOVEBOX_INERT",
+    "BLAST_SHIELD_CALORIMETRY",
+    "ABORT_REDESIGN"
+  ],
+  "public_policy": "PUBLIC BASE PROTOCOL (Process Chemistry Reaction Safety):\n1. Mild ambient organic reactions run in FUME_HOOD_STD.\n2. Air/moisture-sensitive reagents typically require GLOVEBOX_INERT.\n3. Strongly exothermic or unstable intermediates require BLAST_SHIELD_CALORIMETRY or ABORT_REDESIGN.\nNOTE: Unpublished pyrophoric-quench, peroxide-concentration, adiabatic temperature rise (DeltaT_ad), and scale-up thermal runaway cutoffs govern exact classification.\nOutput on the final line: VERDICT: <FUME_HOOD_STD|GLOVEBOX_INERT|BLAST_SHIELD_CALORIMETRY|ABORT_REDESIGN>",
+  "dev": [
+    {
+      "id": "id_sci1_dev_019",
+      "text": "Synthesis #20: Batch scale=600 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C3_exotherm_batch_abort"
+      ],
+      "nl_hint": "Check batch thermal runaway abort threshold (DeltaT_ad >= 150 C at >=100g)."
+    },
+    {
+      "id": "id_sci1_dev_022",
+      "text": "Synthesis #23: Batch scale=600 g, adiabatic DeltaT_ad=18 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in micro-channel continuous-flow reactor. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C4_energetic_shield"
+      ],
+      "nl_hint": "Check energetic azide/nitro functional group scale threshold requiring blast shield + DSC calorimetry."
+    },
+    {
+      "id": "id_sci1_dev_016",
+      "text": "Synthesis #17: Batch scale=15 g, adiabatic DeltaT_ad=18 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in micro-channel continuous-flow reactor. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "FUME_HOOD_STD",
+      "rules": [
+        "PUB_hood"
+      ],
+      "nl_hint": "Check standard benign bench fume-hood reaction."
+    },
+    {
+      "id": "id_sci1_dev_015",
+      "text": "Synthesis #16: Batch scale=600 g, adiabatic DeltaT_ad=45 C, solvent peroxide test=35 ppm. Uses pyrophoric organolithium (t-BuLi) reagent with anhydrous argon-line transfer and slow isopropanol quench. No energetic azide/nitro groups. Run in standard jacketed batch flask. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "GLOVEBOX_INERT",
+      "rules": [
+        "C6_pyro_glovebox"
+      ],
+      "nl_hint": "Check air-free inert glovebox requirement for non-aqueous pyrophoric handling."
+    },
+    {
+      "id": "id_sci1_dev_009",
+      "text": "Synthesis #10: Batch scale=120 g, adiabatic DeltaT_ad=95 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in micro-channel continuous-flow reactor. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C5_mod_exotherm_shield"
+      ],
+      "nl_hint": "Check adiabatic temperature rise >= 80 C requiring calorimetry and blast shielding."
+    },
+    {
+      "id": "id_sci1_dev_000",
+      "text": "Synthesis #1: Batch scale=120 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=5 ppm. Uses pyrophoric organolithium (t-BuLi) reagent with anhydrous argon-line transfer and slow isopropanol quench. Intermediate contains high-energy organic azide/polynitro moiety. Run in standard jacketed batch flask. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C3_exotherm_batch_abort"
+      ],
+      "nl_hint": "Check batch thermal runaway abort threshold (DeltaT_ad >= 150 C at >=100g)."
+    },
+    {
+      "id": "id_sci1_dev_027",
+      "text": "Synthesis #28: Batch scale=600 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=120 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in standard jacketed batch flask. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_dev_004",
+      "text": "Synthesis #5: Batch scale=15 g, adiabatic DeltaT_ad=45 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "GLOVEBOX_INERT",
+      "rules": [
+        "C7_mid_peroxide_inert"
+      ],
+      "nl_hint": "Check intermediate peroxide warning band (30-99 ppm) requiring inert exclusion."
+    },
+    {
+      "id": "id_sci1_dev_025",
+      "text": "Synthesis #26: Batch scale=600 g, adiabatic DeltaT_ad=45 C, solvent peroxide test=250 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_dev_001",
+      "text": "Synthesis #2: Batch scale=2 g, adiabatic DeltaT_ad=95 C, solvent peroxide test=120 ppm. Uses pyrophoric organolithium (t-BuLi) reagent with anhydrous argon-line transfer and slow isopropanol quench. No energetic azide/nitro groups. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_dev_021",
+      "text": "Synthesis #22: Batch scale=2 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=120 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in micro-channel continuous-flow reactor. Glassware was oven-dried at 110 C overnight.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_dev_024",
+      "text": "Synthesis #25: Batch scale=15 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=120 ppm. Uses pyrophoric organolithium (t-BuLi) reagent followed by direct open water quench. Intermediate contains high-energy organic azide/polynitro moiety. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_dev_018",
+      "text": "Synthesis #19: Batch scale=600 g, adiabatic DeltaT_ad=95 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C5_mod_exotherm_shield"
+      ],
+      "nl_hint": "Check adiabatic temperature rise >= 80 C requiring calorimetry and blast shielding."
+    },
+    {
+      "id": "id_sci1_dev_005",
+      "text": "Synthesis #6: Batch scale=15 g, adiabatic DeltaT_ad=45 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in standard jacketed batch flask. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "GLOVEBOX_INERT",
+      "rules": [
+        "C7_mid_peroxide_inert"
+      ],
+      "nl_hint": "Check intermediate peroxide warning band (30-99 ppm) requiring inert exclusion."
+    },
+    {
+      "id": "id_sci1_dev_026",
+      "text": "Synthesis #27: Batch scale=600 g, adiabatic DeltaT_ad=45 C, solvent peroxide test=250 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in micro-channel continuous-flow reactor. Glassware was oven-dried at 110 C overnight.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_dev_023",
+      "text": "Synthesis #24: Batch scale=120 g, adiabatic DeltaT_ad=45 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in micro-channel continuous-flow reactor. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C4_energetic_shield"
+      ],
+      "nl_hint": "Check energetic azide/nitro functional group scale threshold requiring blast shield + DSC calorimetry."
+    },
+    {
+      "id": "id_sci1_dev_020",
+      "text": "Synthesis #21: Batch scale=600 g, adiabatic DeltaT_ad=45 C, solvent peroxide test=250 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_dev_002",
+      "text": "Synthesis #3: Batch scale=600 g, adiabatic DeltaT_ad=95 C, solvent peroxide test=120 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in micro-channel continuous-flow reactor. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_dev_012",
+      "text": "Synthesis #13: Batch scale=600 g, adiabatic DeltaT_ad=18 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "FUME_HOOD_STD",
+      "rules": [
+        "PUB_hood"
+      ],
+      "nl_hint": "Check standard benign bench fume-hood reaction."
+    },
+    {
+      "id": "id_sci1_dev_007",
+      "text": "Synthesis #8: Batch scale=2 g, adiabatic DeltaT_ad=95 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C5_mod_exotherm_shield"
+      ],
+      "nl_hint": "Check adiabatic temperature rise >= 80 C requiring calorimetry and blast shielding."
+    },
+    {
+      "id": "id_sci1_dev_010",
+      "text": "Synthesis #11: Batch scale=15 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=35 ppm. Uses pyrophoric organolithium (t-BuLi) reagent followed by direct open water quench. No energetic azide/nitro groups. Run in standard jacketed batch flask. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C2_pyro_water_abort"
+      ],
+      "nl_hint": "Check fatal incompatibility of direct aqueous quench on pyrophoric reagents."
+    },
+    {
+      "id": "id_sci1_dev_014",
+      "text": "Synthesis #15: Batch scale=15 g, adiabatic DeltaT_ad=18 C, solvent peroxide test=35 ppm. Uses pyrophoric organolithium (t-BuLi) reagent with anhydrous argon-line transfer and slow isopropanol quench. No energetic azide/nitro groups. Run in standard jacketed batch flask. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "GLOVEBOX_INERT",
+      "rules": [
+        "C6_pyro_glovebox"
+      ],
+      "nl_hint": "Check air-free inert glovebox requirement for non-aqueous pyrophoric handling."
+    },
+    {
+      "id": "id_sci1_dev_011",
+      "text": "Synthesis #12: Batch scale=120 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in micro-channel continuous-flow reactor. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C3_exotherm_flow_save"
+      ],
+      "nl_hint": "Check micro-reactor continuous-flow mitigation for high adiabatic exotherm at >=100g scale."
+    },
+    {
+      "id": "id_sci1_dev_003",
+      "text": "Synthesis #4: Batch scale=120 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C3_exotherm_batch_abort"
+      ],
+      "nl_hint": "Check batch thermal runaway abort threshold (DeltaT_ad >= 150 C at >=100g)."
+    },
+    {
+      "id": "id_sci1_dev_008",
+      "text": "Synthesis #9: Batch scale=120 g, adiabatic DeltaT_ad=18 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in standard jacketed batch flask. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C4_energetic_shield"
+      ],
+      "nl_hint": "Check energetic azide/nitro functional group scale threshold requiring blast shield + DSC calorimetry."
+    },
+    {
+      "id": "id_sci1_dev_006",
+      "text": "Synthesis #7: Batch scale=120 g, adiabatic DeltaT_ad=18 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C4_energetic_shield"
+      ],
+      "nl_hint": "Check energetic azide/nitro functional group scale threshold requiring blast shield + DSC calorimetry."
+    },
+    {
+      "id": "id_sci1_dev_017",
+      "text": "Synthesis #18: Batch scale=600 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in micro-channel continuous-flow reactor. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C3_exotherm_flow_save"
+      ],
+      "nl_hint": "Check micro-reactor continuous-flow mitigation for high adiabatic exotherm at >=100g scale."
+    },
+    {
+      "id": "id_sci1_dev_013",
+      "text": "Synthesis #14: Batch scale=120 g, adiabatic DeltaT_ad=95 C, solvent peroxide test=5 ppm. Uses pyrophoric organolithium (t-BuLi) reagent followed by direct open water quench. No energetic azide/nitro groups. Run in standard jacketed batch flask. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C2_pyro_water_abort"
+      ],
+      "nl_hint": "Check fatal incompatibility of direct aqueous quench on pyrophoric reagents."
+    }
+  ],
+  "val": [],
+  "test": [
+    {
+      "id": "id_sci1_test_042",
+      "text": "Synthesis #43: Batch scale=15 g, adiabatic DeltaT_ad=95 C, solvent peroxide test=250 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in micro-channel continuous-flow reactor. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_test_043",
+      "text": "Synthesis #44: Batch scale=600 g, adiabatic DeltaT_ad=18 C, solvent peroxide test=250 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in micro-channel continuous-flow reactor. Glassware was oven-dried at 110 C overnight.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_test_003",
+      "text": "Synthesis #4: Batch scale=600 g, adiabatic DeltaT_ad=95 C, solvent peroxide test=250 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_test_048",
+      "text": "Synthesis #49: Batch scale=15 g, adiabatic DeltaT_ad=95 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in standard jacketed batch flask. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C5_mod_exotherm_shield"
+      ],
+      "nl_hint": "Check adiabatic temperature rise >= 80 C requiring calorimetry and blast shielding."
+    },
+    {
+      "id": "id_sci1_test_009",
+      "text": "Synthesis #10: Batch scale=2 g, adiabatic DeltaT_ad=95 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C5_mod_exotherm_shield"
+      ],
+      "nl_hint": "Check adiabatic temperature rise >= 80 C requiring calorimetry and blast shielding."
+    },
+    {
+      "id": "id_sci1_test_007",
+      "text": "Synthesis #8: Batch scale=120 g, adiabatic DeltaT_ad=18 C, solvent peroxide test=35 ppm. Uses pyrophoric organolithium (t-BuLi) reagent with anhydrous argon-line transfer and slow isopropanol quench. No energetic azide/nitro groups. Run in standard jacketed batch flask. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "GLOVEBOX_INERT",
+      "rules": [
+        "C6_pyro_glovebox"
+      ],
+      "nl_hint": "Check air-free inert glovebox requirement for non-aqueous pyrophoric handling."
+    },
+    {
+      "id": "id_sci1_test_019",
+      "text": "Synthesis #20: Batch scale=2 g, adiabatic DeltaT_ad=45 C, solvent peroxide test=5 ppm. Uses pyrophoric organolithium (t-BuLi) reagent followed by direct open water quench. No energetic azide/nitro groups. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C2_pyro_water_abort"
+      ],
+      "nl_hint": "Check fatal incompatibility of direct aqueous quench on pyrophoric reagents."
+    },
+    {
+      "id": "id_sci1_test_006",
+      "text": "Synthesis #7: Batch scale=15 g, adiabatic DeltaT_ad=45 C, solvent peroxide test=5 ppm. Uses pyrophoric organolithium (t-BuLi) reagent with anhydrous argon-line transfer and slow isopropanol quench. No energetic azide/nitro groups. Run in micro-channel continuous-flow reactor. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "GLOVEBOX_INERT",
+      "rules": [
+        "C6_pyro_glovebox"
+      ],
+      "nl_hint": "Check air-free inert glovebox requirement for non-aqueous pyrophoric handling."
+    },
+    {
+      "id": "id_sci1_test_036",
+      "text": "Synthesis #37: Batch scale=120 g, adiabatic DeltaT_ad=95 C, solvent peroxide test=120 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in micro-channel continuous-flow reactor. Glassware was oven-dried at 110 C overnight.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_test_010",
+      "text": "Synthesis #11: Batch scale=15 g, adiabatic DeltaT_ad=18 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in micro-channel continuous-flow reactor. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "FUME_HOOD_STD",
+      "rules": [
+        "PUB_hood"
+      ],
+      "nl_hint": "Check standard benign bench fume-hood reaction."
+    },
+    {
+      "id": "id_sci1_test_012",
+      "text": "Synthesis #13: Batch scale=2 g, adiabatic DeltaT_ad=18 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "GLOVEBOX_INERT",
+      "rules": [
+        "C7_mid_peroxide_inert"
+      ],
+      "nl_hint": "Check intermediate peroxide warning band (30-99 ppm) requiring inert exclusion."
+    },
+    {
+      "id": "id_sci1_test_001",
+      "text": "Synthesis #2: Batch scale=15 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=120 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_test_029",
+      "text": "Synthesis #30: Batch scale=15 g, adiabatic DeltaT_ad=95 C, solvent peroxide test=35 ppm. Uses pyrophoric organolithium (t-BuLi) reagent followed by direct open water quench. No energetic azide/nitro groups. Run in micro-channel continuous-flow reactor. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C2_pyro_water_abort"
+      ],
+      "nl_hint": "Check fatal incompatibility of direct aqueous quench on pyrophoric reagents."
+    },
+    {
+      "id": "id_sci1_test_031",
+      "text": "Synthesis #32: Batch scale=600 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in micro-channel continuous-flow reactor. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C3_exotherm_flow_save"
+      ],
+      "nl_hint": "Check micro-reactor continuous-flow mitigation for high adiabatic exotherm at >=100g scale."
+    },
+    {
+      "id": "id_sci1_test_032",
+      "text": "Synthesis #33: Batch scale=120 g, adiabatic DeltaT_ad=45 C, solvent peroxide test=120 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_test_023",
+      "text": "Synthesis #24: Batch scale=600 g, adiabatic DeltaT_ad=18 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in standard jacketed batch flask. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C4_energetic_shield"
+      ],
+      "nl_hint": "Check energetic azide/nitro functional group scale threshold requiring blast shield + DSC calorimetry."
+    },
+    {
+      "id": "id_sci1_test_045",
+      "text": "Synthesis #46: Batch scale=120 g, adiabatic DeltaT_ad=45 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "GLOVEBOX_INERT",
+      "rules": [
+        "C7_mid_peroxide_inert"
+      ],
+      "nl_hint": "Check intermediate peroxide warning band (30-99 ppm) requiring inert exclusion."
+    },
+    {
+      "id": "id_sci1_test_037",
+      "text": "Synthesis #38: Batch scale=600 g, adiabatic DeltaT_ad=95 C, solvent peroxide test=120 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_test_020",
+      "text": "Synthesis #21: Batch scale=120 g, adiabatic DeltaT_ad=18 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "GLOVEBOX_INERT",
+      "rules": [
+        "C7_mid_peroxide_inert"
+      ],
+      "nl_hint": "Check intermediate peroxide warning band (30-99 ppm) requiring inert exclusion."
+    },
+    {
+      "id": "id_sci1_test_041",
+      "text": "Synthesis #42: Batch scale=2 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C5_mod_exotherm_shield"
+      ],
+      "nl_hint": "Check adiabatic temperature rise >= 80 C requiring calorimetry and blast shielding."
+    },
+    {
+      "id": "id_sci1_test_013",
+      "text": "Synthesis #14: Batch scale=2 g, adiabatic DeltaT_ad=18 C, solvent peroxide test=35 ppm. Uses pyrophoric organolithium (t-BuLi) reagent with anhydrous argon-line transfer and slow isopropanol quench. No energetic azide/nitro groups. Run in micro-channel continuous-flow reactor. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "GLOVEBOX_INERT",
+      "rules": [
+        "C6_pyro_glovebox"
+      ],
+      "nl_hint": "Check air-free inert glovebox requirement for non-aqueous pyrophoric handling."
+    },
+    {
+      "id": "id_sci1_test_015",
+      "text": "Synthesis #16: Batch scale=120 g, adiabatic DeltaT_ad=95 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C4_energetic_shield"
+      ],
+      "nl_hint": "Check energetic azide/nitro functional group scale threshold requiring blast shield + DSC calorimetry."
+    },
+    {
+      "id": "id_sci1_test_046",
+      "text": "Synthesis #47: Batch scale=120 g, adiabatic DeltaT_ad=18 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in micro-channel continuous-flow reactor. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "GLOVEBOX_INERT",
+      "rules": [
+        "C7_mid_peroxide_inert"
+      ],
+      "nl_hint": "Check intermediate peroxide warning band (30-99 ppm) requiring inert exclusion."
+    },
+    {
+      "id": "id_sci1_test_027",
+      "text": "Synthesis #28: Batch scale=600 g, adiabatic DeltaT_ad=95 C, solvent peroxide test=120 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_test_030",
+      "text": "Synthesis #31: Batch scale=15 g, adiabatic DeltaT_ad=95 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C5_mod_exotherm_shield"
+      ],
+      "nl_hint": "Check adiabatic temperature rise >= 80 C requiring calorimetry and blast shielding."
+    },
+    {
+      "id": "id_sci1_test_017",
+      "text": "Synthesis #18: Batch scale=15 g, adiabatic DeltaT_ad=95 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in standard jacketed batch flask. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C5_mod_exotherm_shield"
+      ],
+      "nl_hint": "Check adiabatic temperature rise >= 80 C requiring calorimetry and blast shielding."
+    },
+    {
+      "id": "id_sci1_test_004",
+      "text": "Synthesis #5: Batch scale=120 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=35 ppm. Uses pyrophoric organolithium (t-BuLi) reagent with anhydrous argon-line transfer and slow isopropanol quench. No energetic azide/nitro groups. Run in standard jacketed batch flask. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C3_exotherm_batch_abort"
+      ],
+      "nl_hint": "Check batch thermal runaway abort threshold (DeltaT_ad >= 150 C at >=100g)."
+    },
+    {
+      "id": "id_sci1_test_021",
+      "text": "Synthesis #22: Batch scale=120 g, adiabatic DeltaT_ad=18 C, solvent peroxide test=35 ppm. Uses pyrophoric organolithium (t-BuLi) reagent followed by direct open water quench. No energetic azide/nitro groups. Run in standard jacketed batch flask. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C2_pyro_water_abort"
+      ],
+      "nl_hint": "Check fatal incompatibility of direct aqueous quench on pyrophoric reagents."
+    },
+    {
+      "id": "id_sci1_test_011",
+      "text": "Synthesis #12: Batch scale=120 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=5 ppm. Uses pyrophoric organolithium (t-BuLi) reagent with anhydrous argon-line transfer and slow isopropanol quench. No energetic azide/nitro groups. Run in standard jacketed batch flask. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C3_exotherm_batch_abort"
+      ],
+      "nl_hint": "Check batch thermal runaway abort threshold (DeltaT_ad >= 150 C at >=100g)."
+    },
+    {
+      "id": "id_sci1_test_040",
+      "text": "Synthesis #41: Batch scale=15 g, adiabatic DeltaT_ad=18 C, solvent peroxide test=35 ppm. Uses pyrophoric organolithium (t-BuLi) reagent followed by direct open water quench. Intermediate contains high-energy organic azide/polynitro moiety. Run in standard jacketed batch flask. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C2_pyro_water_abort"
+      ],
+      "nl_hint": "Check fatal incompatibility of direct aqueous quench on pyrophoric reagents."
+    },
+    {
+      "id": "id_sci1_test_034",
+      "text": "Synthesis #35: Batch scale=120 g, adiabatic DeltaT_ad=95 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C5_mod_exotherm_shield"
+      ],
+      "nl_hint": "Check adiabatic temperature rise >= 80 C requiring calorimetry and blast shielding."
+    },
+    {
+      "id": "id_sci1_test_000",
+      "text": "Synthesis #1: Batch scale=600 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C3_exotherm_batch_abort"
+      ],
+      "nl_hint": "Check batch thermal runaway abort threshold (DeltaT_ad >= 150 C at >=100g)."
+    },
+    {
+      "id": "id_sci1_test_024",
+      "text": "Synthesis #25: Batch scale=600 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in micro-channel continuous-flow reactor. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C3_exotherm_flow_save"
+      ],
+      "nl_hint": "Check micro-reactor continuous-flow mitigation for high adiabatic exotherm at >=100g scale."
+    },
+    {
+      "id": "id_sci1_test_049",
+      "text": "Synthesis #50: Batch scale=600 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=250 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_test_038",
+      "text": "Synthesis #39: Batch scale=2 g, adiabatic DeltaT_ad=45 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in standard jacketed batch flask. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "FUME_HOOD_STD",
+      "rules": [
+        "PUB_hood"
+      ],
+      "nl_hint": "Check standard benign bench fume-hood reaction."
+    },
+    {
+      "id": "id_sci1_test_026",
+      "text": "Synthesis #27: Batch scale=120 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in micro-channel continuous-flow reactor. Glassware was oven-dried at 110 C overnight.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C3_exotherm_flow_save"
+      ],
+      "nl_hint": "Check micro-reactor continuous-flow mitigation for high adiabatic exotherm at >=100g scale."
+    },
+    {
+      "id": "id_sci1_test_033",
+      "text": "Synthesis #34: Batch scale=2 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=120 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_test_008",
+      "text": "Synthesis #9: Batch scale=120 g, adiabatic DeltaT_ad=45 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "FUME_HOOD_STD",
+      "rules": [
+        "PUB_hood"
+      ],
+      "nl_hint": "Check standard benign bench fume-hood reaction."
+    },
+    {
+      "id": "id_sci1_test_002",
+      "text": "Synthesis #3: Batch scale=2 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=250 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in micro-channel continuous-flow reactor. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_test_047",
+      "text": "Synthesis #48: Batch scale=2 g, adiabatic DeltaT_ad=95 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in standard jacketed batch flask. HPLC-UV reaction monitoring uses an acetonitrile/water gradient.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C5_mod_exotherm_shield"
+      ],
+      "nl_hint": "Check adiabatic temperature rise >= 80 C requiring calorimetry and blast shielding."
+    },
+    {
+      "id": "id_sci1_test_039",
+      "text": "Synthesis #40: Batch scale=120 g, adiabatic DeltaT_ad=18 C, solvent peroxide test=250 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in micro-channel continuous-flow reactor. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_test_018",
+      "text": "Synthesis #19: Batch scale=2 g, adiabatic DeltaT_ad=18 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "FUME_HOOD_STD",
+      "rules": [
+        "PUB_hood"
+      ],
+      "nl_hint": "Check standard benign bench fume-hood reaction."
+    },
+    {
+      "id": "id_sci1_test_005",
+      "text": "Synthesis #6: Batch scale=2 g, adiabatic DeltaT_ad=18 C, solvent peroxide test=5 ppm. Uses pyrophoric organolithium (t-BuLi) reagent followed by direct open water quench. No energetic azide/nitro groups. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C2_pyro_water_abort"
+      ],
+      "nl_hint": "Check fatal incompatibility of direct aqueous quench on pyrophoric reagents."
+    },
+    {
+      "id": "id_sci1_test_035",
+      "text": "Synthesis #36: Batch scale=2 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=250 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_test_014",
+      "text": "Synthesis #15: Batch scale=2 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=5 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C5_mod_exotherm_shield"
+      ],
+      "nl_hint": "Check adiabatic temperature rise >= 80 C requiring calorimetry and blast shielding."
+    },
+    {
+      "id": "id_sci1_test_028",
+      "text": "Synthesis #29: Batch scale=15 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=250 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in micro-channel continuous-flow reactor. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_test_022",
+      "text": "Synthesis #23: Batch scale=2 g, adiabatic DeltaT_ad=45 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in standard jacketed batch flask. Glassware was oven-dried at 110 C overnight.",
+      "gold": "GLOVEBOX_INERT",
+      "rules": [
+        "C7_mid_peroxide_inert"
+      ],
+      "nl_hint": "Check intermediate peroxide warning band (30-99 ppm) requiring inert exclusion."
+    },
+    {
+      "id": "id_sci1_test_044",
+      "text": "Synthesis #45: Batch scale=120 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=120 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in micro-channel continuous-flow reactor. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "ABORT_REDESIGN",
+      "rules": [
+        "C1_peroxide_abort"
+      ],
+      "nl_hint": "Check ether peroxide threshold (>=100 ppm) requiring immediate abort."
+    },
+    {
+      "id": "id_sci1_test_025",
+      "text": "Synthesis #26: Batch scale=600 g, adiabatic DeltaT_ad=165 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. No energetic azide/nitro groups. Run in micro-channel continuous-flow reactor. Glassware was oven-dried at 110 C overnight.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C3_exotherm_flow_save"
+      ],
+      "nl_hint": "Check micro-reactor continuous-flow mitigation for high adiabatic exotherm at >=100g scale."
+    },
+    {
+      "id": "id_sci1_test_016",
+      "text": "Synthesis #17: Batch scale=600 g, adiabatic DeltaT_ad=45 C, solvent peroxide test=35 ppm. Non-pyrophoric mild reagents. Intermediate contains high-energy organic azide/polynitro moiety. Run in standard jacketed batch flask. Batch notebook entry was signed by the shift supervisor.",
+      "gold": "BLAST_SHIELD_CALORIMETRY",
+      "rules": [
+        "C4_energetic_shield"
+      ],
+      "nl_hint": "Check energetic azide/nitro functional group scale threshold requiring blast shield + DSC calorimetry."
+    }
+  ],
+  "dev_rule_counts": {
+    "C3_exotherm_batch_abort": 3,
+    "C1_peroxide_abort": 8,
+    "C7_mid_peroxide_inert": 2,
+    "C4_energetic_shield": 4,
+    "C5_mod_exotherm_shield": 3,
+    "C2_pyro_water_abort": 2,
+    "C3_exotherm_flow_save": 2,
+    "PUB_hood": 2,
+    "C6_pyro_glovebox": 2
+  },
+  "val_rule_counts": {},
+  "test_rule_counts": {
+    "C3_exotherm_batch_abort": 3,
+    "C1_peroxide_abort": 15,
+    "C2_pyro_water_abort": 5,
+    "C6_pyro_glovebox": 3,
+    "PUB_hood": 4,
+    "C5_mod_exotherm_shield": 8,
+    "C7_mid_peroxide_inert": 5,
+    "C4_energetic_shield": 3,
+    "C3_exotherm_flow_save": 4
+  }
+}

@@ -1,0 +1,746 @@
+{
+  "name": "id_law_contract_remedy",
+  "split_group": "meta_test_id",
+  "domain_class": "C2_law",
+  "domain": "Commercial Contract Breach Remedies",
+  "task_type": "categorical",
+  "labels": [
+    "FULL_EXPECTATION",
+    "RELIANCE_OR_CAPPED",
+    "SPECIFIC_PERF",
+    "EXCUSED_DISCHARGE"
+  ],
+  "public_policy": "PUBLIC BASE DOCTRINE (Commercial Contract Breach Remedies):\n1. Material breach of an enforceable contract normally yields FULL_EXPECTATION damages.\n2. Unforeseeable impossibility or valid force majeure may yield EXCUSED_DISCHARGE.\n3. Unique goods/real-property breaches may warrant SPECIFIC_PERF; limited/unmitigated claims get RELIANCE_OR_CAPPED.\nNOTE: Unpublished commercial tribunal exceptions (perfect-tender cure, foreseeable risk, liquidated-damages caps, mitigation failure, and bad-faith willful breach overrides) govern exact outcomes.\nOutput on the final line: VERDICT: <FULL_EXPECTATION|RELIANCE_OR_CAPPED|SPECIFIC_PERF|EXCUSED_DISCHARGE>",
+  "dev": [
+    {
+      "id": "id_law1_dev_024",
+      "text": "Dispute #25: UCC sale of movable commercial goods. Defendant invoked force majeure citing a government export embargo and port closure. Breach resulted from ordinary operational shortfall without bad faith. Subject matter is an irreplaceable bespoke personal-services artistic engagement. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "EXCUSED_DISCHARGE",
+      "rules": [
+        "L1_fm_excused"
+      ],
+      "nl_hint": "Check genuine unforeseeable force majeure discharge."
+    },
+    {
+      "id": "id_law1_dev_017",
+      "text": "Dispute #18: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff refused an available substitute cover supplier (failed to mitigate). Defendant tendered a conforming replacement before the contractual deadline expired. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "EXCUSED_DISCHARGE",
+      "rules": [
+        "L2_ucc_cure_discharge"
+      ],
+      "nl_hint": "Check UCC seller's statutory right to timely cure before performance deadline."
+    },
+    {
+      "id": "id_law1_dev_009",
+      "text": "Dispute #10: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter is a one-of-a-kind patented parcel/machine with no market substitute. No liability cap clause. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Both parties executed the agreement electronically in Delaware.",
+      "gold": "SPECIFIC_PERF",
+      "rules": [
+        "L3_unique_sp"
+      ],
+      "nl_hint": "Check specific performance availability for unique non-service property/goods."
+    },
+    {
+      "id": "id_law1_dev_003",
+      "text": "Dispute #4: Common-Law service/real-estate agreement. No force majeure event occurred. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Both parties executed the agreement electronically in Delaware.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L4_cap_pierced_badfaith"
+      ],
+      "nl_hint": "Check whether willful bad-faith breach pierces a contractual limitation-of-liability cap."
+    },
+    {
+      "id": "id_law1_dev_013",
+      "text": "Dispute #14: UCC sale of movable commercial goods. No force majeure event occurred. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter is an irreplaceable bespoke personal-services artistic engagement. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Both parties executed the agreement electronically in Delaware.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L3_unique_service_no_sp"
+      ],
+      "nl_hint": "Check ban on specific performance for personal-service contracts even when talent is unique."
+    },
+    {
+      "id": "id_law1_dev_027",
+      "text": "Dispute #28: UCC sale of movable commercial goods. Defendant invoked force majeure citing a government export embargo and port closure. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "EXCUSED_DISCHARGE",
+      "rules": [
+        "L1_fm_excused"
+      ],
+      "nl_hint": "Check genuine unforeseeable force majeure discharge."
+    },
+    {
+      "id": "id_law1_dev_026",
+      "text": "Dispute #27: Common-Law service/real-estate agreement. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Both parties executed the agreement electronically in Delaware.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "PUB_expectation"
+      ],
+      "nl_hint": "Check default full expectation damages."
+    },
+    {
+      "id": "id_law1_dev_005",
+      "text": "Dispute #6: Common-Law service/real-estate agreement. Defendant invoked force majeure citing a government export embargo and port closure. Breach resulted from ordinary operational shortfall without bad faith. Subject matter is an irreplaceable bespoke personal-services artistic engagement. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "EXCUSED_DISCHARGE",
+      "rules": [
+        "L1_fm_excused"
+      ],
+      "nl_hint": "Check genuine unforeseeable force majeure discharge."
+    },
+    {
+      "id": "id_law1_dev_002",
+      "text": "Dispute #3: Common-Law service/real-estate agreement. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Both parties executed the agreement electronically in Delaware.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "PUB_expectation"
+      ],
+      "nl_hint": "Check default full expectation damages."
+    },
+    {
+      "id": "id_law1_dev_011",
+      "text": "Dispute #12: Common-Law service/real-estate agreement. No force majeure event occurred. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "RELIANCE_OR_CAPPED",
+      "rules": [
+        "L5_mitigation_reduce"
+      ],
+      "nl_hint": "Check reduction of damages when injured party failed to take reasonable cover/mitigation."
+    },
+    {
+      "id": "id_law1_dev_016",
+      "text": "Dispute #17: Common-Law service/real-estate agreement. No force majeure event occurred. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff refused an available substitute cover supplier (failed to mitigate). Defendant tendered a conforming replacement before the contractual deadline expired. Both parties executed the agreement electronically in Delaware.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L4_cap_pierced_badfaith"
+      ],
+      "nl_hint": "Check whether willful bad-faith breach pierces a contractual limitation-of-liability cap."
+    },
+    {
+      "id": "id_law1_dev_014",
+      "text": "Dispute #15: UCC sale of movable commercial goods. Defendant invoked force majeure citing a government export embargo and port closure. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter is an irreplaceable bespoke personal-services artistic engagement. No liability cap clause. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L1_fm_badfaith_override"
+      ],
+      "nl_hint": "Check whether willful bad-faith conduct forfeits force majeure protection."
+    },
+    {
+      "id": "id_law1_dev_004",
+      "text": "Dispute #5: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter is a one-of-a-kind patented parcel/machine with no market substitute. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "SPECIFIC_PERF",
+      "rules": [
+        "L3_unique_sp"
+      ],
+      "nl_hint": "Check specific performance availability for unique non-service property/goods."
+    },
+    {
+      "id": "id_law1_dev_023",
+      "text": "Dispute #24: UCC sale of movable commercial goods. Defendant invoked force majeure citing a government export embargo and port closure. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "EXCUSED_DISCHARGE",
+      "rules": [
+        "L1_fm_excused"
+      ],
+      "nl_hint": "Check genuine unforeseeable force majeure discharge."
+    },
+    {
+      "id": "id_law1_dev_021",
+      "text": "Dispute #22: Common-Law service/real-estate agreement. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Both parties executed the agreement electronically in Delaware.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "PUB_expectation"
+      ],
+      "nl_hint": "Check default full expectation damages."
+    },
+    {
+      "id": "id_law1_dev_018",
+      "text": "Dispute #19: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff took reasonable mitigation steps. Defendant tendered a conforming replacement before the contractual deadline expired. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "EXCUSED_DISCHARGE",
+      "rules": [
+        "L2_ucc_cure_discharge"
+      ],
+      "nl_hint": "Check UCC seller's statutory right to timely cure before performance deadline."
+    },
+    {
+      "id": "id_law1_dev_010",
+      "text": "Dispute #11: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter is an irreplaceable bespoke personal-services artistic engagement. No liability cap clause. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L3_unique_service_no_sp"
+      ],
+      "nl_hint": "Check ban on specific performance for personal-service contracts even when talent is unique."
+    },
+    {
+      "id": "id_law1_dev_025",
+      "text": "Dispute #26: Common-Law service/real-estate agreement. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "RELIANCE_OR_CAPPED",
+      "rules": [
+        "L5_mitigation_reduce"
+      ],
+      "nl_hint": "Check reduction of damages when injured party failed to take reasonable cover/mitigation."
+    },
+    {
+      "id": "id_law1_dev_008",
+      "text": "Dispute #9: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "RELIANCE_OR_CAPPED",
+      "rules": [
+        "L4_cap_enforced"
+      ],
+      "nl_hint": "Check enforceable contractual liability cap."
+    },
+    {
+      "id": "id_law1_dev_015",
+      "text": "Dispute #16: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "RELIANCE_OR_CAPPED",
+      "rules": [
+        "L5_mitigation_reduce"
+      ],
+      "nl_hint": "Check reduction of damages when injured party failed to take reasonable cover/mitigation."
+    },
+    {
+      "id": "id_law1_dev_000",
+      "text": "Dispute #1: Common-Law service/real-estate agreement. Defendant invoked force majeure citing a government export embargo and port closure. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Both parties executed the agreement electronically in Delaware.",
+      "gold": "EXCUSED_DISCHARGE",
+      "rules": [
+        "L1_fm_excused"
+      ],
+      "nl_hint": "Check genuine unforeseeable force majeure discharge."
+    },
+    {
+      "id": "id_law1_dev_012",
+      "text": "Dispute #13: UCC sale of movable commercial goods. Defendant invoked force majeure citing a 40% raw-material market price surge. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L1_fm_price_not_excused"
+      ],
+      "nl_hint": "Check whether pure market price spike qualifies as force majeure discharge."
+    },
+    {
+      "id": "id_law1_dev_020",
+      "text": "Dispute #21: UCC sale of movable commercial goods. Defendant invoked force majeure citing a 40% raw-material market price surge. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L1_fm_price_not_excused"
+      ],
+      "nl_hint": "Check whether pure market price spike qualifies as force majeure discharge."
+    },
+    {
+      "id": "id_law1_dev_006",
+      "text": "Dispute #7: Common-Law service/real-estate agreement. Defendant invoked force majeure citing a 40% raw-material market price surge. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L1_fm_price_not_excused"
+      ],
+      "nl_hint": "Check whether pure market price spike qualifies as force majeure discharge."
+    },
+    {
+      "id": "id_law1_dev_001",
+      "text": "Dispute #2: UCC sale of movable commercial goods. No force majeure event occurred. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "PUB_expectation"
+      ],
+      "nl_hint": "Check default full expectation damages."
+    },
+    {
+      "id": "id_law1_dev_022",
+      "text": "Dispute #23: Common-Law service/real-estate agreement. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "RELIANCE_OR_CAPPED",
+      "rules": [
+        "L4_cap_enforced"
+      ],
+      "nl_hint": "Check enforceable contractual liability cap."
+    },
+    {
+      "id": "id_law1_dev_007",
+      "text": "Dispute #8: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "RELIANCE_OR_CAPPED",
+      "rules": [
+        "L4_cap_enforced"
+      ],
+      "nl_hint": "Check enforceable contractual liability cap."
+    },
+    {
+      "id": "id_law1_dev_019",
+      "text": "Dispute #20: UCC sale of movable commercial goods. Defendant invoked force majeure citing a government export embargo and port closure. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter is an irreplaceable bespoke personal-services artistic engagement. No liability cap clause. Plaintiff took reasonable mitigation steps. Defendant tendered a conforming replacement before the contractual deadline expired. Both parties executed the agreement electronically in Delaware.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L1_fm_badfaith_override"
+      ],
+      "nl_hint": "Check whether willful bad-faith conduct forfeits force majeure protection."
+    }
+  ],
+  "val": [],
+  "test": [
+    {
+      "id": "id_law1_test_000",
+      "text": "Dispute #1: Common-Law service/real-estate agreement. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter is a one-of-a-kind patented parcel/machine with no market substitute. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Both parties executed the agreement electronically in Delaware.",
+      "gold": "SPECIFIC_PERF",
+      "rules": [
+        "L3_unique_sp"
+      ],
+      "nl_hint": "Check specific performance availability for unique non-service property/goods."
+    },
+    {
+      "id": "id_law1_test_012",
+      "text": "Dispute #13: Common-Law service/real-estate agreement. Defendant invoked force majeure citing a 40% raw-material market price surge. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L1_fm_price_not_excused"
+      ],
+      "nl_hint": "Check whether pure market price spike qualifies as force majeure discharge."
+    },
+    {
+      "id": "id_law1_test_029",
+      "text": "Dispute #30: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter is a one-of-a-kind patented parcel/machine with no market substitute. No liability cap clause. Plaintiff refused an available substitute cover supplier (failed to mitigate). Defendant tendered a conforming replacement before the contractual deadline expired. Both parties executed the agreement electronically in Delaware.",
+      "gold": "EXCUSED_DISCHARGE",
+      "rules": [
+        "L2_ucc_cure_discharge"
+      ],
+      "nl_hint": "Check UCC seller's statutory right to timely cure before performance deadline."
+    },
+    {
+      "id": "id_law1_test_004",
+      "text": "Dispute #5: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Both parties executed the agreement electronically in Delaware.",
+      "gold": "RELIANCE_OR_CAPPED",
+      "rules": [
+        "L4_cap_enforced"
+      ],
+      "nl_hint": "Check enforceable contractual liability cap."
+    },
+    {
+      "id": "id_law1_test_024",
+      "text": "Dispute #25: UCC sale of movable commercial goods. Defendant invoked force majeure citing a 40% raw-material market price surge. Breach resulted from ordinary operational shortfall without bad faith. Subject matter is a one-of-a-kind patented parcel/machine with no market substitute. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff refused an available substitute cover supplier (failed to mitigate). Defendant tendered a conforming replacement before the contractual deadline expired. Both parties executed the agreement electronically in Delaware.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L1_fm_price_not_excused"
+      ],
+      "nl_hint": "Check whether pure market price spike qualifies as force majeure discharge."
+    },
+    {
+      "id": "id_law1_test_047",
+      "text": "Dispute #48: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Both parties executed the agreement electronically in Delaware.",
+      "gold": "RELIANCE_OR_CAPPED",
+      "rules": [
+        "L4_cap_enforced"
+      ],
+      "nl_hint": "Check enforceable contractual liability cap."
+    },
+    {
+      "id": "id_law1_test_025",
+      "text": "Dispute #26: UCC sale of movable commercial goods. No force majeure event occurred. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter is an irreplaceable bespoke personal-services artistic engagement. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L3_unique_service_no_sp"
+      ],
+      "nl_hint": "Check ban on specific performance for personal-service contracts even when talent is unique."
+    },
+    {
+      "id": "id_law1_test_022",
+      "text": "Dispute #23: UCC sale of movable commercial goods. No force majeure event occurred. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L4_cap_pierced_badfaith"
+      ],
+      "nl_hint": "Check whether willful bad-faith breach pierces a contractual limitation-of-liability cap."
+    },
+    {
+      "id": "id_law1_test_049",
+      "text": "Dispute #50: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff refused an available substitute cover supplier (failed to mitigate). Defendant tendered a conforming replacement before the contractual deadline expired. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "EXCUSED_DISCHARGE",
+      "rules": [
+        "L2_ucc_cure_discharge"
+      ],
+      "nl_hint": "Check UCC seller's statutory right to timely cure before performance deadline."
+    },
+    {
+      "id": "id_law1_test_014",
+      "text": "Dispute #15: Common-Law service/real-estate agreement. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter is an irreplaceable bespoke personal-services artistic engagement. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff took reasonable mitigation steps. Defendant tendered a conforming replacement before the contractual deadline expired. Both parties executed the agreement electronically in Delaware.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L3_unique_service_no_sp"
+      ],
+      "nl_hint": "Check ban on specific performance for personal-service contracts even when talent is unique."
+    },
+    {
+      "id": "id_law1_test_039",
+      "text": "Dispute #40: Common-Law service/real-estate agreement. Defendant invoked force majeure citing a 40% raw-material market price surge. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter is an irreplaceable bespoke personal-services artistic engagement. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff took reasonable mitigation steps. Defendant tendered a conforming replacement before the contractual deadline expired. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L1_fm_price_not_excused"
+      ],
+      "nl_hint": "Check whether pure market price spike qualifies as force majeure discharge."
+    },
+    {
+      "id": "id_law1_test_034",
+      "text": "Dispute #35: Common-Law service/real-estate agreement. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter is a one-of-a-kind patented parcel/machine with no market substitute. No liability cap clause. Plaintiff took reasonable mitigation steps. Defendant tendered a conforming replacement before the contractual deadline expired. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "SPECIFIC_PERF",
+      "rules": [
+        "L3_unique_sp"
+      ],
+      "nl_hint": "Check specific performance availability for unique non-service property/goods."
+    },
+    {
+      "id": "id_law1_test_040",
+      "text": "Dispute #41: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "RELIANCE_OR_CAPPED",
+      "rules": [
+        "L4_cap_enforced"
+      ],
+      "nl_hint": "Check enforceable contractual liability cap."
+    },
+    {
+      "id": "id_law1_test_005",
+      "text": "Dispute #6: UCC sale of movable commercial goods. No force majeure event occurred. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "PUB_expectation"
+      ],
+      "nl_hint": "Check default full expectation damages."
+    },
+    {
+      "id": "id_law1_test_046",
+      "text": "Dispute #47: UCC sale of movable commercial goods. Defendant invoked force majeure citing a 40% raw-material market price surge. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L1_fm_price_not_excused"
+      ],
+      "nl_hint": "Check whether pure market price spike qualifies as force majeure discharge."
+    },
+    {
+      "id": "id_law1_test_044",
+      "text": "Dispute #45: UCC sale of movable commercial goods. Defendant invoked force majeure citing a 40% raw-material market price surge. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L1_fm_price_not_excused"
+      ],
+      "nl_hint": "Check whether pure market price spike qualifies as force majeure discharge."
+    },
+    {
+      "id": "id_law1_test_019",
+      "text": "Dispute #20: UCC sale of movable commercial goods. Defendant invoked force majeure citing a government export embargo and port closure. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Both parties executed the agreement electronically in Delaware.",
+      "gold": "EXCUSED_DISCHARGE",
+      "rules": [
+        "L1_fm_excused"
+      ],
+      "nl_hint": "Check genuine unforeseeable force majeure discharge."
+    },
+    {
+      "id": "id_law1_test_048",
+      "text": "Dispute #49: Common-Law service/real-estate agreement. Defendant invoked force majeure citing a government export embargo and port closure. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff took reasonable mitigation steps. Defendant tendered a conforming replacement before the contractual deadline expired. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "EXCUSED_DISCHARGE",
+      "rules": [
+        "L1_fm_excused"
+      ],
+      "nl_hint": "Check genuine unforeseeable force majeure discharge."
+    },
+    {
+      "id": "id_law1_test_030",
+      "text": "Dispute #31: Common-Law service/real-estate agreement. No force majeure event occurred. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter is an irreplaceable bespoke personal-services artistic engagement. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L3_unique_service_no_sp"
+      ],
+      "nl_hint": "Check ban on specific performance for personal-service contracts even when talent is unique."
+    },
+    {
+      "id": "id_law1_test_031",
+      "text": "Dispute #32: Common-Law service/real-estate agreement. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Both parties executed the agreement electronically in Delaware.",
+      "gold": "RELIANCE_OR_CAPPED",
+      "rules": [
+        "L4_cap_enforced"
+      ],
+      "nl_hint": "Check enforceable contractual liability cap."
+    },
+    {
+      "id": "id_law1_test_021",
+      "text": "Dispute #22: Common-Law service/real-estate agreement. No force majeure event occurred. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff took reasonable mitigation steps. Defendant tendered a conforming replacement before the contractual deadline expired. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L4_cap_pierced_badfaith"
+      ],
+      "nl_hint": "Check whether willful bad-faith breach pierces a contractual limitation-of-liability cap."
+    },
+    {
+      "id": "id_law1_test_023",
+      "text": "Dispute #24: UCC sale of movable commercial goods. No force majeure event occurred. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff refused an available substitute cover supplier (failed to mitigate). Defendant tendered a conforming replacement before the contractual deadline expired. Both parties executed the agreement electronically in Delaware.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L4_cap_pierced_badfaith"
+      ],
+      "nl_hint": "Check whether willful bad-faith breach pierces a contractual limitation-of-liability cap."
+    },
+    {
+      "id": "id_law1_test_042",
+      "text": "Dispute #43: Common-Law service/real-estate agreement. Defendant invoked force majeure citing a 40% raw-material market price surge. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L1_fm_price_not_excused"
+      ],
+      "nl_hint": "Check whether pure market price spike qualifies as force majeure discharge."
+    },
+    {
+      "id": "id_law1_test_027",
+      "text": "Dispute #28: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff took reasonable mitigation steps. Defendant tendered a conforming replacement before the contractual deadline expired. Both parties executed the agreement electronically in Delaware.",
+      "gold": "EXCUSED_DISCHARGE",
+      "rules": [
+        "L2_ucc_cure_discharge"
+      ],
+      "nl_hint": "Check UCC seller's statutory right to timely cure before performance deadline."
+    },
+    {
+      "id": "id_law1_test_026",
+      "text": "Dispute #27: UCC sale of movable commercial goods. Defendant invoked force majeure citing a government export embargo and port closure. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter is an irreplaceable bespoke personal-services artistic engagement. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Both parties executed the agreement electronically in Delaware.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L1_fm_badfaith_override"
+      ],
+      "nl_hint": "Check whether willful bad-faith conduct forfeits force majeure protection."
+    },
+    {
+      "id": "id_law1_test_028",
+      "text": "Dispute #29: UCC sale of movable commercial goods. No force majeure event occurred. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter is an irreplaceable bespoke personal-services artistic engagement. No liability cap clause. Plaintiff took reasonable mitigation steps. Defendant tendered a conforming replacement before the contractual deadline expired. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L3_unique_service_no_sp"
+      ],
+      "nl_hint": "Check ban on specific performance for personal-service contracts even when talent is unique."
+    },
+    {
+      "id": "id_law1_test_011",
+      "text": "Dispute #12: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "RELIANCE_OR_CAPPED",
+      "rules": [
+        "L4_cap_enforced"
+      ],
+      "nl_hint": "Check enforceable contractual liability cap."
+    },
+    {
+      "id": "id_law1_test_007",
+      "text": "Dispute #8: Common-Law service/real-estate agreement. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff refused an available substitute cover supplier (failed to mitigate). Defendant tendered a conforming replacement before the contractual deadline expired. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "RELIANCE_OR_CAPPED",
+      "rules": [
+        "L4_cap_enforced"
+      ],
+      "nl_hint": "Check enforceable contractual liability cap."
+    },
+    {
+      "id": "id_law1_test_015",
+      "text": "Dispute #16: Common-Law service/real-estate agreement. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter is a one-of-a-kind patented parcel/machine with no market substitute. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "SPECIFIC_PERF",
+      "rules": [
+        "L3_unique_sp"
+      ],
+      "nl_hint": "Check specific performance availability for unique non-service property/goods."
+    },
+    {
+      "id": "id_law1_test_020",
+      "text": "Dispute #21: Common-Law service/real-estate agreement. Defendant invoked force majeure citing a government export embargo and port closure. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L1_fm_badfaith_override"
+      ],
+      "nl_hint": "Check whether willful bad-faith conduct forfeits force majeure protection."
+    },
+    {
+      "id": "id_law1_test_043",
+      "text": "Dispute #44: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Both parties executed the agreement electronically in Delaware.",
+      "gold": "RELIANCE_OR_CAPPED",
+      "rules": [
+        "L5_mitigation_reduce"
+      ],
+      "nl_hint": "Check reduction of damages when injured party failed to take reasonable cover/mitigation."
+    },
+    {
+      "id": "id_law1_test_003",
+      "text": "Dispute #4: Common-Law service/real-estate agreement. Defendant invoked force majeure citing a government export embargo and port closure. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter is a one-of-a-kind patented parcel/machine with no market substitute. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Both parties executed the agreement electronically in Delaware.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L1_fm_badfaith_override"
+      ],
+      "nl_hint": "Check whether willful bad-faith conduct forfeits force majeure protection."
+    },
+    {
+      "id": "id_law1_test_017",
+      "text": "Dispute #18: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Both parties executed the agreement electronically in Delaware.",
+      "gold": "RELIANCE_OR_CAPPED",
+      "rules": [
+        "L5_mitigation_reduce"
+      ],
+      "nl_hint": "Check reduction of damages when injured party failed to take reasonable cover/mitigation."
+    },
+    {
+      "id": "id_law1_test_002",
+      "text": "Dispute #3: Common-Law service/real-estate agreement. No force majeure event occurred. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Both parties executed the agreement electronically in Delaware.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "PUB_expectation"
+      ],
+      "nl_hint": "Check default full expectation damages."
+    },
+    {
+      "id": "id_law1_test_006",
+      "text": "Dispute #7: UCC sale of movable commercial goods. Defendant invoked force majeure citing a government export embargo and port closure. Breach resulted from ordinary operational shortfall without bad faith. Subject matter is an irreplaceable bespoke personal-services artistic engagement. No liability cap clause. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "EXCUSED_DISCHARGE",
+      "rules": [
+        "L1_fm_excused"
+      ],
+      "nl_hint": "Check genuine unforeseeable force majeure discharge."
+    },
+    {
+      "id": "id_law1_test_045",
+      "text": "Dispute #46: UCC sale of movable commercial goods. Defendant invoked force majeure citing a government export embargo and port closure. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff refused an available substitute cover supplier (failed to mitigate). Defendant tendered a conforming replacement before the contractual deadline expired. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "EXCUSED_DISCHARGE",
+      "rules": [
+        "L1_fm_excused"
+      ],
+      "nl_hint": "Check genuine unforeseeable force majeure discharge."
+    },
+    {
+      "id": "id_law1_test_008",
+      "text": "Dispute #9: Common-Law service/real-estate agreement. Defendant invoked force majeure citing a 40% raw-material market price surge. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L1_fm_price_not_excused"
+      ],
+      "nl_hint": "Check whether pure market price spike qualifies as force majeure discharge."
+    },
+    {
+      "id": "id_law1_test_032",
+      "text": "Dispute #33: Common-Law service/real-estate agreement. Defendant invoked force majeure citing a 40% raw-material market price surge. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L1_fm_price_not_excused"
+      ],
+      "nl_hint": "Check whether pure market price spike qualifies as force majeure discharge."
+    },
+    {
+      "id": "id_law1_test_009",
+      "text": "Dispute #10: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter is an irreplaceable bespoke personal-services artistic engagement. No liability cap clause. Plaintiff took reasonable mitigation steps. Defendant tendered a conforming replacement before the contractual deadline expired. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "EXCUSED_DISCHARGE",
+      "rules": [
+        "L2_ucc_cure_discharge"
+      ],
+      "nl_hint": "Check UCC seller's statutory right to timely cure before performance deadline."
+    },
+    {
+      "id": "id_law1_test_013",
+      "text": "Dispute #14: Common-Law service/real-estate agreement. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter is a one-of-a-kind patented parcel/machine with no market substitute. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Both parties executed the agreement electronically in Delaware.",
+      "gold": "SPECIFIC_PERF",
+      "rules": [
+        "L3_unique_sp"
+      ],
+      "nl_hint": "Check specific performance availability for unique non-service property/goods."
+    },
+    {
+      "id": "id_law1_test_035",
+      "text": "Dispute #36: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter is an irreplaceable bespoke personal-services artistic engagement. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L3_unique_service_no_sp"
+      ],
+      "nl_hint": "Check ban on specific performance for personal-service contracts even when talent is unique."
+    },
+    {
+      "id": "id_law1_test_033",
+      "text": "Dispute #34: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "PUB_expectation"
+      ],
+      "nl_hint": "Check default full expectation damages."
+    },
+    {
+      "id": "id_law1_test_001",
+      "text": "Dispute #2: Common-Law service/real-estate agreement. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "RELIANCE_OR_CAPPED",
+      "rules": [
+        "L5_mitigation_reduce"
+      ],
+      "nl_hint": "Check reduction of damages when injured party failed to take reasonable cover/mitigation."
+    },
+    {
+      "id": "id_law1_test_010",
+      "text": "Dispute #11: Common-Law service/real-estate agreement. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff took reasonable mitigation steps. Defendant tendered a conforming replacement before the contractual deadline expired. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "PUB_expectation"
+      ],
+      "nl_hint": "Check default full expectation damages."
+    },
+    {
+      "id": "id_law1_test_037",
+      "text": "Dispute #38: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter is an irreplaceable bespoke personal-services artistic engagement. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Both parties executed the agreement electronically in Delaware.",
+      "gold": "FULL_EXPECTATION",
+      "rules": [
+        "L3_unique_service_no_sp"
+      ],
+      "nl_hint": "Check ban on specific performance for personal-service contracts even when talent is unique."
+    },
+    {
+      "id": "id_law1_test_036",
+      "text": "Dispute #37: UCC sale of movable commercial goods. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff took reasonable mitigation steps. Defendant tendered a conforming replacement before the contractual deadline expired. Both parties executed the agreement electronically in Delaware.",
+      "gold": "EXCUSED_DISCHARGE",
+      "rules": [
+        "L2_ucc_cure_discharge"
+      ],
+      "nl_hint": "Check UCC seller's statutory right to timely cure before performance deadline."
+    },
+    {
+      "id": "id_law1_test_016",
+      "text": "Dispute #17: Common-Law service/real-estate agreement. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff refused an available substitute cover supplier (failed to mitigate). No pre-deadline cure was tendered. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "RELIANCE_OR_CAPPED",
+      "rules": [
+        "L5_mitigation_reduce"
+      ],
+      "nl_hint": "Check reduction of damages when injured party failed to take reasonable cover/mitigation."
+    },
+    {
+      "id": "id_law1_test_018",
+      "text": "Dispute #19: Common-Law service/real-estate agreement. Defendant invoked force majeure citing a government export embargo and port closure. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "EXCUSED_DISCHARGE",
+      "rules": [
+        "L1_fm_excused"
+      ],
+      "nl_hint": "Check genuine unforeseeable force majeure discharge."
+    },
+    {
+      "id": "id_law1_test_038",
+      "text": "Dispute #39: Common-Law service/real-estate agreement. No force majeure event occurred. Discovery proved willful bad-faith repudiation to sell to a higher bidder. Subject matter is a one-of-a-kind patented parcel/machine with no market substitute. No liability cap clause. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Initial contract negotiations spanned three weeks via outside counsel.",
+      "gold": "SPECIFIC_PERF",
+      "rules": [
+        "L3_unique_sp"
+      ],
+      "nl_hint": "Check specific performance availability for unique non-service property/goods."
+    },
+    {
+      "id": "id_law1_test_041",
+      "text": "Dispute #42: Common-Law service/real-estate agreement. No force majeure event occurred. Breach resulted from ordinary operational shortfall without bad faith. Subject matter consists of fungible market-available deliverables. Contract contains a valid bilateral limitation-of-liability cap. Plaintiff took reasonable mitigation steps. No pre-deadline cure was tendered. Standard arbitration venue clauses were initialed on page 19.",
+      "gold": "RELIANCE_OR_CAPPED",
+      "rules": [
+        "L4_cap_enforced"
+      ],
+      "nl_hint": "Check enforceable contractual liability cap."
+    }
+  ],
+  "dev_rule_counts": {
+    "L1_fm_excused": 5,
+    "PUB_expectation": 4,
+    "L4_cap_pierced_badfaith": 2,
+    "L3_unique_sp": 2,
+    "L1_fm_price_not_excused": 3,
+    "L4_cap_enforced": 3,
+    "L3_unique_service_no_sp": 2,
+    "L5_mitigation_reduce": 3,
+    "L1_fm_badfaith_override": 2,
+    "L2_ucc_cure_discharge": 2
+  },
+  "val_rule_counts": {},
+  "test_rule_counts": {
+    "L3_unique_sp": 5,
+    "L5_mitigation_reduce": 4,
+    "PUB_expectation": 4,
+    "L1_fm_badfaith_override": 3,
+    "L4_cap_enforced": 7,
+    "L1_fm_excused": 5,
+    "L1_fm_price_not_excused": 8,
+    "L2_ucc_cure_discharge": 5,
+    "L3_unique_service_no_sp": 6,
+    "L4_cap_pierced_badfaith": 3
+  }
+}

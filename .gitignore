@@ -1,0 +1,13 @@
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.tmp
+*.log
+.DS_Store
+
+# Local runtime logs & internal infrastructure notes
+results/v1/logs/
+RESOURCE_PROFILE.md
+RESEARCH_LOG.md
+AGENTS.md

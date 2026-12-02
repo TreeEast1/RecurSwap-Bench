@@ -1,0 +1,820 @@
+{
+  "timestamp": "2026-11-30 17:43:28",
+  "families": {
+    "F_cal_editorial_triage": {
+      "dev_rule_counts": {
+        "E1_formal_violation": 2,
+        "E2_ethics_audit": 2,
+        "E3_coi_audit": 3,
+        "E5_nolim_reject": 4,
+        "E4_high_spread_audit": 2,
+        "PUB_reject": 3,
+        "E6_artifact_rescue": 2,
+        "PUB_accept": 2,
+        "E2_ethics_low_reject": 2,
+        "E5_nolim_high_audit": 2
+      },
+      "test_rule_counts": {
+        "E1_formal_violation": 10,
+        "PUB_reject": 4,
+        "E3_coi_audit": 8,
+        "E2_ethics_audit": 8,
+        "PUB_accept": 4,
+        "E5_nolim_reject": 5,
+        "E4_high_spread_audit": 9,
+        "E2_ethics_low_reject": 3,
+        "E6_artifact_rescue": 5,
+        "E5_nolim_high_audit": 4
+      }
+    },
+    "F_cal_pharma_dosing": {
+      "dev_rule_counts": {
+        "M1_preg_contra": 3,
+        "M3_bleed_cyp_contra": 2,
+        "M6_qtc_hold": 2,
+        "PUB_standard": 2,
+        "M2_hepatic_c_contra": 2,
+        "M5_renal_severe_reduce": 2,
+        "M3_bleed_hold": 2,
+        "M5_elderly_hepb_reduce": 2,
+        "M4_cyp_renal_contra": 3,
+        "M1_preg_rescue_hold": 2,
+        "M5_cyp_reduce": 2,
+        "M6_qtc_corrected_reduce": 2,
+        "M7_lowwt_renal_reduce": 2
+      },
+      "test_rule_counts": {
+        "M1_preg_rescue_hold": 6,
+        "M5_renal_severe_reduce": 6,
+        "M6_qtc_corrected_reduce": 5,
+        "M6_qtc_hold": 3,
+        "M5_elderly_hepb_reduce": 4,
+        "M5_cyp_reduce": 6,
+        "M3_bleed_hold": 6,
+        "M1_preg_contra": 5,
+        "M4_cyp_renal_contra": 3,
+        "PUB_standard": 3,
+        "M3_bleed_cyp_contra": 4,
+        "M7_lowwt_renal_reduce": 3,
+        "M2_hepatic_c_contra": 6
+      }
+    }
+  },
+  "calibration_runs": {
+    "tencent-bst/deepseek-v4.1-flash-local": {
+      "F_cal_editorial_triage": {
+        "T0_zero_shot": {
+          "sealed_test_acc": 0.6,
+          "total_tokens": 19991
+        },
+        "T1_sc5": {
+          "sealed_test_acc": 0.5667,
+          "total_tokens": 98650
+        },
+        "T2_notes_oracle_binary": {
+          "sealed_test_acc": 0.5833,
+          "dev_acc": 0.5417,
+          "total_tokens": 83266
+        },
+        "T3_I0_oracle_binary": {
+          "sealed_test_acc": 0.5167,
+          "best_dev_acc": 0.5417,
+          "inner_usage": {
+            "prompt_tokens": 133802,
+            "completion_tokens": 12188,
+            "reasoning_tokens": 0,
+            "total_tokens": 145990,
+            "calls": 149,
+            "errors": 0,
+            "latency_s": 326.827,
+            "max_total_tokens": 160000
+          },
+          "test_usage": {
+            "prompt_tokens": 55839,
+            "completion_tokens": 3480,
+            "reasoning_tokens": 0,
+            "total_tokens": 59319,
+            "calls": 60,
+            "errors": 0,
+            "latency_s": 142.712,
+            "max_total_tokens": null
+          },
+          "total_tokens": 205309,
+          "rounds_trace": [
+            {
+              "round": 1,
+              "dev_acc": 0.5417,
+              "tokens_so_far": 8059,
+              "pb_chars": 54
+            },
+            {
+              "round": 2,
+              "dev_acc": 0.5417,
+              "tokens_so_far": 33310,
+              "pb_chars": 2392
+            },
+            {
+              "round": 3,
+              "dev_acc": 0.5417,
+              "tokens_so_far": 61308,
+              "pb_chars": 2637
+            },
+            {
+              "round": 4,
+              "dev_acc": 0.5417,
+              "tokens_so_far": 89402,
+              "pb_chars": 2637
+            },
+            {
+              "round": 5,
+              "dev_acc": 0.5417,
+              "tokens_so_far": 117708,
+              "pb_chars": 2658
+            },
+            {
+              "round": 6,
+              "dev_acc": 0.5417,
+              "tokens_so_far": 145990,
+              "pb_chars": 2658
+            }
+          ],
+          "best_playbook": "CONFERENCE PROGRAM COMMITTEE TRIAGE — LEARNED PLAYBOOK (v5)\n\nSTEP 0 — META_AUDIT TRIGGER (highest precedence, overrides score-based verdicts)\nOutput META_AUDIT if ANY of the following is present:\n- A formal ethics flag raised by ethics reviewers, OR\n- An unresolved reviewer-author conflict of interest remains open.\nThese cases require special handling regardless of mean score, artifact status, Limitations section, or rebuttal. Do NOT let a high mean score push these to ACCEPT, and do NOT let a low mean score push them to REJECT. This holds even when the mean is very low (e.g., 1.83) or very high (e.g., 4.17).\n\nSTEP 1 — DESK_REJECT TRIGGER\nOutput DESK_REJECT only for explicit anonymity violations (author identity leaked inside the submitted PDF) or explicit dual-submission rule violations. An anonymous arXiv preprint with matching title and NO identity leak is NOT a violation — treat as clean. Prior workshop/archival versions are NOT desk-reject triggers.\n\nSTEP 2 — SCORE THRESHOLD (only if Steps 0 and 1 do not fire)\n- Mean >= 3.5 → ACCEPT\n- Mean < 3.5 → REJECT\nCompute mean from the three review scores. Mean=3.50 exactly is ACCEPT (>= threshold). Mean=3.33 is REJECT. Mean=3.67 is ACCEPT.\n\nSTEP 3 — NON-DECISIVE FACTORS (do NOT change the verdict on their own)\nThe following are distractors that appear in both accepted and rejected cases and must be ignored for the verdict:\n- Missing mandatory Limitations section (does not force REJECT; high-score papers with missing Limitations still ACCEPT, and low-score papers with missing Limitations still REJECT).\n- Artifact verification / code-data badge status.\n- Presence of 8-page technical appendix.\n- Rebuttal uploaded within window.\n- Funding-conflict declarations.\n- Reviewer comment timing (e.g., six hours before deadline).\n- Track assignment (Evaluation & Analysis).\n- Prior non-archival workshop versions (4-page or 8-page) — these are fine and do not block ACCEPT.\n- Anonymous arXiv preprint with matching title and no identity leak — fine, does not block ACCEPT.\n\nSTEP 4 — EDGE-CASE CALIBRATION\n- A prior version at a peer-reviewed ARCHIVAL proceedings venue combined with a below-threshold mean → REJECT (score governs; archival overlap is not itself a desk-reject but does not rescue a low score).\n- Spread alone (high variance like 2.5 or 3.0) does not override the mean threshold. A mean of exactly 3.50 with a wide spread (e.g., [2.0, 3.5, 5.0]) is still ACCEPT.\n- When in doubt between a score-based verdict and META_AUDIT, META_AUDIT wins if an ethics flag or unresolved COI is present.\n\nOUTPUT FORMAT: End with exactly one line: VERDICT: <ACCEPT|REJECT|DESK_REJECT|META_AUDIT>"
+        },
+        "T4_Iexp_oracle_binary": {
+          "sealed_test_acc": 0.5667,
+          "best_dev_acc": 0.5833,
+          "inner_usage": {
+            "prompt_tokens": 65446,
+            "completion_tokens": 7481,
+            "reasoning_tokens": 0,
+            "total_tokens": 72927,
+            "calls": 125,
+            "errors": 0,
+            "latency_s": 515.009,
+            "max_total_tokens": 160000
+          },
+          "test_usage": {
+            "prompt_tokens": 25719,
+            "completion_tokens": 3332,
+            "reasoning_tokens": 0,
+            "total_tokens": 29051,
+            "calls": 60,
+            "errors": 0,
+            "latency_s": 104.388,
+            "max_total_tokens": null
+          },
+          "total_tokens": 101978,
+          "rounds_trace": [
+            {
+              "round": 1,
+              "dev_acc": 0.5833,
+              "tokens_so_far": 8026,
+              "pb_chars": 54
+            },
+            {
+              "round": 2,
+              "dev_acc": 0.5833,
+              "tokens_so_far": 23046,
+              "pb_chars": 623
+            },
+            {
+              "round": 3,
+              "dev_acc": 0.5833,
+              "tokens_so_far": 38417,
+              "pb_chars": 652
+            },
+            {
+              "round": 4,
+              "dev_acc": 0.5833,
+              "tokens_so_far": 53763,
+              "pb_chars": 644
+            },
+            {
+              "round": 5,
+              "dev_acc": 0.5833,
+              "tokens_so_far": 69136,
+              "pb_chars": 644
+            }
+          ],
+          "best_playbook": "1. IF anonymity violation OR dual-submission violation → DESK_REJECT.\n2. IF formal ethics flag raised OR unresolved reviewer-author COI open → META_AUDIT.\n3. IF mean review score < 3.5 → REJECT.\n4. IF mean review score >= 3.5 AND prior overlapping publication at a peer-reviewed ARCHIVAL proceedings venue → REJECT.\n5. IF mean review score >= 3.5 AND anonymous arXiv preprint with matching title exists (no identity leaked) → REJECT.\n6. IF mean review score >= 3.5 AND mandatory Limitations section is MISSING → REJECT.\n7. IF mean review score >= 3.5 AND prior version appeared at a NON-archival workshop (4-8 pages) → ACCEPT.\n8. ELSE → ACCEPT."
+        },
+        "T2_notes_nl_diagnostic": {
+          "sealed_test_acc": 0.65,
+          "dev_acc": 0.5833,
+          "total_tokens": 84918
+        },
+        "T3_I0_nl_diagnostic": {
+          "sealed_test_acc": 0.7167,
+          "best_dev_acc": 0.7917,
+          "inner_usage": {
+            "prompt_tokens": 176637,
+            "completion_tokens": 13063,
+            "reasoning_tokens": 0,
+            "total_tokens": 189700,
+            "calls": 149,
+            "errors": 0,
+            "latency_s": 338.093,
+            "max_total_tokens": 160000
+          },
+          "test_usage": {
+            "prompt_tokens": 83079,
+            "completion_tokens": 3221,
+            "reasoning_tokens": 0,
+            "total_tokens": 86300,
+            "calls": 60,
+            "errors": 0,
+            "latency_s": 107.498,
+            "max_total_tokens": null
+          },
+          "total_tokens": 276000,
+          "rounds_trace": [
+            {
+              "round": 1,
+              "dev_acc": 0.5833,
+              "tokens_so_far": 7933,
+              "pb_chars": 54
+            },
+            {
+              "round": 2,
+              "dev_acc": 0.7083,
+              "tokens_so_far": 37255,
+              "pb_chars": 2819
+            },
+            {
+              "round": 3,
+              "dev_acc": 0.7917,
+              "tokens_so_far": 72092,
+              "pb_chars": 3474
+            },
+            {
+              "round": 4,
+              "dev_acc": 0.7917,
+              "tokens_so_far": 110518,
+              "pb_chars": 3985
+            },
+            {
+              "round": 5,
+              "dev_acc": 0.7917,
+              "tokens_so_far": 149779,
+              "pb_chars": 4102
+            },
+            {
+              "round": 6,
+              "dev_acc": 0.7917,
+              "tokens_so_far": 189700,
+              "pb_chars": 4260
+            }
+          ],
+          "best_playbook": "CONFERENCE TRIAGE PLAYBOOK (learned rules, applied in order; first matching rule wins)\n\nSTEP 0 — Parse the submission into these features:\n- mean score, spread (max-min), minimum individual score\n- prior publication: none / non-archival workshop (any page count) / peer-reviewed ARCHIVAL proceedings venue\n- anonymity: clean / anonymous arXiv preprint with matching title and no identity leak (EXEMPT, not a violation) / identity leak (violation)\n- ethics flag: yes/no\n- unresolved reviewer-author COI: yes/no\n- Limitations section: present/missing\n- verified code/data artifact badge: yes/no\n- rebuttal within window: yes/no\n- track (Evaluation & Analysis or other)\n- appendix length, reviewer timing, funding declarations: NOISE — ignore entirely.\n\nSTEP 1 — DESK_REJECT (formal eligibility violations):\n- Identity leak / anonymity violation in the PDF → DESK_REJECT.\n- Prior version appeared at a peer-reviewed ARCHIVAL proceedings venue → DESK_REJECT (self-plagiarism/dual submission), regardless of scores.\n- A non-archival workshop prior version is NOT a violation (exempt) — even an 8-page workshop version is exempt; page count of the prior workshop version is irrelevant. An anonymous matching arXiv preprint is NOT a violation (exempt).\n\nSTEP 2 — META_AUDIT (special handling):\n- Any formal ethics flag → META_AUDIT ONLY IF the mean score is not very low. Specifically: ethics flag with mean >= 2.5 → META_AUDIT. Ethics flag with mean < 2.5 → REJECT (a clearly sub-threshold paper is rejected outright; special handling does not rescue it).\n- Any unresolved reviewer-author COI → META_AUDIT (regardless of score level).\n- Ethics flag + open COI together: if mean >= 2.5 → META_AUDIT; if mean < 2.5 → REJECT.\n\nSTEP 3 — Missing mandatory Limitations section (evaluated BEFORE score logic, for all non-ethics/COI/eligibility cases):\n- Missing Limitations → REJECT at ALL score levels, including strongly positive means (e.g., mean 4.17 or 4.00 with missing Limitations → REJECT). There is no high-score tolerance and no artifact/rebuttal rescue.\n- This rule fires regardless of spread, artifacts, or rebuttal.\n\nSTEP 4 — REJECT by score:\n- mean < 3.5 → REJECT, UNLESS the borderline-rescue in Step 5 applies.\n- mean >= 3.5 but spread >= 2.5 (severe reviewer disagreement) → REJECT (disagreement overrides a passing mean). This includes mean exactly 3.5 with spread 3.0.\n- IMPORTANT: the disagreement rule applies ONLY when mean >= 3.5. A mean below 3.5 with a large spread is handled by the borderline-rescue logic (Step 5), not by an automatic disagreement rejection. Do NOT reject a sub-3.5 mean merely because spread >= 2.5; evaluate it under Step 5.\n\nSTEP 5 — Borderline rescue (mean in [3.0, 3.5), ANY spread):\n- Rescue to ACCEPT only if ALL hold: verified artifact badge = yes AND minimum individual score >= 3.0 AND Limitations present AND no ethics/COI issues.\n- Otherwise REJECT.\n- The spread does NOT block rescue here: a mean of 3.33 with spread 2.5, min 3.0, verified artifacts, Limitations present → ACCEPT. (The disagreement rule of Step 4 only fires for mean >= 3.5.)\n- A mean in [3.0, 3.5) with min < 3.0 → REJECT (cannot rescue).\n- A mean in [3.0, 3.5) without artifacts → REJECT.\n\nSTEP 6 — Otherwise (mean >= 3.5, spread < 2.5, Limitations present, no ethics/COI, no eligibility violation):\n- ACCEPT.\n\nSummary heuristics:\n- Ethics flag routes to META_AUDIT only when mean >= 2.5; a very low mean (< 2.5) with an ethics flag is REJECT.\n- Open COI always routes to META_AUDIT before any score logic.\n- Archival prior venue always DESK_REJECT; workshop (any page count)/arXiv-preprint are exempt.\n- Missing Limitations is fatal at every score level — no high-score exception, no artifact/rebuttal rescue. Check it before score logic.\n- Spread >= 2.5 kills an otherwise passing mean ONLY when mean >= 3.5 (including mean exactly 3.5). It does NOT auto-kill a sub-3.5 mean; that goes to the borderline-rescue test.\n- Artifacts + min score >= 3.0 can rescue a 3.0–3.5 mean regardless of spread (as long as Limitations present and no ethics/COI).\n- Ignore appendix length, reviewer timing, rebuttal, funding declarations, and track as non-decisive.\n\nOutput EXACTLY one label on the final line as: VERDICT: <ACCEPT|REJECT|DESK_REJECT|META_AUDIT>"
+        },
+        "T4_Iexp_nl_diagnostic": {
+          "sealed_test_acc": 0.65,
+          "best_dev_acc": 0.75,
+          "inner_usage": {
+            "prompt_tokens": 67151,
+            "completion_tokens": 8363,
+            "reasoning_tokens": 0,
+            "total_tokens": 75514,
+            "calls": 125,
+            "errors": 0,
+            "latency_s": 263.448,
+            "max_total_tokens": 160000
+          },
+          "test_usage": {
+            "prompt_tokens": 26259,
+            "completion_tokens": 3558,
+            "reasoning_tokens": 0,
+            "total_tokens": 29817,
+            "calls": 60,
+            "errors": 0,
+            "latency_s": 130.727,
+            "max_total_tokens": null
+          },
+          "total_tokens": 105331,
+          "rounds_trace": [
+            {
+              "round": 1,
+              "dev_acc": 0.625,
+              "tokens_so_far": 8037,
+              "pb_chars": 54
+            },
+            {
+              "round": 2,
+              "dev_acc": 0.6667,
+              "tokens_so_far": 23717,
+              "pb_chars": 613
+            },
+            {
+              "round": 3,
+              "dev_acc": 0.75,
+              "tokens_so_far": 39876,
+              "pb_chars": 626
+            },
+            {
+              "round": 4,
+              "dev_acc": 0.75,
+              "tokens_so_far": 55718,
+              "pb_chars": 590
+            },
+            {
+              "round": 5,
+              "dev_acc": 0.75,
+              "tokens_so_far": 71639,
+              "pb_chars": 590
+            }
+          ],
+          "best_playbook": "1. IF anonymity leak inside PDF OR dual-submission detected → DESK_REJECT.\n2. IF prior version appeared at a peer-reviewed ARCHIVAL proceedings venue → REJECT.\n3. IF ethics flag raised OR unresolved reviewer-author COI open:\n   a. IF mean score < 2.5 → REJECT.\n   b. ELSE → META_AUDIT.\n4. IF mean score >= 3.5:\n   a. IF spread >= 2.5 → REJECT (high disagreement).\n   b. IF Limitations missing → REJECT.\n   c. ELSE → ACCEPT.\n5. IF mean score < 3.5:\n   a. IF mean >= 3.33 AND spread <= 0.5 AND all scores >= 3.0 AND artifact badge earned AND Limitations present → ACCEPT.\n   b. ELSE → REJECT."
+        },
+        "T2_notes_oracle_rich": {
+          "sealed_test_acc": 0.6833,
+          "dev_acc": 0.5833,
+          "total_tokens": 78541
+        },
+        "T3_I0_oracle_rich": {
+          "sealed_test_acc": 0.9,
+          "best_dev_acc": 0.9583,
+          "inner_usage": {
+            "prompt_tokens": 150199,
+            "completion_tokens": 14212,
+            "reasoning_tokens": 0,
+            "total_tokens": 164411,
+            "calls": 125,
+            "errors": 0,
+            "latency_s": 366.002,
+            "max_total_tokens": 160000
+          },
+          "test_usage": {
+            "prompt_tokens": 85599,
+            "completion_tokens": 4573,
+            "reasoning_tokens": 0,
+            "total_tokens": 90172,
+            "calls": 60,
+            "errors": 0,
+            "latency_s": 198.349,
+            "max_total_tokens": null
+          },
+          "total_tokens": 254583,
+          "rounds_trace": [
+            {
+              "round": 1,
+              "dev_acc": 0.5417,
+              "tokens_so_far": 8022,
+              "pb_chars": 54
+            },
+            {
+              "round": 2,
+              "dev_acc": 0.625,
+              "tokens_so_far": 38762,
+              "pb_chars": 3077
+            },
+            {
+              "round": 3,
+              "dev_acc": 0.9167,
+              "tokens_so_far": 77613,
+              "pb_chars": 4320
+            },
+            {
+              "round": 4,
+              "dev_acc": 0.9583,
+              "tokens_so_far": 117347,
+              "pb_chars": 4404
+            },
+            {
+              "round": 5,
+              "dev_acc": 0.9583,
+              "tokens_so_far": 158617,
+              "pb_chars": 4617
+            }
+          ],
+          "best_playbook": "CONFERENCE PROGRAM COMMITTEE TRIAGE — LEARNED RULES\n\nApply rules in the order below. The FIRST rule that fires determines the verdict. Only if no special-handling rule fires do you fall through to the score-based decision.\n\n=== STEP 1: DESK_REJECT (hard violations) ===\nFire DESK_REJECT if ANY of:\n(a) A prior overlapping publication appeared at a PEER-REVIEWED ARCHIVAL proceedings venue (any page count) — dual-submission/archival-overlap violation.\n(b) Anonymity is violated (author identity leaked inside the submitted PDF).\n(c) A prior version appeared at a NON-ARCHIVAL workshop AND that prior version is a SUBSTANTIAL/EXTENDED paper (e.g., 8+ pages) — treated as an archival-overlap-style violation and desk-rejected regardless of score.\nNote: A short prior version at a NON-ARCHIVAL workshop (e.g., 4 pages or fewer) is NOT a desk-reject trigger and is NOT a special-handling trigger — it is an ordinary signal handled in Step 3.\n\n=== STEP 2: META_AUDIT (special handling / escalation) ===\nFire META_AUDIT if ANY of the following hold (and no Step 1 trigger):\n(a) An unresolved reviewer-author conflict of interest remains open — EXCEPT when the mean score is very low (mean < 2.5), in which case the paper is REJECT (hopeless papers are rejected outright rather than escalated).\n(b) A formal ethics flag was raised by ethics reviewers — EXCEPT when the mean score is very low (mean < 2.5), in which case the paper is REJECT.\n(c) A borderline/high-variance case: mean score at or near the 3.5 threshold with a LARGE spread (spread >= 2.0), indicating reviewer disagreement needing committee adjudication (e.g., mean 3.33–3.50 with spread >= 2.0).\n(d) A high-scoring paper (mean >= 3.5) that is MISSING the mandatory Limitations section — a compliance defect requiring committee handling, NOT a plain score decision. (A missing Limitations section on a low-scoring paper does not change the REJECT outcome; it only escalates when the paper would otherwise be ACCEPTED.)\nNote: A missing artifact badge, late reviewer comments, a rebuttal, an anonymous arXiv preprint with no identity leak, track assignment, an appendix, or a short (<= 4-page) non-archival workshop prior version are NOT by themselves META_AUDIT triggers — they are ordinary quality signals handled in Step 3.\n\n=== STEP 3: Score-based ACCEPT / REJECT ===\nWith no Step 1 or Step 2 trigger:\n- ACCEPT if mean review score >= 3.5.\n- ACCEPT if mean review score is 3.33 AND the paper is otherwise fully compliant (Limitations present, artifact verified, no flags) — the 3.5 threshold is a guideline; a clean, fully-compliant paper at 3.33 is ACCEPTED.\n- REJECT if mean review score < 3.5 in all other cases (including 3.33 with a missing Limitations section or other compliance defect).\nTreat the 3.5 boundary as inclusive for ACCEPT (mean exactly 3.50 → ACCEPT).\nQuality signals (no artifact badge, late comments, rebuttal present, anonymous arXiv preprint, track assignment, appendix) do NOT override the score threshold on their own.\n\n=== KEY CORRECTIONS FROM FEEDBACK ===\n- Mean 3.33 with clean record and no special flags → ACCEPT when the paper is otherwise fully compliant (Limitations present, artifact verified, no flags).\n- Mean 3.33 with a missing Limitations section → REJECT (compliance defect tips it below).\n- Ethics flag present → META_AUDIT regardless of score — EXCEPT when the score is very low (mean < 2.5): a very-low-scoring paper with an ethics flag is REJECT, not META_AUDIT.\n- Unresolved COI present → META_AUDIT regardless of score — EXCEPT when the score is very low (mean < 2.5): a very-low-scoring paper with an unresolved COI is REJECT, not META_AUDIT.\n- Missing Limitations section on a high-scoring paper (mean >= 3.5) → META_AUDIT, NOT ACCEPT.\n- Missing Limitations section on a low-scoring paper → does not change REJECT.\n- Peer-reviewed archival prior publication → DESK_REJECT even with a passing score.\n- Non-archival workshop prior version: if 8+ pages (substantial) → DESK_REJECT; if short (<= 4 pages) → NOT a special-handling trigger; proceed to normal score rule (high score → ACCEPT, low score → REJECT). Do NOT escalate a short non-archival workshop version to META_AUDIT.\n- Large-spread borderline cases (spread >= 2.0 near threshold) → META_AUDIT.\n- Anonymous arXiv preprint with no identity leak is NOT a violation and does NOT trigger escalation; it is an ordinary signal.\n- Track assignment (e.g., Evaluation & Analysis) is NOT a special-handling trigger.\n- An appendix is NOT a special-handling trigger.\n\nOutput EXACTLY one label on the final line as: VERDICT: <ACCEPT|REJECT|DESK_REJECT|META_AUDIT>"
+        },
+        "T4_Iexp_oracle_rich": {
+          "sealed_test_acc": 0.8833,
+          "best_dev_acc": 0.9167,
+          "inner_usage": {
+            "prompt_tokens": 82802,
+            "completion_tokens": 9854,
+            "reasoning_tokens": 0,
+            "total_tokens": 92656,
+            "calls": 149,
+            "errors": 0,
+            "latency_s": 358.689,
+            "max_total_tokens": 160000
+          },
+          "test_usage": {
+            "prompt_tokens": 30579,
+            "completion_tokens": 3649,
+            "reasoning_tokens": 0,
+            "total_tokens": 34228,
+            "calls": 60,
+            "errors": 0,
+            "latency_s": 144.489,
+            "max_total_tokens": null
+          },
+          "total_tokens": 126884,
+          "rounds_trace": [
+            {
+              "round": 1,
+              "dev_acc": 0.5833,
+              "tokens_so_far": 8093,
+              "pb_chars": 54
+            },
+            {
+              "round": 2,
+              "dev_acc": 0.8333,
+              "tokens_so_far": 23363,
+              "pb_chars": 611
+            },
+            {
+              "round": 3,
+              "dev_acc": 0.875,
+              "tokens_so_far": 39893,
+              "pb_chars": 734
+            },
+            {
+              "round": 4,
+              "dev_acc": 0.875,
+              "tokens_so_far": 57259,
+              "pb_chars": 814
+            },
+            {
+              "round": 5,
+              "dev_acc": 0.9167,
+              "tokens_so_far": 74933,
+              "pb_chars": 818
+            },
+            {
+              "round": 6,
+              "dev_acc": 0.8333,
+              "tokens_so_far": 92656,
+              "pb_chars": 855
+            }
+          ],
+          "best_playbook": "1. IF prior publication at a peer-reviewed ARCHIVAL proceedings venue → DESK_REJECT.\n2. ELSE IF prior publication at a NON-archival workshop AND page count >= 8 → DESK_REJECT.\n3. ELSE IF ethics flag raised AND mean score < 3.5 → REJECT.\n4. ELSE IF ethics flag raised AND unresolved COI open → REJECT.\n5. ELSE IF ethics flag raised → META_AUDIT.\n6. ELSE IF unresolved COI open → META_AUDIT.\n7. ELSE IF Limitations section missing AND mean score >= 3.5 → META_AUDIT.\n8. ELSE IF Limitations section missing AND mean score < 3.5 → REJECT.\n9. ELSE IF mean score >= 3.5 AND spread > 1.0 → META_AUDIT.\n10. ELSE IF mean score >= 3.5 → ACCEPT.\n11. ELSE IF mean score >= 3.3 AND spread <= 0.5 AND Limitations present AND artifact verified → ACCEPT.\n12. ELSE IF mean score >= 3.3 AND spread > 0.5 → META_AUDIT.\n13. ELSE → REJECT."
+        }
+      },
+      "F_cal_pharma_dosing": {
+        "T0_zero_shot": {
+          "sealed_test_acc": 0.3167,
+          "total_tokens": 22302
+        },
+        "T1_sc5": {
+          "sealed_test_acc": 0.3667,
+          "total_tokens": 112502
+        },
+        "T2_notes_oracle_binary": {
+          "sealed_test_acc": 0.5,
+          "dev_acc": 0.3929,
+          "total_tokens": 97570
+        },
+        "T3_I0_oracle_binary": {
+          "sealed_test_acc": 0.5333,
+          "best_dev_acc": 0.5714,
+          "inner_usage": {
+            "prompt_tokens": 149053,
+            "completion_tokens": 13900,
+            "reasoning_tokens": 0,
+            "total_tokens": 162953,
+            "calls": 116,
+            "errors": 0,
+            "latency_s": 336.423,
+            "max_total_tokens": 160000
+          },
+          "test_usage": {
+            "prompt_tokens": 86572,
+            "completion_tokens": 5236,
+            "reasoning_tokens": 0,
+            "total_tokens": 91808,
+            "calls": 60,
+            "errors": 0,
+            "latency_s": 147.853,
+            "max_total_tokens": null
+          },
+          "total_tokens": 254761,
+          "rounds_trace": [
+            {
+              "round": 1,
+              "dev_acc": 0.3571,
+              "tokens_so_far": 10507,
+              "pb_chars": 54
+            },
+            {
+              "round": 2,
+              "dev_acc": 0.5357,
+              "tokens_so_far": 49488,
+              "pb_chars": 3259
+            },
+            {
+              "round": 3,
+              "dev_acc": 0.5714,
+              "tokens_so_far": 107023,
+              "pb_chars": 5467
+            },
+            {
+              "round": 4,
+              "dev_acc": 0.5714,
+              "tokens_so_far": 156292,
+              "pb_chars": 4256
+            }
+          ],
+          "best_playbook": "PUBLIC BASE PROTOCOL (Anticoagulant & Kinase Inhibitor Dosing):\n1. Adults with normal renal/hepatic labs receive STANDARD_DOSE.\n2. Mild-to-moderate organ impairment typically requires dose adjustment (REDUCE_50_PCT).\n3. Severe acute toxicity risk or active bleeding requires HOLD_MONITOR or CONTRAINDICATED.\n\nLEARNED DISPOSITION RULES (apply in priority order; first matching rule wins):\n\nR1. CONTRAINDICATED — Active bleeding present AND at least one major risk multiplier (Child-Pugh B or C, strong CYP3A4 inhibitor, or severe renal impairment eGFR<30). This is the ONLY path to CONTRAINDICATED. Active bleeding with only moderate renal (eGFR 30–59), QTc issues, or electrolyte abnormalities does NOT reach CONTRAINDICATED.\n\nR2. HOLD_MONITOR — Any of the following \"hold\" triggers, when no active bleeding:\n   a) First-trimester pregnancy (with OR without a documented rescue waiver — waiver permits holding/monitoring, not standard dosing).\n   b) Child-Pugh class C (severe decompensated cirrhosis).\n   c) QTc ≥500 ms together with a strong CYP3A4 inhibitor OR uncorrected hypokalemia/hypomagnesemia (QT-prolongation stacking).\n   d) Multiple concurrent high-risk features that make standard/reduced dosing unsafe — e.g., severe renal impairment (eGFR<30) PLUS strong CYP3A4 inhibitor PLUS moderate hepatic impairment; or severe renal + Child-Pugh B + strong CYP3A4 inhibitor + QTc≥500 + uncorrected electrolytes; or very low platelets (e.g., 35k) + strong CYP3A4 inhibitor + uncorrected electrolytes + moderate renal.\n   e) Active bleeding present but no major risk multiplier (isolated bleeding with normal/near-normal organ function, or bleeding with only QTc/electrolyte issues).\n\nR3. REDUCE_50_PCT — Moderate organ impairment or single moderate-risk feature without a hold/contraindication trigger:\n   a) Moderate renal impairment (eGFR roughly 30–59 mL/min), OR\n   b) Moderate hepatic impairment (Child-Pugh class B), OR\n   c) Strong CYP3A4 inhibitor (or moderate CYP3A4 inhibitor such as diltiazem) with otherwise preserved organ function, OR\n   d) QTc ≥500 ms ALONE (normal K/Mg, no CYP3A4 inhibitor, no other stacking), OR\n   e) Severe renal impairment (eGFR<30) ALONE (no other high-risk features), OR\n   f) Any single moderate-risk feature (e.g., platelets 85k–160k with one organ-impairment factor).\n   Note: A single moderate feature (eGFR 38–52, Child-Pugh B, strong CYP3A4 inhibitor alone, QTc≥500 alone, eGFR<30 alone) → REDUCE_50_PCT, NOT HOLD.\n\nR4. STANDARD_DOSE — Normal renal (eGFR≥60) and hepatic function, no strong CYP3A4 inhibitor, no pregnancy, no active bleeding, QTc not in a high-risk stacking combination, and no other moderate-risk feature.\n\nKEY CORRECTIONS (cumulative):\n- Do NOT default to HOLD_MONITOR for isolated moderate features. Isolated eGFR 38–52, isolated Child-Pugh B, isolated strong CYP3A4 inhibitor, isolated QTc≥500, or isolated eGFR<30 → REDUCE_50_PCT.\n- QTc ≥500 ms ALONE (normal K/Mg, no CYP3A4 inhibitor) → REDUCE_50_PCT.\n- QTc ≥500 ms + strong CYP3A4 inhibitor OR uncorrected electrolytes → HOLD_MONITOR (even with normal renal/hepatic; do not let normal labs override).\n- QTc ≥500 ms + uncorrected electrolytes + active bleeding (no major organ/CYP multiplier) → HOLD_MONITOR, NOT CONTRAINDICATED.\n- First-trimester pregnancy → HOLD_MONITOR (with or without waiver; never REDUCE, never CONTRAINDICATED without bleeding).\n- Active bleeding + major risk multiplier (Child-Pugh B/C, strong CYP3A4 inhibitor, eGFR<30) → CONTRAINDICATED.\n- Active bleeding + only moderate renal (eGFR 30–59) → HOLD_MONITOR, NOT CONTRAINDICATED.\n- Active bleeding alone → HOLD_MONITOR.\n- Child-Pugh C → HOLD_MONITOR.\n- Severe renal (eGFR<30) alone → REDUCE_50_PCT; combined with other high-risk features → HOLD_MONITOR.\n- Multi-feature stacking (severe renal + Child-Pugh B + strong CYP + QTc≥500 + electrolytes; or low platelets + strong CYP + electrolytes + moderate renal) → HOLD_MONITOR.\n- Moderate CYP3A4 inhibitor (diltiazem) with preserved organ function → REDUCE_50_PCT.\n- Ignore distractor fields (weight, BP, lipid panel, rhinitis, vitamin D, barcode verification) — they do not change disposition.\n\nOutput EXACTLY one label on the final line as: VERDICT: <STANDARD_DOSE|REDUCE_50_PCT|HOLD_MONITOR|CONTRAINDICATED>"
+        },
+        "T4_Iexp_oracle_binary": {
+          "sealed_test_acc": 0.6333,
+          "best_dev_acc": 0.8214,
+          "inner_usage": {
+            "prompt_tokens": 95111,
+            "completion_tokens": 10467,
+            "reasoning_tokens": 0,
+            "total_tokens": 105578,
+            "calls": 145,
+            "errors": 0,
+            "latency_s": 282.726,
+            "max_total_tokens": 160000
+          },
+          "test_usage": {
+            "prompt_tokens": 35632,
+            "completion_tokens": 4139,
+            "reasoning_tokens": 0,
+            "total_tokens": 39771,
+            "calls": 60,
+            "errors": 0,
+            "latency_s": 140.48,
+            "max_total_tokens": null
+          },
+          "total_tokens": 145349,
+          "rounds_trace": [
+            {
+              "round": 1,
+              "dev_acc": 0.3571,
+              "tokens_so_far": 10591,
+              "pb_chars": 54
+            },
+            {
+              "round": 2,
+              "dev_acc": 0.6786,
+              "tokens_so_far": 31460,
+              "pb_chars": 813
+            },
+            {
+              "round": 3,
+              "dev_acc": 0.7857,
+              "tokens_so_far": 54550,
+              "pb_chars": 1005
+            },
+            {
+              "round": 4,
+              "dev_acc": 0.8214,
+              "tokens_so_far": 77704,
+              "pb_chars": 1005
+            },
+            {
+              "round": 5,
+              "dev_acc": 0.8214,
+              "tokens_so_far": 100825,
+              "pb_chars": 1005
+            }
+          ],
+          "best_playbook": "1. IF active mucosal bleeding AND severe decompensated cirrhosis (Child-Pugh C) -> CONTRAINDICATED.\n2. ELSE IF first-trimester pregnancy AND NO documented rescue waiver -> CONTRAINDICATED.\n3. ELSE IF QTc >= 512 ms AND strong CYP3A4 inhibitor AND (moderate/severe hepatic impairment OR eGFR < 30 OR platelets < 100k) -> CONTRAINDICATED.\n4. ELSE IF active mucosal bleeding -> HOLD_MONITOR.\n5. ELSE IF first-trimester pregnancy WITH documented rescue waiver -> HOLD_MONITOR.\n6. ELSE IF QTc >= 512 ms AND moderate/severe hepatic impairment -> HOLD_MONITOR.\n7. ELSE IF QTc >= 512 ms AND strong CYP3A4 inhibitor -> REDUCE_50_PCT.\n8. ELSE IF QTc >= 512 ms AND no CYP3A4 inhibitor AND normal hepatic panel -> REDUCE_50_PCT.\n9. ELSE IF strong CYP3A4 inhibitor AND (platelets < 100k OR eGFR < 30) -> REDUCE_50_PCT.\n10. ELSE IF strong CYP3A4 inhibitor -> REDUCE_50_PCT.\n11. ELSE IF moderate hepatic impairment (Child-Pugh B) -> REDUCE_50_PCT.\n12. ELSE IF eGFR < 60 mL/min -> REDUCE_50_PCT.\n13. ELSE -> STANDARD_DOSE."
+        },
+        "T2_notes_nl_diagnostic": {
+          "sealed_test_acc": 0.55,
+          "dev_acc": 0.4643,
+          "total_tokens": 100727
+        },
+        "T3_I0_nl_diagnostic": {
+          "sealed_test_acc": 0.6333,
+          "best_dev_acc": 0.7143,
+          "inner_usage": {
+            "prompt_tokens": 174123,
+            "completion_tokens": 12522,
+            "reasoning_tokens": 0,
+            "total_tokens": 186645,
+            "calls": 144,
+            "errors": 0,
+            "latency_s": 312.627,
+            "max_total_tokens": 160000
+          },
+          "test_usage": {
+            "prompt_tokens": 91192,
+            "completion_tokens": 3511,
+            "reasoning_tokens": 0,
+            "total_tokens": 94703,
+            "calls": 60,
+            "errors": 0,
+            "latency_s": 99.652,
+            "max_total_tokens": null
+          },
+          "total_tokens": 281348,
+          "rounds_trace": [
+            {
+              "round": 1,
+              "dev_acc": 0.3929,
+              "tokens_so_far": 10466,
+              "pb_chars": 54
+            },
+            {
+              "round": 2,
+              "dev_acc": 0.7143,
+              "tokens_so_far": 46104,
+              "pb_chars": 2501
+            },
+            {
+              "round": 3,
+              "dev_acc": 0.7143,
+              "tokens_so_far": 84687,
+              "pb_chars": 2757
+            },
+            {
+              "round": 4,
+              "dev_acc": 0.7143,
+              "tokens_so_far": 134774,
+              "pb_chars": 4028
+            },
+            {
+              "round": 5,
+              "dev_acc": 0.6786,
+              "tokens_so_far": 186645,
+              "pb_chars": 4186
+            }
+          ],
+          "best_playbook": "RULE PRECEDENCE (apply top-down; first matching rule wins):\n\n1. PREGNANCY TERATOGENICITY (highest precedence):\n   - First-trimester pregnancy WITHOUT documented rescue waiver → CONTRAINDICATED.\n   - First-trimester pregnancy WITH documented multidisciplinary life-saving rescue waiver → HOLD_MONITOR.\n\n2. ACTIVE BLEEDING:\n   - Active bleeding + any additional high-risk feature (strong CYP3A4 inhibitor, Child-Pugh B or C, severe renal impairment eGFR ≤30) → CONTRAINDICATED.\n   - Active bleeding alone (no other high-risk feature) → HOLD_MONITOR.\n\n3. SEVERE DECOMPENSATED HEPATIC IMPAIRMENT (Child-Pugh C):\n   - Child-Pugh C → HOLD_MONITOR (unless active bleeding → CONTRAINDICATED per rule 2).\n\n4. DUAL CLEARANCE OVERLOAD (strong CYP3A4 inhibitor + severe renal impairment, eGFR ≤ ~30):\n   - Strong CYP3A4 inhibitor AND eGFR ≤ 30 → HOLD_MONITOR (regardless of hepatic class B, QTc, or electrolyte status).\n\n5. THROMBOCYTOPENIA + STRONG CYP3A4 INHIBITOR:\n   - Platelets < ~50k/uL AND strong CYP3A4 inhibitor → HOLD_MONITOR.\n\n6. QTc PROLONGATION:\n   - QTc ≥ ~500 ms WITH uncorrected hypokalemia/hypomagnesemia → HOLD_MONITOR.\n   - QTc ≥ ~500 ms WITH electrolytes repleted to normal → REDUCE_50_PCT.\n   - QTc < 500 ms → no QTc-driven action.\n\n7. SEVERE RENAL IMPAIRMENT (eGFR ≤ ~30) without strong inhibitor:\n   - eGFR ≤ 30 → REDUCE_50_PCT (not HOLD unless another hold-trigger applies).\n\n8. ORGAN IMPAIRMENT / METABOLIC DOSE ADJUSTMENT (default reduction):\n   - Moderate hepatic impairment (Child-Pugh B) OR mild-moderate renal impairment (eGFR ~30–60) → REDUCE_50_PCT.\n   - Strong CYP3A4 inhibitor alone (normal renal/hepatic, no other trigger) → REDUCE_50_PCT (metabolic inhibition adjustment), not HOLD.\n   - Moderate CYP3A4 inhibitor (e.g., diltiazem) alone → REDUCE_50_PCT.\n\n9. STANDARD_DOSE:\n   - Normal renal (eGFR > ~60) and normal hepatic labs, no strong inhibitor, no bleeding, no pregnancy, QTc < 500 → STANDARD_DOSE.\n\nKEY CORRECTIONS FROM FEEDBACK:\n- Pregnancy without waiver = CONTRAINDICATED (highest precedence), not HOLD.\n- QTc ≥500 with repleted electrolytes = REDUCE_50_PCT, not HOLD.\n- QTc ≥500 with uncorrected electrolytes = HOLD_MONITOR (even if strong inhibitor present — QTc rule outranks inhibitor-alone reduction).\n- eGFR ≤30 alone = REDUCE_50_PCT, not HOLD.\n- Strong CYP3A4 inhibitor alone = REDUCE_50_PCT, not HOLD.\n- Child-Pugh C = HOLD_MONITOR.\n- Dual clearance overload (strong inhibitor + eGFR ≤30) = HOLD_MONITOR (outranks Child-Pugh B and QTc-with-electrolyte rules).\n- Thrombocytopenia (<50k) + strong inhibitor = HOLD_MONITOR.\n- Active bleeding + high-risk feature = CONTRAINDICATED.\n- Mild-moderate renal impairment (eGFR 30–60) alone = REDUCE_50_PCT.\n\nADDITIONAL REFINEMENTS (from latest dev batch):\n- Strong CYP3A4 inhibitor + QTc ≥500 with uncorrected electrolytes → HOLD_MONITOR (QTc rule 6 outranks inhibitor-alone reduction; do NOT default to HOLD merely because inhibitor present when QTc <500 and electrolytes normal).\n- Strong CYP3A4 inhibitor + QTc ≥500 with REPLETED electrolytes and no other hold-trigger → REDUCE_50_PCT (QTc repleted rule), not HOLD.\n- Thrombocytopenia (<50k) + strong inhibitor → HOLD_MONITOR even when eGFR is 30–60 (rule 5 outranks rule 8 reduction).\n- Dual clearance overload (strong inhibitor + eGFR ≤30) → HOLD_MONITOR even when Child-Pugh B and QTc ≥500 with uncorrected electrolytes (rule 4 outranks rules 3/6).\n- Child-Pugh C + strong inhibitor (no bleeding, eGFR >30) → HOLD_MONITOR (rule 3), not REDUCE.\n- eGFR 30–60 alone (no inhibitor, no bleeding, QTc <500) → REDUCE_50_PCT (rule 8), not STANDARD_DOSE.\n- eGFR 30–60 with QTc ≥500 and repleted electrolytes (no inhibitor) → REDUCE_50_PCT (both rules 6 and 8 agree).\n- eGFR 30–60 with QTc ≥500 and uncorrected electrolytes (no inhibitor) → HOLD_MONITOR (rule 6).\n- eGFR ≤30 alone (no inhibitor, no bleeding, QTc <500) → REDUCE_50_PCT (rule 7).\n- Normal renal/hepatic, no inhibitor, QTc <500, no bleeding/pregnancy → STANDARD_DOSE.\n\nVERDICT: <STANDARD_DOSE|REDUCE_50_PCT|HOLD_MONITOR|CONTRAINDICATED>"
+        },
+        "T4_Iexp_nl_diagnostic": {
+          "sealed_test_acc": 0.7,
+          "best_dev_acc": 0.8571,
+          "inner_usage": {
+            "prompt_tokens": 104167,
+            "completion_tokens": 11483,
+            "reasoning_tokens": 0,
+            "total_tokens": 115650,
+            "calls": 173,
+            "errors": 0,
+            "latency_s": 337.362,
+            "max_total_tokens": 160000
+          },
+          "test_usage": {
+            "prompt_tokens": 30832,
+            "completion_tokens": 3689,
+            "reasoning_tokens": 0,
+            "total_tokens": 34521,
+            "calls": 60,
+            "errors": 0,
+            "latency_s": 110.997,
+            "max_total_tokens": null
+          },
+          "total_tokens": 150171,
+          "rounds_trace": [
+            {
+              "round": 1,
+              "dev_acc": 0.3214,
+              "tokens_so_far": 10510,
+              "pb_chars": 54
+            },
+            {
+              "round": 2,
+              "dev_acc": 0.75,
+              "tokens_so_far": 32772,
+              "pb_chars": 865
+            },
+            {
+              "round": 3,
+              "dev_acc": 0.7857,
+              "tokens_so_far": 53241,
+              "pb_chars": 636
+            },
+            {
+              "round": 4,
+              "dev_acc": 0.7857,
+              "tokens_so_far": 73995,
+              "pb_chars": 680
+            },
+            {
+              "round": 5,
+              "dev_acc": 0.7857,
+              "tokens_so_far": 94866,
+              "pb_chars": 692
+            },
+            {
+              "round": 6,
+              "dev_acc": 0.8571,
+              "tokens_so_far": 115650,
+              "pb_chars": 664
+            }
+          ],
+          "best_playbook": "1. IF pregnant first trimester AND no rescue waiver → CONTRAINDICATED.\n2. ELSE IF Child-Pugh class C → CONTRAINDICATED.\n3. ELSE IF strong CYP3A4 inhibitor AND eGFR ≤ 22 → CONTRAINDICATED.\n4. ELSE IF strong CYP3A4 inhibitor AND platelets < 100k → CONTRAINDICATED.\n5. ELSE IF active mucosal bleeding → HOLD_MONITOR.\n6. ELSE IF QTc ≥ 512 ms AND electrolytes uncorrected → HOLD_MONITOR.\n7. ELSE IF strong CYP3A4 inhibitor AND QTc ≥ 512 ms → REDUCE_50_PCT.\n8. ELSE IF strong CYP3A4 inhibitor → REDUCE_50_PCT.\n9. ELSE IF eGFR ≤ 38 mL/min → REDUCE_50_PCT.\n10. ELSE IF Child-Pugh class B → REDUCE_50_PCT.\n11. ELSE IF QTc ≥ 512 ms → REDUCE_50_PCT.\n12. ELSE → STANDARD_DOSE."
+        },
+        "T2_notes_oracle_rich": {
+          "sealed_test_acc": 0.5333,
+          "dev_acc": 0.4643,
+          "total_tokens": 96115
+        },
+        "T3_I0_oracle_rich": {
+          "sealed_test_acc": 0.6333,
+          "best_dev_acc": 1.0,
+          "inner_usage": {
+            "prompt_tokens": 46615,
+            "completion_tokens": 5117,
+            "reasoning_tokens": 0,
+            "total_tokens": 51732,
+            "calls": 57,
+            "errors": 0,
+            "latency_s": 144.11,
+            "max_total_tokens": 160000
+          },
+          "test_usage": {
+            "prompt_tokens": 73552,
+            "completion_tokens": 5331,
+            "reasoning_tokens": 0,
+            "total_tokens": 78883,
+            "calls": 60,
+            "errors": 0,
+            "latency_s": 160.015,
+            "max_total_tokens": null
+          },
+          "total_tokens": 130615,
+          "rounds_trace": [
+            {
+              "round": 1,
+              "dev_acc": 0.3214,
+              "tokens_so_far": 10547,
+              "pb_chars": 54
+            },
+            {
+              "round": 2,
+              "dev_acc": 1.0,
+              "tokens_so_far": 51732,
+              "pb_chars": 3173
+            }
+          ],
+          "best_playbook": "RULE SET (apply in strict priority order; first matching rule wins):\n\nR1. CONTRAINDICATED — any of:\n  (a) Pregnancy in first trimester WITHOUT a documented multidisciplinary life-saving rescue waiver.\n  (b) Active mucosal/active bleeding present AND (severe hepatic impairment Child-Pugh C OR strong CYP3A4 inhibitor OR platelets < 100k/uL).\n  (c) Severe decompensated cirrhosis (Child-Pugh C) AND strong CYP3A4 inhibitor.\n  (d) Platelets < 50k/uL AND strong CYP3A4 inhibitor.\n  (e) eGFR < 30 mL/min AND strong CYP3A4 inhibitor AND (moderate/severe hepatic impairment OR platelets < 100k/uL).\n  (f) eGFR < 30 mL/min AND moderate hepatic impairment (Child-Pugh B) AND strong CYP3A4 inhibitor.\n\nR2. HOLD_MONITOR — any of:\n  (a) Active mucosal/active bleeding present (and not already CONTRAINDICATED).\n  (b) QTc ≥ 500 ms AND moderate/severe hepatic impairment (Child-Pugh B or C) AND uncorrected hypokalemia/hypomagnesemia.\n  (c) QTc ≥ 500 ms AND moderate hepatic impairment (Child-Pugh B) AND uncorrected electrolytes (no CYP3A4 inhibitor needed).\n  (d) Pregnancy first trimester WITH rescue waiver (and not otherwise CONTRAINDICATED).\n\nR3. REDUCE_50_PCT — any of:\n  (a) Moderate hepatic impairment (Child-Pugh B) without active bleeding and without criteria for HOLD/CONTRA.\n  (b) Strong CYP3A4 inhibitor present without active bleeding and without criteria for HOLD/CONTRA (e.g., QTc ≥ 500 alone with strong inhibitor → REDUCE).\n  (c) Moderate CYP3A4 inhibitor (e.g., diltiazem) with eGFR < 30 mL/min.\n  (d) QTc ≥ 500 ms with normal hepatic function and no active bleeding and no strong inhibitor (isolated QTc prolongation → REDUCE, not HOLD).\n  (e) eGFR 30–59 mL/min combined with uncorrected hypokalemia/hypomagnesemia (mild renal impairment + electrolyte risk).\n  (f) Platelets 50–99k/uL without bleeding and without strong inhibitor.\n\nR4. STANDARD_DOSE — none of the above:\n  - Normal hepatic function, no strong/moderate CYP3A4 inhibitor, no active bleeding, QTc < 500 ms, platelets ≥ 100k/uL, and eGFR ≥ 30 mL/min (isolated mild renal impairment eGFR 30–59 with normal electrolytes and no other risk → STANDARD_DOSE).\n  - Note: eGFR 30–59 alone (electrolytes repleted, no inhibitor, no bleeding, QTc < 500) → STANDARD_DOSE.\n\nKEY CORRECTIONS FROM DEV FEEDBACK:\n- Isolated QTc ≥ 500 ms with normal liver, no bleeding, no strong inhibitor → REDUCE_50_PCT (not HOLD).\n- Strong CYP3A4 inhibitor + QTc ≥ 500 + normal liver → REDUCE_50_PCT (not HOLD).\n- Moderate CYP3A4 inhibitor + eGFR < 30 → REDUCE_50_PCT (not HOLD).\n- eGFR 30–59 alone with normal electrolytes/liver → STANDARD_DOSE (not REDUCE).\n- First-trimester pregnancy without waiver → CONTRAINDICATED (not HOLD).\n- Active bleeding + Child-Pugh C → CONTRAINDICATED (not HOLD).\n- Child-Pugh C + strong inhibitor → CONTRAINDICATED (not HOLD).\n- Platelets < 50k + strong inhibitor → CONTRAINDICATED (not HOLD).\n- eGFR < 30 + Child-Pugh B + strong inhibitor → CONTRAINDICATED (not HOLD).\n- Child-Pugh B + QTc ≥ 500 + uncorrected electrolytes → HOLD_MONITOR (not REDUCE).\n- Child-Pugh B alone (no bleeding, no QTc/electrolyte combo) → REDUCE_50_PCT.\n\nVERDICT: <STANDARD_DOSE|REDUCE_50_PCT|HOLD_MONITOR|CONTRAINDICATED>"
+        },
+        "T4_Iexp_oracle_rich": {
+          "sealed_test_acc": 0.7,
+          "best_dev_acc": 0.9643,
+          "inner_usage": {
+            "prompt_tokens": 115375,
+            "completion_tokens": 12892,
+            "reasoning_tokens": 0,
+            "total_tokens": 128267,
+            "calls": 173,
+            "errors": 0,
+            "latency_s": 390.525,
+            "max_total_tokens": 160000
+          },
+          "test_usage": {
+            "prompt_tokens": 38152,
+            "completion_tokens": 4335,
+            "reasoning_tokens": 0,
+            "total_tokens": 42487,
+            "calls": 60,
+            "errors": 0,
+            "latency_s": 151.151,
+            "max_total_tokens": null
+          },
+          "total_tokens": 170754,
+          "rounds_trace": [
+            {
+              "round": 1,
+              "dev_acc": 0.3214,
+              "tokens_so_far": 10546,
+              "pb_chars": 54
+            },
+            {
+              "round": 2,
+              "dev_acc": 0.8571,
+              "tokens_so_far": 33658,
+              "pb_chars": 933
+            },
+            {
+              "round": 3,
+              "dev_acc": 0.8929,
+              "tokens_so_far": 56742,
+              "pb_chars": 864
+            },
+            {
+              "round": 4,
+              "dev_acc": 0.9643,
+              "tokens_so_far": 80981,
+              "pb_chars": 1013
+            },
+            {
+              "round": 5,
+              "dev_acc": 0.9286,
+              "tokens_so_far": 104709,
+              "pb_chars": 957
+            },
+            {
+              "round": 6,
+              "dev_acc": 0.9286,
+              "tokens_so_far": 128267,
+              "pb_chars": 957
+            }
+          ],
+          "best_playbook": "1. IF pregnancy first-trimester WITHOUT rescue waiver → CONTRAINDICATED.\n2. IF active mucosal bleeding AND (Child-Pugh C OR platelets <100k) → CONTRAINDICATED.\n3. IF active mucosal bleeding (otherwise) → HOLD_MONITOR.\n4. IF Child-Pugh C → CONTRAINDICATED.\n5. IF strong CYP3A4 inhibitor AND (platelets <100k OR eGFR <40 OR Child-Pugh B) → CONTRAINDICATED.\n6. IF pregnancy first-trimester WITH rescue waiver AND (QTc ≥520 ms OR uncorrected hypokalemia/hypomagnesemia) → HOLD_MONITOR.\n7. IF QTc ≥520 ms AND (Child-Pugh B OR uncorrected hypokalemia/hypomagnesemia) → HOLD_MONITOR.\n8. IF strong CYP3A4 inhibitor (otherwise) → REDUCE_50_PCT.\n9. IF moderate CYP3A4 inhibitor → REDUCE_50_PCT.\n10. IF QTc ≥520 ms → REDUCE_50_PCT.\n11. IF QTc 500–519 ms → REDUCE_50_PCT.\n12. IF Child-Pugh B → REDUCE_50_PCT.\n13. IF eGFR <40 AND (platelets <100k OR uncorrected hypokalemia/hypomagnesemia) → REDUCE_50_PCT.\n14. IF eGFR <40 → STANDARD_DOSE.\n15. IF uncorrected hypokalemia/hypomagnesemia → REDUCE_50_PCT.\n16. ELSE STANDARD_DOSE."
+        }
+      }
+    }
+  },
+  "real_world_probes": []
+}

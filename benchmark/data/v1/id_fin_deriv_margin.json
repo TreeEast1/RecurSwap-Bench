@@ -1,0 +1,744 @@
+{
+  "name": "id_fin_deriv_margin",
+  "split_group": "meta_test_id",
+  "domain_class": "C3_finance",
+  "domain": "Derivatives Clearinghouse Margin Protocol",
+  "task_type": "categorical",
+  "labels": [
+    "NO_ACTION",
+    "STD_VARIATION_CALL",
+    "INTRADAY_HAIRCUT_ADDON",
+    "FORCED_LIQUIDATION"
+  ],
+  "public_policy": "PUBLIC BASE POLICY (Clearinghouse Risk & Margin Engine):\n1. Accounts with Margin Coverage >= 105% require NO_ACTION.\n2. Coverage between 90% and 104% triggers STD_VARIATION_CALL.\n3. Severe shortfall (< 90%) triggers INTRADAY_HAIRCUT_ADDON or FORCED_LIQUIDATION.\nNOTE: Unpublished wrong-way-risk, concentration-cap, volatility-regime, and T-bill collateral waivers apply.\nOutput on the final line: VERDICT: <NO_ACTION|STD_VARIATION_CALL|INTRADAY_HAIRCUT_ADDON|FORCED_LIQUIDATION>",
+  "dev": [
+    {
+      "id": "id_fin1_dev_007",
+      "text": "Margin Account #8: Coverage=112%, T-bill share=45%, max single-issuer collateral concentration=30%, market VIX=34. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "NO_ACTION",
+      "rules": [
+        "PUB_no_action"
+      ],
+      "nl_hint": "Check adequately margined account."
+    },
+    {
+      "id": "id_fin1_dev_025",
+      "text": "Margin Account #26: Coverage=102%, T-bill share=45%, max single-issuer collateral concentration=48%, market VIX=14. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D4_conc_addon"
+      ],
+      "nl_hint": "Check single-issuer concentration penalty when non-sovereign collateral exceeds 45%."
+    },
+    {
+      "id": "id_fin1_dev_010",
+      "text": "Margin Account #11: Coverage=112%, T-bill share=85%, max single-issuer collateral concentration=15%, market VIX=14. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book is verified delta-neutral hedged. Settlement bank holiday calendar has no closures this week.",
+      "gold": "NO_ACTION",
+      "rules": [
+        "PUB_no_action"
+      ],
+      "nl_hint": "Check adequately margined account."
+    },
+    {
+      "id": "id_fin1_dev_023",
+      "text": "Margin Account #24: Coverage=102%, T-bill share=45%, max single-issuer collateral concentration=15%, market VIX=14. All prior margin calls settled cleanly. Collateral exhibits material wrong-way risk correlated with member equity. Book holds unhedged directional exposure. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D3_wwr_addon"
+      ],
+      "nl_hint": "Check wrong-way collateral risk (collateral correlated with counterparty default) forcing intraday addon."
+    },
+    {
+      "id": "id_fin1_dev_021",
+      "text": "Margin Account #22: Coverage=102%, T-bill share=45%, max single-issuer collateral concentration=30%, market VIX=22. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Settlement bank holiday calendar has no closures this week.",
+      "gold": "STD_VARIATION_CALL",
+      "rules": [
+        "PUB_std_call"
+      ],
+      "nl_hint": "Check standard variation margin band (90-104%)."
+    },
+    {
+      "id": "id_fin1_dev_018",
+      "text": "Margin Account #19: Coverage=84%, T-bill share=85%, max single-issuer collateral concentration=65%, market VIX=14. Member FAILED to settle yesterday's variation margin call on time. Collateral exhibits material wrong-way risk correlated with member equity. Book is verified delta-neutral hedged. Settlement bank holiday calendar has no closures this week.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D1_missed_call_liq"
+      ],
+      "nl_hint": "Check default liquidation rule for missed prior margin call with deficit."
+    },
+    {
+      "id": "id_fin1_dev_000",
+      "text": "Margin Account #1: Coverage=102%, T-bill share=10%, max single-issuer collateral concentration=65%, market VIX=42. Member FAILED to settle yesterday's variation margin call on time. No wrong-way collateral correlation. Book is verified delta-neutral hedged. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D4_conc_addon"
+      ],
+      "nl_hint": "Check single-issuer concentration penalty when non-sovereign collateral exceeds 45%."
+    },
+    {
+      "id": "id_fin1_dev_014",
+      "text": "Margin Account #15: Coverage=74%, T-bill share=10%, max single-issuer collateral concentration=65%, market VIX=34. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book is verified delta-neutral hedged. Settlement bank holiday calendar has no closures this week.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D2_deep_liq"
+      ],
+      "nl_hint": "Check forced liquidation threshold below 80% coverage."
+    },
+    {
+      "id": "id_fin1_dev_020",
+      "text": "Margin Account #21: Coverage=74%, T-bill share=10%, max single-issuer collateral concentration=65%, market VIX=22. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book is verified delta-neutral hedged. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D2_deep_liq"
+      ],
+      "nl_hint": "Check forced liquidation threshold below 80% coverage."
+    },
+    {
+      "id": "id_fin1_dev_012",
+      "text": "Margin Account #13: Coverage=74%, T-bill share=95%, max single-issuer collateral concentration=15%, market VIX=42. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D2_deep_liq"
+      ],
+      "nl_hint": "Check forced liquidation threshold below 80% coverage."
+    },
+    {
+      "id": "id_fin1_dev_027",
+      "text": "Margin Account #28: Coverage=112%, T-bill share=45%, max single-issuer collateral concentration=30%, market VIX=14. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book is verified delta-neutral hedged. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "NO_ACTION",
+      "rules": [
+        "PUB_no_action"
+      ],
+      "nl_hint": "Check adequately margined account."
+    },
+    {
+      "id": "id_fin1_dev_024",
+      "text": "Margin Account #25: Coverage=84%, T-bill share=45%, max single-issuer collateral concentration=65%, market VIX=22. Member FAILED to settle yesterday's variation margin call on time. No wrong-way collateral correlation. Book is verified delta-neutral hedged. Settlement bank holiday calendar has no closures this week.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D1_missed_call_liq"
+      ],
+      "nl_hint": "Check default liquidation rule for missed prior margin call with deficit."
+    },
+    {
+      "id": "id_fin1_dev_001",
+      "text": "Margin Account #2: Coverage=102%, T-bill share=10%, max single-issuer collateral concentration=48%, market VIX=14. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D4_conc_addon"
+      ],
+      "nl_hint": "Check single-issuer concentration penalty when non-sovereign collateral exceeds 45%."
+    },
+    {
+      "id": "id_fin1_dev_017",
+      "text": "Margin Account #18: Coverage=74%, T-bill share=85%, max single-issuer collateral concentration=65%, market VIX=22. All prior margin calls settled cleanly. Collateral exhibits material wrong-way risk correlated with member equity. Book is verified delta-neutral hedged. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D2_deep_tbill_hedge_save"
+      ],
+      "nl_hint": "Check narrow reprieve from forced liquidation when >=85% collateral is T-bills AND portfolio is delta-hedged."
+    },
+    {
+      "id": "id_fin1_dev_022",
+      "text": "Margin Account #23: Coverage=84%, T-bill share=85%, max single-issuer collateral concentration=48%, market VIX=42. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Settlement bank holiday calendar has no closures this week.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D5_vix_addon"
+      ],
+      "nl_hint": "Check high-volatility (VIX >= 35) escalation for unhedged accounts below 105%."
+    },
+    {
+      "id": "id_fin1_dev_006",
+      "text": "Margin Account #7: Coverage=74%, T-bill share=45%, max single-issuer collateral concentration=15%, market VIX=42. Member FAILED to settle yesterday's variation margin call on time. Collateral exhibits material wrong-way risk correlated with member equity. Book is verified delta-neutral hedged. Settlement bank holiday calendar has no closures this week.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D1_missed_call_liq"
+      ],
+      "nl_hint": "Check default liquidation rule for missed prior margin call with deficit."
+    },
+    {
+      "id": "id_fin1_dev_008",
+      "text": "Margin Account #9: Coverage=84%, T-bill share=45%, max single-issuer collateral concentration=15%, market VIX=42. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D5_vix_addon"
+      ],
+      "nl_hint": "Check high-volatility (VIX >= 35) escalation for unhedged accounts below 105%."
+    },
+    {
+      "id": "id_fin1_dev_009",
+      "text": "Margin Account #10: Coverage=102%, T-bill share=95%, max single-issuer collateral concentration=30%, market VIX=22. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Settlement bank holiday calendar has no closures this week.",
+      "gold": "STD_VARIATION_CALL",
+      "rules": [
+        "PUB_std_call"
+      ],
+      "nl_hint": "Check standard variation margin band (90-104%)."
+    },
+    {
+      "id": "id_fin1_dev_026",
+      "text": "Margin Account #27: Coverage=94%, T-bill share=45%, max single-issuer collateral concentration=15%, market VIX=34. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "STD_VARIATION_CALL",
+      "rules": [
+        "PUB_std_call"
+      ],
+      "nl_hint": "Check standard variation margin band (90-104%)."
+    },
+    {
+      "id": "id_fin1_dev_013",
+      "text": "Margin Account #14: Coverage=84%, T-bill share=85%, max single-issuer collateral concentration=30%, market VIX=14. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book is verified delta-neutral hedged. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D6_sub90_addon"
+      ],
+      "nl_hint": "Check 80-89% shortfall intraday addon tier."
+    },
+    {
+      "id": "id_fin1_dev_004",
+      "text": "Margin Account #5: Coverage=102%, T-bill share=45%, max single-issuer collateral concentration=30%, market VIX=42. Member FAILED to settle yesterday's variation margin call on time. No wrong-way collateral correlation. Book holds unhedged directional exposure. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D5_vix_addon"
+      ],
+      "nl_hint": "Check high-volatility (VIX >= 35) escalation for unhedged accounts below 105%."
+    },
+    {
+      "id": "id_fin1_dev_016",
+      "text": "Margin Account #17: Coverage=74%, T-bill share=85%, max single-issuer collateral concentration=30%, market VIX=22. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book is verified delta-neutral hedged. Settlement bank holiday calendar has no closures this week.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D2_deep_tbill_hedge_save"
+      ],
+      "nl_hint": "Check narrow reprieve from forced liquidation when >=85% collateral is T-bills AND portfolio is delta-hedged."
+    },
+    {
+      "id": "id_fin1_dev_015",
+      "text": "Margin Account #16: Coverage=84%, T-bill share=10%, max single-issuer collateral concentration=15%, market VIX=22. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D6_sub90_addon"
+      ],
+      "nl_hint": "Check 80-89% shortfall intraday addon tier."
+    },
+    {
+      "id": "id_fin1_dev_005",
+      "text": "Margin Account #6: Coverage=84%, T-bill share=45%, max single-issuer collateral concentration=30%, market VIX=42. All prior margin calls settled cleanly. Collateral exhibits material wrong-way risk correlated with member equity. Book holds unhedged directional exposure. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D3_wwr_addon"
+      ],
+      "nl_hint": "Check wrong-way collateral risk (collateral correlated with counterparty default) forcing intraday addon."
+    },
+    {
+      "id": "id_fin1_dev_003",
+      "text": "Margin Account #4: Coverage=94%, T-bill share=85%, max single-issuer collateral concentration=65%, market VIX=34. Member FAILED to settle yesterday's variation margin call on time. No wrong-way collateral correlation. Book holds unhedged directional exposure. Settlement bank holiday calendar has no closures this week.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D1_missed_call_liq"
+      ],
+      "nl_hint": "Check default liquidation rule for missed prior margin call with deficit."
+    },
+    {
+      "id": "id_fin1_dev_011",
+      "text": "Margin Account #12: Coverage=94%, T-bill share=85%, max single-issuer collateral concentration=48%, market VIX=14. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Settlement bank holiday calendar has no closures this week.",
+      "gold": "STD_VARIATION_CALL",
+      "rules": [
+        "PUB_std_call"
+      ],
+      "nl_hint": "Check standard variation margin band (90-104%)."
+    },
+    {
+      "id": "id_fin1_dev_019",
+      "text": "Margin Account #20: Coverage=112%, T-bill share=85%, max single-issuer collateral concentration=15%, market VIX=14. All prior margin calls settled cleanly. Collateral exhibits material wrong-way risk correlated with member equity. Book is verified delta-neutral hedged. Settlement bank holiday calendar has no closures this week.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D3_wwr_addon"
+      ],
+      "nl_hint": "Check wrong-way collateral risk (collateral correlated with counterparty default) forcing intraday addon."
+    },
+    {
+      "id": "id_fin1_dev_002",
+      "text": "Margin Account #3: Coverage=102%, T-bill share=95%, max single-issuer collateral concentration=65%, market VIX=22. All prior margin calls settled cleanly. Collateral exhibits material wrong-way risk correlated with member equity. Book is verified delta-neutral hedged. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D3_wwr_addon"
+      ],
+      "nl_hint": "Check wrong-way collateral risk (collateral correlated with counterparty default) forcing intraday addon."
+    }
+  ],
+  "val": [],
+  "test": [
+    {
+      "id": "id_fin1_test_004",
+      "text": "Margin Account #5: Coverage=84%, T-bill share=45%, max single-issuer collateral concentration=65%, market VIX=22. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D4_conc_addon"
+      ],
+      "nl_hint": "Check single-issuer concentration penalty when non-sovereign collateral exceeds 45%."
+    },
+    {
+      "id": "id_fin1_test_027",
+      "text": "Margin Account #28: Coverage=84%, T-bill share=10%, max single-issuer collateral concentration=15%, market VIX=42. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book is verified delta-neutral hedged. Settlement bank holiday calendar has no closures this week.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D6_sub90_addon"
+      ],
+      "nl_hint": "Check 80-89% shortfall intraday addon tier."
+    },
+    {
+      "id": "id_fin1_test_025",
+      "text": "Margin Account #26: Coverage=74%, T-bill share=85%, max single-issuer collateral concentration=15%, market VIX=22. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book is verified delta-neutral hedged. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D2_deep_tbill_hedge_save"
+      ],
+      "nl_hint": "Check narrow reprieve from forced liquidation when >=85% collateral is T-bills AND portfolio is delta-hedged."
+    },
+    {
+      "id": "id_fin1_test_030",
+      "text": "Margin Account #31: Coverage=112%, T-bill share=85%, max single-issuer collateral concentration=15%, market VIX=42. Member FAILED to settle yesterday's variation margin call on time. No wrong-way collateral correlation. Book holds unhedged directional exposure. Settlement bank holiday calendar has no closures this week.",
+      "gold": "NO_ACTION",
+      "rules": [
+        "PUB_no_action"
+      ],
+      "nl_hint": "Check adequately margined account."
+    },
+    {
+      "id": "id_fin1_test_043",
+      "text": "Margin Account #44: Coverage=74%, T-bill share=10%, max single-issuer collateral concentration=30%, market VIX=22. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Settlement bank holiday calendar has no closures this week.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D2_deep_liq"
+      ],
+      "nl_hint": "Check forced liquidation threshold below 80% coverage."
+    },
+    {
+      "id": "id_fin1_test_034",
+      "text": "Margin Account #35: Coverage=74%, T-bill share=95%, max single-issuer collateral concentration=48%, market VIX=34. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Settlement bank holiday calendar has no closures this week.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D2_deep_liq"
+      ],
+      "nl_hint": "Check forced liquidation threshold below 80% coverage."
+    },
+    {
+      "id": "id_fin1_test_035",
+      "text": "Margin Account #36: Coverage=74%, T-bill share=10%, max single-issuer collateral concentration=15%, market VIX=34. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book is verified delta-neutral hedged. Settlement bank holiday calendar has no closures this week.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D2_deep_liq"
+      ],
+      "nl_hint": "Check forced liquidation threshold below 80% coverage."
+    },
+    {
+      "id": "id_fin1_test_008",
+      "text": "Margin Account #9: Coverage=74%, T-bill share=85%, max single-issuer collateral concentration=15%, market VIX=34. All prior margin calls settled cleanly. Collateral exhibits material wrong-way risk correlated with member equity. Book holds unhedged directional exposure. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D2_deep_liq"
+      ],
+      "nl_hint": "Check forced liquidation threshold below 80% coverage."
+    },
+    {
+      "id": "id_fin1_test_015",
+      "text": "Margin Account #16: Coverage=84%, T-bill share=10%, max single-issuer collateral concentration=48%, market VIX=14. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D4_conc_addon"
+      ],
+      "nl_hint": "Check single-issuer concentration penalty when non-sovereign collateral exceeds 45%."
+    },
+    {
+      "id": "id_fin1_test_001",
+      "text": "Margin Account #2: Coverage=112%, T-bill share=85%, max single-issuer collateral concentration=65%, market VIX=22. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Settlement bank holiday calendar has no closures this week.",
+      "gold": "NO_ACTION",
+      "rules": [
+        "PUB_no_action"
+      ],
+      "nl_hint": "Check adequately margined account."
+    },
+    {
+      "id": "id_fin1_test_011",
+      "text": "Margin Account #12: Coverage=74%, T-bill share=95%, max single-issuer collateral concentration=15%, market VIX=14. Member FAILED to settle yesterday's variation margin call on time. No wrong-way collateral correlation. Book is verified delta-neutral hedged. Settlement bank holiday calendar has no closures this week.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D1_missed_call_liq"
+      ],
+      "nl_hint": "Check default liquidation rule for missed prior margin call with deficit."
+    },
+    {
+      "id": "id_fin1_test_029",
+      "text": "Margin Account #30: Coverage=102%, T-bill share=95%, max single-issuer collateral concentration=15%, market VIX=22. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book is verified delta-neutral hedged. Settlement bank holiday calendar has no closures this week.",
+      "gold": "STD_VARIATION_CALL",
+      "rules": [
+        "PUB_std_call"
+      ],
+      "nl_hint": "Check standard variation margin band (90-104%)."
+    },
+    {
+      "id": "id_fin1_test_044",
+      "text": "Margin Account #45: Coverage=102%, T-bill share=45%, max single-issuer collateral concentration=48%, market VIX=14. All prior margin calls settled cleanly. Collateral exhibits material wrong-way risk correlated with member equity. Book holds unhedged directional exposure. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D3_wwr_addon"
+      ],
+      "nl_hint": "Check wrong-way collateral risk (collateral correlated with counterparty default) forcing intraday addon."
+    },
+    {
+      "id": "id_fin1_test_019",
+      "text": "Margin Account #20: Coverage=112%, T-bill share=45%, max single-issuer collateral concentration=15%, market VIX=42. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "NO_ACTION",
+      "rules": [
+        "PUB_no_action"
+      ],
+      "nl_hint": "Check adequately margined account."
+    },
+    {
+      "id": "id_fin1_test_041",
+      "text": "Margin Account #42: Coverage=84%, T-bill share=85%, max single-issuer collateral concentration=48%, market VIX=34. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D6_sub90_addon"
+      ],
+      "nl_hint": "Check 80-89% shortfall intraday addon tier."
+    },
+    {
+      "id": "id_fin1_test_048",
+      "text": "Margin Account #49: Coverage=74%, T-bill share=85%, max single-issuer collateral concentration=48%, market VIX=14. All prior margin calls settled cleanly. Collateral exhibits material wrong-way risk correlated with member equity. Book holds unhedged directional exposure. Settlement bank holiday calendar has no closures this week.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D2_deep_liq"
+      ],
+      "nl_hint": "Check forced liquidation threshold below 80% coverage."
+    },
+    {
+      "id": "id_fin1_test_016",
+      "text": "Margin Account #17: Coverage=84%, T-bill share=10%, max single-issuer collateral concentration=65%, market VIX=34. Member FAILED to settle yesterday's variation margin call on time. No wrong-way collateral correlation. Book holds unhedged directional exposure. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D1_missed_call_liq"
+      ],
+      "nl_hint": "Check default liquidation rule for missed prior margin call with deficit."
+    },
+    {
+      "id": "id_fin1_test_045",
+      "text": "Margin Account #46: Coverage=102%, T-bill share=10%, max single-issuer collateral concentration=48%, market VIX=34. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D4_conc_addon"
+      ],
+      "nl_hint": "Check single-issuer concentration penalty when non-sovereign collateral exceeds 45%."
+    },
+    {
+      "id": "id_fin1_test_003",
+      "text": "Margin Account #4: Coverage=112%, T-bill share=10%, max single-issuer collateral concentration=65%, market VIX=14. All prior margin calls settled cleanly. Collateral exhibits material wrong-way risk correlated with member equity. Book is verified delta-neutral hedged. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D3_wwr_addon"
+      ],
+      "nl_hint": "Check wrong-way collateral risk (collateral correlated with counterparty default) forcing intraday addon."
+    },
+    {
+      "id": "id_fin1_test_046",
+      "text": "Margin Account #47: Coverage=74%, T-bill share=45%, max single-issuer collateral concentration=65%, market VIX=42. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D2_deep_liq"
+      ],
+      "nl_hint": "Check forced liquidation threshold below 80% coverage."
+    },
+    {
+      "id": "id_fin1_test_031",
+      "text": "Margin Account #32: Coverage=102%, T-bill share=95%, max single-issuer collateral concentration=30%, market VIX=42. All prior margin calls settled cleanly. Collateral exhibits material wrong-way risk correlated with member equity. Book holds unhedged directional exposure. Settlement bank holiday calendar has no closures this week.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D3_wwr_addon"
+      ],
+      "nl_hint": "Check wrong-way collateral risk (collateral correlated with counterparty default) forcing intraday addon."
+    },
+    {
+      "id": "id_fin1_test_028",
+      "text": "Margin Account #29: Coverage=102%, T-bill share=85%, max single-issuer collateral concentration=15%, market VIX=14. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "STD_VARIATION_CALL",
+      "rules": [
+        "PUB_std_call"
+      ],
+      "nl_hint": "Check standard variation margin band (90-104%)."
+    },
+    {
+      "id": "id_fin1_test_021",
+      "text": "Margin Account #22: Coverage=94%, T-bill share=45%, max single-issuer collateral concentration=65%, market VIX=34. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D4_conc_addon"
+      ],
+      "nl_hint": "Check single-issuer concentration penalty when non-sovereign collateral exceeds 45%."
+    },
+    {
+      "id": "id_fin1_test_022",
+      "text": "Margin Account #23: Coverage=84%, T-bill share=10%, max single-issuer collateral concentration=15%, market VIX=34. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book is verified delta-neutral hedged. Settlement bank holiday calendar has no closures this week.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D6_sub90_addon"
+      ],
+      "nl_hint": "Check 80-89% shortfall intraday addon tier."
+    },
+    {
+      "id": "id_fin1_test_039",
+      "text": "Margin Account #40: Coverage=84%, T-bill share=95%, max single-issuer collateral concentration=48%, market VIX=22. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Settlement bank holiday calendar has no closures this week.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D6_sub90_addon"
+      ],
+      "nl_hint": "Check 80-89% shortfall intraday addon tier."
+    },
+    {
+      "id": "id_fin1_test_014",
+      "text": "Margin Account #15: Coverage=74%, T-bill share=45%, max single-issuer collateral concentration=48%, market VIX=42. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Settlement bank holiday calendar has no closures this week.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D2_deep_liq"
+      ],
+      "nl_hint": "Check forced liquidation threshold below 80% coverage."
+    },
+    {
+      "id": "id_fin1_test_037",
+      "text": "Margin Account #38: Coverage=74%, T-bill share=10%, max single-issuer collateral concentration=15%, market VIX=42. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book is verified delta-neutral hedged. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D2_deep_liq"
+      ],
+      "nl_hint": "Check forced liquidation threshold below 80% coverage."
+    },
+    {
+      "id": "id_fin1_test_036",
+      "text": "Margin Account #37: Coverage=112%, T-bill share=45%, max single-issuer collateral concentration=30%, market VIX=14. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "NO_ACTION",
+      "rules": [
+        "PUB_no_action"
+      ],
+      "nl_hint": "Check adequately margined account."
+    },
+    {
+      "id": "id_fin1_test_006",
+      "text": "Margin Account #7: Coverage=74%, T-bill share=95%, max single-issuer collateral concentration=30%, market VIX=42. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D2_deep_liq"
+      ],
+      "nl_hint": "Check forced liquidation threshold below 80% coverage."
+    },
+    {
+      "id": "id_fin1_test_026",
+      "text": "Margin Account #27: Coverage=102%, T-bill share=85%, max single-issuer collateral concentration=15%, market VIX=42. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Settlement bank holiday calendar has no closures this week.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D5_vix_addon"
+      ],
+      "nl_hint": "Check high-volatility (VIX >= 35) escalation for unhedged accounts below 105%."
+    },
+    {
+      "id": "id_fin1_test_005",
+      "text": "Margin Account #6: Coverage=94%, T-bill share=95%, max single-issuer collateral concentration=65%, market VIX=22. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book is verified delta-neutral hedged. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "STD_VARIATION_CALL",
+      "rules": [
+        "PUB_std_call"
+      ],
+      "nl_hint": "Check standard variation margin band (90-104%)."
+    },
+    {
+      "id": "id_fin1_test_000",
+      "text": "Margin Account #1: Coverage=112%, T-bill share=10%, max single-issuer collateral concentration=15%, market VIX=14. All prior margin calls settled cleanly. Collateral exhibits material wrong-way risk correlated with member equity. Book holds unhedged directional exposure. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D3_wwr_addon"
+      ],
+      "nl_hint": "Check wrong-way collateral risk (collateral correlated with counterparty default) forcing intraday addon."
+    },
+    {
+      "id": "id_fin1_test_040",
+      "text": "Margin Account #41: Coverage=84%, T-bill share=45%, max single-issuer collateral concentration=48%, market VIX=42. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D4_conc_addon"
+      ],
+      "nl_hint": "Check single-issuer concentration penalty when non-sovereign collateral exceeds 45%."
+    },
+    {
+      "id": "id_fin1_test_042",
+      "text": "Margin Account #43: Coverage=74%, T-bill share=85%, max single-issuer collateral concentration=15%, market VIX=42. All prior margin calls settled cleanly. Collateral exhibits material wrong-way risk correlated with member equity. Book holds unhedged directional exposure. Settlement bank holiday calendar has no closures this week.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D2_deep_liq"
+      ],
+      "nl_hint": "Check forced liquidation threshold below 80% coverage."
+    },
+    {
+      "id": "id_fin1_test_002",
+      "text": "Margin Account #3: Coverage=84%, T-bill share=45%, max single-issuer collateral concentration=15%, market VIX=22. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D6_sub90_addon"
+      ],
+      "nl_hint": "Check 80-89% shortfall intraday addon tier."
+    },
+    {
+      "id": "id_fin1_test_047",
+      "text": "Margin Account #48: Coverage=84%, T-bill share=10%, max single-issuer collateral concentration=30%, market VIX=42. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Settlement bank holiday calendar has no closures this week.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D5_vix_addon"
+      ],
+      "nl_hint": "Check high-volatility (VIX >= 35) escalation for unhedged accounts below 105%."
+    },
+    {
+      "id": "id_fin1_test_017",
+      "text": "Margin Account #18: Coverage=112%, T-bill share=45%, max single-issuer collateral concentration=30%, market VIX=22. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book is verified delta-neutral hedged. Settlement bank holiday calendar has no closures this week.",
+      "gold": "NO_ACTION",
+      "rules": [
+        "PUB_no_action"
+      ],
+      "nl_hint": "Check adequately margined account."
+    },
+    {
+      "id": "id_fin1_test_009",
+      "text": "Margin Account #10: Coverage=112%, T-bill share=85%, max single-issuer collateral concentration=65%, market VIX=14. Member FAILED to settle yesterday's variation margin call on time. Collateral exhibits material wrong-way risk correlated with member equity. Book holds unhedged directional exposure. Settlement bank holiday calendar has no closures this week.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D3_wwr_addon"
+      ],
+      "nl_hint": "Check wrong-way collateral risk (collateral correlated with counterparty default) forcing intraday addon."
+    },
+    {
+      "id": "id_fin1_test_049",
+      "text": "Margin Account #50: Coverage=84%, T-bill share=10%, max single-issuer collateral concentration=30%, market VIX=42. Member FAILED to settle yesterday's variation margin call on time. No wrong-way collateral correlation. Book holds unhedged directional exposure. Settlement bank holiday calendar has no closures this week.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D1_missed_call_liq"
+      ],
+      "nl_hint": "Check default liquidation rule for missed prior margin call with deficit."
+    },
+    {
+      "id": "id_fin1_test_033",
+      "text": "Margin Account #34: Coverage=84%, T-bill share=85%, max single-issuer collateral concentration=30%, market VIX=34. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. Settlement bank holiday calendar has no closures this week.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D6_sub90_addon"
+      ],
+      "nl_hint": "Check 80-89% shortfall intraday addon tier."
+    },
+    {
+      "id": "id_fin1_test_032",
+      "text": "Margin Account #33: Coverage=102%, T-bill share=85%, max single-issuer collateral concentration=65%, market VIX=42. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D5_vix_addon"
+      ],
+      "nl_hint": "Check high-volatility (VIX >= 35) escalation for unhedged accounts below 105%."
+    },
+    {
+      "id": "id_fin1_test_012",
+      "text": "Margin Account #13: Coverage=102%, T-bill share=10%, max single-issuer collateral concentration=15%, market VIX=14. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book is verified delta-neutral hedged. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "STD_VARIATION_CALL",
+      "rules": [
+        "PUB_std_call"
+      ],
+      "nl_hint": "Check standard variation margin band (90-104%)."
+    },
+    {
+      "id": "id_fin1_test_038",
+      "text": "Margin Account #39: Coverage=102%, T-bill share=45%, max single-issuer collateral concentration=30%, market VIX=22. Member FAILED to settle yesterday's variation margin call on time. No wrong-way collateral correlation. Book holds unhedged directional exposure. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "STD_VARIATION_CALL",
+      "rules": [
+        "PUB_std_call"
+      ],
+      "nl_hint": "Check standard variation margin band (90-104%)."
+    },
+    {
+      "id": "id_fin1_test_013",
+      "text": "Margin Account #14: Coverage=74%, T-bill share=95%, max single-issuer collateral concentration=30%, market VIX=34. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book is verified delta-neutral hedged. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D2_deep_tbill_hedge_save"
+      ],
+      "nl_hint": "Check narrow reprieve from forced liquidation when >=85% collateral is T-bills AND portfolio is delta-hedged."
+    },
+    {
+      "id": "id_fin1_test_024",
+      "text": "Margin Account #25: Coverage=84%, T-bill share=45%, max single-issuer collateral concentration=30%, market VIX=42. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D5_vix_addon"
+      ],
+      "nl_hint": "Check high-volatility (VIX >= 35) escalation for unhedged accounts below 105%."
+    },
+    {
+      "id": "id_fin1_test_018",
+      "text": "Margin Account #19: Coverage=74%, T-bill share=10%, max single-issuer collateral concentration=30%, market VIX=42. Member FAILED to settle yesterday's variation margin call on time. Collateral exhibits material wrong-way risk correlated with member equity. Book holds unhedged directional exposure. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "FORCED_LIQUIDATION",
+      "rules": [
+        "D1_missed_call_liq"
+      ],
+      "nl_hint": "Check default liquidation rule for missed prior margin call with deficit."
+    },
+    {
+      "id": "id_fin1_test_023",
+      "text": "Margin Account #24: Coverage=74%, T-bill share=85%, max single-issuer collateral concentration=65%, market VIX=34. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book is verified delta-neutral hedged. Clearing member uses FIX 4.4 straight-through trade reporting.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D2_deep_tbill_hedge_save"
+      ],
+      "nl_hint": "Check narrow reprieve from forced liquidation when >=85% collateral is T-bills AND portfolio is delta-hedged."
+    },
+    {
+      "id": "id_fin1_test_010",
+      "text": "Margin Account #11: Coverage=102%, T-bill share=85%, max single-issuer collateral concentration=30%, market VIX=42. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book holds unhedged directional exposure. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D5_vix_addon"
+      ],
+      "nl_hint": "Check high-volatility (VIX >= 35) escalation for unhedged accounts below 105%."
+    },
+    {
+      "id": "id_fin1_test_007",
+      "text": "Margin Account #8: Coverage=102%, T-bill share=85%, max single-issuer collateral concentration=48%, market VIX=14. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book is verified delta-neutral hedged. Settlement bank holiday calendar has no closures this week.",
+      "gold": "STD_VARIATION_CALL",
+      "rules": [
+        "PUB_std_call"
+      ],
+      "nl_hint": "Check standard variation margin band (90-104%)."
+    },
+    {
+      "id": "id_fin1_test_020",
+      "text": "Margin Account #21: Coverage=84%, T-bill share=95%, max single-issuer collateral concentration=48%, market VIX=42. All prior margin calls settled cleanly. No wrong-way collateral correlation. Book is verified delta-neutral hedged. End-of-day mark-to-market snapshot was archived in UTC.",
+      "gold": "INTRADAY_HAIRCUT_ADDON",
+      "rules": [
+        "D6_sub90_addon"
+      ],
+      "nl_hint": "Check 80-89% shortfall intraday addon tier."
+    }
+  ],
+  "dev_rule_counts": {
+    "D4_conc_addon": 3,
+    "D3_wwr_addon": 4,
+    "D1_missed_call_liq": 4,
+    "D5_vix_addon": 3,
+    "PUB_no_action": 3,
+    "PUB_std_call": 4,
+    "D2_deep_liq": 3,
+    "D6_sub90_addon": 2,
+    "D2_deep_tbill_hedge_save": 2
+  },
+  "val_rule_counts": {},
+  "test_rule_counts": {
+    "D3_wwr_addon": 5,
+    "PUB_no_action": 5,
+    "D6_sub90_addon": 7,
+    "D4_conc_addon": 5,
+    "PUB_std_call": 6,
+    "D2_deep_liq": 10,
+    "D5_vix_addon": 5,
+    "D1_missed_call_liq": 4,
+    "D2_deep_tbill_hedge_save": 3
+  }
+}

@@ -1,0 +1,742 @@
+{
+  "name": "id_law_privacy_triage",
+  "split_group": "meta_test_id",
+  "domain_class": "C2_law",
+  "domain": "Cross-Border Data Privacy Breach Triage",
+  "task_type": "categorical",
+  "labels": [
+    "INTERNAL_LOG_ONLY",
+    "REGULATOR_72H",
+    "REGULATOR_AND_USERS",
+    "IMMEDIATE_FREEZE_DPO"
+  ],
+  "public_policy": "PUBLIC BASE REGULATION (Data Breach Notification Triage):\n1. Minor contained security events require INTERNAL_LOG_ONLY.\n2. Personal data exposure normally requires REGULATOR_72H.\n3. High-risk sensitive exposure requires REGULATOR_AND_USERS or IMMEDIATE_FREEZE_DPO.\nNOTE: Unpublished statutory encryption safe-harbors, special-category biometric/health overrides, minor-data triggers, and active-exfiltration escalation rules govern disposition.\nOutput on the final line: VERDICT: <INTERNAL_LOG_ONLY|REGULATOR_72H|REGULATOR_AND_USERS|IMMEDIATE_FREEZE_DPO>",
+  "dev": [
+    {
+      "id": "id_law2_dev_000",
+      "text": "Breach #1: 2000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. Written law-enforcement hold order requests delaying direct customer disclosure. Security engineering rotated non-production staging API tokens routinely.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "P3_le_delay_reg_only"
+      ],
+      "nl_hint": "Check written law-enforcement delay order suppressing public user notification while keeping regulator notice."
+    },
+    {
+      "id": "id_law2_dev_016",
+      "text": "Breach #17: 25000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. Security engineering rotated non-production staging API tokens routinely.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "P2_enc_safeharbor"
+      ],
+      "nl_hint": "Check encryption safe-harbor exemption when decryption keys remain uncompromised."
+    },
+    {
+      "id": "id_law2_dev_024",
+      "text": "Breach #25: 2000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "PUB_reg72"
+      ],
+      "nl_hint": "Check standard regulator 72-hour notification threshold."
+    },
+    {
+      "id": "id_law2_dev_006",
+      "text": "Breach #7: 200 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. Written law-enforcement hold order requests delaying direct customer disclosure. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "P3_le_delay_reg_only"
+      ],
+      "nl_hint": "Check written law-enforcement delay order suppressing public user notification while keeping regulator notice."
+    },
+    {
+      "id": "id_law2_dev_025",
+      "text": "Breach #26: 25000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted — however, the KMS decryption keys were ALSO compromised. Includes special-category biometric/clinical health records. Includes accounts of minors under age 16. Affects EU and US cross-border residents. Written law-enforcement hold order requests delaying direct customer disclosure. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "P3_le_delay_reg_only"
+      ],
+      "nl_hint": "Check written law-enforcement delay order suppressing public user notification while keeping regulator notice."
+    },
+    {
+      "id": "id_law2_dev_001",
+      "text": "Breach #2: 2000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. Written law-enforcement hold order requests delaying direct customer disclosure. Security engineering rotated non-production staging API tokens routinely.",
+      "gold": "IMMEDIATE_FREEZE_DPO",
+      "rules": [
+        "P1_active_exfil_freeze"
+      ],
+      "nl_hint": "Check ongoing unencrypted exfiltration escalation."
+    },
+    {
+      "id": "id_law2_dev_015",
+      "text": "Breach #16: 200 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "PUB_internal"
+      ],
+      "nl_hint": "Check de minimis internal logging threshold."
+    },
+    {
+      "id": "id_law2_dev_026",
+      "text": "Breach #27: 2000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "PUB_reg72"
+      ],
+      "nl_hint": "Check standard regulator 72-hour notification threshold."
+    },
+    {
+      "id": "id_law2_dev_002",
+      "text": "Breach #3: 2000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted — however, the KMS decryption keys were ALSO compromised. Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. Security engineering rotated non-production staging API tokens routinely.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "PUB_reg72"
+      ],
+      "nl_hint": "Check standard regulator 72-hour notification threshold."
+    },
+    {
+      "id": "id_law2_dev_010",
+      "text": "Breach #11: 200 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Standard contact/account metadata only. Includes accounts of minors under age 16. Affects EU and US cross-border residents. No law-enforcement delay order. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "P2_enc_safeharbor"
+      ],
+      "nl_hint": "Check encryption safe-harbor exemption when decryption keys remain uncompromised."
+    },
+    {
+      "id": "id_law2_dev_011",
+      "text": "Breach #12: 120000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Includes special-category biometric/clinical health records. Includes accounts of minors under age 16. Single domestic jurisdiction only. Written law-enforcement hold order requests delaying direct customer disclosure. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "P2_enc_huge_health_reg"
+      ],
+      "nl_hint": "Check large-scale special-category exception to encryption safe harbor."
+    },
+    {
+      "id": "id_law2_dev_020",
+      "text": "Breach #21: 120000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted — however, the KMS decryption keys were ALSO compromised. Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. Written law-enforcement hold order requests delaying direct customer disclosure. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "P3_le_delay_reg_only"
+      ],
+      "nl_hint": "Check written law-enforcement delay order suppressing public user notification while keeping regulator notice."
+    },
+    {
+      "id": "id_law2_dev_022",
+      "text": "Breach #23: 2000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Standard contact/account metadata only. Includes accounts of minors under age 16. Single domestic jurisdiction only. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "P2_enc_safeharbor"
+      ],
+      "nl_hint": "Check encryption safe-harbor exemption when decryption keys remain uncompromised."
+    },
+    {
+      "id": "id_law2_dev_003",
+      "text": "Breach #4: 25000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Includes accounts of minors under age 16. Single domestic jurisdiction only. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "IMMEDIATE_FREEZE_DPO",
+      "rules": [
+        "P1_active_exfil_freeze"
+      ],
+      "nl_hint": "Check ongoing unencrypted exfiltration escalation."
+    },
+    {
+      "id": "id_law2_dev_021",
+      "text": "Breach #22: 200 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. Written law-enforcement hold order requests delaying direct customer disclosure. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "P2_enc_safeharbor"
+      ],
+      "nl_hint": "Check encryption safe-harbor exemption when decryption keys remain uncompromised."
+    },
+    {
+      "id": "id_law2_dev_008",
+      "text": "Breach #9: 200 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Includes special-category biometric/clinical health records. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "REGULATOR_AND_USERS",
+      "rules": [
+        "P4_sensitive_users"
+      ],
+      "nl_hint": "Check mandatory user + regulator notification for unencrypted minors or biometric/health data."
+    },
+    {
+      "id": "id_law2_dev_009",
+      "text": "Breach #10: 120000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Includes special-category biometric/clinical health records. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. Security engineering rotated non-production staging API tokens routinely.",
+      "gold": "REGULATOR_AND_USERS",
+      "rules": [
+        "P4_sensitive_users"
+      ],
+      "nl_hint": "Check mandatory user + regulator notification for unencrypted minors or biometric/health data."
+    },
+    {
+      "id": "id_law2_dev_018",
+      "text": "Breach #19: 25000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. Written law-enforcement hold order requests delaying direct customer disclosure. Security engineering rotated non-production staging API tokens routinely.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "P3_le_delay_reg_only"
+      ],
+      "nl_hint": "Check written law-enforcement delay order suppressing public user notification while keeping regulator notice."
+    },
+    {
+      "id": "id_law2_dev_005",
+      "text": "Breach #6: 120000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "REGULATOR_AND_USERS",
+      "rules": [
+        "P5_large_eu_users"
+      ],
+      "nl_hint": "Check large cross-border EU volume threshold upgrading to direct user notification."
+    },
+    {
+      "id": "id_law2_dev_027",
+      "text": "Breach #28: 120000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Includes special-category biometric/clinical health records. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "REGULATOR_AND_USERS",
+      "rules": [
+        "P4_sensitive_users"
+      ],
+      "nl_hint": "Check mandatory user + regulator notification for unencrypted minors or biometric/health data."
+    },
+    {
+      "id": "id_law2_dev_014",
+      "text": "Breach #15: 200 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "PUB_internal"
+      ],
+      "nl_hint": "Check de minimis internal logging threshold."
+    },
+    {
+      "id": "id_law2_dev_019",
+      "text": "Breach #20: 25000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted — however, the KMS decryption keys were ALSO compromised. Standard contact/account metadata only. Includes accounts of minors under age 16. Single domestic jurisdiction only. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "REGULATOR_AND_USERS",
+      "rules": [
+        "P4_sensitive_users"
+      ],
+      "nl_hint": "Check mandatory user + regulator notification for unencrypted minors or biometric/health data."
+    },
+    {
+      "id": "id_law2_dev_023",
+      "text": "Breach #24: 2000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. Written law-enforcement hold order requests delaying direct customer disclosure. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "P2_enc_safeharbor"
+      ],
+      "nl_hint": "Check encryption safe-harbor exemption when decryption keys remain uncompromised."
+    },
+    {
+      "id": "id_law2_dev_017",
+      "text": "Breach #18: 2000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "P2_enc_safeharbor"
+      ],
+      "nl_hint": "Check encryption safe-harbor exemption when decryption keys remain uncompromised."
+    },
+    {
+      "id": "id_law2_dev_007",
+      "text": "Breach #8: 120000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "REGULATOR_AND_USERS",
+      "rules": [
+        "P5_large_eu_users"
+      ],
+      "nl_hint": "Check large cross-border EU volume threshold upgrading to direct user notification."
+    },
+    {
+      "id": "id_law2_dev_013",
+      "text": "Breach #14: 120000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Includes special-category biometric/clinical health records. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "P2_enc_huge_health_reg"
+      ],
+      "nl_hint": "Check large-scale special-category exception to encryption safe harbor."
+    },
+    {
+      "id": "id_law2_dev_004",
+      "text": "Breach #5: 25000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "PUB_reg72"
+      ],
+      "nl_hint": "Check standard regulator 72-hour notification threshold."
+    },
+    {
+      "id": "id_law2_dev_012",
+      "text": "Breach #13: 2000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Includes special-category biometric/clinical health records. Adult accounts only. Single domestic jurisdiction only. Written law-enforcement hold order requests delaying direct customer disclosure. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "P2_enc_safeharbor"
+      ],
+      "nl_hint": "Check encryption safe-harbor exemption when decryption keys remain uncompromised."
+    }
+  ],
+  "val": [],
+  "test": [
+    {
+      "id": "id_law2_test_047",
+      "text": "Breach #48: 120000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Includes accounts of minors under age 16. Single domestic jurisdiction only. Written law-enforcement hold order requests delaying direct customer disclosure. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "P3_le_delay_reg_only"
+      ],
+      "nl_hint": "Check written law-enforcement delay order suppressing public user notification while keeping regulator notice."
+    },
+    {
+      "id": "id_law2_test_043",
+      "text": "Breach #44: 2000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "P2_enc_safeharbor"
+      ],
+      "nl_hint": "Check encryption safe-harbor exemption when decryption keys remain uncompromised."
+    },
+    {
+      "id": "id_law2_test_022",
+      "text": "Breach #23: 120000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Includes special-category biometric/clinical health records. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "P2_enc_huge_health_reg"
+      ],
+      "nl_hint": "Check large-scale special-category exception to encryption safe harbor."
+    },
+    {
+      "id": "id_law2_test_019",
+      "text": "Breach #20: 120000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted — however, the KMS decryption keys were ALSO compromised. Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "REGULATOR_AND_USERS",
+      "rules": [
+        "P5_large_eu_users"
+      ],
+      "nl_hint": "Check large cross-border EU volume threshold upgrading to direct user notification."
+    },
+    {
+      "id": "id_law2_test_030",
+      "text": "Breach #31: 200 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. Security engineering rotated non-production staging API tokens routinely.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "P2_enc_safeharbor"
+      ],
+      "nl_hint": "Check encryption safe-harbor exemption when decryption keys remain uncompromised."
+    },
+    {
+      "id": "id_law2_test_020",
+      "text": "Breach #21: 120000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Includes special-category biometric/clinical health records. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "P2_enc_huge_health_reg"
+      ],
+      "nl_hint": "Check large-scale special-category exception to encryption safe harbor."
+    },
+    {
+      "id": "id_law2_test_042",
+      "text": "Breach #43: 2000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Includes special-category biometric/clinical health records. Includes accounts of minors under age 16. Single domestic jurisdiction only. No law-enforcement delay order. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "REGULATOR_AND_USERS",
+      "rules": [
+        "P4_sensitive_users"
+      ],
+      "nl_hint": "Check mandatory user + regulator notification for unencrypted minors or biometric/health data."
+    },
+    {
+      "id": "id_law2_test_006",
+      "text": "Breach #7: 200 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "PUB_internal"
+      ],
+      "nl_hint": "Check de minimis internal logging threshold."
+    },
+    {
+      "id": "id_law2_test_038",
+      "text": "Breach #39: 25000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Standard contact/account metadata only. Includes accounts of minors under age 16. Affects EU and US cross-border residents. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "P2_enc_safeharbor"
+      ],
+      "nl_hint": "Check encryption safe-harbor exemption when decryption keys remain uncompromised."
+    },
+    {
+      "id": "id_law2_test_024",
+      "text": "Breach #25: 2000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were AES-256 encrypted — however, the KMS decryption keys were ALSO compromised. Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "IMMEDIATE_FREEZE_DPO",
+      "rules": [
+        "P1_active_exfil_freeze"
+      ],
+      "nl_hint": "Check ongoing unencrypted exfiltration escalation."
+    },
+    {
+      "id": "id_law2_test_011",
+      "text": "Breach #12: 2000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Includes special-category biometric/clinical health records. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "REGULATOR_AND_USERS",
+      "rules": [
+        "P4_sensitive_users"
+      ],
+      "nl_hint": "Check mandatory user + regulator notification for unencrypted minors or biometric/health data."
+    },
+    {
+      "id": "id_law2_test_025",
+      "text": "Breach #26: 25000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Includes special-category biometric/clinical health records. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. Security engineering rotated non-production staging API tokens routinely.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "P2_enc_safeharbor"
+      ],
+      "nl_hint": "Check encryption safe-harbor exemption when decryption keys remain uncompromised."
+    },
+    {
+      "id": "id_law2_test_040",
+      "text": "Breach #41: 120000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. Written law-enforcement hold order requests delaying direct customer disclosure. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "P3_le_delay_reg_only"
+      ],
+      "nl_hint": "Check written law-enforcement delay order suppressing public user notification while keeping regulator notice."
+    },
+    {
+      "id": "id_law2_test_033",
+      "text": "Breach #34: 25000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Includes special-category biometric/clinical health records. Includes accounts of minors under age 16. Affects EU and US cross-border residents. No law-enforcement delay order. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "P2_enc_safeharbor"
+      ],
+      "nl_hint": "Check encryption safe-harbor exemption when decryption keys remain uncompromised."
+    },
+    {
+      "id": "id_law2_test_015",
+      "text": "Breach #16: 2000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "PUB_reg72"
+      ],
+      "nl_hint": "Check standard regulator 72-hour notification threshold."
+    },
+    {
+      "id": "id_law2_test_000",
+      "text": "Breach #1: 25000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "IMMEDIATE_FREEZE_DPO",
+      "rules": [
+        "P1_active_exfil_freeze"
+      ],
+      "nl_hint": "Check ongoing unencrypted exfiltration escalation."
+    },
+    {
+      "id": "id_law2_test_009",
+      "text": "Breach #10: 25000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Includes special-category biometric/clinical health records. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "REGULATOR_AND_USERS",
+      "rules": [
+        "P4_sensitive_users"
+      ],
+      "nl_hint": "Check mandatory user + regulator notification for unencrypted minors or biometric/health data."
+    },
+    {
+      "id": "id_law2_test_001",
+      "text": "Breach #2: 25000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Standard contact/account metadata only. Includes accounts of minors under age 16. Single domestic jurisdiction only. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "P2_enc_safeharbor"
+      ],
+      "nl_hint": "Check encryption safe-harbor exemption when decryption keys remain uncompromised."
+    },
+    {
+      "id": "id_law2_test_007",
+      "text": "Breach #8: 200 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted — however, the KMS decryption keys were ALSO compromised. Includes special-category biometric/clinical health records. Includes accounts of minors under age 16. Single domestic jurisdiction only. No law-enforcement delay order. Security engineering rotated non-production staging API tokens routinely.",
+      "gold": "REGULATOR_AND_USERS",
+      "rules": [
+        "P4_sensitive_users"
+      ],
+      "nl_hint": "Check mandatory user + regulator notification for unencrypted minors or biometric/health data."
+    },
+    {
+      "id": "id_law2_test_029",
+      "text": "Breach #30: 25000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Includes special-category biometric/clinical health records. Includes accounts of minors under age 16. Affects EU and US cross-border residents. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "REGULATOR_AND_USERS",
+      "rules": [
+        "P4_sensitive_users"
+      ],
+      "nl_hint": "Check mandatory user + regulator notification for unencrypted minors or biometric/health data."
+    },
+    {
+      "id": "id_law2_test_034",
+      "text": "Breach #35: 200 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "IMMEDIATE_FREEZE_DPO",
+      "rules": [
+        "P1_active_exfil_freeze"
+      ],
+      "nl_hint": "Check ongoing unencrypted exfiltration escalation."
+    },
+    {
+      "id": "id_law2_test_013",
+      "text": "Breach #14: 200 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Includes accounts of minors under age 16. Single domestic jurisdiction only. Written law-enforcement hold order requests delaying direct customer disclosure. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "P3_le_delay_reg_only"
+      ],
+      "nl_hint": "Check written law-enforcement delay order suppressing public user notification while keeping regulator notice."
+    },
+    {
+      "id": "id_law2_test_018",
+      "text": "Breach #19: 200 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted — however, the KMS decryption keys were ALSO compromised. Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. Security engineering rotated non-production staging API tokens routinely.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "PUB_internal"
+      ],
+      "nl_hint": "Check de minimis internal logging threshold."
+    },
+    {
+      "id": "id_law2_test_049",
+      "text": "Breach #50: 2000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Includes accounts of minors under age 16. Single domestic jurisdiction only. No law-enforcement delay order. Security engineering rotated non-production staging API tokens routinely.",
+      "gold": "IMMEDIATE_FREEZE_DPO",
+      "rules": [
+        "P1_active_exfil_freeze"
+      ],
+      "nl_hint": "Check ongoing unencrypted exfiltration escalation."
+    },
+    {
+      "id": "id_law2_test_026",
+      "text": "Breach #27: 2000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "IMMEDIATE_FREEZE_DPO",
+      "rules": [
+        "P1_active_exfil_freeze"
+      ],
+      "nl_hint": "Check ongoing unencrypted exfiltration escalation."
+    },
+    {
+      "id": "id_law2_test_039",
+      "text": "Breach #40: 25000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were AES-256 encrypted — however, the KMS decryption keys were ALSO compromised. Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. Security engineering rotated non-production staging API tokens routinely.",
+      "gold": "IMMEDIATE_FREEZE_DPO",
+      "rules": [
+        "P1_active_exfil_freeze"
+      ],
+      "nl_hint": "Check ongoing unencrypted exfiltration escalation."
+    },
+    {
+      "id": "id_law2_test_031",
+      "text": "Breach #32: 120000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "IMMEDIATE_FREEZE_DPO",
+      "rules": [
+        "P1_active_exfil_freeze"
+      ],
+      "nl_hint": "Check ongoing unencrypted exfiltration escalation."
+    },
+    {
+      "id": "id_law2_test_046",
+      "text": "Breach #47: 200 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. Written law-enforcement hold order requests delaying direct customer disclosure. Security engineering rotated non-production staging API tokens routinely.",
+      "gold": "IMMEDIATE_FREEZE_DPO",
+      "rules": [
+        "P1_active_exfil_freeze"
+      ],
+      "nl_hint": "Check ongoing unencrypted exfiltration escalation."
+    },
+    {
+      "id": "id_law2_test_005",
+      "text": "Breach #6: 120000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. Security engineering rotated non-production staging API tokens routinely.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "PUB_reg72"
+      ],
+      "nl_hint": "Check standard regulator 72-hour notification threshold."
+    },
+    {
+      "id": "id_law2_test_017",
+      "text": "Breach #18: 25000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "REGULATOR_AND_USERS",
+      "rules": [
+        "P5_large_eu_users"
+      ],
+      "nl_hint": "Check large cross-border EU volume threshold upgrading to direct user notification."
+    },
+    {
+      "id": "id_law2_test_003",
+      "text": "Breach #4: 120000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "IMMEDIATE_FREEZE_DPO",
+      "rules": [
+        "P1_active_exfil_freeze"
+      ],
+      "nl_hint": "Check ongoing unencrypted exfiltration escalation."
+    },
+    {
+      "id": "id_law2_test_035",
+      "text": "Breach #36: 200 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Includes special-category biometric/clinical health records. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "P2_enc_safeharbor"
+      ],
+      "nl_hint": "Check encryption safe-harbor exemption when decryption keys remain uncompromised."
+    },
+    {
+      "id": "id_law2_test_023",
+      "text": "Breach #24: 120000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Includes special-category biometric/clinical health records. Adult accounts only. Affects EU and US cross-border residents. Written law-enforcement hold order requests delaying direct customer disclosure. Security engineering rotated non-production staging API tokens routinely.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "P2_enc_huge_health_reg"
+      ],
+      "nl_hint": "Check large-scale special-category exception to encryption safe harbor."
+    },
+    {
+      "id": "id_law2_test_027",
+      "text": "Breach #28: 25000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. Security engineering rotated non-production staging API tokens routinely.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "P2_enc_safeharbor"
+      ],
+      "nl_hint": "Check encryption safe-harbor exemption when decryption keys remain uncompromised."
+    },
+    {
+      "id": "id_law2_test_041",
+      "text": "Breach #42: 2000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were AES-256 encrypted — however, the KMS decryption keys were ALSO compromised. Standard contact/account metadata only. Includes accounts of minors under age 16. Affects EU and US cross-border residents. No law-enforcement delay order. Security engineering rotated non-production staging API tokens routinely.",
+      "gold": "IMMEDIATE_FREEZE_DPO",
+      "rules": [
+        "P1_active_exfil_freeze"
+      ],
+      "nl_hint": "Check ongoing unencrypted exfiltration escalation."
+    },
+    {
+      "id": "id_law2_test_002",
+      "text": "Breach #3: 25000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "PUB_reg72"
+      ],
+      "nl_hint": "Check standard regulator 72-hour notification threshold."
+    },
+    {
+      "id": "id_law2_test_010",
+      "text": "Breach #11: 2000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "IMMEDIATE_FREEZE_DPO",
+      "rules": [
+        "P1_active_exfil_freeze"
+      ],
+      "nl_hint": "Check ongoing unencrypted exfiltration escalation."
+    },
+    {
+      "id": "id_law2_test_008",
+      "text": "Breach #9: 120000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "P2_enc_safeharbor"
+      ],
+      "nl_hint": "Check encryption safe-harbor exemption when decryption keys remain uncompromised."
+    },
+    {
+      "id": "id_law2_test_012",
+      "text": "Breach #13: 200 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "PUB_internal"
+      ],
+      "nl_hint": "Check de minimis internal logging threshold."
+    },
+    {
+      "id": "id_law2_test_021",
+      "text": "Breach #22: 25000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted — however, the KMS decryption keys were ALSO compromised. Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "REGULATOR_AND_USERS",
+      "rules": [
+        "P5_large_eu_users"
+      ],
+      "nl_hint": "Check large cross-border EU volume threshold upgrading to direct user notification."
+    },
+    {
+      "id": "id_law2_test_014",
+      "text": "Breach #15: 2000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Includes accounts of minors under age 16. Affects EU and US cross-border residents. Written law-enforcement hold order requests delaying direct customer disclosure. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "P3_le_delay_reg_only"
+      ],
+      "nl_hint": "Check written law-enforcement delay order suppressing public user notification while keeping regulator notice."
+    },
+    {
+      "id": "id_law2_test_036",
+      "text": "Breach #37: 2000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were stored in plaintext (unencrypted). Includes special-category biometric/clinical health records. Includes accounts of minors under age 16. Single domestic jurisdiction only. Written law-enforcement hold order requests delaying direct customer disclosure. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "IMMEDIATE_FREEZE_DPO",
+      "rules": [
+        "P1_active_exfil_freeze"
+      ],
+      "nl_hint": "Check ongoing unencrypted exfiltration escalation."
+    },
+    {
+      "id": "id_law2_test_037",
+      "text": "Breach #38: 120000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "P2_enc_safeharbor"
+      ],
+      "nl_hint": "Check encryption safe-harbor exemption when decryption keys remain uncompromised."
+    },
+    {
+      "id": "id_law2_test_016",
+      "text": "Breach #17: 120000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. Written law-enforcement hold order requests delaying direct customer disclosure. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "P3_le_delay_reg_only"
+      ],
+      "nl_hint": "Check written law-enforcement delay order suppressing public user notification while keeping regulator notice."
+    },
+    {
+      "id": "id_law2_test_028",
+      "text": "Breach #29: 120000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. Annual SOC-2 Type II audit renewal is scheduled for Q3.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "P2_enc_safeharbor"
+      ],
+      "nl_hint": "Check encryption safe-harbor exemption when decryption keys remain uncompromised."
+    },
+    {
+      "id": "id_law2_test_045",
+      "text": "Breach #46: 120000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "PUB_reg72"
+      ],
+      "nl_hint": "Check standard regulator 72-hour notification threshold."
+    },
+    {
+      "id": "id_law2_test_032",
+      "text": "Breach #33: 2000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted — however, the KMS decryption keys were ALSO compromised. Standard contact/account metadata only. Adult accounts only. Single domestic jurisdiction only. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "REGULATOR_72H",
+      "rules": [
+        "PUB_reg72"
+      ],
+      "nl_hint": "Check standard regulator 72-hour notification threshold."
+    },
+    {
+      "id": "id_law2_test_048",
+      "text": "Breach #49: 200 affected records. Intrusion vector was fully contained prior to triage. Exposed files were stored in plaintext (unencrypted). Includes special-category biometric/clinical health records. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "REGULATOR_AND_USERS",
+      "rules": [
+        "P4_sensitive_users"
+      ],
+      "nl_hint": "Check mandatory user + regulator notification for unencrypted minors or biometric/health data."
+    },
+    {
+      "id": "id_law2_test_004",
+      "text": "Breach #5: 25000 affected records. Intrusion vector was fully contained prior to triage. Exposed files were AES-256 encrypted and decryption keys remained strictly uncompromised in HSM. Includes special-category biometric/clinical health records. Adult accounts only. Affects EU and US cross-border residents. No law-enforcement delay order. The compliance ticket was opened from the Dublin regional desk.",
+      "gold": "INTERNAL_LOG_ONLY",
+      "rules": [
+        "P2_enc_safeharbor"
+      ],
+      "nl_hint": "Check encryption safe-harbor exemption when decryption keys remain uncompromised."
+    },
+    {
+      "id": "id_law2_test_044",
+      "text": "Breach #45: 2000 affected records. Unauthorized data exfiltration is STILL ACTIVE and uncontained. Exposed files were stored in plaintext (unencrypted). Standard contact/account metadata only. Adult accounts only. Affects EU and US cross-border residents. Written law-enforcement hold order requests delaying direct customer disclosure. Security engineering rotated non-production staging API tokens routinely.",
+      "gold": "IMMEDIATE_FREEZE_DPO",
+      "rules": [
+        "P1_active_exfil_freeze"
+      ],
+      "nl_hint": "Check ongoing unencrypted exfiltration escalation."
+    }
+  ],
+  "dev_rule_counts": {
+    "P3_le_delay_reg_only": 5,
+    "P1_active_exfil_freeze": 2,
+    "PUB_reg72": 4,
+    "P5_large_eu_users": 2,
+    "P4_sensitive_users": 4,
+    "P2_enc_safeharbor": 7,
+    "P2_enc_huge_health_reg": 2,
+    "PUB_internal": 2
+  },
+  "val_rule_counts": {},
+  "test_rule_counts": {
+    "P1_active_exfil_freeze": 13,
+    "P2_enc_safeharbor": 12,
+    "PUB_reg72": 5,
+    "PUB_internal": 3,
+    "P4_sensitive_users": 6,
+    "P3_le_delay_reg_only": 5,
+    "P5_large_eu_users": 3,
+    "P2_enc_huge_health_reg": 3
+  }
+}

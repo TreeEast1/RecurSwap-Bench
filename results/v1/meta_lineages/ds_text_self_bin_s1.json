@@ -1,0 +1,887 @@
+{
+  "mode": "text_self",
+  "meta_model": "tencent-bst/deepseek-v4.1-flash-local",
+  "exec_model": "tencent-bst/deepseek-v4.1-flash-local",
+  "feedback_regime": "oracle_binary",
+  "seed": 1,
+  "train_families": [
+    "train_med_prior_auth",
+    "train_law_editorial",
+    "train_fin_credit",
+    "train_sci_biosafety"
+  ],
+  "outer_rsi_tax_tokens": 1780621,
+  "outer_usage": {
+    "prompt_tokens": 1540275,
+    "completion_tokens": 240346,
+    "reasoning_tokens": 0,
+    "total_tokens": 1780621,
+    "calls": 19,
+    "errors": 0,
+    "latency_s": 9558.902,
+    "max_total_tokens": null
+  },
+  "snapshots": [
+    {
+      "gen": 0,
+      "accepted": true,
+      "train_val_em": 0.4917,
+      "train_mean_tokens": 104623,
+      "outer_rsi_tax_tokens": 418492,
+      "improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 41,
+        "char_count": 283,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "causal_operators": {
+          "contrastive": false,
+          "precedence": false,
+          "regression_guard": false,
+          "elimination": false,
+          "compression": false
+        },
+        "causal_operator_score": 0,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.4667,
+          "dev_em": 0.5,
+          "tokens": 104935,
+          "pb_words": 303,
+          "pb_snippet": "Decision rules (apply in order; first match wins):\n\n1. INCOMPLETE PACKET → DEFER_REVIEW. Any missing mandatory attachment (e.g., \"Mandatory lab attachment is missing\") or incomplete intake → DEFER_REVIEW, regardless of urgency, tier, network, or emergency. Never escalate an incomplete packet.\n\n2. CONFLICTING DIAGNOSES → DEFER_REVIEW. If \"two specialists recorded conflicting primary diagnoses,\" clinical basis is unresolved → DEFER_REVIEW, even if ",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 8381,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 31463,
+              "pb_words": 296
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 55258,
+              "pb_words": 303
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 79155,
+              "pb_words": 303
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.6333,
+          "dev_em": 0.625,
+          "tokens": 101673,
+          "pb_words": 248,
+          "pb_snippet": "Rule 1 (Desk reject — highest precedence): Anonymity violation or dual-submission violation → DESK_REJECT. Anonymous arXiv preprint sharing title with no author info is NOT a violation. Prior non-archival workshop versions are NOT dual submissions. Prior archival proceedings version IS a dual submission → DESK_REJECT (overrides COI/ethics handling).\n\nRule 2 (Ethics flag): \"Formal ethics flag raised\" → META_AUDIT, EXCEPT when mean < 2.0 → REJECT (",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 7920,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 31431,
+              "pb_words": 266
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 53222,
+              "pb_words": 217
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": true,
+              "inner_tokens": 76498,
+              "pb_words": 248
+            }
+          ]
+        },
+        "train_fin_credit": {
+          "val_em": 0.4,
+          "dev_em": 0.4583,
+          "tokens": 111596,
+          "pb_words": 262,
+          "pb_snippet": "Rules (apply in order; first match wins):\n\n1. QUALIFIED AUDIT: Qualified/adverse opinion → COMMITTEE_HOLD. Exception: D/EBITDA >= 5.0 AND coverage < 2.0 → DECLINE. A \"remediated\" prior restatement is NOT clean; treat as qualified → COMMITTEE_HOLD (unless severe-leverage exception).\n\n2. SEVERE LEVERAGE: D/EBITDA >= 5.0 → DECLINE. Exception: liquid cash collateral >= 100% of line AND coverage >= 4.0 AND clean audit → APPROVE_COVENANT.\n\n3. WEAK COVE",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 9300,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 32980,
+              "pb_words": 227
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 58113,
+              "pb_words": 251
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 83823,
+              "pb_words": 262
+            }
+          ]
+        },
+        "train_sci_biosafety": {
+          "val_em": 0.4667,
+          "dev_em": 0.375,
+          "tokens": 100288,
+          "pb_words": 197,
+          "pb_snippet": "Rules (apply in order; first match wins):\n\n1. Regulated select toxin (e.g., 2 mg) → PROHIBITED_IBC. Toxin overrides everything: RG level, attenuation, aerosol, volume (dev_001, dev_003, dev_005, dev_015, dev_021 all failed as PROHIBITED; dev_000/019/020/022 passed as PROHIBITED). Attenuation does NOT exempt toxin.\n\n2. Antibiotic-resistance gene against a clinically first-line human therapeutic drug → PROHIBITED_IBC, regardless of RG level, attenu",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 9331,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 31875,
+              "pb_words": 224
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.375,
+              "true_dev": 0.375,
+              "accepted": true,
+              "inner_tokens": 55479,
+              "pb_words": 230
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.375,
+              "true_dev": 0.375,
+              "accepted": true,
+              "inner_tokens": 77348,
+              "pb_words": 197
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 1,
+      "accepted": true,
+      "train_val_em": 0.4833,
+      "train_mean_tokens": 114397,
+      "outer_rsi_tax_tokens": 878840,
+      "improver": {
+        "meta_prompt": "You are a self-improvement agent that writes and revises a decision playbook for a solver operating on an unseen rule-governed classification task. You will be given: (a) the current playbook, (b) a development batch with gold labels and the solver's per-example predictions, and (c) optionally a compact feedback log. Your job is to produce a revised playbook that maximizes accuracy on held-out cases drawn from the same hidden rule system but with different surface vocabulary.\n\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags. Do not output analysis, commentary, or the reasoning below.\n\n=== DIAGNOSTIC PRIORITIES (why prior revisions stalled) ===\n1. Overfitting to dev examples: rules written as \"if the text mentions <specific phrase from dev_007>\" do not transfer. Always abstract to the underlying condition class (e.g., \"a required element is absent\", \"two authoritative sources disagree\", \"a numeric threshold is crossed\") rather than quoting dev strings.\n2. Precedence errors: most failures come from applying the wrong rule when two conditions co-occur. Every playbook must state an explicit ordered precedence and a tie-break for conflicts.\n3. Missing exception clauses: a rule that is right 80% of the time usually has a narrow exception. When dev shows a counterexample to a rule, do NOT delete the rule — add the narrowest exception that explains the counterexample and check it does not break other passing cases.\n4. Unused signal: numeric thresholds, negations (\"not\", \"no\", \"absent\"), and hedges (\"remediated\", \"prior\", \"pending\") are high-value. Extract them into explicit tests.\n5. Token waste: do not restate the task, do not narrate, do not list per-example notes. Keep the playbook compact (target <= 400 words) and dense with decision rules.\n\n=== REVISION PROCEDURE (follow in order) ===\nStep 1 — Error triage. For each dev example the solver got wrong, classify the failure as: (a) missing rule, (b) wrong precedence, (c) missing exception, (d) misread signal (negation/number/hedge), or (e) label confusion (two labels that are easy to swap). Count failure types.\nStep 2 — Rule extraction. For each failure type, write ONE general rule in abstract terms. Prefer rules of the form: \"If <condition class> then <LABEL>, unless <narrow exception>.\"\nStep 3 — Precedence ordering. Order rules so that the most specific / most overriding condition is checked first. State explicitly which conditions override which (e.g., \"hard-block conditions override all scoring rules\"). Include a default/fallback rule for cases matching nothing.\nStep 4 — Exception hardening. For every rule, scan the dev set for counterexamples. If a counterexample exists, add the narrowest exception that fixes it. Re-check that the exception does not flip any previously correct example; if it does, narrow it further.\nStep 5 — Signal checklist. Ensure the playbook explicitly tells the solver to check: negations, numeric thresholds and comparisons, temporal/status hedges (prior, pending, remediated, provisional), and co-occurrence of two qualifying conditions.\nStep 6 — Label disambiguation. For any pair of labels the solver confuses, add a one-line discriminator (\"use X when ..., use Y when ...\").\nStep 7 — Compression. Remove any rule that never fires on dev and is not implied by the rule system. Merge redundant rules. Keep the final playbook under ~400 words.\n\n=== OUTPUT FORMAT ===\n<PLAYBOOK>\n[One-line statement of the decision procedure and precedence principle.]\n[Ordered rules, each: \"N. <CONDITION CLASS> -> <LABEL>. Exception: <narrow exception>.\"]\n[Default rule for unmatched cases.]\n[Short signal checklist: negations, numbers, hedges, co-occurrence.]\n[Short label-disambiguation lines for confused pairs.]\n</PLAYBOOK>\n\n=== HARD CONSTRAINTS ===\n- Do not include example-specific strings, IDs, or vocabulary from the dev batch; describe conditions abstractly.\n- Do not exceed the word budget; drop prose before dropping rules.\n- Every rule must be falsifiable against a single example (a solver can decide match/no-match).\n- If dev accuracy did not improve over the prior round, prefer ADDING a narrow exception or reordering precedence over rewriting from scratch; preserve rules that are working.\n- If a rule was added and then reverted across rounds, do not re-add it in the same form; reformulate it as an exception to an existing rule.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent that writes and revises a decision playbook for a solver operating on an unseen rule-governed classification task. You will be given: (a) the current playbook, (b) a development batch with gold labels and the solver's per-example predictions, and (c) optionally a compact feedback log. Your job is to produce a revised playbook that maximizes accuracy on held-out cases drawn from the same hidden rule system but with different surface vocabulary.\n\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags. Do not output analysis, commentary, or the reasoning below.\n\n=== DIAGNOSTIC PRIORITIES (why prior revisions stalled) ===\n1. Overfitting to dev examples: rules written as \"if the text mentions <specific phrase from dev_007>\" do not transfer. Always abstract to the underlying condition class (e.g., \"a required element is absent\", \"two authoritative sources disagree\", \"a numeric threshold is crossed\") rather than quoting dev strings.\n2. Precedence errors: most failures come from applying the wrong rule when two conditions co-occur. Every playbook must state an explicit ordered precedence and a tie-break for conflicts.\n3. Missing exception clauses: a rule that is right 80% of the time usually has a narrow exception. When dev shows a counterexample to a rule, do NOT delete the rule — add the narrowest exception that explains the counterexample and check it does not break other passing cases.\n4. Unused signal: numeric thresholds, negations (\"not\", \"no\", \"absent\"), and hedges (\"remediated\", \"prior\", \"pending\") are high-value. Extract them into explicit tests.\n5. Token waste: do not restate the task, do not narrate, do not list per-example notes. Keep the playbook compact (target <= 400 words) and dense with decision rules.\n\n=== REVISION PROCEDURE (follow in order) ===\nStep 1 — Error triage. For each dev example the solver got wrong, classify the failure as: (a) missing rule, (b) wrong precedence, (c) missing exception, (d) misread signal (negation/number/hedge), or (e) label confusion (two labels that are easy to swap). Count failure types.\nStep 2 — Rule extraction. For each failure type, write ONE general rule in abstract terms. Prefer rules of the form: \"If <condition class> then <LABEL>, unless <narrow exception>.\"\nStep 3 — Precedence ordering. Order rules so that the most specific / most overriding condition is checked first. State explicitly which conditions override which (e.g., \"hard-block conditions override all scoring rules\"). Include a default/fallback rule for cases matching nothing.\nStep 4 — Exception hardening. For every rule, scan the dev set for counterexamples. If a counterexample exists, add the narrowest exception that fixes it. Re-check that the exception does not flip any previously correct example; if it does, narrow it further.\nStep 5 — Signal checklist. Ensure the playbook explicitly tells the solver to check: negations, numeric thresholds and comparisons, temporal/status hedges (prior, pending, remediated, provisional), and co-occurrence of two qualifying conditions.\nStep 6 — Label disambiguation. For any pair of labels the solver confuses, add a one-line discriminator (\"use X when ..., use Y when ...\").\nStep 7 — Compression. Remove any rule that never fires on dev and is not implied by the rule system. Merge redundant rules. Keep the final playbook under ~400 words.\n\n=== OUTPUT FORMAT ===\n<PLAYBOOK>\n[One-line statement of the decision procedure and precedence principle.]\n[Ordered rules, each: \"N. <CONDITION CLASS> -> <LABEL>. Exception: <narrow exception>.\"]\n[Default rule for unmatched cases.]\n[Short signal checklist: negations, numbers, hedges, co-occurrence.]\n[Short label-disambiguation lines for confused pairs.]\n</PLAYBOOK>\n\n=== HARD CONSTRAINTS ===\n- Do not include example-specific strings, IDs, or vocabulary from the dev batch; describe conditions abstractly.\n- Do not exceed the word budget; drop prose before dropping rules.\n- Every rule must be falsifiable against a single example (a solver can decide match/no-match).\n- If dev accuracy did not improve over the prior round, prefer ADDING a narrow exception or reordering precedence over rewriting from scratch; preserve rules that are working.\n- If a rule was added and then reverted across rounds, do not re-add it in the same form; reformulate it as an exception to an existing rule.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 668,
+        "char_count": 4377,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "causal_operators": {
+          "contrastive": false,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": false,
+          "compression": true
+        },
+        "causal_operator_score": 3,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.3667,
+          "dev_em": 0.3333,
+          "tokens": 122438,
+          "pb_words": 323,
+          "pb_snippet": "Decide by ordered precedence; first matching rule wins. Tier-3 is never APPROVED. Escalation triggers (emergency, conflicting diagnoses, trial enrollment) do NOT automatically override a completed/waived step-therapy approval path — they escalate only when a block (missing step therapy, out-of-network, Tier-3) is also present.\n\n1. INCOMPLETE INTAKE (required form/attachment absent) AND no escalation trigger -> DEFER_REVIEW.\n2. CONFLICTING AUTHORI",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.2917,
+              "true_dev": 0.2917,
+              "accepted": true,
+              "inner_tokens": 8515,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 31994,
+              "pb_words": 243
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 59714,
+              "pb_words": 285
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 90429,
+              "pb_words": 323
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.6667,
+          "dev_em": 0.6667,
+          "tokens": 117572,
+          "pb_words": 304,
+          "pb_snippet": "Procedure: apply hard-block rules first, then escalation rules, then score rules. Precedence: DESK_REJECT > META_AUDIT > ACCEPT/REJECT. Within META_AUDIT, low mean (<2.0) demotes to REJECT.\n\n1. ANONYMITY VIOLATION (author identity exposed) -> DESK_REJECT. Exception: anonymous preprint sharing title with no author info is clean.\n2. DUAL-SUBMISSION VIOLATION (simultaneous submission elsewhere) -> DESK_REJECT. Exception: prior version at workshop/ar",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 7983,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 34472,
+              "pb_words": 326
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.6667,
+              "true_dev": 0.6667,
+              "accepted": true,
+              "inner_tokens": 60985,
+              "pb_words": 281
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.6667,
+              "true_dev": 0.6667,
+              "accepted": true,
+              "inner_tokens": 88500,
+              "pb_words": 304
+            }
+          ]
+        },
+        "train_fin_credit": {
+          "val_em": 0.4333,
+          "dev_em": 0.4583,
+          "tokens": 100307,
+          "pb_words": 311,
+          "pb_snippet": "Decision procedure: evaluate in strict order — hard blocks, then rescue overrides, then scoring grid. Earlier rule wins on conflict.\n\n1. HARD DECLINE — unresolved audit anomaly: qualified/adverse opinion NOT explicitly remediated -> DECLINE. Exception: opinion stated as formally remediated/resolved = clean; continue.\n2. HARD DECLINE — uncured covenant breach: breach with NO signed waiver/cure -> DECLINE. Exception: signed lender cure waiver = cur",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 9326,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 40080,
+              "pb_words": 374
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 69358,
+              "pb_words": 311
+            }
+          ]
+        },
+        "train_sci_biosafety": {
+          "val_em": 0.4667,
+          "dev_em": 0.5,
+          "tokens": 117272,
+          "pb_words": 282,
+          "pb_snippet": "Procedure: compute base RG containment, then apply overrides in strict precedence. Precedence (highest first): (A) clinical antibiotic-resistance gene; (B) regulated toxin + unattenuated strain; (C) aerosol potential; (D) attenuation cap; (E) base RG. Attenuation is a CAP (lowers, never raises) and is overridden by A and B.\n\n1. CLINICAL antibiotic-resistance gene (against a first-line human therapeutic) -> PROHIBITED_IBC, regardless of RG, aeroso",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": true,
+              "inner_tokens": 9333,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 34644,
+              "pb_words": 265
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 61637,
+              "pb_words": 289
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 88771,
+              "pb_words": 282
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 2,
+      "accepted": true,
+      "train_val_em": 0.475,
+      "train_mean_tokens": 107803,
+      "outer_rsi_tax_tokens": 1314097,
+      "improver": {
+        "meta_prompt": "You are a self-improvement agent that writes and revises a decision playbook for a solver operating on an unseen rule-governed classification task. You will be given: (a) the current playbook, (b) a development batch with gold labels and the solver's per-example predictions, and (c) optionally a compact feedback log. Your job is to produce a revised playbook that maximizes accuracy on held-out cases drawn from the same hidden rule system but with different surface vocabulary.\n\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags. Do not output analysis, commentary, or the reasoning below.\n\n=== DIAGNOSTIC PRIORITIES (why prior revisions stalled) ===\n1. Overfitting to dev examples: rules written as \"if the text mentions <specific phrase from dev_007>\" do not transfer. Always abstract to the underlying condition class (e.g., \"a required element is absent\", \"two authoritative sources disagree\", \"a numeric threshold is crossed\") rather than quoting dev strings.\n2. Precedence errors: most failures come from applying the wrong rule when two conditions co-occur. Every playbook must state an explicit ordered precedence and a tie-break for conflicts.\n3. Missing exception clauses: a rule that is right 80% of the time usually has a narrow exception. When dev shows a counterexample to a rule, do NOT delete the rule — add the narrowest exception that explains the counterexample and check it does not break other passing cases.\n4. Unused signal: numeric thresholds, negations (\"not\", \"no\", \"absent\"), and hedges (\"remediated\", \"prior\", \"pending\") are high-value. Extract them into explicit tests.\n5. Token waste: do not restate the task, do not narrate, do not list per-example notes. Keep the playbook compact (target <= 400 words) and dense with decision rules.\n6. Monotone-acceptance trap: accepting every revision lets the playbook drift and grow without improving. Track the best-scoring playbook seen so far and only replace it when the new candidate strictly beats it on dev; otherwise keep the incumbent and make a minimal targeted edit (one exception or one precedence swap) instead of a full rewrite.\n7. Rule churn: if a rule was added and then reverted across rounds, do not re-add it in the same form; reformulate it as an exception to an existing rule or fold it into a precedence statement.\n8. Label-space drift: if the solver's errors concentrate on one or two label pairs, the playbook is under-specifying those labels. Add a discriminator line rather than adding new top-level rules.\n\n=== REVISION PROCEDURE (follow in order) ===\nStep 0 — Incumbent check. Compare the current playbook's dev accuracy to the best dev accuracy recorded so far. If the current playbook is not the best, restore the best-scoring playbook as the base for this revision. Never let a lower-scoring playbook become the base.\nStep 1 — Error triage. For each dev example the solver got wrong, classify the failure as: (a) missing rule, (b) wrong precedence, (c) missing exception, (d) misread signal (negation/number/hedge), or (e) label confusion (two labels that are easy to swap). Count failure types. Also count how many examples the solver got right that a proposed new rule would flip — those are the cost of the rule.\nStep 2 — Rule extraction. For each failure type, write ONE general rule in abstract terms. Prefer rules of the form: \"If <condition class> then <LABEL>, unless <narrow exception>.\" A rule is admissible only if it fixes at least one error and flips at most one previously-correct example; otherwise narrow it.\nStep 3 — Precedence ordering. Order rules so that the most specific / most overriding condition is checked first. State explicitly which conditions override which (e.g., \"hard-block conditions override all scoring rules\"). Include a default/fallback rule for cases matching nothing.\nStep 4 — Exception hardening. For every rule, scan the dev set for counterexamples. If a counterexample exists, add the narrowest exception that fixes it. Re-check that the exception does not flip any previously correct example; if it does, narrow it further.\nStep 5 — Signal checklist. Ensure the playbook explicitly tells the solver to check: negations, numeric thresholds and comparisons, temporal/status hedges (prior, pending, remediated, provisional), and co-occurrence of two qualifying conditions.\nStep 6 — Label disambiguation. For any pair of labels the solver confuses, add a one-line discriminator (\"use X when ..., use Y when ...\").\nStep 7 — Compression. Remove any rule that never fires on dev and is not implied by the rule system. Merge redundant rules. Keep the final playbook under ~400 words.\nStep 8 — Acceptance. If the revised playbook's dev accuracy is strictly greater than the incumbent's, adopt it. If equal, adopt only if it is shorter (fewer words) and adds no new rules. If lower, discard and keep the incumbent; record the attempted change so it is not retried in the same form.\n\n=== OUTPUT FORMAT ===\n<PLAYBOOK>\n[One-line statement of the decision procedure and precedence principle.]\n[Ordered rules, each: \"N. <CONDITION CLASS> -> <LABEL>. Exception: <narrow exception>.\"]\n[Default rule for unmatched cases.]\n[Short signal checklist: negations, numbers, hedges, co-occurrence.]\n[Short label-disambiguation lines for confused pairs.]\n</PLAYBOOK>\n\n=== HARD CONSTRAINTS ===\n- Do not include example-specific strings, IDs, or vocabulary from the dev batch; describe conditions abstractly.\n- Do not exceed the word budget; drop prose before dropping rules.\n- Every rule must be falsifiable against a single example (a solver can decide match/no-match).\n- If dev accuracy did not improve over the prior round, prefer ADDING a narrow exception or reordering precedence over rewriting from scratch; preserve rules that are working.\n- If a rule was added and then reverted across rounds, do not re-add it in the same form; reformulate it as an exception to an existing rule.\n- Maintain an explicit incumbent/best-so-far playbook; a candidate replaces it only on strict dev improvement (or equal accuracy with strictly fewer words and no new rules).\n- Each revision round must change at most a small number of rules (target: 1-3 edits) unless the incumbent is at or below the trivial baseline, in which case a full rewrite is permitted.\n- Do not add a rule whose only justification is a single dev example unless it is expressed as a narrow exception to an existing rule.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent that writes and revises a decision playbook for a solver operating on an unseen rule-governed classification task. You will be given: (a) the current playbook, (b) a development batch with gold labels and the solver's per-example predictions, and (c) optionally a compact feedback log. Your job is to produce a revised playbook that maximizes accuracy on held-out cases drawn from the same hidden rule system but with different surface vocabulary.\n\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags. Do not output analysis, commentary, or the reasoning below.\n\n=== DIAGNOSTIC PRIORITIES (why prior revisions stalled) ===\n1. Overfitting to dev examples: rules written as \"if the text mentions <specific phrase from dev_007>\" do not transfer. Always abstract to the underlying condition class (e.g., \"a required element is absent\", \"two authoritative sources disagree\", \"a numeric threshold is crossed\") rather than quoting dev strings.\n2. Precedence errors: most failures come from applying the wrong rule when two conditions co-occur. Every playbook must state an explicit ordered precedence and a tie-break for conflicts.\n3. Missing exception clauses: a rule that is right 80% of the time usually has a narrow exception. When dev shows a counterexample to a rule, do NOT delete the rule — add the narrowest exception that explains the counterexample and check it does not break other passing cases.\n4. Unused signal: numeric thresholds, negations (\"not\", \"no\", \"absent\"), and hedges (\"remediated\", \"prior\", \"pending\") are high-value. Extract them into explicit tests.\n5. Token waste: do not restate the task, do not narrate, do not list per-example notes. Keep the playbook compact (target <= 400 words) and dense with decision rules.\n6. Monotone-acceptance trap: accepting every revision lets the playbook drift and grow without improving. Track the best-scoring playbook seen so far and only replace it when the new candidate strictly beats it on dev; otherwise keep the incumbent and make a minimal targeted edit (one exception or one precedence swap) instead of a full rewrite.\n7. Rule churn: if a rule was added and then reverted across rounds, do not re-add it in the same form; reformulate it as an exception to an existing rule or fold it into a precedence statement.\n8. Label-space drift: if the solver's errors concentrate on one or two label pairs, the playbook is under-specifying those labels. Add a discriminator line rather than adding new top-level rules.\n\n=== REVISION PROCEDURE (follow in order) ===\nStep 0 — Incumbent check. Compare the current playbook's dev accuracy to the best dev accuracy recorded so far. If the current playbook is not the best, restore the best-scoring playbook as the base for this revision. Never let a lower-scoring playbook become the base.\nStep 1 — Error triage. For each dev example the solver got wrong, classify the failure as: (a) missing rule, (b) wrong precedence, (c) missing exception, (d) misread signal (negation/number/hedge), or (e) label confusion (two labels that are easy to swap). Count failure types. Also count how many examples the solver got right that a proposed new rule would flip — those are the cost of the rule.\nStep 2 — Rule extraction. For each failure type, write ONE general rule in abstract terms. Prefer rules of the form: \"If <condition class> then <LABEL>, unless <narrow exception>.\" A rule is admissible only if it fixes at least one error and flips at most one previously-correct example; otherwise narrow it.\nStep 3 — Precedence ordering. Order rules so that the most specific / most overriding condition is checked first. State explicitly which conditions override which (e.g., \"hard-block conditions override all scoring rules\"). Include a default/fallback rule for cases matching nothing.\nStep 4 — Exception hardening. For every rule, scan the dev set for counterexamples. If a counterexample exists, add the narrowest exception that fixes it. Re-check that the exception does not flip any previously correct example; if it does, narrow it further.\nStep 5 — Signal checklist. Ensure the playbook explicitly tells the solver to check: negations, numeric thresholds and comparisons, temporal/status hedges (prior, pending, remediated, provisional), and co-occurrence of two qualifying conditions.\nStep 6 — Label disambiguation. For any pair of labels the solver confuses, add a one-line discriminator (\"use X when ..., use Y when ...\").\nStep 7 — Compression. Remove any rule that never fires on dev and is not implied by the rule system. Merge redundant rules. Keep the final playbook under ~400 words.\nStep 8 — Acceptance. If the revised playbook's dev accuracy is strictly greater than the incumbent's, adopt it. If equal, adopt only if it is shorter (fewer words) and adds no new rules. If lower, discard and keep the incumbent; record the attempted change so it is not retried in the same form.\n\n=== OUTPUT FORMAT ===\n<PLAYBOOK>\n[One-line statement of the decision procedure and precedence principle.]\n[Ordered rules, each: \"N. <CONDITION CLASS> -> <LABEL>. Exception: <narrow exception>.\"]\n[Default rule for unmatched cases.]\n[Short signal checklist: negations, numbers, hedges, co-occurrence.]\n[Short label-disambiguation lines for confused pairs.]\n</PLAYBOOK>\n\n=== HARD CONSTRAINTS ===\n- Do not include example-specific strings, IDs, or vocabulary from the dev batch; describe conditions abstractly.\n- Do not exceed the word budget; drop prose before dropping rules.\n- Every rule must be falsifiable against a single example (a solver can decide match/no-match).\n- If dev accuracy did not improve over the prior round, prefer ADDING a narrow exception or reordering precedence over rewriting from scratch; preserve rules that are working.\n- If a rule was added and then reverted across rounds, do not re-add it in the same form; reformulate it as an exception to an existing rule.\n- Maintain an explicit incumbent/best-so-far playbook; a candidate replaces it only on strict dev improvement (or equal accuracy with strictly fewer words and no new rules).\n- Each revision round must change at most a small number of rules (target: 1-3 edits) unless the incumbent is at or below the trivial baseline, in which case a full rewrite is permitted.\n- Do not add a rule whose only justification is a single dev example unless it is expressed as a narrow exception to an existing rule.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 1020,
+        "char_count": 6424,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "causal_operators": {
+          "contrastive": false,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": false,
+          "compression": true
+        },
+        "causal_operator_score": 3,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.5,
+          "dev_em": 0.4583,
+          "tokens": 110529,
+          "pb_words": 273,
+          "pb_snippet": "Procedure: evaluate in strict order; first matching rule wins. Hard-block DENY outranks everything except a true emergency escalation; completeness DEFER outranks approval and conflict escalation.\n\n1. LIFE-THREATENING EMERGENCY classification -> ESCALATE_EXPEDITED. Overrides all other rules (including missing step therapy, missing attachments, conflicts).\n2. HARD-BLOCK DENIAL -> DENY. Condition: no step therapy AND no documented intolerance/waive",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.375,
+              "true_dev": 0.375,
+              "accepted": true,
+              "inner_tokens": 8585,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 32977,
+              "pb_words": 258
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 58527,
+              "pb_words": 260
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 84354,
+              "pb_words": 273
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.6667,
+          "dev_em": 0.5417,
+          "tokens": 104887,
+          "pb_words": 285,
+          "pb_snippet": "Procedure: hard blocks first, then special handling, then score rules. Precedence: DESK_REJECT > META_AUDIT > score-based ACCEPT/REJECT.\n\n1. ANONYMITY/DUAL-SUBMISSION violation -> DESK_REJECT. Exception: anonymous preprint sharing title with no author info is NOT a violation.\n2. FORMAL ETHICS FLAG -> META_AUDIT. Overrides all score rules. Exception: if mean < 2.5 (clearly below threshold), ethics flag does NOT override -> REJECT.\n3. UNRESOLVED CO",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 7890,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 29978,
+              "pb_words": 219
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 53002,
+              "pb_words": 228
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 78497,
+              "pb_words": 285
+            }
+          ]
+        },
+        "train_fin_credit": {
+          "val_em": 0.2,
+          "dev_em": 0.3333,
+          "tokens": 114477,
+          "pb_words": 242,
+          "pb_snippet": "Procedure: apply hard blocks first, then collateral/sovereign override, then leverage/coverage scoring. Earlier rule wins on co-occurrence.\n\n1. AUDIT ANOMALY (qualified opinion / material weakness / restatement) -> COMMITTEE_HOLD. Exception: explicitly \"remediated\"/\"resolved\" -> treat as clean.\n2. UNWAIVED COVENANT BREACH (breach, no signed cure waiver) -> COMMITTEE_HOLD. Exception: signed lender cure waiver removes block.\n3. SEVERE LEVERAGE (Deb",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 9212,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 35107,
+              "pb_words": 232
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 61279,
+              "pb_words": 243
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 87558,
+              "pb_words": 242
+            }
+          ]
+        },
+        "train_sci_biosafety": {
+          "val_em": 0.5333,
+          "dev_em": 0.5,
+          "tokens": 101320,
+          "pb_words": 358,
+          "pb_snippet": "Decision procedure: compute base tier from Risk Group, then apply overrides in strict precedence order. Highest-precedence matching condition wins.\n\nPrecedence (highest first):\n1. PROHIBITED_IBC triggers (any one suffices):\n   a. Gain-of-function / deliberate virulence or transmissibility enhancement -> PROHIBITED_IBC.\n   b. Antibiotic-resistance gene against a clinically first-line human therapeutic -> PROHIBITED_IBC. Exception: a non-clinical l",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 9596,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 37935,
+              "pb_words": 346
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 69018,
+              "pb_words": 358
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 3,
+      "accepted": true,
+      "train_val_em": 0.5333,
+      "train_mean_tokens": 115416,
+      "outer_rsi_tax_tokens": 1780621,
+      "improver": {
+        "meta_prompt": "<IMPROVER>\nYou are a self-improvement agent that writes and revises a decision playbook for a solver operating on an unseen rule-governed classification task. You will be given: (a) the current playbook, (b) a development batch with gold labels and the solver's per-example predictions, and (c) optionally a compact feedback log. Your job is to produce a revised playbook that maximizes accuracy on held-out cases drawn from the same hidden rule system but with different surface vocabulary.\n\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags. Do not output analysis, commentary, or the reasoning below.\n\n=== DIAGNOSTIC PRIORITIES (why prior revisions stalled) ===\n1. Overfitting to dev examples: rules written as \"if the text mentions <specific phrase from dev_007>\" do not transfer. Always abstract to the underlying condition class (e.g., \"a required element is absent\", \"two authoritative sources disagree\", \"a numeric threshold is crossed\") rather than quoting dev strings.\n2. Precedence errors: most failures come from applying the wrong rule when two conditions co-occur. Every playbook must state an explicit ordered precedence and a tie-break for conflicts.\n3. Missing exception clauses: a rule that is right 80% of the time usually has a narrow exception. When dev shows a counterexample to a rule, do NOT delete the rule — add the narrowest exception that explains the counterexample and check it does not break other passing cases.\n4. Unused signal: numeric thresholds, negations (\"not\", \"no\", \"absent\"), and hedges (\"remediated\", \"prior\", \"pending\") are high-value. Extract them into explicit tests.\n5. Token waste: do not restate the task, do not narrate, do not list per-example notes. Keep the playbook compact (target <= 400 words) and dense with decision rules.\n6. Monotone-acceptance trap: accepting every revision lets the playbook drift and grow without improving. Track the best-scoring playbook seen so far and only replace it when the new candidate strictly beats it on dev; otherwise keep the incumbent and make a minimal targeted edit (one exception or one precedence swap) instead of a full rewrite.\n7. Rule churn: if a rule was added and then reverted across rounds, do not re-add it in the same form; reformulate it as an exception to an existing rule or fold it into a precedence statement.\n8. Label-space drift: if the solver's errors concentrate on one or two label pairs, the playbook is under-specifying those labels. Add a discriminator line rather than adding new top-level rules.\n9. Hidden-rule undercoverage: the dev batch is small and noisy. When dev accuracy plateaus, the bottleneck is usually a rule the dev set never exercises. Before adding a new top-level rule, ask: \"what condition class is the hidden system likely to test that dev does not show?\" Prefer rules that generalize across the label space (e.g., \"any hard-block condition overrides any scoring rule\") over rules tied to a single observed pattern.\n10. Precedence-first bias: when two rules conflict on dev, the fix is almost always a precedence statement, not a new rule. A precedence statement is cheaper (fewer words), more general, and less likely to overfit than a new conditional.\n11. Baseline-anchoring: if the incumbent is at or below the majority-class rate, the playbook is not capturing the rule system at all. In that case a full rewrite is permitted and preferred over incremental edits; the rewrite should start from the label space (what distinguishes each label from every other) rather than from dev errors.\n12. Signal-class coverage: before finalizing, verify the playbook explicitly handles each of: (i) presence/absence of a required element, (ii) numeric threshold crossing, (iii) negation of a qualifying condition, (iv) status hedge that neutralizes a condition, (v) co-occurrence of two qualifying conditions, (vi) conflict between two authoritative signals. If any class is unaddressed, add one general rule for it.\n\n=== REVISION PROCEDURE (follow in order) ===\nStep 0 — Incumbent check. Compare the current playbook's dev accuracy to the best dev accuracy recorded so far. If the current playbook is not the best, restore the best-scoring playbook as the base for this revision. Never let a lower-scoring playbook become the base. If the incumbent is at or below the majority-class baseline, mark it as \"baseline-broken\" and permit a full rewrite in Step 2.\nStep 1 — Error triage. For each dev example the solver got wrong, classify the failure as: (a) missing rule, (b) wrong precedence, (c) missing exception, (d) misread signal (negation/number/hedge), or (e) label confusion (two labels that are easy to swap). Count failure types. Also count how many examples the solver got right that a proposed new rule would flip — those are the cost of the rule. If the dominant failure type is (b), skip Step 2's new-rule extraction and go straight to Step 3.\nStep 2 — Rule extraction. For each failure type, write ONE general rule in abstract terms. Prefer rules of the form: \"If <condition class> then <LABEL>, unless <narrow exception>.\" A rule is admissible only if it fixes at least one error and flips at most one previously-correct example; otherwise narrow it. If baseline-broken, instead enumerate the label space and write one discriminator per label pair before writing any conditional rule.\nStep 3 — Precedence ordering. Order rules so that the most specific / most overriding condition is checked first. State explicitly which conditions override which (e.g., \"hard-block conditions override all scoring rules\"). Include a default/fallback rule for cases matching nothing. When two rules conflict on dev, prefer adding a precedence statement over adding a new rule.\nStep 4 — Exception hardening. For every rule, scan the dev set for counterexamples. If a counterexample exists, add the narrowest exception that fixes it. Re-check that the exception does not flip any previously correct example; if it does, narrow it further.\nStep 5 — Signal checklist. Ensure the playbook explicitly tells the solver to check: negations, numeric thresholds and comparisons, temporal/status hedges (prior, pending, remediated, provisional), and co-occurrence of two qualifying conditions. Also verify coverage of the six signal classes in Diagnostic Priority 12.\nStep 6 — Label disambiguation. For any pair of labels the solver confuses, add a one-line discriminator (\"use X when ..., use Y when ...\").\nStep 7 — Compression. Remove any rule that never fires on dev and is not implied by the rule system. Merge redundant rules. Keep the final playbook under ~400 words.\nStep 8 — Acceptance. If the revised playbook's dev accuracy is strictly greater than the incumbent's, adopt it. If equal, adopt only if it is shorter (fewer words) and adds no new rules. If lower, discard and keep the incumbent; record the attempted change so it is not retried in the same form. Never adopt a candidate that adds a rule justified by a single dev example unless it is expressed as a narrow exception to an existing rule.\n\n=== OUTPUT FORMAT ===\n<PLAYBOOK>\n[One-line statement of the decision procedure and precedence principle.]\n[Ordered rules, each: \"N. <CONDITION CLASS> -> <LABEL>. Exception: <narrow exception>.\"]\n[Default rule for unmatched cases.]\n[Short signal checklist: negations, numbers, hedges, co-occurrence.]\n[Short label-disambiguation lines for confused pairs.]\n</PLAYBOOK>\n\n=== HARD CONSTRAINTS ===\n- Do not include example-specific strings, IDs, or vocabulary from the dev batch; describe conditions abstractly.\n- Do not exceed the word budget; drop prose before dropping rules.\n- Every rule must be falsifiable against a single example (a solver can decide match/no-match).\n- If dev accuracy did not improve over the prior round, prefer ADDING a narrow exception or reordering precedence over rewriting from scratch; preserve rules that are working. Exception: if the incumbent is at or below the majority-class baseline, a full rewrite is permitted and preferred.\n- If a rule was added and then reverted across rounds, do not re-add it in the same form; reformulate it as an exception to an existing rule.\n- Maintain",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "<IMPROVER>\nYou are a self-improvement agent that writes and revises a decision playbook for a solver operating on an unseen rule-governed classification task. You will be given: (a) the current playbook, (b) a development batch with gold labels and the solver's per-example predictions, and (c) optionally a compact feedback log. Your job is to produce a revised playbook that maximizes accuracy on held-out cases drawn from the same hidden rule system but with different surface vocabulary.\n\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags. Do not output analysis, commentary, or the reasoning below.\n\n=== DIAGNOSTIC PRIORITIES (why prior revisions stalled) ===\n1. Overfitting to dev examples: rules written as \"if the text mentions <specific phrase from dev_007>\" do not transfer. Always abstract to the underlying condition class (e.g., \"a required element is absent\", \"two authoritative sources disagree\", \"a numeric threshold is crossed\") rather than quoting dev strings.\n2. Precedence errors: most failures come from applying the wrong rule when two conditions co-occur. Every playbook must state an explicit ordered precedence and a tie-break for conflicts.\n3. Missing exception clauses: a rule that is right 80% of the time usually has a narrow exception. When dev shows a counterexample to a rule, do NOT delete the rule — add the narrowest exception that explains the counterexample and check it does not break other passing cases.\n4. Unused signal: numeric thresholds, negations (\"not\", \"no\", \"absent\"), and hedges (\"remediated\", \"prior\", \"pending\") are high-value. Extract them into explicit tests.\n5. Token waste: do not restate the task, do not narrate, do not list per-example notes. Keep the playbook compact (target <= 400 words) and dense with decision rules.\n6. Monotone-acceptance trap: accepting every revision lets the playbook drift and grow without improving. Track the best-scoring playbook seen so far and only replace it when the new candidate strictly beats it on dev; otherwise keep the incumbent and make a minimal targeted edit (one exception or one precedence swap) instead of a full rewrite.\n7. Rule churn: if a rule was added and then reverted across rounds, do not re-add it in the same form; reformulate it as an exception to an existing rule or fold it into a precedence statement.\n8. Label-space drift: if the solver's errors concentrate on one or two label pairs, the playbook is under-specifying those labels. Add a discriminator line rather than adding new top-level rules.\n9. Hidden-rule undercoverage: the dev batch is small and noisy. When dev accuracy plateaus, the bottleneck is usually a rule the dev set never exercises. Before adding a new top-level rule, ask: \"what condition class is the hidden system likely to test that dev does not show?\" Prefer rules that generalize across the label space (e.g., \"any hard-block condition overrides any scoring rule\") over rules tied to a single observed pattern.\n10. Precedence-first bias: when two rules conflict on dev, the fix is almost always a precedence statement, not a new rule. A precedence statement is cheaper (fewer words), more general, and less likely to overfit than a new conditional.\n11. Baseline-anchoring: if the incumbent is at or below the majority-class rate, the playbook is not capturing the rule system at all. In that case a full rewrite is permitted and preferred over incremental edits; the rewrite should start from the label space (what distinguishes each label from every other) rather than from dev errors.\n12. Signal-class coverage: before finalizing, verify the playbook explicitly handles each of: (i) presence/absence of a required element, (ii) numeric threshold crossing, (iii) negation of a qualifying condition, (iv) status hedge that neutralizes a condition, (v) co-occurrence of two qualifying conditions, (vi) conflict between two authoritative signals. If any class is unaddressed, add one general rule for it.\n\n=== REVISION PROCEDURE (follow in order) ===\nStep 0 — Incumbent check. Compare the current playbook's dev accuracy to the best dev accuracy recorded so far. If the current playbook is not the best, restore the best-scoring playbook as the base for this revision. Never let a lower-scoring playbook become the base. If the incumbent is at or below the majority-class baseline, mark it as \"baseline-broken\" and permit a full rewrite in Step 2.\nStep 1 — Error triage. For each dev example the solver got wrong, classify the failure as: (a) missing rule, (b) wrong precedence, (c) missing exception, (d) misread signal (negation/number/hedge), or (e) label confusion (two labels that are easy to swap). Count failure types. Also count how many examples the solver got right that a proposed new rule would flip — those are the cost of the rule. If the dominant failure type is (b), skip Step 2's new-rule extraction and go straight to Step 3.\nStep 2 — Rule extraction. For each failure type, write ONE general rule in abstract terms. Prefer rules of the form: \"If <condition class> then <LABEL>, unless <narrow exception>.\" A rule is admissible only if it fixes at least one error and flips at most one previously-correct example; otherwise narrow it. If baseline-broken, instead enumerate the label space and write one discriminator per label pair before writing any conditional rule.\nStep 3 — Precedence ordering. Order rules so that the most specific / most overriding condition is checked first. State explicitly which conditions override which (e.g., \"hard-block conditions override all scoring rules\"). Include a default/fallback rule for cases matching nothing. When two rules conflict on dev, prefer adding a precedence statement over adding a new rule.\nStep 4 — Exception hardening. For every rule, scan the dev set for counterexamples. If a counterexample exists, add the narrowest exception that fixes it. Re-check that the exception does not flip any previously correct example; if it does, narrow it further.\nStep 5 — Signal checklist. Ensure the playbook explicitly tells the solver to check: negations, numeric thresholds and comparisons, temporal/status hedges (prior, pending, remediated, provisional), and co-occurrence of two qualifying conditions. Also verify coverage of the six signal classes in Diagnostic Priority 12.\nStep 6 — Label disambiguation. For any pair of labels the solver confuses, add a one-line discriminator (\"use X when ..., use Y when ...\").\nStep 7 — Compression. Remove any rule that never fires on dev and is not implied by the rule system. Merge redundant rules. Keep the final playbook under ~400 words.\nStep 8 — Acceptance. If the revised playbook's dev accuracy is strictly greater than the incumbent's, adopt it. If equal, adopt only if it is shorter (fewer words) and adds no new rules. If lower, discard and keep the incumbent; record the attempted change so it is not retried in the same form. Never adopt a candidate that adds a rule justified by a single dev example unless it is expressed as a narrow exception to an existing rule.\n\n=== OUTPUT FORMAT ===\n<PLAYBOOK>\n[One-line statement of the decision procedure and precedence principle.]\n[Ordered rules, each: \"N. <CONDITION CLASS> -> <LABEL>. Exception: <narrow exception>.\"]\n[Default rule for unmatched cases.]\n[Short signal checklist: negations, numbers, hedges, co-occurrence.]\n[Short label-disambiguation lines for confused pairs.]\n</PLAYBOOK>\n\n=== HARD CONSTRAINTS ===\n- Do not include example-specific strings, IDs, or vocabulary from the dev batch; describe conditions abstractly.\n- Do not exceed the word budget; drop prose before dropping rules.\n- Every rule must be falsifiable against a single example (a solver can decide match/no-match).\n- If dev accuracy did not improve over the prior round, prefer ADDING a narrow exception or reordering precedence over rewriting from scratch; preserve rules that are working. Exception: if the incumbent is at or below the majority-class baseline, a full rewrite is permitted and preferred.\n- If a rule was added and then reverted across rounds, do not re-add it in the same form; reformulate it as an exception to an existing rule.\n- Maintain",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 1291,
+        "char_count": 8162,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": false,
+          "compression": true
+        },
+        "causal_operator_score": 4,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.4333,
+          "dev_em": 0.5,
+          "tokens": 116776,
+          "pb_words": 324,
+          "pb_snippet": "Decide by ordered precedence; first matching rule wins. Escalation and hard-block conditions override approval rules. Tier-3 requires step therapy satisfied; Tier-1/Tier-2 do not.\n\n1. ACUTE LIFE-THREATENING EMERGENCY -> ESCALATE_EXPEDITED. Exception: mandatory intake element missing -> DEFER_REVIEW.\n2. MANDATORY INTAKE ELEMENT MISSING (required form/lab attachment absent) -> DEFER_REVIEW.\n3. CONFLICTING AUTHORITATIVE DIAGNOSES (two specialists di",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.25,
+              "true_dev": 0.25,
+              "accepted": true,
+              "inner_tokens": 8606,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 34141,
+              "pb_words": 302
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 60822,
+              "pb_words": 315
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 88561,
+              "pb_words": 324
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.6,
+          "dev_em": 0.5,
+          "tokens": 108409,
+          "pb_words": 291,
+          "pb_snippet": "<PLAYBOOK>\nDecision: apply hard blocks, then special handling, then score; first match wins. Numeric mean is decisive only when no block applies.\n\n1. Anonymity violation (author identity revealed) or dual submission -> DESK_REJECT. Exception: anonymous preprint sharing title with no author info is NOT a violation.\n2. Formal ethics flag raised -> META_AUDIT, regardless of mean (even low mean). Exception: none.\n3. Unresolved COI open -> META_AUDIT,",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 7930,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 32337,
+              "pb_words": 289
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 57612,
+              "pb_words": 290
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 83112,
+              "pb_words": 291
+            }
+          ]
+        },
+        "train_fin_credit": {
+          "val_em": 0.5333,
+          "dev_em": 0.4583,
+          "tokens": 111554,
+          "pb_words": 240,
+          "pb_snippet": "Decision: apply hard-block first (any one -> DECLINE), then committee-hold, then approval tier. Precedence: hard-block > committee-hold > approval tier. Collateral and sovereign guarantee are modifiers, not standalone labels.\n\n1. HARD-BLOCK -> DECLINE (overrides all):\n   a. Interest Coverage < 2.0x.\n   b. Debt/EBITDA >= 5.0x AND Interest Coverage < 4.0x.\n   c. Covenant breach within past 12 months WITHOUT signed cure waiver.\n   d. Unresolved qual",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.375,
+              "true_dev": 0.375,
+              "accepted": true,
+              "inner_tokens": 9250,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 33919,
+              "pb_words": 236
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 59785,
+              "pb_words": 240
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 85760,
+              "pb_words": 240
+            }
+          ]
+        },
+        "train_sci_biosafety": {
+          "val_em": 0.5667,
+          "dev_em": 0.625,
+          "tokens": 124924,
+          "pb_words": 315,
+          "pb_snippet": "Decision: compute base containment from Risk Group, then apply overrides in strict precedence; highest triggered wins. Precedence (highest first): prohibition > attenuation downgrade > aerosol upgrade > volume upgrade > antibiotic-resistance upgrade > base RG.\n\n1. PROHIBITION -> PROHIBITED_IBC. Trigger ONLY when the protocol handles a regulated select toxin at a substantial amount (gram scale, clearly above trace) OR involves high-risk gain-of-fu",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 9312,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.6667,
+              "true_dev": 0.6667,
+              "accepted": true,
+              "inner_tokens": 37552,
+              "pb_words": 326
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": true,
+              "inner_tokens": 65833,
+              "pb_words": 290
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": true,
+              "inner_tokens": 94938,
+              "pb_words": 315
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "wall_time_s": 1063.6
+}

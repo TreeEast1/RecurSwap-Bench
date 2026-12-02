@@ -1,0 +1,742 @@
+{
+  "name": "id_sci_wildfire_tier",
+  "split_group": "meta_test_id",
+  "domain_class": "C4_science",
+  "domain": "Coupled Hydrology & Wildfire Tiering",
+  "task_type": "categorical",
+  "labels": [
+    "GREEN_MONITOR",
+    "YELLOW_ADVISORY",
+    "ORANGE_PRE_EVAC",
+    "RED_MANDATORY_EVAC"
+  ],
+  "public_policy": "PUBLIC BASE PROTOCOL (Regional Wildfire & Flash-Flood Emergency Tiering):\n1. Low fire-weather index (FWI < 20) and calm wind remain GREEN_MONITOR.\n2. Elevated FWI (20-35) triggers YELLOW_ADVISORY; extreme FWI (> 35) triggers ORANGE_PRE_EVAC or RED_MANDATORY_EVAC.\nNOTE: Unpublished physical coupling rules (post-burn-scar debris-flow rainfall, single-egress canyon bottlenecks, dry-lightning inversion, and retardant-containment overrides) govern exact emergency orders.\nOutput on the final line: VERDICT: <GREEN_MONITOR|YELLOW_ADVISORY|ORANGE_PRE_EVAC|RED_MANDATORY_EVAC>",
+  "dev": [
+    {
+      "id": "id_sci2_dev_011",
+      "text": "Zone #12: Fire-Weather Index FWI=24, gust wind=85 km/h, nearest active perimeter=2 km (85% contained). Community has multi-corridor highway egress. No burn-scar rainfall. No dry-lightning activity. Satellite MODIS overpass is scheduled for 14:20 local time.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W5_contained_downgrade"
+      ],
+      "nl_hint": "Check >=80% containment downgrade preventing unnecessary orange/red evacuation."
+    },
+    {
+      "id": "id_sci2_dev_010",
+      "text": "Zone #11: Fire-Weather Index FWI=52, gust wind=35 km/h, nearest active perimeter=7 km (10% contained). Community has multi-corridor highway egress. Intense rain cell (8 mm/h) over recent burn scar. Dry-lightning convective storms forecast. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "ORANGE_PRE_EVAC",
+      "rules": [
+        "W6_dry_lightning_orange"
+      ],
+      "nl_hint": "Check dry-lightning + high FWI escalation to pre-evacuation."
+    },
+    {
+      "id": "id_sci2_dev_019",
+      "text": "Zone #20: Fire-Weather Index FWI=52, gust wind=62 km/h, nearest active perimeter=2 km (85% contained). Community sits in a single-egress mountain canyon. Intense rain cell (35 mm/h) over recent burn scar. No dry-lightning activity. Satellite MODIS overpass is scheduled for 14:20 local time.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_dev_000",
+      "text": "Zone #1: Fire-Weather Index FWI=24, gust wind=85 km/h, nearest active perimeter=2 km (45% contained). Community sits in a single-egress mountain canyon. Intense rain cell (35 mm/h) over recent burn scar. No dry-lightning activity. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_dev_020",
+      "text": "Zone #21: Fire-Weather Index FWI=24, gust wind=15 km/h, nearest active perimeter=7 km (85% contained). Community has multi-corridor highway egress. No burn-scar rainfall. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W5_contained_downgrade"
+      ],
+      "nl_hint": "Check >=80% containment downgrade preventing unnecessary orange/red evacuation."
+    },
+    {
+      "id": "id_sci2_dev_018",
+      "text": "Zone #19: Fire-Weather Index FWI=52, gust wind=85 km/h, nearest active perimeter=40 km (85% contained). Community sits in a single-egress mountain canyon. Intense rain cell (8 mm/h) over recent burn scar. No dry-lightning activity. Satellite MODIS overpass is scheduled for 14:20 local time.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W3_wind_canyon_red"
+      ],
+      "nl_hint": "Check coupled extreme wind (>=60 km/h) + high FWI + single-egress canyon bottleneck."
+    },
+    {
+      "id": "id_sci2_dev_006",
+      "text": "Zone #7: Fire-Weather Index FWI=38, gust wind=15 km/h, nearest active perimeter=40 km (10% contained). Community sits in a single-egress mountain canyon. No burn-scar rainfall. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W7_elevated_yellow"
+      ],
+      "nl_hint": "Check moderate FWI or moderate burn-scar rainfall advisory."
+    },
+    {
+      "id": "id_sci2_dev_013",
+      "text": "Zone #14: Fire-Weather Index FWI=12, gust wind=62 km/h, nearest active perimeter=18 km (85% contained). Community has multi-corridor highway egress. No burn-scar rainfall. Dry-lightning convective storms forecast. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "GREEN_MONITOR",
+      "rules": [
+        "PUB_green"
+      ],
+      "nl_hint": "Check calm baseline monitoring."
+    },
+    {
+      "id": "id_sci2_dev_005",
+      "text": "Zone #6: Fire-Weather Index FWI=38, gust wind=85 km/h, nearest active perimeter=7 km (10% contained). Community has multi-corridor highway egress. Intense rain cell (8 mm/h) over recent burn scar. No dry-lightning activity. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "ORANGE_PRE_EVAC",
+      "rules": [
+        "W4_wind_fwi_orange"
+      ],
+      "nl_hint": "Check extreme wind + high FWI with multiple egress routes."
+    },
+    {
+      "id": "id_sci2_dev_022",
+      "text": "Zone #23: Fire-Weather Index FWI=52, gust wind=85 km/h, nearest active perimeter=18 km (85% contained). Community has multi-corridor highway egress. Intense rain cell (22 mm/h) over recent burn scar. No dry-lightning activity. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_dev_002",
+      "text": "Zone #3: Fire-Weather Index FWI=38, gust wind=35 km/h, nearest active perimeter=40 km (85% contained). Community sits in a single-egress mountain canyon. Intense rain cell (8 mm/h) over recent burn scar. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W7_elevated_yellow"
+      ],
+      "nl_hint": "Check moderate FWI or moderate burn-scar rainfall advisory."
+    },
+    {
+      "id": "id_sci2_dev_017",
+      "text": "Zone #18: Fire-Weather Index FWI=12, gust wind=85 km/h, nearest active perimeter=18 km (10% contained). Community has multi-corridor highway egress. Intense rain cell (35 mm/h) over recent burn scar. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_dev_026",
+      "text": "Zone #27: Fire-Weather Index FWI=52, gust wind=35 km/h, nearest active perimeter=40 km (10% contained). Community has multi-corridor highway egress. No burn-scar rainfall. No dry-lightning activity. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W7_elevated_yellow"
+      ],
+      "nl_hint": "Check moderate FWI or moderate burn-scar rainfall advisory."
+    },
+    {
+      "id": "id_sci2_dev_004",
+      "text": "Zone #5: Fire-Weather Index FWI=12, gust wind=62 km/h, nearest active perimeter=40 km (10% contained). Community sits in a single-egress mountain canyon. No burn-scar rainfall. Dry-lightning convective storms forecast. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "GREEN_MONITOR",
+      "rules": [
+        "PUB_green"
+      ],
+      "nl_hint": "Check calm baseline monitoring."
+    },
+    {
+      "id": "id_sci2_dev_023",
+      "text": "Zone #24: Fire-Weather Index FWI=38, gust wind=35 km/h, nearest active perimeter=18 km (45% contained). Community has multi-corridor highway egress. Intense rain cell (8 mm/h) over recent burn scar. No dry-lightning activity. Satellite MODIS overpass is scheduled for 14:20 local time.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W7_elevated_yellow"
+      ],
+      "nl_hint": "Check moderate FWI or moderate burn-scar rainfall advisory."
+    },
+    {
+      "id": "id_sci2_dev_009",
+      "text": "Zone #10: Fire-Weather Index FWI=52, gust wind=35 km/h, nearest active perimeter=2 km (45% contained). Community has multi-corridor highway egress. No burn-scar rainfall. No dry-lightning activity. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W2_close_uncontained_red"
+      ],
+      "nl_hint": "Check active uncontained fire proximity <= 5 km."
+    },
+    {
+      "id": "id_sci2_dev_007",
+      "text": "Zone #8: Fire-Weather Index FWI=52, gust wind=62 km/h, nearest active perimeter=40 km (85% contained). Community sits in a single-egress mountain canyon. No burn-scar rainfall. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W3_wind_canyon_red"
+      ],
+      "nl_hint": "Check coupled extreme wind (>=60 km/h) + high FWI + single-egress canyon bottleneck."
+    },
+    {
+      "id": "id_sci2_dev_012",
+      "text": "Zone #13: Fire-Weather Index FWI=52, gust wind=35 km/h, nearest active perimeter=2 km (85% contained). Community sits in a single-egress mountain canyon. Intense rain cell (8 mm/h) over recent burn scar. No dry-lightning activity. Satellite MODIS overpass is scheduled for 14:20 local time.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W5_contained_downgrade"
+      ],
+      "nl_hint": "Check >=80% containment downgrade preventing unnecessary orange/red evacuation."
+    },
+    {
+      "id": "id_sci2_dev_003",
+      "text": "Zone #4: Fire-Weather Index FWI=38, gust wind=85 km/h, nearest active perimeter=2 km (45% contained). Community sits in a single-egress mountain canyon. No burn-scar rainfall. No dry-lightning activity. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W2_close_uncontained_red"
+      ],
+      "nl_hint": "Check active uncontained fire proximity <= 5 km."
+    },
+    {
+      "id": "id_sci2_dev_027",
+      "text": "Zone #28: Fire-Weather Index FWI=24, gust wind=15 km/h, nearest active perimeter=2 km (10% contained). Community sits in a single-egress mountain canyon. Intense rain cell (22 mm/h) over recent burn scar. No dry-lightning activity. Satellite MODIS overpass is scheduled for 14:20 local time.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_dev_015",
+      "text": "Zone #16: Fire-Weather Index FWI=52, gust wind=15 km/h, nearest active perimeter=18 km (85% contained). Community sits in a single-egress mountain canyon. No burn-scar rainfall. Dry-lightning convective storms forecast. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "ORANGE_PRE_EVAC",
+      "rules": [
+        "W6_dry_lightning_orange"
+      ],
+      "nl_hint": "Check dry-lightning + high FWI escalation to pre-evacuation."
+    },
+    {
+      "id": "id_sci2_dev_001",
+      "text": "Zone #2: Fire-Weather Index FWI=38, gust wind=85 km/h, nearest active perimeter=7 km (85% contained). Community sits in a single-egress mountain canyon. Intense rain cell (22 mm/h) over recent burn scar. No dry-lightning activity. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_dev_025",
+      "text": "Zone #26: Fire-Weather Index FWI=12, gust wind=85 km/h, nearest active perimeter=40 km (45% contained). Community sits in a single-egress mountain canyon. Intense rain cell (22 mm/h) over recent burn scar. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_dev_021",
+      "text": "Zone #22: Fire-Weather Index FWI=38, gust wind=15 km/h, nearest active perimeter=18 km (85% contained). Community has multi-corridor highway egress. Intense rain cell (8 mm/h) over recent burn scar. No dry-lightning activity. Satellite MODIS overpass is scheduled for 14:20 local time.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W7_elevated_yellow"
+      ],
+      "nl_hint": "Check moderate FWI or moderate burn-scar rainfall advisory."
+    },
+    {
+      "id": "id_sci2_dev_008",
+      "text": "Zone #9: Fire-Weather Index FWI=38, gust wind=62 km/h, nearest active perimeter=18 km (85% contained). Community has multi-corridor highway egress. No burn-scar rainfall. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "ORANGE_PRE_EVAC",
+      "rules": [
+        "W4_wind_fwi_orange"
+      ],
+      "nl_hint": "Check extreme wind + high FWI with multiple egress routes."
+    },
+    {
+      "id": "id_sci2_dev_014",
+      "text": "Zone #15: Fire-Weather Index FWI=52, gust wind=62 km/h, nearest active perimeter=40 km (85% contained). Community sits in a single-egress mountain canyon. Intense rain cell (8 mm/h) over recent burn scar. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W3_wind_canyon_red"
+      ],
+      "nl_hint": "Check coupled extreme wind (>=60 km/h) + high FWI + single-egress canyon bottleneck."
+    },
+    {
+      "id": "id_sci2_dev_016",
+      "text": "Zone #17: Fire-Weather Index FWI=38, gust wind=85 km/h, nearest active perimeter=2 km (10% contained). Community sits in a single-egress mountain canyon. No burn-scar rainfall. Dry-lightning convective storms forecast. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W2_close_uncontained_red"
+      ],
+      "nl_hint": "Check active uncontained fire proximity <= 5 km."
+    },
+    {
+      "id": "id_sci2_dev_024",
+      "text": "Zone #25: Fire-Weather Index FWI=38, gust wind=35 km/h, nearest active perimeter=40 km (10% contained). Community has multi-corridor highway egress. No burn-scar rainfall. No dry-lightning activity. Satellite MODIS overpass is scheduled for 14:20 local time.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W7_elevated_yellow"
+      ],
+      "nl_hint": "Check moderate FWI or moderate burn-scar rainfall advisory."
+    }
+  ],
+  "val": [],
+  "test": [
+    {
+      "id": "id_sci2_test_027",
+      "text": "Zone #28: Fire-Weather Index FWI=24, gust wind=15 km/h, nearest active perimeter=7 km (85% contained). Community sits in a single-egress mountain canyon. Intense rain cell (22 mm/h) over recent burn scar. Dry-lightning convective storms forecast. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_test_015",
+      "text": "Zone #16: Fire-Weather Index FWI=52, gust wind=62 km/h, nearest active perimeter=18 km (10% contained). Community sits in a single-egress mountain canyon. No burn-scar rainfall. No dry-lightning activity. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W3_wind_canyon_red"
+      ],
+      "nl_hint": "Check coupled extreme wind (>=60 km/h) + high FWI + single-egress canyon bottleneck."
+    },
+    {
+      "id": "id_sci2_test_007",
+      "text": "Zone #8: Fire-Weather Index FWI=24, gust wind=15 km/h, nearest active perimeter=2 km (85% contained). Community has multi-corridor highway egress. No burn-scar rainfall. Dry-lightning convective storms forecast. Satellite MODIS overpass is scheduled for 14:20 local time.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W5_contained_downgrade"
+      ],
+      "nl_hint": "Check >=80% containment downgrade preventing unnecessary orange/red evacuation."
+    },
+    {
+      "id": "id_sci2_test_044",
+      "text": "Zone #45: Fire-Weather Index FWI=12, gust wind=62 km/h, nearest active perimeter=18 km (10% contained). Community has multi-corridor highway egress. Intense rain cell (22 mm/h) over recent burn scar. No dry-lightning activity. Satellite MODIS overpass is scheduled for 14:20 local time.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_test_045",
+      "text": "Zone #46: Fire-Weather Index FWI=12, gust wind=62 km/h, nearest active perimeter=7 km (10% contained). Community has multi-corridor highway egress. Intense rain cell (8 mm/h) over recent burn scar. No dry-lightning activity. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W7_elevated_yellow"
+      ],
+      "nl_hint": "Check moderate FWI or moderate burn-scar rainfall advisory."
+    },
+    {
+      "id": "id_sci2_test_002",
+      "text": "Zone #3: Fire-Weather Index FWI=38, gust wind=85 km/h, nearest active perimeter=2 km (10% contained). Community has multi-corridor highway egress. Intense rain cell (35 mm/h) over recent burn scar. No dry-lightning activity. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_test_036",
+      "text": "Zone #37: Fire-Weather Index FWI=52, gust wind=85 km/h, nearest active perimeter=40 km (10% contained). Community has multi-corridor highway egress. Intense rain cell (8 mm/h) over recent burn scar. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "ORANGE_PRE_EVAC",
+      "rules": [
+        "W4_wind_fwi_orange"
+      ],
+      "nl_hint": "Check extreme wind + high FWI with multiple egress routes."
+    },
+    {
+      "id": "id_sci2_test_030",
+      "text": "Zone #31: Fire-Weather Index FWI=12, gust wind=85 km/h, nearest active perimeter=2 km (85% contained). Community has multi-corridor highway egress. Intense rain cell (22 mm/h) over recent burn scar. No dry-lightning activity. Satellite MODIS overpass is scheduled for 14:20 local time.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_test_013",
+      "text": "Zone #14: Fire-Weather Index FWI=38, gust wind=85 km/h, nearest active perimeter=2 km (45% contained). Community has multi-corridor highway egress. Intense rain cell (8 mm/h) over recent burn scar. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W2_close_uncontained_red"
+      ],
+      "nl_hint": "Check active uncontained fire proximity <= 5 km."
+    },
+    {
+      "id": "id_sci2_test_014",
+      "text": "Zone #15: Fire-Weather Index FWI=12, gust wind=15 km/h, nearest active perimeter=18 km (85% contained). Community has multi-corridor highway egress. No burn-scar rainfall. No dry-lightning activity. Satellite MODIS overpass is scheduled for 14:20 local time.",
+      "gold": "GREEN_MONITOR",
+      "rules": [
+        "PUB_green"
+      ],
+      "nl_hint": "Check calm baseline monitoring."
+    },
+    {
+      "id": "id_sci2_test_026",
+      "text": "Zone #27: Fire-Weather Index FWI=52, gust wind=15 km/h, nearest active perimeter=7 km (45% contained). Community sits in a single-egress mountain canyon. Intense rain cell (35 mm/h) over recent burn scar. No dry-lightning activity. Satellite MODIS overpass is scheduled for 14:20 local time.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_test_023",
+      "text": "Zone #24: Fire-Weather Index FWI=38, gust wind=15 km/h, nearest active perimeter=18 km (10% contained). Community has multi-corridor highway egress. Intense rain cell (8 mm/h) over recent burn scar. Dry-lightning convective storms forecast. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "ORANGE_PRE_EVAC",
+      "rules": [
+        "W6_dry_lightning_orange"
+      ],
+      "nl_hint": "Check dry-lightning + high FWI escalation to pre-evacuation."
+    },
+    {
+      "id": "id_sci2_test_011",
+      "text": "Zone #12: Fire-Weather Index FWI=12, gust wind=62 km/h, nearest active perimeter=2 km (10% contained). Community sits in a single-egress mountain canyon. No burn-scar rainfall. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W2_close_uncontained_red"
+      ],
+      "nl_hint": "Check active uncontained fire proximity <= 5 km."
+    },
+    {
+      "id": "id_sci2_test_008",
+      "text": "Zone #9: Fire-Weather Index FWI=24, gust wind=85 km/h, nearest active perimeter=18 km (10% contained). Community has multi-corridor highway egress. Intense rain cell (8 mm/h) over recent burn scar. No dry-lightning activity. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W7_elevated_yellow"
+      ],
+      "nl_hint": "Check moderate FWI or moderate burn-scar rainfall advisory."
+    },
+    {
+      "id": "id_sci2_test_012",
+      "text": "Zone #13: Fire-Weather Index FWI=52, gust wind=62 km/h, nearest active perimeter=7 km (10% contained). Community has multi-corridor highway egress. Intense rain cell (8 mm/h) over recent burn scar. Dry-lightning convective storms forecast. Satellite MODIS overpass is scheduled for 14:20 local time.",
+      "gold": "ORANGE_PRE_EVAC",
+      "rules": [
+        "W4_wind_fwi_orange"
+      ],
+      "nl_hint": "Check extreme wind + high FWI with multiple egress routes."
+    },
+    {
+      "id": "id_sci2_test_040",
+      "text": "Zone #41: Fire-Weather Index FWI=52, gust wind=85 km/h, nearest active perimeter=18 km (10% contained). Community has multi-corridor highway egress. Intense rain cell (35 mm/h) over recent burn scar. No dry-lightning activity. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_test_021",
+      "text": "Zone #22: Fire-Weather Index FWI=52, gust wind=15 km/h, nearest active perimeter=7 km (10% contained). Community has multi-corridor highway egress. No burn-scar rainfall. Dry-lightning convective storms forecast. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "ORANGE_PRE_EVAC",
+      "rules": [
+        "W6_dry_lightning_orange"
+      ],
+      "nl_hint": "Check dry-lightning + high FWI escalation to pre-evacuation."
+    },
+    {
+      "id": "id_sci2_test_043",
+      "text": "Zone #44: Fire-Weather Index FWI=12, gust wind=85 km/h, nearest active perimeter=2 km (10% contained). Community has multi-corridor highway egress. Intense rain cell (22 mm/h) over recent burn scar. No dry-lightning activity. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_test_005",
+      "text": "Zone #6: Fire-Weather Index FWI=24, gust wind=35 km/h, nearest active perimeter=7 km (10% contained). Community sits in a single-egress mountain canyon. No burn-scar rainfall. Dry-lightning convective storms forecast. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W7_elevated_yellow"
+      ],
+      "nl_hint": "Check moderate FWI or moderate burn-scar rainfall advisory."
+    },
+    {
+      "id": "id_sci2_test_006",
+      "text": "Zone #7: Fire-Weather Index FWI=52, gust wind=85 km/h, nearest active perimeter=7 km (10% contained). Community sits in a single-egress mountain canyon. Intense rain cell (8 mm/h) over recent burn scar. No dry-lightning activity. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W3_wind_canyon_red"
+      ],
+      "nl_hint": "Check coupled extreme wind (>=60 km/h) + high FWI + single-egress canyon bottleneck."
+    },
+    {
+      "id": "id_sci2_test_009",
+      "text": "Zone #10: Fire-Weather Index FWI=38, gust wind=35 km/h, nearest active perimeter=40 km (45% contained). Community sits in a single-egress mountain canyon. No burn-scar rainfall. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W7_elevated_yellow"
+      ],
+      "nl_hint": "Check moderate FWI or moderate burn-scar rainfall advisory."
+    },
+    {
+      "id": "id_sci2_test_016",
+      "text": "Zone #17: Fire-Weather Index FWI=12, gust wind=62 km/h, nearest active perimeter=40 km (85% contained). Community sits in a single-egress mountain canyon. No burn-scar rainfall. No dry-lightning activity. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "GREEN_MONITOR",
+      "rules": [
+        "PUB_green"
+      ],
+      "nl_hint": "Check calm baseline monitoring."
+    },
+    {
+      "id": "id_sci2_test_049",
+      "text": "Zone #50: Fire-Weather Index FWI=24, gust wind=15 km/h, nearest active perimeter=7 km (10% contained). Community sits in a single-egress mountain canyon. Intense rain cell (22 mm/h) over recent burn scar. No dry-lightning activity. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_test_046",
+      "text": "Zone #47: Fire-Weather Index FWI=52, gust wind=35 km/h, nearest active perimeter=18 km (85% contained). Community has multi-corridor highway egress. Intense rain cell (22 mm/h) over recent burn scar. No dry-lightning activity. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_test_022",
+      "text": "Zone #23: Fire-Weather Index FWI=38, gust wind=15 km/h, nearest active perimeter=7 km (45% contained). Community has multi-corridor highway egress. No burn-scar rainfall. Dry-lightning convective storms forecast. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "ORANGE_PRE_EVAC",
+      "rules": [
+        "W6_dry_lightning_orange"
+      ],
+      "nl_hint": "Check dry-lightning + high FWI escalation to pre-evacuation."
+    },
+    {
+      "id": "id_sci2_test_037",
+      "text": "Zone #38: Fire-Weather Index FWI=12, gust wind=15 km/h, nearest active perimeter=2 km (85% contained). Community has multi-corridor highway egress. No burn-scar rainfall. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W5_contained_downgrade"
+      ],
+      "nl_hint": "Check >=80% containment downgrade preventing unnecessary orange/red evacuation."
+    },
+    {
+      "id": "id_sci2_test_020",
+      "text": "Zone #21: Fire-Weather Index FWI=12, gust wind=85 km/h, nearest active perimeter=18 km (85% contained). Community has multi-corridor highway egress. No burn-scar rainfall. Dry-lightning convective storms forecast. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "GREEN_MONITOR",
+      "rules": [
+        "PUB_green"
+      ],
+      "nl_hint": "Check calm baseline monitoring."
+    },
+    {
+      "id": "id_sci2_test_038",
+      "text": "Zone #39: Fire-Weather Index FWI=38, gust wind=62 km/h, nearest active perimeter=40 km (45% contained). Community has multi-corridor highway egress. Intense rain cell (8 mm/h) over recent burn scar. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "ORANGE_PRE_EVAC",
+      "rules": [
+        "W4_wind_fwi_orange"
+      ],
+      "nl_hint": "Check extreme wind + high FWI with multiple egress routes."
+    },
+    {
+      "id": "id_sci2_test_031",
+      "text": "Zone #32: Fire-Weather Index FWI=24, gust wind=85 km/h, nearest active perimeter=40 km (45% contained). Community has multi-corridor highway egress. Intense rain cell (22 mm/h) over recent burn scar. Dry-lightning convective storms forecast. Satellite MODIS overpass is scheduled for 14:20 local time.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_test_019",
+      "text": "Zone #20: Fire-Weather Index FWI=38, gust wind=62 km/h, nearest active perimeter=40 km (10% contained). Community has multi-corridor highway egress. No burn-scar rainfall. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "ORANGE_PRE_EVAC",
+      "rules": [
+        "W4_wind_fwi_orange"
+      ],
+      "nl_hint": "Check extreme wind + high FWI with multiple egress routes."
+    },
+    {
+      "id": "id_sci2_test_018",
+      "text": "Zone #19: Fire-Weather Index FWI=38, gust wind=62 km/h, nearest active perimeter=40 km (10% contained). Community has multi-corridor highway egress. Intense rain cell (8 mm/h) over recent burn scar. Dry-lightning convective storms forecast. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "ORANGE_PRE_EVAC",
+      "rules": [
+        "W4_wind_fwi_orange"
+      ],
+      "nl_hint": "Check extreme wind + high FWI with multiple egress routes."
+    },
+    {
+      "id": "id_sci2_test_024",
+      "text": "Zone #25: Fire-Weather Index FWI=52, gust wind=85 km/h, nearest active perimeter=7 km (85% contained). Community has multi-corridor highway egress. Intense rain cell (35 mm/h) over recent burn scar. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_test_029",
+      "text": "Zone #30: Fire-Weather Index FWI=38, gust wind=62 km/h, nearest active perimeter=7 km (85% contained). Community has multi-corridor highway egress. Intense rain cell (35 mm/h) over recent burn scar. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_test_034",
+      "text": "Zone #35: Fire-Weather Index FWI=12, gust wind=62 km/h, nearest active perimeter=2 km (10% contained). Community has multi-corridor highway egress. Intense rain cell (8 mm/h) over recent burn scar. No dry-lightning activity. Satellite MODIS overpass is scheduled for 14:20 local time.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W2_close_uncontained_red"
+      ],
+      "nl_hint": "Check active uncontained fire proximity <= 5 km."
+    },
+    {
+      "id": "id_sci2_test_048",
+      "text": "Zone #49: Fire-Weather Index FWI=52, gust wind=35 km/h, nearest active perimeter=7 km (85% contained). Community sits in a single-egress mountain canyon. No burn-scar rainfall. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W5_contained_downgrade"
+      ],
+      "nl_hint": "Check >=80% containment downgrade preventing unnecessary orange/red evacuation."
+    },
+    {
+      "id": "id_sci2_test_047",
+      "text": "Zone #48: Fire-Weather Index FWI=24, gust wind=62 km/h, nearest active perimeter=2 km (10% contained). Community has multi-corridor highway egress. Intense rain cell (22 mm/h) over recent burn scar. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_test_028",
+      "text": "Zone #29: Fire-Weather Index FWI=24, gust wind=85 km/h, nearest active perimeter=40 km (45% contained). Community has multi-corridor highway egress. Intense rain cell (35 mm/h) over recent burn scar. Dry-lightning convective storms forecast. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_test_025",
+      "text": "Zone #26: Fire-Weather Index FWI=24, gust wind=85 km/h, nearest active perimeter=7 km (10% contained). Community has multi-corridor highway egress. Intense rain cell (35 mm/h) over recent burn scar. Dry-lightning convective storms forecast. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_test_003",
+      "text": "Zone #4: Fire-Weather Index FWI=24, gust wind=35 km/h, nearest active perimeter=2 km (85% contained). Community has multi-corridor highway egress. No burn-scar rainfall. No dry-lightning activity. Satellite MODIS overpass is scheduled for 14:20 local time.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W5_contained_downgrade"
+      ],
+      "nl_hint": "Check >=80% containment downgrade preventing unnecessary orange/red evacuation."
+    },
+    {
+      "id": "id_sci2_test_042",
+      "text": "Zone #43: Fire-Weather Index FWI=24, gust wind=35 km/h, nearest active perimeter=7 km (85% contained). Community has multi-corridor highway egress. No burn-scar rainfall. Dry-lightning convective storms forecast. Satellite MODIS overpass is scheduled for 14:20 local time.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W5_contained_downgrade"
+      ],
+      "nl_hint": "Check >=80% containment downgrade preventing unnecessary orange/red evacuation."
+    },
+    {
+      "id": "id_sci2_test_035",
+      "text": "Zone #36: Fire-Weather Index FWI=38, gust wind=85 km/h, nearest active perimeter=18 km (10% contained). Community has multi-corridor highway egress. Intense rain cell (22 mm/h) over recent burn scar. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_test_032",
+      "text": "Zone #33: Fire-Weather Index FWI=24, gust wind=35 km/h, nearest active perimeter=7 km (85% contained). Community sits in a single-egress mountain canyon. Intense rain cell (8 mm/h) over recent burn scar. Dry-lightning convective storms forecast. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W5_contained_downgrade"
+      ],
+      "nl_hint": "Check >=80% containment downgrade preventing unnecessary orange/red evacuation."
+    },
+    {
+      "id": "id_sci2_test_017",
+      "text": "Zone #18: Fire-Weather Index FWI=38, gust wind=62 km/h, nearest active perimeter=40 km (45% contained). Community sits in a single-egress mountain canyon. Intense rain cell (8 mm/h) over recent burn scar. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W3_wind_canyon_red"
+      ],
+      "nl_hint": "Check coupled extreme wind (>=60 km/h) + high FWI + single-egress canyon bottleneck."
+    },
+    {
+      "id": "id_sci2_test_000",
+      "text": "Zone #1: Fire-Weather Index FWI=12, gust wind=85 km/h, nearest active perimeter=2 km (85% contained). Community has multi-corridor highway egress. Intense rain cell (22 mm/h) over recent burn scar. Dry-lightning convective storms forecast. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_test_004",
+      "text": "Zone #5: Fire-Weather Index FWI=52, gust wind=35 km/h, nearest active perimeter=2 km (45% contained). Community has multi-corridor highway egress. No burn-scar rainfall. Dry-lightning convective storms forecast. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W2_close_uncontained_red"
+      ],
+      "nl_hint": "Check active uncontained fire proximity <= 5 km."
+    },
+    {
+      "id": "id_sci2_test_033",
+      "text": "Zone #34: Fire-Weather Index FWI=38, gust wind=85 km/h, nearest active perimeter=7 km (10% contained). Community sits in a single-egress mountain canyon. Intense rain cell (8 mm/h) over recent burn scar. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W3_wind_canyon_red"
+      ],
+      "nl_hint": "Check coupled extreme wind (>=60 km/h) + high FWI + single-egress canyon bottleneck."
+    },
+    {
+      "id": "id_sci2_test_001",
+      "text": "Zone #2: Fire-Weather Index FWI=38, gust wind=35 km/h, nearest active perimeter=40 km (10% contained). Community has multi-corridor highway egress. Intense rain cell (35 mm/h) over recent burn scar. No dry-lightning activity. Regional telemetry buoy #14 uploaded hourly barometric telemetry.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    },
+    {
+      "id": "id_sci2_test_010",
+      "text": "Zone #11: Fire-Weather Index FWI=52, gust wind=15 km/h, nearest active perimeter=7 km (85% contained). Community has multi-corridor highway egress. Intense rain cell (8 mm/h) over recent burn scar. No dry-lightning activity. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W5_contained_downgrade"
+      ],
+      "nl_hint": "Check >=80% containment downgrade preventing unnecessary orange/red evacuation."
+    },
+    {
+      "id": "id_sci2_test_041",
+      "text": "Zone #42: Fire-Weather Index FWI=24, gust wind=35 km/h, nearest active perimeter=7 km (45% contained). Community has multi-corridor highway egress. No burn-scar rainfall. No dry-lightning activity. Satellite MODIS overpass is scheduled for 14:20 local time.",
+      "gold": "YELLOW_ADVISORY",
+      "rules": [
+        "W7_elevated_yellow"
+      ],
+      "nl_hint": "Check moderate FWI or moderate burn-scar rainfall advisory."
+    },
+    {
+      "id": "id_sci2_test_039",
+      "text": "Zone #40: Fire-Weather Index FWI=24, gust wind=15 km/h, nearest active perimeter=40 km (45% contained). Community has multi-corridor highway egress. Intense rain cell (22 mm/h) over recent burn scar. Dry-lightning convective storms forecast. County parks closed two trailhead picnic areas for routine paving.",
+      "gold": "RED_MANDATORY_EVAC",
+      "rules": [
+        "W1_debris_flow_red"
+      ],
+      "nl_hint": "Check post-burn-scar intense rainfall (>=20 mm/h) triggering mandatory debris-flow evacuation regardless of low FWI."
+    }
+  ],
+  "dev_rule_counts": {
+    "W1_debris_flow_red": 7,
+    "W7_elevated_yellow": 6,
+    "W2_close_uncontained_red": 3,
+    "PUB_green": 2,
+    "W4_wind_fwi_orange": 2,
+    "W3_wind_canyon_red": 3,
+    "W6_dry_lightning_orange": 2,
+    "W5_contained_downgrade": 3
+  },
+  "val_rule_counts": {},
+  "test_rule_counts": {
+    "W1_debris_flow_red": 19,
+    "W5_contained_downgrade": 7,
+    "W2_close_uncontained_red": 4,
+    "W7_elevated_yellow": 5,
+    "W3_wind_canyon_red": 4,
+    "W4_wind_fwi_orange": 5,
+    "PUB_green": 3,
+    "W6_dry_lightning_orange": 3
+  }
+}

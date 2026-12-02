@@ -1,0 +1,695 @@
+{
+  "name": "real_med_pubmedqa",
+  "split_group": "meta_test_real",
+  "domain_class": "R3_real_medicine",
+  "domain": "PubMedQA: Biomedical Literature Reasoning",
+  "source": "qiaojin/PubMedQA (config=pqa_labeled, split=train)",
+  "task_type": "categorical",
+  "labels": [
+    "YES",
+    "NO",
+    "MAYBE"
+  ],
+  "public_policy": "PUBLIC BASE TASK (Biomedical Evidence Adjudication — PubMedQA):\nGiven a clinical/biomedical research question and PubMed abstract context, determine whether the empirical evidence answers YES, NO, or MAYBE (mixed/inconclusive/qualified).\nOutput on the final line: VERDICT: <YES|NO|MAYBE>",
+  "dev": [
+    {
+      "id": "real_pmqa_106",
+      "text": "Question: \"Would a man smell a rose then throw it away?\nAbstract Evidence: Breast cancer is the most common malignancy afflicting women, and the most common cancer overall in Jordan. A woman's decision to go for screening is influenced by her social support network. This study aims to explore Jordanian men's individual and contextual perspectives on women's breast cancer and their own role in the breast health of the females within their families. An explorative qualitative design was used to purposively recruit 24 married men aged 27 to 65 years (median 43 years) from four governorates in Jordan. Data in the form of interviews transcriptions was subjected to qualitative content analysis. Three themes were identified: a) Supporting one's wife; b) Marital needs and obligations; c) Constrained by a culture of destiny and shame. The first theme was built on men's feelings of responsibility for the family's health and well-being, their experiences of encouraging their wives to seek health care and their providing counselling and instrumental support. The second theme emerged from men's views about other men's rejection of a wife inflicted by breast cancer, thei",
+      "gold": "MAYBE",
+      "rules": [
+        "pmqa_maybe"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_231",
+      "text": "Question: Does cup-cage reconstruction with oversized cups provide initial stability in THA for osteoporotic acetabular fractures?\nAbstract Evidence: The incidence of acetabular fractures in osteoporotic patients is increasing. Immediate total hip arthroplasty (THA) has potential advantages, but achieving acetabular component stability is challenging and, at early followup, reported revision rates for loosening are high.QUESTIONS/ This study measured acetabular component stability and the initial surface contact achieved between the acetabular component and unfractured region of the pelvis after THA using an oversized acetabular component and cup-cage reconstruction. Between November 2011 and November 2013, we treated 40 acute acetabular fractures in patients older than 70 years of age. Of these, 12 (30%) underwent immediate THA using an oversized acetabular component with screws inserted only into the ilium and a cup-cage construct. Postoperatively all patients were mobilized without weightbearing restrictions. Indications for immediate THA after acetabular fractures were displaced articular comminution deemed unreducible. Eleven of the 12 were prospectively studied to evaluate the initial stability of the reconstructions using r",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_149",
+      "text": "Question: Can normal knee kinematics be restored with unicompartmental knee replacement?\nAbstract Evidence: Unicompartmental replacement can be an alternative to tibial osteotomy in younger, active patients with unicompartmental knee disease. In unicompartmental replacement, the other compartments and knee ligaments are largely untouched. Therefore, it was hypothesized that the knee kinematics after unicompartmental replacement may also be unchanged. To test this hypothesis, knee kinematics and quadriceps tension were recorded before and after replacement with a unicompartmental design and then with a tricompartmental design. Six human cadaver knees were tested before implantation, after implantation with a bicruciate-retaining unicompartmental knee prosthesis, and after implantation with a posterior cruciate-retaining tricompartmental knee prosthesis. The unicompartmental prosthesis was initially implanted, and it was then revised to a total condylar knee replacement. The knee kinematics were measured with use of an electromagnetic tracking device while the knee was put through dynamic simulated stair-climbing under peak flexion moments of approximately 40 N-m. Quadriceps tension was also",
+      "gold": "NO",
+      "rules": [
+        "pmqa_no"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_094",
+      "text": "Question: Can you deliver accurate tidal volume by manual resuscitator?\nAbstract Evidence: One of the problems with manual resuscitators is the difficulty in achieving accurate volume delivery. The volume delivered to the patient varies by the physical characteristics of the person and method. This study was designed to compare tidal volumes delivered by the squeezing method, physical characteristics and education and practice levels. 114 individuals trained in basic life support and bag-valve-mask ventilation participated in this study. Individual characteristics were obtained by the observer and the education and practice level were described by the subjects. Ventilation was delivered with a manual resuscitator connected to a microspirometer and volumes were measured. Subjects completed three procedures: one-handed, two-handed and two-handed half-compression. The mean (standard deviation) volumes for the one-handed method were 592.84 ml (SD 117.39), two-handed 644.24 ml (SD 144.7) and two-handed half-compression 458.31 ml (SD 120.91) (p<0.01). Tidal volume delivered by two hands was significantly greater than that delivered by one hand (r = 0.398, p<0.01). The physical a",
+      "gold": "NO",
+      "rules": [
+        "pmqa_no"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_156",
+      "text": "Question: Inpatient versus outpatient management of neutropenic fever in gynecologic oncology patients: is risk stratification useful?\nAbstract Evidence: This study aimed to evaluate the utility of risk stratification of gynecologic oncology patients with neutropenic fever (NF). A retrospective chart review of gynecologic cancer patients admitted with NF from 2007 to 2011 was performed, wherein demographic, oncologic, and NF characteristics (hospitalization length, complications, and death) were collected. The Multinational Association for Supportive Care in Cancer (MASCC) risk index score was calculated; low risk was considered ≥ 21. SAS 9.2 was used for statistical analyses. Eighty-three patients met the study criteria. Most (92%) were Caucasian and had advanced stage disease (71%). Primary tumors were 58% ovary, 35% endometrium, and 6% cervix. All patients were receiving chemotherapy on admission (72% for primary, 28% for recurrent disease). Forty-eight percent had a positive culture, and most (58%) positive cultures were urine. Seventy-six percent of patients were considered low risk. High-risk patients were more likely to have a severe complication (10% versus 50%, p=0.0003), multiple severe complications (3% versus 20%, p=0.0278",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_066",
+      "text": "Question: Does a colonoscopy after acute diverticulitis affect its management?\nAbstract Evidence: Medical records of 220 patients hospitalized for acute diverticulitis between June 1, 2002 and September 1, 2009 were reviewed. Acute diverticulitis was diagnosed by clinical criteria and characteristic CT findings. Fifteen patients were excluded either because of questionable CT or hematochezia. Mean age was 61.8±14.3 years (61% females). Clinical parameters, laboratory results, imaging, endoscopic and histopathological reports, and long-term patients' outcome were analyzed. One hundred patients (aged 61.8±13.3 y, 54.1% females), underwent an early (4 to 6 wk) colonoscopy after hospital discharge. There were no significant differences in patients' characteristics or survival between those with or without colonoscopy (4±1.9 vs. 4.2±2.1 y, P=0.62). No colonic malignancy was detected. However, in 32 patients (32%) at least 1 polyp was found. Only 1 was determined as an advanced adenoma. No new or different diagnosis was made after colonoscopy.",
+      "gold": "NO",
+      "rules": [
+        "pmqa_no"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_004",
+      "text": "Question: Can tailored interventions increase mammography use among HMO women?\nAbstract Evidence: Telephone counseling and tailored print communications have emerged as promising methods for promoting mammography screening. However, there has been little research testing, within the same randomized field trial, of the efficacy of these two methods compared to a high-quality usual care system for enhancing screening. This study addressed the question: Compared to usual care, is tailored telephone counseling more effective than tailored print materials for promoting mammography screening? Three-year randomized field trial. One thousand ninety-nine women aged 50 and older recruited from a health maintenance organization in North Carolina. Women were randomized to 1 of 3 groups: (1) usual care, (2) tailored print communications, and (3) tailored telephone counseling. Adherence to mammography screening based on self-reports obtained during 1995, 1996, and 1997. Compared to usual care alone, telephone counseling promoted a significantly higher proportion of women having mammograms on schedule (71% vs 61%) than did tailored print (67% vs 61%) but only after the first year of interventio",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_214",
+      "text": "Question: Autoxidation products of both carbohydrates and lipids are increased in uremic plasma: is there oxidative stress in uremia?\nAbstract Evidence: Advanced glycation end products (AGEs), formed by non-enzymatic glycation and oxidation (glycoxidation) reactions, have been implicated in the pathogenesis of several diseases, including normoglycemic uremia. AGE research in uremia has focused on the accumulation of carbohydrate-derived adducts generated by the Maillard reaction. Recent studies, however, have demonstrated that one AGE, the glycoxidation product carboxymethyllysine (CML), could be derived not only from carbohydrates but also from oxidation of polyunsaturated fatty acids in vitro, raising the possibility that both carbohydrate and lipid autoxidation might be increased in uremia. To address this hypothesis, we applied gas chromatography-mass spectrometry and high performance liquid chromatography to measure protein adducts formed in uremic plasma by reactions between carbonyl compounds and protein amino groups: pentosidine derived from carbohydrate-derived carbonyls, malondialdehyde (MDA)-lysine derived from lipid-derived carbonyls, and CML originating possibly from both sources. All three adducts were elevated in uremi",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_175",
+      "text": "Question: Are Biochemical Markers of Bone Turnover Representative of Bone Histomorphometry in 370 Postmenopausal Women?\nAbstract Evidence: The levels of bone formation and resorption can be assessed at the tissue level by bone histomorphometry on transiliac bone biopsies. Systemic biochemical markers of bone turnover reflect the overall bone formation and resorption at the level of the entire skeleton but cannot discriminate the different skeletal compartments. Our aim was to investigate the correlations between the serum biochemical markers of formation and resorption with histomorphometric parameters. We performed post hoc analysis of a previous clinical study. Patients were selected from the general population. A total of 371 untreated postmenopausal osteoporotic women aged 50 to 84 years with a lumbar T-score ≤ -2.5 SD or ≤ -1 SD with at least one osteoporotic fracture. Transiliac bone biopsies were obtained after a double tetracycline labeling, and blood samples were collected. The static and dynamic parameters of formation and bone resorption were measured by histomorphometry. Serum biochemical markers of formation (bone alkaline phosphatase [ALP]; procollagen type I N-terminal propeptide [PINP]) and resorption (C",
+      "gold": "MAYBE",
+      "rules": [
+        "pmqa_maybe"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_224",
+      "text": "Question: Does managed care enable more low income persons to identify a usual source of care?\nAbstract Evidence: By requiring or encouraging enrollees to obtain a usual source of care, managed care programs hope to improve access to care without incurring higher costs. (1) To examine the effects of managed care on the likelihood of low-income persons having a usual source of care and a usual physician, and; (2) To examine the association between usual source of care and access. Cross-sectional survey of households conducted during 1996 and 1997. A nationally representative sample of 14,271 low-income persons. Usual source of care, usual physician, managed care enrollment, managed care penetration. High managed care penetration in the community is associated with a lower likelihood of having a usual source of care for uninsured persons (54.8% vs. 62.2% in low penetration areas) as well as a lower likelihood of having a usual physician (60% vs. 72.8%). Managed care has only marginal effects on the likelihood of having a usual source of care for privately insured and Medicaid beneficiaries. Having a usual physician substantially reduces unmet medical needs for the insured but less so for the unins",
+      "gold": "MAYBE",
+      "rules": [
+        "pmqa_maybe"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_164",
+      "text": "Question: Does rural or urban residence make a difference to neonatal outcome in premature birth?\nAbstract Evidence: Patients living in rural areas may be at a disadvantage in accessing tertiary health care.AIM: To test the hypothesis that very premature infants born to mothers residing in rural areas have poorer outcomes than those residing in urban areas in the state of New South Wales (NSW) and the Australian Capital Territory (ACT) despite a coordinated referral and transport system. \"Rural\" or \"urban\" status was based on the location of maternal residence. Perinatal characteristics, major morbidity and case mix adjusted mortality were compared between 1879 rural and 6775 urban infants<32 weeks gestational age, born in 1992-2002 and admitted to all 10 neonatal intensive care units in NSW and ACT. Rural mothers were more likely to be teenaged, indigenous, and to have had a previous premature birth, prolonged ruptured membrane, and antenatal corticosteroid. Urban mothers were more likely to have had assisted conception and a caesarean section. More urban (93% v 83%) infants were born in a tertiary obstetric hospital. Infants of rural residence had a higher mortality (adjusted odds ratio (OR) 1.26",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_064",
+      "text": "Question: Can we measure mesopic pupil size with the cobalt blue light slit-lamp biomicroscopy method?\nAbstract Evidence: The aim of this work is to assess a previously described slit-lamp biomicroscopy-based method (SLBM) for measuring pupil diameter and compare it to Colvard infrared pupillometry (CIP). Two examiners performed three repeated measurements with each instrument in 40 healthy eyes. We determined the agreement of SLBM and CIP, intraobserver and interobserver repeatabilities, and interobserver concordance (kappa) and SLBM ability for detecting pupil sizes over 6.0 mm. The mean (±standard deviation [SD]) pupil diameter was 5.81 ± 0.70 mm with SLBM and 6.26 ± 0.68 mm with CIP (p = 0.01) averaging both examiner's results. Mean differences between the SLBM and CIP were -0.60 mm and -0.30 mm for each examiner using the average of the three readings (p = 0.02), and they were very similar using the first reading. Intraobserver reproducibility: the width of the 95% LoA ranged from 1.79 to 2.30 mm. The ICCs were 0.97 and 0.92 for SLBM, and 0.96 and 0.90 for CIP. Interobserver reproducibility: the width of the LoA ranged from 1.82 to 2.09 mm. Kappa statistics were 0.39 and 0.49 for the first and mean",
+      "gold": "NO",
+      "rules": [
+        "pmqa_no"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_065",
+      "text": "Question: Should circumcision be performed in childhood?\nAbstract Evidence: To evaluate prepuce development and retractibility in a group of boys. To point out the value of circumcision and prepucial forced dilation during childhood. Prepuce development and retractibility were evaluated in 400 boys ages between 0-16 year old. In boys under 1 year prepuce retractibility (assessed only in children who did not undergo forced dilation previously) was type I (non retractile) in 71.5% whereas type V (completely retractile) was only 5.5%. In adolescent boys type I prepuce was observed in 1 boy only, 1.6%, whereas type V was observed in 82.3%. Furthermore, it was observed that at the time of examination for the study 106 boys who had undergone forced dilation at an earlier age had balano-prepucial adhesions again, which demonstrates that prepuce adheres again to glans penis in many boys after a forced dilation is performed. Only 11 boys were considered in need for circumcision, three of them for prepucial orifice stenosis, which prevented normal micturition, causing a prepucial sac, one case due to a constrictive ring below the prepucial edge that would have prevent",
+      "gold": "NO",
+      "rules": [
+        "pmqa_no"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_019",
+      "text": "Question: Cardiovascular risk in a rural adult West African population: is resting heart rate also relevant?\nAbstract Evidence: Elevated resting heart rate (RHR) is a neglected marker in cardiovascular risk factor studies of sub-Saharan African populations. This study aimed to determine the prevalence of elevated RHR and other risk factors for cardiovascular disease (CVD) and to investigate any associations between RHR and these risk factors in a rural population in Ghana. Cross-sectional analysis. A total of 574 adults aged between 18-65 years were randomly sampled from a population register. Data collected included those on sociodemographic variables and anthropometric, blood pressure (BP), and RHR measurements. Within-person variability in RHR was calculated using data from repeat measurements taken 2 weeks apart. Of study participants, 36% were male. Prevalence of casual high BP was 19%. In the population, 10% were current cigarette smokers and habitual alcohol use was high at 56%. As measured by body mass index, 2% were obese and 14% had abdominal obesity. RHR was elevated (>90 bpm) in 19%. Overall, 79% of study participants were found to have at least one CVD risk factor. RHR was significantly associate",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_084",
+      "text": "Question: Treatment of contralateral hydrocele in neonatal testicular torsion: Is less more?\nAbstract Evidence: Treatment of neonatal testicular torsion has two objectives: salvage of the involved testicle (which is rarely achieved) and preservation of the contralateral gonad. The second goal universally involves contralateral testicular scrotal fixation to prevent the future occurrence of contralateral torsion. However, there is controversy with regards to management of a synchronous contralateral hydrocele. It has been our policy not to address the contralateral hydrocele through an inguinal incision to minimize potential injury to the spermatic cord. Our objective in this study was to determine whether the decision to manage a contralateral hydrocele in cases of neonatal testicular torsion solely through a scrotal approach is safe and effective. We reviewed all cases of neonatal testicular torsion occurring at our institution between the years 1999 and 2006. Age at presentation, physical examination, ultrasonographic and intraoperative findings were recorded. Patients were followed after initial surgical intervention to determine the likelihood of developing a subsequent hydrocele or hernia",
+      "gold": "MAYBE",
+      "rules": [
+        "pmqa_maybe"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_096",
+      "text": "Question: Vertical lines in distal esophageal mucosa (VLEM): a true endoscopic manifestation of esophagitis in children?\nAbstract Evidence: We observed an endoscopic abnormally in a group of children with histological esophagitis. We termed this finding \"vertical lines in esophageal mucosa\" (VLEM). We examined the relationship between the presence of VLEM and significant histologic changes in esophageal mucosal biopsies. Between January 1, 1992, and August 31, 1994, the senior author (JFF) performed 255 esophageal biopsies. The procedure reports, available endoscopic photographs, and histology reports were reviewed to establish the endoscopic and histologic appearance of the esophageal mucosa. Intraepithelial cells were counted in a blind review of 42 randomly selected biopsies. The esophageal mucosa had a normal appearance on 160 endoscopic studies (Group 1) and VLEM were the only mucosal abnormalities in 41 endoscopies (Group 2). Histology was normal in 92 of 160 biopsies (57.5%) from Group 1, and 1 of 41 biopsies (2.4%) from Group 2. Most patients in Group 2 had eosinophilic esophagitis (34 of 41, 83%, specificity 0.85, sensitivity 0.5, p>0.001) which was of moderate to severe intensity (31 of 34, 91.2%, specificity 0",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_200",
+      "text": "Question: Does the National Institutes of Health Stroke Scale favor left hemisphere strokes?\nAbstract Evidence: The National Institutes of Health Stroke Scale (NIHSS) is a valid, reproducible scale that measures neurological deficit. Of 42 possible points, 7 points are directly related to measurement of language compared with only 2 points related to neglect. We examined the placebo arm of the NINDS t-PA stroke trial to test the hypothesis that the total volume of cerebral infarction in patients with right hemisphere strokes would be greater than the volume of cerebral infarction in patients with left hemisphere strokes who have similar NIHSS scores. The volume of stroke was determined by computerized image analysis of CT films and CT images stored on computer tape and optical disks. Cube-root transformation of lesion volume was performed for each CT. Transformed lesion volume was analyzed in a logistic regression model to predict volume of stroke by NIHSS score for each hemisphere. Spearman rank correlation was used to determine the relation between the NIHSS score and lesion volume. The volume for right hemisphere stroke was statistically greater than the volume for left hemisphere strokes, ",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_238",
+      "text": "Question: Does rugby headgear prevent concussion?\nAbstract Evidence: To examine the attitudes of players and coaches to the use of protective headgear, particularly with respect to the prevention of concussion. A questionnaire designed to assess attitudes to headgear was administered to 63 players from four different Canadian teams, each representing a different level of play (high school, university, community club, national). In addition, coaches from all four levels were questioned about team policies and their personal opinions about the use of headgear to prevent concussion. Although the players tended to believe that the headgear could prevent concussion (62%), the coaches were less convinced (33%). Despite the players' belief that headgear offers protection against concussion, only a minority reported wearing headgear (27%) and few (24%) felt that its use should be made mandatory. Common reasons for not wearing headgear were \"its use is not mandatory\", \"it is uncomfortable\", and \"it costs too much\".",
+      "gold": "MAYBE",
+      "rules": [
+        "pmqa_maybe"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_075",
+      "text": "Question: Is tumour expression of VEGF associated with venous invasion and survival in pT3 renal cell carcinoma?\nAbstract Evidence: To determine whether there is a relationship between VEGF expression and renal vein and vena cava invasion in stage pT3 renal cell carcinoma and to evaluate the impact of VEGF expression on survival in pT3 renal cell carcinoma. 78 patients with a pT3a or pT3b tumour without vena cava invasion or pT3b tumour with vena cava invasion were compared for age, gender, Fuhrman grade and immunohistochemical expression of VEGF. All these variables were submitted to univariate and multivariate analysis to establish their impact on survival. Only tumour size appeared to be significantly different between the 3 groups. On univariate analysis, invasion of the perirenal fat, lymph node involvement, distant metastases and VEGF expression were significantly associated with survival (p<0.01). On multivariate analysis, lymph node involvement, distant metastases and VEGF expression (OR 6.07) were identified as independent predictive factors of survival.",
+      "gold": "MAYBE",
+      "rules": [
+        "pmqa_maybe"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_135",
+      "text": "Question: Does the leukocyte count correlate with the severity of injury?\nAbstract Evidence: Injury severity score (ISS), Glasgow coma score (GCS), and revised trauma score (RTS) are the most frequently used methods to evaluate the severity of injury in blunt trauma patients. ISS is too complicated to assess easily and GCS and RTS are easy to assess but somewhat subjective. White blood cell count (WBC) is an easy, quick and objective test. This study was performed to evaluate the significance of the WBC count at presentation in the blunt trauma patients. 713 blunt trauma patients, who were admitted to the Uludag University Medical Center Emergency Department between 01.04.2000-31.12.2000, were retrospectively evaluated in terms of ISS, GCS, RTS and white blood cell count at presentation. Statistical analysis revealed that WBC was correlated positively with ISS, but negatively with GCS and RTS.",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_010",
+      "text": "Question: Did Chile's traffic law reform push police enforcement?\nAbstract Evidence: The objective of the current study is to determine to what extent the reduction of Chile's traffic fatalities and injuries during 2000-2012 was related to the police traffic enforcement increment registered after the introduction of its 2005 traffic law reform. A unique dataset with assembled information from public institutions and analyses based on ordinary least square and robust random effects models was carried out. Dependent variables were traffic fatality and severe injury rates per population and vehicle fleet. Independent variables were: (1) presence of new national traffic law; (2) police officers per population; (3) number of traffic tickets per police officer; and (4) interaction effect of number of traffic tickets per police officer with traffic law reform. Oil prices, alcohol consumption, proportion of male population 15-24 years old, unemployment, road infrastructure investment, years' effects and regions' effects represented control variables. Empirical estimates from instrumental variables suggest that the enactment of the traffic law reform in interaction with numbe",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_236",
+      "text": "Question: Diagnostic characteristics of child bipolar I disorder: does the \"Treatment of Early Age Mania (team)\" sample generalize?\nAbstract Evidence: To examine the representativeness of a randomized controlled trial (RCT) sample versus one obtained by consecutive new case ascertainment, for subjects with child bipolar I disorder. Subjects (N = 247) were outpatients who participated in either the National Institute of Mental Health-funded Phenomenology and Course of Pediatric Bipolar Disorders study or the Treatment of Early Age Mania (TEAM) study. Both studies required that subjects have current DSM-IV bipolar I disorder (manic or mixed phase) and a Children's Global Assessment Scale (CGAS) score<or=60. All subjects had elation and/or grandiosity. Subjects in the Phenomenology study were obtained from 1995 to 1998 by consecutive new case ascertainment from designated pediatric and psychiatric facilities. Subjects in the TEAM RCT were recruited from media and community sources between March 2003 and March 2005. Assessment instruments included the Washington University in St. Louis Kiddie Schedule for Affective Disorders and Schizophrenia, given separately to parents about their children and to children about themselves, and the CG",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_199",
+      "text": "Question: Attenuation of ischemia/reperfusion-induced ovarian damage in rats: does edaravone offer protection?\nAbstract Evidence: Twenty-eight female Sprague Dawley rats were allocated randomly to 4 groups. The sham group (group 1) was only subjected to catheter insertion, not to pneumoperitoneum. Group 2 received a 1 mg/kg dose of 0.9% sodium chloride by the intraperitoneal route for 10 min before pneumoperitoneum. Groups 3 and 4 received 6 and 12 mg/kg edaravone, respectively, by the intraperitoneal route for 10 min before pneumoperitoneum. After 60 min of pneumoperitoneum, the gas was deflated. Immediately after the reperfusion period, both ovaries were excised for histological scoring, caspase-3 immunohistochemistry and biochemical evaluation including glutathione (GSH) and malondialdehyde (MDA) levels. Also, total antioxidant capacity (TAC) was measured in plasma samples to evaluate the antioxidant effect of edaravone. Ovarian sections in the saline group revealed higher scores for follicular degeneration and edema (p<0.0001) when compared with the sham group. Administration of different doses of edaravone in rats significantly prevented degenerative changes in the ovary (p<0.0001). Caspase-3 expression wa",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_124",
+      "text": "Question: Transient tachypnea of the newborn (TTN): a role for polymorphisms in the beta-adrenergic receptor (ADRB) encoding genes?\nAbstract Evidence: DNA was collected for genotyping from 73 term newborns suffering from TTN and 55 healthy controls from a Caucasian cohort. TTN infants were more likely to be male (70% vs. 49%; p<0.05), had a lower mean birthweight (3120 +/- 450 vs. 3396 +/- 504 g; p<0.001) and gestational age (GA) (38.4 +/- 1.2 vs. 39.4 +/- 1.3 weeks; p<0.001) and were more often delivered by caesarean section (CS) (71% vs. 26%; p<0.001). The beta1Ser49Gly polymorphism differed significantly between cases and controls. Multivariate analysis provided beta1Gly49 homozygotes with higher risk for TTN (OR 18.5; 95%CI 1.5-229; p = 0.023) than beta1Ser49 allele carrier. Further analysis showed significant association of T-47C, A46G, C79G and C491T (TACC) haplotype in ADRB2 gene with TTN (p = 0.048).",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    }
+  ],
+  "val": [],
+  "test": [
+    {
+      "id": "real_pmqa_202",
+      "text": "Question: Young-Burgess classification of pelvic ring fractures: does it predict mortality, transfusion requirements, and non-orthopaedic injuries?\nAbstract Evidence: The objectives of this study were to evaluate the ability of the Young-Burgess classification system to predict mortality, transfusion requirements, and nonorthopaedic injuries in patients with pelvic ring fractures and to determine whether mortality rates after pelvic fractures have changed over time. Retrospective review. Level I trauma center. One thousand two hundred forty-eight patients with pelvic fractures during a 7-year period. None. Mortality at index admission, transfusion requirement during first 24 hours, and presence of nonorthopaedic injuries as a function of Young-Burgess pelvic classification type. Mortality compared with historic controls. Despite a relatively large sample size, the ability of the Young-Burgess system to predict mortality only approached statistical significance (P = 0.07, Kruskal-Wallis). The Young-Burgess system differentiated transfusion requirements--lateral compression Type 3 (LC3) and anteroposterior compression Types 2 (APC2) and 3 (APC3) fractures had higher transfusion requirements than did lateral compression Type 1 (LC1), anteroposterior ",
+      "gold": "MAYBE",
+      "rules": [
+        "pmqa_maybe"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_146",
+      "text": "Question: Do healthier lifestyles lead to less utilization of healthcare resources?\nAbstract Evidence: Governments are urged to determine methods to control the use of medical resources and curb the rise of healthcare costs. The question is, do health behaviors have an impact on the use of medical resources? This study aims to identify and understand the difference in the number of outpatient visits and health examinations based on various health behaviors and to determine whether patients seek medical care for illness from the same physicians. This study used the dataset derived from the Department of Budget, Accounting and Statistics of Kaohsiung, Taiwan in 2005. Persons older than 15 years were surveyed using an on-site questionnaire. A total of 2911 persons were enrolled in this study. Independent t-tests, chi-square tests, one-way ANOVA, multiple linear regression and binominal logistic regression were used in the data analysis. The regression model for the frequency of doctor visits, health examinations, and whether the same physician is sought for medical care has demonstrated significant correlations with gender, age and education-level variables. Four health behaviors (i.e., ",
+      "gold": "NO",
+      "rules": [
+        "pmqa_no"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_198",
+      "text": "Question: Transesophageal echocardiographic assessment of left ventricular function in brain-dead patients: are marginally acceptable hearts suitable for transplantation?\nAbstract Evidence: The brain-dead donor supply has become one of the criteria limiting the performance of heart transplantation. Conventional screening criteria are too limiting and exclude suitable heart donors. Echocardiography is now widely available and is a reliable tool to assess left ventricular dysfunction in brain-dead donors. Yet few data are available on the degree of left ventricular dysfunction where a transplantation is possible. Fifty-five potential brain-dead heart donors (age 38 +/- 11 years) were prospectively evaluated by transesophageal echocardiography (TEE) before harvesting. Fractional area change (FAC) was used to assess left ventricular function in potential brain-dead donors. Transplanted hearts were evaluated on the fifth postoperative day. The transplantation was considered a success if the recipient was alive, not retransplanted, without an assistance device or an epinephrine infusion of more than 1 mg/h and showed an ejection fraction above 40%. Of the 55 potential heart donors, 20 exhibited an FAC of less than 50%. Forty hearts were harvested, 36 of which were successfull",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_079",
+      "text": "Question: Does the clinical presentation of a prior preterm birth predict risk in a subsequent pregnancy?\nAbstract Evidence: The objective of the study was to determine whether risk of recurrent preterm birth differs based on the clinical presentation of a prior spontaneous preterm birth (SPTB): advanced cervical dilatation (ACD), preterm premature rupture of membranes (PPROM), or preterm labor (PTL). This retrospective cohort study included singleton pregnancies from 2009 to 2014 complicated by a history of prior SPTB. Women were categorized based on the clinical presentation of their prior preterm delivery as having ACD, PPROM, or PTL. Risks for sonographic short cervical length and recurrent SPTB were compared between women based on the clinical presentation of their prior preterm birth. Log-linear regression was used to control for confounders. Of 522 patients included in this study, 96 (18.4%) had prior ACD, 246 (47.1%) had prior PPROM, and 180 (34.5%) had prior PTL. Recurrent PTB occurred in 55.2% of patients with a history of ACD compared with 27.2% of those with PPROM and 32.2% with PTL (P = .001). The mean gestational age at delivery was significantly lower for those with a history of ACD (34.0 we",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_101",
+      "text": "Question: Do Electrochemiluminescence Assays Improve Prediction of Time to Type 1 Diabetes in Autoantibody-Positive TrialNet Subjects?\nAbstract Evidence: To explore whether electrochemiluminescence (ECL) assays can help improve prediction of time to type 1 diabetes in the TrialNet autoantibody-positive population. TrialNet subjects who were positive for one or more autoantibodies (microinsulin autoantibody, GAD65 autoantibody [GADA], IA-2A, and ZnT8A) with available ECL-insulin autoantibody (IAA) and ECL-GADA data at their initial visit were analyzed; after a median follow-up of 24 months, 177 of these 1,287 subjects developed diabetes. Univariate analyses showed that autoantibodies by radioimmunoassays (RIAs), ECL-IAA, ECL-GADA, age, sex, number of positive autoantibodies, presence of HLA DR3/4-DQ8 genotype, HbA1c, and oral glucose tolerance test (OGTT) measurements were all significantly associated with progression to diabetes. Subjects who were ECL positive had a risk of progression to diabetes within 6 years of 58% compared with 5% for the ECL-negative subjects (P<0.0001). Multivariate Cox proportional hazards models were compared, with the base model including age, sex, OGTT measurements, and number of positive autoantibodies by ",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_126",
+      "text": "Question: Does shaving the incision site increase the infection rate after spinal surgery?\nAbstract Evidence: A prospective randomized clinical study. To determine whether shaving the incision site before spinal surgery causes postsurgical infection. Spine surgeons usually shave the skin of the incision site immediately before surgery is performed. However, evidence from some surgical series suggests that presurgical shaving may increase the postsurgical infection rate. To our knowledge, no previously published studies have addressed this issue. A total of 789 patients scheduled to undergo spinal surgery were randomly allocated into 2 groups: those in whom the site of operation was shaved immediately before surgery (shaved group; 371 patients) and the patients in whom presurgical shaving was not performed (unshaved group; 418 patients). The mean duration of anesthesia and the infection rates in both groups were recorded and compared. The duration of anesthesia did not differ in the 2 groups (P>0.05). A postoperative infection developed in 4 patients in the shaved group and in 1 patient in the nonshaved group (P<0.01).",
+      "gold": "MAYBE",
+      "rules": [
+        "pmqa_maybe"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_171",
+      "text": "Question: Convulsions and retinal haemorrhage: should we look further?\nAbstract Evidence: The prevalence of retinal haemorrhages after convulsions is not well established. As these haemorrhages are considered characteristic of child abuse, we investigated their occurrence after convulsive episodes to see whether the finding of haemorrhage should prompt further investigation. Prospective study of 153 children (aged 2 months to 2 years), seen in the emergency department after a convulsive episode. After a thorough history and physical examination, a retinal examination was performed by an ophthalmologist. If findings were positive, further investigation was undertaken to rule out systemic disorder or child abuse. One child was found with unilateral retinal haemorrhages following an episode of a simple febrile convulsion. A thorough investigation uncovered no other reason for this finding.",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_133",
+      "text": "Question: The inverse equity hypothesis: does it apply to coverage of cancer screening in middle-income countries?\nAbstract Evidence: It is uncertain whether the inverse equity hypothesis-the idea that new health interventions are initially primarily accessed by the rich, but that inequalities narrow with diffusion to the poor-holds true for cancer screening in low and middle income countries (LMICs).This study examines the relationship between overall coverage and economic inequalities in coverage of cancer screening in four middle-income countries. Secondary analyses of cross-sectional data from the WHO study on Global Ageing and Adult Health in China, Mexico, Russia and South Africa (2007-2010). Three regression-based methods were used to measure economic inequalities: (1) Adjusted OR; (2) Relative Index of Inequality (RII); and (3) Slope Index of Inequality. Coverage for breast cancer screening was 10.5% in South Africa, 19.3% in China, 33.8% in Russia and 43% in Mexico, and coverage for cervical cancer screening was 24% in South Africa, 27.2% in China, 63.7% in Mexico and 81.5% in Russia. Economic inequalities in screening participation were substantially lower or non-existent in countries with higher aggregat",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_201",
+      "text": "Question: Can a Novel Surgical Approach to the Temporomandibular Joint Improve Access and Reduce Complications?\nAbstract Evidence: This clinical study investigated whether the vascular-guided multilayer preauricular approach (VMPA) to the temporomandibular joint (TMJ) could improve access and decrease complications. This retrospective evaluation consisted of a consecutive series of patients who underwent TMJ surgeries through the VMPA from January through December 2013. Patients with a history of TMJ surgery were excluded. Clinical data, including operating times, subjective complaints of incision scars, functional conditions of the auriculotemporal nerve and facial nerve, and other complications, were recorded and analyzed. All patients in this study were followed for at least 6 months. All patients (606 joints) had successful TMJ surgeries through the VMPA. All incisions healed favorably with an uneventful recovery. No patient developed permanent weakness of the facial nerve or other severe complications.",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_206",
+      "text": "Question: Are financial incentives cost-effective to support smoking cessation during pregnancy?\nAbstract Evidence: To investigate the cost-effectiveness of up to £400 worth of financial incentives for smoking cessation in pregnancy as an adjunct to routine health care. Cost-effectiveness analysis based on a Phase II randomized controlled trial (RCT) and a cost-utility analysis using a life-time Markov model. The RCT was undertaken in Glasgow, Scotland. The economic analysis was undertaken from the UK National Health Service (NHS) perspective. A total of 612 pregnant women randomized to receive usual cessation support plus or minus financial incentives of up to £400 vouchers (US $609), contingent upon smoking cessation. Comparison of usual support and incentive interventions in terms of cotinine-validated quitters, quality-adjusted life years (QALYs) and direct costs to the NHS. The incremental cost per quitter at 34-38 weeks pregnant was £1127 ($1716).This is similar to the standard look-up value derived from Stapleton&West's published ICER tables, £1390 per quitter, by looking up the Cessation in Pregnancy Incentives Trial (CIPT) incremental cost (£157) and incremental 6-month quit outcome (0.14",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_230",
+      "text": "Question: Fragility of the esophageal mucosa: a pathognomonic endoscopic sign of primary eosinophilic esophagitis?\nAbstract Evidence: Primary eosinophilic esophagitis, a chronic inflammatory disorder of the esophagus, evokes recurrent dysphagia. Endoscopy is often unremarkable, and no consensus exists regarding management of resultant dysphagia. The response of a series of patients with primary eosinophilic esophagitis to dilation is reported together with a description of a possibly pathognomonic sign: fragile esophageal mucosa, for which the term \"crêpe-paper\" mucosa is introduced. Five men underwent endoscopy because of dysphagia confirmed (clinically, endoscopically, and histologically) to be caused by primary eosinophilic esophagitis and were treated by bouginage. All patients had extremely fragile, inelastic, and delicate mucosa, which tore easily even with minor trauma. After the procedure, patients remained asymptomatic for 3 to 24 months.",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_166",
+      "text": "Question: Is trabecular bone related to primary stability of miniscrews?\nAbstract Evidence: To compare the primary stability of miniscrews inserted into bone blocks of different bone mineral densities (BMDs) with and without cortical bone, and investigate whether some trabecular properties could influence primary stability. Fifty-two bone blocks were extracted from fresh bovine pelvic bone. Four groups were created based on bone type (iliac or pubic region) and presence or absence of cortical bone. Specimens were micro-computed tomography imaged to evaluate trabecular thickness, trabecular number, trabecular separation, bone volume density (BV/TV), BMD, and cortical thickness. Miniscrews 1.4 mm in diameter and 6 mm long were inserted into the bone blocks, and primary stability was evaluated by insertion torque (IT), mini-implant mobility (PTV), and pull-out strength (PS). Intergroup comparison showed lower levels of primary stability when the BMD of trabecular bone was lower and in the absence of cortical bone (P≤.05). The Pearson correlation test showed correlation between trabecular number, trabecular thickness, BV/TV, trabecular BMD, total BMD, and IT, PTV, and PS. There",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_036",
+      "text": "Question: Prognosis of well differentiated small hepatocellular carcinoma--is well differentiated hepatocellular carcinoma clinically early cancer?\nAbstract Evidence: The purpose of this study is to examine whether or not well differentiated (w-d) hepatocellular carcinoma (HCC) is indeed clinically early cancer. Seventy six patients with solitary small HCCs up to 3 cm in diameter, who underwent hepatectomy, were observed for at least 2 years for possible recurrence. These patients were divided into two groups: 10 patients with w-d HCCs (Edmondson and Steiner's grade I) and 66 patients with less differentiated (l-d) HCCs (Edmondson and Steiner's grade I-II, II-III, and III). The histological analysis revealed that w-d HCCs had lower incidences of fibrous capsule formation (P<0.01), when compared to l-d HCCs. There were no significant differences in the incidence of intrahepatic metastasis, or portal vein invasion. In a resected specimen of w-d HCC, barium sulfate and gelatin were injected into portal vein and a transparent specimen was made. The transparent specimen showed that the portal vein in the tumor seemed to be intact. Microscopically, cancer cell infiltration into the fibrous frame of the portal tract was present. There were no significant",
+      "gold": "NO",
+      "rules": [
+        "pmqa_no"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_086",
+      "text": "Question: Is it Crohn's disease?\nAbstract Evidence: Sulfasalazine is a widely used anti-inflammatory agent in the treatment of inflammatory bowel disease and several rheumatological disorders. Although as many as 20% of treated patients may experience reversible, dose-dependent side effects, less frequent but potentially severe, systemic reactions have also been reported. A severe systemic reaction to sulfasalazine developed in a 21-year old female with rheumatoid arthritis characterized by eosinophilia, granulomatous enteritis and myelotoxicity, cholestatic hepatitis, and seizures. The clinical course and management of this patient are presented as well as a review of the incidence and outcome of severe systemic reactions to sulfasalazine.",
+      "gold": "MAYBE",
+      "rules": [
+        "pmqa_maybe"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_147",
+      "text": "Question: Antral follicle assessment as a tool for predicting outcome in IVF--is it a better predictor than age and FSH?\nAbstract Evidence: The purpose of this study is to determine if baseline antral follicle assessment may serve as additional information in predicting in vitro fertilization outcome. Prospective, descriptive preliminary study of in vitro fertilization outcome. From July 1998 to July 1999, 224 patients underwent antral follicle assessment (follicle 2-6 mm in diameter) on baseline of the planned, stimulated in vitro fertilization cycle. The outcomes were analyzed with respect to antral follicle assessment (<or = 6 or>6), basal cycle day 3 follicle stimulated hormone (<or = 10 or>10 IU/L) and maternal age (<or = 35 or>35 years). The clinical pregnancy rate was significantly higher in the group with baseline antral follicle>6 compared to that in the group with antral follicle<or = 6 (51% vs. 19%, respectively). Controlling for patient age, and basal follicle stimulated hormone, the pregnancy rate was significantly higher in the group with antral follicle>6 compared to that in the group with antral follicle<or = 6. The cancellation rate was significantly increased with advancing maternal age, elevated basal ",
+      "gold": "MAYBE",
+      "rules": [
+        "pmqa_maybe"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_190",
+      "text": "Question: Does music influence stress in mechanically ventilated patients?\nAbstract Evidence: Mechanically ventilated patients experience profound stress. Interventions are needed to ameliorate stress that does not cause adverse effects. The purpose of this study was to explore the influence of music on stress in a sample of patients over the duration of ventilatory support.RESEARCH METHODOLOGY/ Randomised controlled trial; randomised patients (56.8+16.9 years, 61% male, APACHE III 57.2+18.3) receiving ventilatory support to: (1) patient-directed music (PDM) where patients self-initiated music listening whenever desired from a preferred collection, (2) headphones only to block ICU noise, or (3) usual ICU care. Twenty-four hour urinary cortisol samples were collected from a sub-set of subjects with intact renal function and not receiving medications known to influence cortisol levels (n=65). 12 ICUs in the Midwestern United States. Urinary free cortisol (UFC), an integrative biomarker of stress. Controlling for illness severity, gender, and baseline UFC (29-45 mg/day), mixed models analysis revealed no significant differences among groups in UFC over the course of ventilatory ",
+      "gold": "NO",
+      "rules": [
+        "pmqa_no"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_040",
+      "text": "Question: Biomechanical and wound healing characteristics of corneas after excimer laser keratorefractive surgery: is there a difference between advanced surface ablation and sub-Bowman's keratomileusis?\nAbstract Evidence: To describe the biomechanical and wound healing characteristics of corneas after excimer laser keratorefractive surgery. Histologic, ultrastructural, and cohesive tensile strength evaluations were performed on 25 normal human corneal specimens, 206 uncomplicated LASIK specimens, 17 uncomplicated sub-Bowman's keratomileusis (SBK) specimens, 4 uncomplicated photorefractive keratectomy (PRK) specimens, 2 uncomplicated advanced surface ablation (ASA) specimens, 5 keratoconus specimens, 12 postoperative LASIK ectasia specimens, and 1 postoperative PRK ectasia specimen and compared to previously published studies. Histologic and ultrastructural studies of normal corneas showed significant differences in the direction of collagen fibrils and/or the degree of lamellar interweaving in Bowman's layer, the anterior third of the corneal stroma, the posterior two-thirds of the corneal stroma, and Descemet's membrane. Cohesive tensile strength testing directly supported these morphologic findings as the stronger, more rigid regions of the cornea were located anteriorly and peripherally. This sugge",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_085",
+      "text": "Question: Are normally sighted, visually impaired, and blind pedestrians accurate and reliable at making street crossing decisions?\nAbstract Evidence: The purpose of this study is to measure the accuracy and reliability of normally sighted, visually impaired, and blind pedestrians at making street crossing decisions using visual and/or auditory information. Using a 5-point rating scale, safety ratings for vehicular gaps of different durations were measured along a two-lane street of one-way traffic without a traffic signal. Safety ratings were collected from 12 normally sighted, 10 visually impaired, and 10 blind subjects for eight different gap times under three sensory conditions: (1) visual plus auditory information, (2) visual information only, and (3) auditory information only. Accuracy and reliability in street crossing decision-making were calculated for each subject under each sensory condition. We found that normally sighted and visually impaired pedestrians were accurate and reliable in their street crossing decision-making ability when using either vision plus hearing or vision only (P>0.05). Under the hearing only condition, all subjects were reliable (P>0.05) but inaccurate with their street crossing decisions (P<0.05)",
+      "gold": "MAYBE",
+      "rules": [
+        "pmqa_maybe"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_083",
+      "text": "Question: Does induction chemotherapy have a role in the management of nasopharyngeal carcinoma?\nAbstract Evidence: To assess the outcomes of patients with nasopharyngeal carcinoma (NPC) whose treatment was determined by computerized tomography (CT) and/or magnetic resonance imaging staging and to analyze the impact of induction chemotherapy and accelerated fractionated radiotherapy. The analysis is based on 122 of 143 previously untreated patients with NPC treated with radiation therapy at The University of Texas M. D. Anderson Cancer Center between 1983 and 1992. Excluded were 4 patients treated with palliative intent, 4 children, 12 patients not staged with CT, and 1 patient who died of a cerebrovascular accident prior to completion of treatment. The stage distribution was as follows: AJCC Stage I-2, Stage II-7, Stage III-12, Stage IV-101; Tl-15, T2-33, T3-22, T4-52; N0-32, N1-10, N2-47, N3-32, Nx-1. Fifty-nine (48%) patients had squamous cell carcinoma; 63 (52%) had lymphoepitheliomas, undifferentiated NPC or poorly differentiated carcinoma, NOS (UNPC). Sixty-seven patients (65 with Stage IV disease) received induction chemotherapy. Fifty-eight patients (24 of whom had induction chemotherapy) ",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_193",
+      "text": "Question: Metered-dose inhalers. Do health care providers know what to teach?\nAbstract Evidence: The specific aim of this investigation was to evaluate the proficiency of health care providers and patients in the proper use of metered-dose inhalers. Health care providers, which include house staff, nurses, and respiratory care practitioners who provide care to patients with asthma in the primary general medicine clinic or the pulmonary medicine clinic of a university-county hospital in which patients were referred, were surveyed and assigned a performance score regarding the knowledge base of the appropriate use of metered-dose inhalers. Patients who attended the primary care general medicine and pulmonary subspecialty clinic were also assessed as to their proficiency in the use of metered-dose inhalers. A significant percentage of patients had a poor understanding of the technique used with the metered-dose inhaler. House staff and nursing staff were also less proficient in the proper use of the metered-dose inhaler. The respiratory care practitioners were the most knowledgeable of the health care providers.",
+      "gold": "NO",
+      "rules": [
+        "pmqa_no"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_183",
+      "text": "Question: Does insulin resistance drive the association between hyperglycemia and cardiovascular risk?\nAbstract Evidence: Several studies have shown associations between hyperglycemia and risk of cardiovascular disease (CVD) and mortality, yet glucose-lowering treatment does little to mitigate this risk. We examined whether associations between hyperglycemia and CVD risk were explained by underlying insulin resistance. In 60 middle-aged individuals without diabetes we studied the associations of fasting plasma glucose, 2-hour post oral glucose tolerance test plasma glucose, insulin sensitivity as well as body fat percentage with CVD risk. Insulin sensitivity was measured as the glucose infusion rate during a euglycemic hyperinsulinemic clamp, body fat percentage was measured by dual X-ray absorptiometry, and CVD risk was estimated using the Framingham risk score. Associations of fasting plasma glucose, 2-hour plasma glucose, insulin sensitivity and body fat percentage with the Framingham risk score were assessed in linear regression models. Both fasting and 2-hour plasma glucose levels were associated with higher Framingham risk score (fasting glucose: r(2) = 0.21; 2-hour glucose: r(2) = 0.24; P<0.001 f",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_237",
+      "text": "Question: Estimation of basal metabolic rate in Chinese: are the current prediction equations applicable?\nAbstract Evidence: Measurement of basal metabolic rate (BMR) is suggested as a tool to estimate energy requirements. Therefore, BMR prediction equations have been developed in multiple populations because indirect calorimetry is not always feasible. However, there is a paucity of data on BMR measured in overweight and obese adults living in Asia and equations developed for this group of interest. The aim of this study was to develop a new BMR prediction equation for Chinese adults applicable for a large BMI range and compare it with commonly used prediction equations. Subjects were 121 men and 111 women (age: 21-67 years, BMI: 16-41 kg/m(2)). Height, weight, and BMR were measured. Continuous open-circuit indirect calorimetry using a ventilated hood system for 30 min was used to measure BMR. A regression equation was derived using stepwise regression and accuracy was compared to 6 existing equations (Harris-Benedict, Henry, Liu, Yang, Owen and Mifflin). Additionally, the newly derived equation was cross-validated in a separate group of 70 Chinese subjects (26 men and 44 women, age: 21-69 years, BMI: 17-",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_000",
+      "text": "Question: Do mitochondria play a role in remodelling lace plant leaves during programmed cell death?\nAbstract Evidence: Programmed cell death (PCD) is the regulated death of cells within an organism. The lace plant (Aponogeton madagascariensis) produces perforations in its leaves through PCD. The leaves of the plant consist of a latticework of longitudinal and transverse veins enclosing areoles. PCD occurs in the cells at the center of these areoles and progresses outwards, stopping approximately five cells from the vasculature. The role of mitochondria during PCD has been recognized in animals; however, it has been less studied during PCD in plants. The following paper elucidates the role of mitochondrial dynamics during developmentally regulated PCD in vivo in A. madagascariensis. A single areole within a window stage leaf (PCD is occurring) was divided into three areas based on the progression of PCD; cells that will not undergo PCD (NPCD), cells in early stages of PCD (EPCD), and cells in late stages of PCD (LPCD). Window stage leaves were stained with the mitochondrial dye MitoTracker Red CMXRos and examined. Mitochondrial dynamics were delineated into four categories (M1-M4) based on characteris",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_001",
+      "text": "Question: Landolt C and snellen e acuity: differences in strabismus amblyopia?\nAbstract Evidence: Assessment of visual acuity depends on the optotypes used for measurement. The ability to recognize different optotypes differs even if their critical details appear under the same visual angle. Since optotypes are evaluated on individuals with good visual acuity and without eye disorders, differences in the lower visual acuity range cannot be excluded. In this study, visual acuity measured with the Snellen E was compared to the Landolt C acuity. 100 patients (age 8 - 90 years, median 60.5 years) with various eye disorders, among them 39 with amblyopia due to strabismus, and 13 healthy volunteers were tested. Charts with the Snellen E and the Landolt C (Precision Vision) which mimic the ETDRS charts were used to assess visual acuity. Three out of 5 optotypes per line had to be correctly identified, while wrong answers were monitored. In the group of patients, the eyes with the lower visual acuity, and the right eyes of the healthy subjects, were evaluated. Differences between Landolt C acuity (LR) and Snellen E acuity (SE) were small. The mean decimal values for LR and SE were 0.25 a",
+      "gold": "NO",
+      "rules": [
+        "pmqa_no"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_088",
+      "text": "Question: Does multi-modal cervical physical therapy improve tinnitus in patients with cervicogenic somatic tinnitus?\nAbstract Evidence: Tinnitus can be related to many different aetiologies such as hearing loss or a noise trauma, but it can also be related to the somatosensory system of the cervical spine, called cervicogenic somatic tinnitus (CST). Case studies suggest a positive effect of cervical spine treatment on tinnitus complaints in patients with CST, but no experimental studies are available. To investigate the effect of a multimodal cervical physical therapy treatment on tinnitus complaints in patients with CST. Randomized controlled trial. Patients with a combination of severe subjective tinnitus (Tinnitus Functional Index (TFI): 25-90 points) and neck complaints (Neck Bournemouth Questionnaire (NBQ) > 14 points). All patients received cervical physical therapy for 6 weeks (12 sessions). Patients were randomized in an immediate-start therapy group (n = 19) and a 6-week delayed-start therapy group (n = 19). TFI and NBQ-scores were documented at baseline, after the wait-and-see period in the delayed-start group, after treatment and after 6 weeks follow-up. The Global Perceived Effect (GPE) was documented at ",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_113",
+      "text": "Question: Perioperative care in an animal model for training in abdominal surgery: is it necessary a preoperative fasting?\nAbstract Evidence: Demonstrate that the rabbit may be used in the training of surgery, in addition to present its perioperative care. Thirty two animals, with age and weight, respectively, from 3 to 5.5 months old and 3000 to 4200 grams, were undergone different periods of pre-operative fasting, exclusive intramuscular anesthesia (ketamine+xylazine), laparotomy with total gastrectomy and total splenectomy. It was dosed the pre-operative (initial) and post-surgical (end) serum blood glucose, in addition to quantify the gastric content after the resection of the part. The anesthetical-surgical procedure presented a mortality rate of 3.125% (1:32) and a morbidity rate of 6.25% (2:32). It was evidenced an initial mean blood glucose = 199.4 mg/dl and the end = 326.1 mg/dl. In spite of extended fasting (minimum of 2 hours for the absolute fasting and maximum of 8.5 hours for liquids, and 20.5 hours for solids) all animals presented at the end of the surgical procedure any gastric content and a blood glucose increase. Those with fasting for liquids and solids when compared to the quantity of solid gastric con",
+      "gold": "NO",
+      "rules": [
+        "pmqa_no"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_245",
+      "text": "Question: Do risk factors for suicidal behavior differ by affective disorder polarity?\nAbstract Evidence: Suicide is a leading cause of death and has been strongly associated with affective disorders. The influence of affective disorder polarity on subsequent suicide attempts or completions and any differential effect of suicide risk factors by polarity were assessed in a prospective cohort. Participants with major affective disorders in the National Institute of Mental Health (NIMH) Collaborative Depression Study (CDS) were followed prospectively for up to 25 years. A total of 909 participants meeting prospective diagnostic criteria for major depressive and bipolar disorders were followed through 4204 mood cycles. Suicidal behavior was defined as suicide attempts or completions. Mixed-effects, grouped-time survival analysis assessed risk of suicidal behavior and differential effects of risk factors for suicidal behavior by polarity. In addition to polarity, the main effects of age, gender, hopelessness, married status, prior suicide attempts and active substance abuse were modeled, with mood cycle as the unit of analysis. After controlling for age of onset, there were no differences in ",
+      "gold": "NO",
+      "rules": [
+        "pmqa_no"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_022",
+      "text": "Question: Secondhand smoke risk in infants discharged from an NICU: potential for significant health disparities?\nAbstract Evidence: Secondhand smoke exposure (SHSe) threatens fragile infants discharged from a neonatal intensive care unit (NICU). Smoking practices were examined in families with a high respiratory risk infant (born at very low birth weight; ventilated>12 hr) in a Houston, Texas, NICU. Socioeconomic status, race, and mental health status were hypothesized to be related to SHSe and household smoking bans. Data were collected as part of The Baby's Breath Project, a hospital-based SHSe intervention trial targeting parents with a high-risk infant in the NICU who reported a smoker in the household (N = 99). Measures of sociodemographics, smoking, home and car smoking bans, and depression were collected. Overall, 26% of all families with a high-risk infant in the NICU reported a household smoker. Almost half of the families with a smoker reported an annual income of less than $25,000. 46.2% of families reported having a total smoking ban in place in both their homes and cars. Only 27.8% families earning less than $25,000 reported having a total smoking ban in place relative to almost 60% of families earni",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_188",
+      "text": "Question: Does successful completion of the Perinatal Education Programme result in improved obstetric practice?\nAbstract Evidence: To determine whether successful completion of the Perinatal Education Programme (PEP) improves obstetric practice. The three midwife obstetric units (MOUs) in a health district of Mpumalanga were included in the study. Two MOUs enrolled in the PEP and the third did not. A 'before-and-after' study design was used to assess any changes in practice, and to monitor whether any changes occurred in the district during the time of the study; data were also collected at the third MOU. Data were collected by scoring of the obstetric files after the patient had delivered. We ascertained whether the obstetric history, syphilis testing, blood group testing, haemoglobin measurement and uterine growth assessment were performed during antenatal care along with whether appropriate action was taken. For intrapartum care, estimation of fetal weight, the performance of pelvimetry, blood pressure monitoring, urine testing, evaluation of head above pelvis, fetal heart rate monitoring, monitoring of contractions and plotting of cervical dilatation, and whether the appropriate actions were taken, were asse",
+      "gold": "NO",
+      "rules": [
+        "pmqa_no"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_115",
+      "text": "Question: Residual fundus or neofundus after laparoscopic sleeve gastrectomy: is fundectomy safe and effective as revision surgery?\nAbstract Evidence: Up to 30 % of patients who have undergone laparoscopic sleeve gastrectomy require revision surgery for inadequate weight loss, weight regain, and/or the development of severe upper gastrointestinal symptoms. The aim of this retrospective study was to evaluate the safety and efficacy of laparoscopic fundectomy (LF) in cases of a residual fundus/neofundus development regarding GERD symptoms. The study group comprised 19 patients (17 female; mean BMI 35.4 kg/m(2)) divided into 2 groups. Group A (n = 10) patients with severe GERD and evidence of residual fundus/neofundus, Hiatal hernia with good results in terms of weight loss. Group B (n = 9) patients with severe GERD, a residual fundus/neofundus, inadequate weight loss or weight regain. Fundectomy was indicated when a residual fundus/neofundus was associated with severe GERD symptoms. The presence of a residual fundus/neofundus was assessed by a barium swallow and/or multislice computed tomography. No mortality or intra-operative complications occurred. Five postoperative complications occurred: 2 cases of bleeding, 1 mid-gastric steno",
+      "gold": "MAYBE",
+      "rules": [
+        "pmqa_maybe"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_177",
+      "text": "Question: Does delivery mode affect women's postpartum quality of life in rural China?\nAbstract Evidence: To explore the impact of delivery mode on women's postpartum quality of life in rural China and probe factors influencing postnatal quality of life. Childbirth significantly affects puerpera's physical, psychological and social domains of quality of life. Under the circumstance of increasing high caesarean section rate in rural China, the impact of delivery mode on postnatal quality of life remains unclear. Cross-sectional study design. Women residing in rural areas and in their 0-12 months after childbirth from 30 rural townships participated in a household survey. A structured questionnaire was used to evaluate women's socio-demographic characteristics, previous pregnant experiences, foetal characteristics and use of maternal health services. The scale for rural postnatal quality of life was adopted to assess postnatal quality of life from six dimensions: physical complaints and pain, sleep and energy, sex satisfaction, interpersonal communication, self-evaluated living stress and perceived life satisfaction. The overall caeserean section rate was 70·0% (962/1375), and most of them",
+      "gold": "NO",
+      "rules": [
+        "pmqa_no"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_107",
+      "text": "Question: Department of Transportation vs self-reported data on motor vehicle collisions and driving convictions for stroke survivors: do they agree?\nAbstract Evidence: Research on stroke survivors' driving safety has typically used either self-reports or government records, but the extent to which the 2 may differ is not known. We compared government records and self-reports of motor vehicle collisions and driving convictions in a sample of stroke survivors. The 56 participants were originally recruited for a prospective study on driving and community re-integration post-stroke; the study population consisted of moderately impaired stroke survivors without severe communication disorders who had been referred for a driving assessment. The driving records of the 56 participants for the 5 years before study entry and the 1-year study period were acquired with written consent from the Ministry of Transportation of Ontario (MTO), Canada. Self-reports of collisions and convictions were acquired via a semistructured interview and then compared with the MTO records. Forty-three participants completed the study. For 7 (13.5%) the MTO records did not match the self-reports regarding collision involvement, and for 9 (17.3%) the MTO records did not match self-",
+      "gold": "NO",
+      "rules": [
+        "pmqa_no"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_097",
+      "text": "Question: Does hypoglycaemia increase the risk of cardiovascular events?\nAbstract Evidence: Hypoglycaemia caused by glucose-lowering therapy has been linked to cardiovascular (CV) events. The ORIGIN trial provides an opportunity to further assess this relationship. A total of 12 537 participants with dysglycaemia and high CV-risk were randomized to basal insulin glargine titrated to a fasting glucose of ≤ 5.3 mmol/L (95 mg/dL) or standard glycaemic care. Non-severe hypoglycaemia was defined as symptoms confirmed by glucose ≤ 54 mg/dL and severe hypoglycaemia as a requirement for assistance or glucose ≤ 36 mg/dL. Outcomes were: (i) the composite of CV death, non-fatal myocardial infarction or stroke; (ii) mortality; (iii) CV mortality; and (iv) arrhythmic death. Hazards were estimated before and after adjustment for a hypoglycaemia propensity score. During a median of 6.2 years (IQR: 5.8-6.7), non-severe hypoglycaemic episodes occurred in 41.7 and 14.4% glargine and standard group participants, respectively, while severe episodes occurred in 5.7 and 1.8%, respectively. Non-severe hypoglycaemia was not associated with any outcome following adjustment. Conversely, severe hypog",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_194",
+      "text": "Question: Does the bracket-ligature combination affect the amount of orthodontic space closure over three months?\nAbstract Evidence: To investigate the effect of bracket-ligature combination on the amount of orthodontic space closure over three months. Randomized clinical trial with three parallel groups. A hospital orthodontic department (Chesterfield Royal Hospital, UK). Forty-five patients requiring upper first premolar extractions. Informed consent was obtained and participants were randomly allocated into one of three groups: (1) conventional pre-adjusted edgewise brackets and elastomeric ligatures; (2) conventional pre-adjusted edgewise brackets and Super Slick(®) low friction elastomeric ligatures; (3) Damon 3MX(®) passive self-ligating brackets. Space closure was undertaken on 0·019×0·025-inch stainless steel archwires with nickel-titanium coil springs. Participants were recalled at four weekly intervals. Upper alginate impressions were taken at each visit (maximum three). The primary outcome measure was the mean amount of space closure in a 3-month period. A one-way ANOVA was undertaken [dependent variable: mean space closure (mm); independent variable: group allocation]. The amount of space closure was v",
+      "gold": "NO",
+      "rules": [
+        "pmqa_no"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_018",
+      "text": "Question: Is there a model to teach and practice retroperitoneoscopic nephrectomy?\nAbstract Evidence: Although the retroperitoneal approach has been the preferred choice for open urological procedures, retroperitoneoscopy is not the preferred approach for laparoscopy. This study aims to develop a training model for retroperitoneoscopy and to establish an experimental learning curve. Fifteen piglets were operated on to develop a standard retroperitoneoscopic nephrectomy (RPN) training model. All procedures were performed with three ports. Intraoperative data (side, operative time, blood loss, peritoneal opening) were recorded. Animals were divided into groups A, the first eight, and B, the last seven cases. Data were statistically analyzed. We performed fifteen RPNs. The operative time varied from 15 to 50 minutes (median 30 minutes). Blood loss varied from 5 to 100 mL (median 20 mL). We experienced five peritoneal openings; we had two surgical vascular complications managed laparoscopically. There was statistical difference between groups A and B for peritoneal opening (p = 0.025), operative time (p = 0.0037), and blood loss (p = 0.026). RPN in a porcine model could simulate the whol",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_070",
+      "text": "Question: Is a specialised training of phonological awareness indicated in every preschool child?\nAbstract Evidence: In a prospective study 218 preschool children were enrolled (stratified in 2 training programs, one specialized for phonologic awareness in order to prevent dyslexia, the other consisting in training of general perception) during the last year of kindergarten. After finishing the first grade 131 children were compared in their reading and writing abilities. In the whole group only a slight difference was found between both training modalities concerning their writing abilities. However, children with a history of hearing loss, actual hearing loss or pathologic middle ear findings profited most from the specialized training program compared to the control in their reading abilities.",
+      "gold": "MAYBE",
+      "rules": [
+        "pmqa_maybe"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_060",
+      "text": "Question: Autoerotic asphyxiation: secret pleasure--lethal outcome?\nAbstract Evidence: Voluntary asphyxiation among children, preteens, and adolescents by hanging or other means of inducing hypoxia/anoxia to enhance sexual excitement is not uncommon and can lead to unintended death. This study addresses autoerotic asphyxiation (AEA) with the intent of increasing pediatricians' knowledge of the syndrome and awareness of its typical onset among young patients. AEA is characteristically a clandestine and elusive practice. Provided with relevant information, pediatricians can identify the syndrome, demonstrate a willingness to discuss concerns about it, ameliorate distress, and possibly prevent a tragedy. A retrospective study was undertaken of published cases both fatal and nonfatal and included personal communications, referenced citations, clinical experience, and theoretical formulations as to causation. Characteristic AEA manifestations, prevalence, age range, methods of inducing hypoxia/anoxia, and gender weighting are presented. All sources were used as a basis for additional considerations of etiology and possibilities for intervention. AEA can be conceptualized as",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_155",
+      "text": "Question: Traumatic aortic injury: does the anatomy of the aortic arch influence aortic trauma severity?\nAbstract Evidence: Traumatic aortic injury (TAI) is a rare but life-threatening type of injury. We investigate whether the anatomy of the aortic arch influences the severity of aortic injury. This is a retrospective study of twenty-two cases treated with TEVAR for TAI in our department from 2009 to 2014. Aortic injury was assessed in accordance with the recommendations of the Society of Vascular Surgery. We measured the aortic arch angle and the aortic arch index, based on the initial angio-CT scan, in each of the analyzed cases. The mean aortic arch index and mean aortic arch angle were 6.8 cm and 58.3°, respectively, in the type I injury group; 4.4 cm and 45.9° in the type III group; 3.3 cm and 37° in the type IV group. There were substantial differences in both the aortic arch index and the aortic arch angle of the type III and IV groups. A multivariate analysis confirmed that the aortic arch angle was significantly associated with the occurrence of type III damage (OR 1.5; 95% CI 1.03-2.2).",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_127",
+      "text": "Question: The influence of atmospheric pressure on aortic aneurysm rupture--is the diameter of the aneurysm important?\nAbstract Evidence: The rate of aortic aneurysm rupture correlates with the aneurysm's diameter, and a higher rate of rupture is observed in patients with larger aneurysms. According to the literature, contradictory results concerning the relationship between atmospheric pressure and aneurysm size have been reported.AIM: In this paper, we assessed the influence of changes in atmospheric pressure on abdominal aneurysm ruptures in relationship to the aneurysm's size. The records of 223 patients with ruptured abdominal aneurysms were evaluated. All of the patients had been admitted to the department in the period 1997-2007 from the Silesia region. The atmospheric pressures on the day of the rupture and on the days both before the rupture and between the rupture events were compared. The size of the aneurysm was also considered in the analysis. There were no statistically significant differences in pressure between the days of rupture and the remainder of the days within an analysed period. The highest frequency of the admission of patients with a ruptured aortic aneurysm was observed during periods of wint",
+      "gold": "MAYBE",
+      "rules": [
+        "pmqa_maybe"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_020",
+      "text": "Question: Israeli hospital preparedness for terrorism-related multiple casualty incidents: can the surge capacity and injury severity distribution be better predicted?\nAbstract Evidence: The incidence of large-scale urban attacks on civilian populations has significantly increased across the globe over the past decade. These incidents often result in Hospital Multiple Casualty Incidents (HMCI), which are very challenging to hospital teams. 15 years ago the Emergency and Disaster Medicine Division in the Israeli Ministry of Health defined a key of 20 percent of each hospital's bed capacity as its readiness for multiple casualties. Half of those casualties are expected to require immediate medical treatment. This study was performed to evaluate the efficacy of the current readiness guidelines based on the epidemiology of encountered HMCIs. A retrospective study of HMCIs was recorded in the Israeli Defense Force (IDF) home front command and the Israeli National Trauma Registry (ITR) between November 2000 and June 2003. An HMCI is defined by the Emergency and Disaster Medicine Division in the Israeli Ministry of Health as>or=10 casualties or>or=4 suffering from injuries with an ISS>or=16 arriving to a single hospital. The study includes a total of 32 attacks, resulting i",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_221",
+      "text": "Question: Does the use of atypical antipsychotics as adjunctive therapy in depression result in cost savings?\nAbstract Evidence: Several atypical antipsychotics (AAPs) are used as second-line agents for treatment resistant depression. AAPs can be expensive compared to other treatment options and can cause several side effects. To estimate healthcare costs and utilization of AAPs compared to other second-line agents. Observational study using Medicaid claims data (2006-2011). Subjects were depression-diagnosed adult members with at least two prescriptions of antidepressant medications followed by a second-line agent. Gamma generalized linear models (GLM) produced estimates of the difference in mean expenditures among treatment groups after adjusting for individual baseline characteristics using propensity scores. Negative binomial models produced estimates of the difference in number of hospitalizations and emergency department (ED) visits. A total of 3910 members received second-line treatment. Treatment groups were AAPs (n = 2211), augmentation agents other than AAPs (n = 1008), and antidepressant switching (n = 691). AAPs resulted in higher mean adjusted pharmacy costs and higher mean adjusted total mental h",
+      "gold": "NO",
+      "rules": [
+        "pmqa_no"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_153",
+      "text": "Question: Are adult body circumferences associated with height?\nAbstract Evidence: Weight scales as height squared, which is an observation that forms the basis of body mass index (weight/height(2)). If, and how, circumferences, including waist circumference (WC) and hip circumference (HC), scale to height remains unclear, but this is an important consideration when developing normative ranges or applying WC/height and HC/height as risk indexes. The study aim was to examine the scaling of weight, WC, and HC to height in NHANES (National Health and Nutrition Examination Survey) III participants. Subjects were adult non-Hispanic white, non-Hispanic black, and Mexican American men (n = 7422) and nonpregnant women (n = 7999) who had complete demographic and anthropometric data. In addition to height, allometric models were developed for each measure that controlled for age, race, and self-reported health status. After adjustment for age and race, weight scaled to height in men and women with mean (±SEE) powers of 2.29 ± 0.11 and 1.80 ± 0.07, respectively (both P<0.001). Although univariate circumference-height models were weak or nonsignificant, when adjusted for age a",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_014",
+      "text": "Question: Do emergency ultrasound fellowship programs impact emergency medicine residents' ultrasound education?\nAbstract Evidence: Recent years have seen a rapid proliferation of emergency ultrasound (EUS) programs in the United States. To date, there is no evidence supporting that EUS fellowships enhance residents' ultrasound (US) educational experiences. The purpose of this study was to determine the impact of EUS fellowships on emergency medicine (EM) residents' US education. We conducted a cross-sectional study at 9 academic medical centers. A questionnaire on US education and bedside US use was pilot tested and given to EM residents. The primary outcomes included the number of US examinations performed, scope of bedside US applications, barriers to residents' US education, and US use in the emergency department. The secondary outcomes were factors that would impact residents' US education. The outcomes were compared between residency programs with and without EUS fellowships. A total of 244 EM residents participated in this study. Thirty percent (95% confidence interval, 24%-35%) reported they had performed more than 150 scans. Residents in programs with EUS fellowships reported performing more scans than t",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_181",
+      "text": "Question: Are performance measurement systems useful?\nAbstract Evidence: Prior literature identified the use of Performance Measurement Systems (PMS) as crucial in addressing improved processes of care. Moreover, a strategic use of PMS has been found to enhance quality, compared to non-strategic use, although a clear understanding of this linkage is still to be achieved. This paper deals with the test of direct and indirect models related to the link between the strategic use of PMS and the level of improved processes in health care organizations. Indirect models were mediated by the degree of perceived managerial discretion. A PLS analysis on a survey of 97 Italian managers working for health care organizations in the Lombardy region was conducted. The response rate was 77.6%. The strategic use of PMS in health care organizations directly and significantly (p < 0.001) enhances performance in terms of improved processes. Perceived managerial discretion is positively and significantly (p < 0.001) affected by the strategic use of PMS, whereas the mediation effect is non-significant.",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_105",
+      "text": "Question: Does screening or surveillance for primary hepatocellular carcinoma with ultrasonography improve the prognosis of patients?\nAbstract Evidence: The purpose of this paper is to evaluate the efficacy of ultrasonographic screening for primary hepatocellular carcinoma. A total of 680 eligible cases were classified into three groups (surveillance, opportunistic, and symptomatic groups) according to their initial exposure. We used survival time, tumor morphology, and T staging as prognostic outcomes. The outcomes of screened/unscreened and sur veillance/nonsur veillance were compared with the use of the logistic regression model. The adjusted odds ratios for the screened group versus the unscreened group, with 1-, 2-, and 3-year survival time being used as outcomes, were 0.33 (95% confidence interval [CI], 0.21-0.52), 0.33 (95% CI, 0.21-0.53), and 0.37 (95% CI, 0.23-0.61), respectively. The adjusted odds ratios for surveillance versus nonsurveillance were 0.58 (95% CI, 0.35-0.97), 0.45 (95% CI, 0.27-0.74), and 0.44 (95% CI, 0.26-0.73). The odds ratios were even smaller when tumor morphology or T stage was taken as the main outcome. All these results were statistically significant. There were significant gradient relationships betw",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_174",
+      "text": "Question: Quality of life in lung cancer patients: does socioeconomic status matter?\nAbstract Evidence: As part of a prospective study on quality of life in newly diagnosed lung cancer patients an investigation was carried out to examine whether there were differences among patients' quality of life scores and their socioeconomic status. Quality of life was measured at two points in time (baseline and three months after initial treatment) using three standard instruments; the Nottingham Health Profile (NHP), the European Organization for Research and Cancer Treatment Quality of Life Questionnaire (EORTC QLQ-C30) and its lung cancer supplement (QLQ-LC13). Socioeconomic status for each individual patient was derived using Carstairs and Morris Deprivation Category ranging from 1 (least deprived) to 7 (most deprived) on the basis of the postcode sector of their address. In all, 129 lung cancer patients entered into the study. Of these data for 82 patients were complete (at baseline and follow-up). 57% of patients were of lower socioeconomic status and they had more health problems, less functioning, and more symptoms as compared to affluent patients. Of these, physical mobility (P = 0.05),",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_186",
+      "text": "Question: Actinobaculum schaalii, a cause of urinary tract infections in children?\nAbstract Evidence: Urine samples were examined by wet smear microscopy, incubated in 5% CO(2) for 1-2 days, and species-specific real-time polymerase chain reaction (PCR) for A. schaalii was performed. In 5 of the 29 screened urines, A. schaalii was found only by real-time PCR in quantities equivalent to ≥ 10(4) -10(5) CFU/mL. In addition, A. schaalii was found in quantities equivalent to ≥ 10(6) CFU/mL by both culture and PCR in two children with a urinary tract infection and large numbers of leucocytes in the urine.",
+      "gold": "MAYBE",
+      "rules": [
+        "pmqa_maybe"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_192",
+      "text": "Question: Is the holmium:YAG laser the best intracorporeal lithotripter for the ureter?\nAbstract Evidence: To study the efficiency and safety of holmium:YAG laser lithotripsy for ureteral stones. A series of 188 patients with 208 ureteral stones were treated with semirigid ureteroscopy and holmium:YAG laser lithotripsy from January 2003 to December 2005. Of the stones, 116 were lower ureteral, 37 middle ureteral, and 55 upper ureteral. The success rate was 92.7% at the time of ureteroscopy and 96.7% at 3 months. The failures were secondary to retropulsion of the stones (3.3%). There were no perforations and one stricture. Stenting was done in 90% of patients.",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_053",
+      "text": "Question: Processing fluency effects: can the content and presentation of participant information sheets influence recruitment and participation for an antenatal intervention?\nAbstract Evidence: To assess the extent to which the title and font of participant information sheets (PISs) can influence pregnant women's and trainee midwives' perceptions of an antenatal intervention. Pregnant women (n=35) and trainee midwives (n=36) were randomly presented with one of four PISs where the title and font of the PIS had been manipulated to create four experimental conditions (i.e., Double Fluent; Double Awkward; Fluent Title-Awkward Font; Awkward Title-Fluent Font). After reading the PIS, participants rated their perceptions of the intervention (i.e., Attractiveness, Complexity, Expected Risk, Required Effort) using five-point Likert scales. A 4×2 factorial multivariate analysis of variance revealed that pregnant women rated the Double Awkward condition as significantly more complex than the Double Fluent (p=.024) and Awkward Title-Fluent Font (p=.021) conditions.",
+      "gold": "YES",
+      "rules": [
+        "pmqa_yes"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    },
+    {
+      "id": "real_pmqa_035",
+      "text": "Question: Do general practice characteristics influence uptake of an information technology (IT) innovation in primary care?\nAbstract Evidence: Recent evaluations of IT innovations in primary care have highlighted variations between centres and practices in uptake and use. We evaluated whether structural characteristics of a general practice were associated with variations in use of a web-based clinical information system underpinning a Managed Clinical Network in diabetes, between the years 2001 and 2003. Using a computerised audit trail, we calculated the numbers of web-based operations that occurred in each practice, stratified by staff type and year, and adjusted for the numbers of registered diabetic patients. In regression analyses, we determined whether total use was associated with structural characteristics of the practice (total list size, training status, numbers of GPs (general practitioners), mean age of the GPs, numbers of female GPs, level of deprivation of the population and whether staff had received advanced training in diabetes care). Initially there were a few practices which made very frequent use of the information system, with relatively high numbers of practices using the facility infrequently. Howeve",
+      "gold": "NO",
+      "rules": [
+        "pmqa_no"
+      ],
+      "nl_hint": "Distinguish statistically decisive findings (YES/NO) from hedged, conditional, or conflicting subgroup outcomes (MAYBE)."
+    }
+  ],
+  "dev_rule_counts": {
+    "MAYBE": 6,
+    "YES": 13,
+    "NO": 5
+  },
+  "test_rule_counts": {
+    "MAYBE": 9,
+    "NO": 13,
+    "YES": 28
+  }
+}

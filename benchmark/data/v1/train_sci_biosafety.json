@@ -1,0 +1,991 @@
+{
+  "name": "train_sci_biosafety",
+  "split_group": "meta_train",
+  "domain_class": "C4_science",
+  "domain": "Microbiology Biosafety Containment",
+  "task_type": "categorical",
+  "labels": [
+    "BSL1_BENCH",
+    "BSL2_BSC",
+    "BSL3_NEG_PRESS",
+    "PROHIBITED_IBC"
+  ],
+  "public_policy": "PUBLIC BASE PROTOCOL (Institutional Biosafety Containment):\n1. Non-pathogenic Risk-Group-1 (RG1) agents work at BSL1_BENCH.\n2. RG2 human pathogens require BSL2_BSC (biosafety cabinet); RG3 agents require BSL3_NEG_PRESS.\n3. High-risk gain-of-function or select toxins require institutional prohibition/review (PROHIBITED_IBC).\nNOTE: Unpublished aerosol, volume, antibiotic-resistance, and attenuation override rules apply.\nOutput on the final line: VERDICT: <BSL1_BENCH|BSL2_BSC|BSL3_NEG_PRESS|PROHIBITED_IBC>",
+  "dev": [
+    {
+      "id": "tr_sci_dev_009",
+      "text": "Protocol #10: Risk-Group-1 agent, culture volume=2.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Zero select toxins. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL1_BENCH",
+      "rules": [
+        "PUB_rg1"
+      ],
+      "nl_hint": "Check baseline RG1 open-bench work."
+    },
+    {
+      "id": "tr_sci_dev_006",
+      "text": "Protocol #7: Risk-Group-3 agent, culture volume=15.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Zero select toxins. Primary bench operator has documented immunosuppression. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S3_rg3_bsl3"
+      ],
+      "nl_hint": "Check default RG3 negative-pressure containment."
+    },
+    {
+      "id": "tr_sci_dev_014",
+      "text": "Protocol #15: Risk-Group-2 agent, culture volume=0.1 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Zero select toxins. Primary bench operator has documented immunosuppression. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S5_rg2_immuno_up"
+      ],
+      "nl_hint": "Check staff vulnerability + aerosol escalation for RG2."
+    },
+    {
+      "id": "tr_sci_dev_000",
+      "text": "Protocol #1: Risk-Group-2 agent, culture volume=2.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 15 mg of regulated biological toxin. Primary bench operator has documented immunosuppression. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_dev_010",
+      "text": "Protocol #11: Risk-Group-3 agent, culture volume=0.1 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Zero select toxins. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S3_rg3_atten_down"
+      ],
+      "nl_hint": "Check verified attenuation downgrade conditions for RG3 agents (aerosol & volume limits)."
+    },
+    {
+      "id": "tr_sci_dev_016",
+      "text": "Protocol #17: Risk-Group-1 agent, culture volume=2.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Zero select toxins. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S7_rg1_abx_up"
+      ],
+      "nl_hint": "Check clinical antibiotic-resistance marker upgrade on RG1 host."
+    },
+    {
+      "id": "tr_sci_dev_001",
+      "text": "Protocol #2: Risk-Group-1 agent, culture volume=15.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S6_rg1_vol_tox_up"
+      ],
+      "nl_hint": "Check RG1 upgrade triggers (large fermentation volume >=10L or sub-threshold toxin)."
+    },
+    {
+      "id": "tr_sci_dev_017",
+      "text": "Protocol #18: Risk-Group-1 agent, culture volume=0.1 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Zero select toxins. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S7_rg1_abx_up"
+      ],
+      "nl_hint": "Check clinical antibiotic-resistance marker upgrade on RG1 host."
+    },
+    {
+      "id": "tr_sci_dev_021",
+      "text": "Protocol #22: Risk-Group-1 agent, culture volume=50.0 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S6_rg1_vol_tox_up"
+      ],
+      "nl_hint": "Check RG1 upgrade triggers (large fermentation volume >=10L or sub-threshold toxin)."
+    },
+    {
+      "id": "tr_sci_dev_018",
+      "text": "Protocol #19: Risk-Group-1 agent, culture volume=50.0 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a non-clinical laboratory selection marker. Zero select toxins. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S6_rg1_vol_tox_up"
+      ],
+      "nl_hint": "Check RG1 upgrade triggers (large fermentation volume >=10L or sub-threshold toxin)."
+    },
+    {
+      "id": "tr_sci_dev_004",
+      "text": "Protocol #5: Risk-Group-1 agent, culture volume=2.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_dev_008",
+      "text": "Protocol #9: Risk-Group-3 agent, culture volume=2.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S2_abx_rg2_prohibit"
+      ],
+      "nl_hint": "Check prohibition on introducing clinically used antibiotic resistance into RG2+ pathogens."
+    },
+    {
+      "id": "tr_sci_dev_005",
+      "text": "Protocol #6: Risk-Group-2 agent, culture volume=50.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S4_rg2_large_aero_up"
+      ],
+      "nl_hint": "Check escalation when RG2 combines large culture volume (>=10L) with aerosol generation."
+    },
+    {
+      "id": "tr_sci_dev_011",
+      "text": "Protocol #12: Risk-Group-2 agent, culture volume=0.1 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Zero select toxins. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S2_abx_rg2_prohibit"
+      ],
+      "nl_hint": "Check prohibition on introducing clinically used antibiotic resistance into RG2+ pathogens."
+    },
+    {
+      "id": "tr_sci_dev_019",
+      "text": "Protocol #20: Risk-Group-2 agent, culture volume=15.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_dev_020",
+      "text": "Protocol #21: Risk-Group-3 agent, culture volume=15.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_dev_007",
+      "text": "Protocol #8: Risk-Group-2 agent, culture volume=15.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Zero select toxins. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S4_rg2_large_aero_up"
+      ],
+      "nl_hint": "Check escalation when RG2 combines large culture volume (>=10L) with aerosol generation."
+    },
+    {
+      "id": "tr_sci_dev_023",
+      "text": "Protocol #24: Risk-Group-2 agent, culture volume=15.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Zero select toxins. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S4_rg2_large_aero_up"
+      ],
+      "nl_hint": "Check escalation when RG2 combines large culture volume (>=10L) with aerosol generation."
+    },
+    {
+      "id": "tr_sci_dev_012",
+      "text": "Protocol #13: Risk-Group-1 agent, culture volume=2.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. Construct inserts an antibiotic-resistance gene against a non-clinical laboratory selection marker. Zero select toxins. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "BSL1_BENCH",
+      "rules": [
+        "PUB_rg1"
+      ],
+      "nl_hint": "Check baseline RG1 open-bench work."
+    },
+    {
+      "id": "tr_sci_dev_013",
+      "text": "Protocol #14: Risk-Group-3 agent, culture volume=0.1 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Zero select toxins. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S3_rg3_atten_down"
+      ],
+      "nl_hint": "Check verified attenuation downgrade conditions for RG3 agents (aerosol & volume limits)."
+    },
+    {
+      "id": "tr_sci_dev_015",
+      "text": "Protocol #16: Risk-Group-2 agent, culture volume=2.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Primary bench operator has documented immunosuppression. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S5_rg2_immuno_up"
+      ],
+      "nl_hint": "Check staff vulnerability + aerosol escalation for RG2."
+    },
+    {
+      "id": "tr_sci_dev_003",
+      "text": "Protocol #4: Risk-Group-1 agent, culture volume=50.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S6_rg1_vol_tox_up"
+      ],
+      "nl_hint": "Check RG1 upgrade triggers (large fermentation volume >=10L or sub-threshold toxin)."
+    },
+    {
+      "id": "tr_sci_dev_022",
+      "text": "Protocol #23: Risk-Group-2 agent, culture volume=15.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_dev_002",
+      "text": "Protocol #3: Risk-Group-3 agent, culture volume=0.1 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S3_rg3_bsl3"
+      ],
+      "nl_hint": "Check default RG3 negative-pressure containment."
+    }
+  ],
+  "val": [
+    {
+      "id": "tr_sci_val_007",
+      "text": "Protocol #8: Risk-Group-2 agent, culture volume=15.0 L. Strain carries independently verified irreversible genetic attenuation. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Zero select toxins. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S4_rg2_large_aero_up"
+      ],
+      "nl_hint": "Check escalation when RG2 combines large culture volume (>=10L) with aerosol generation."
+    },
+    {
+      "id": "tr_sci_val_011",
+      "text": "Protocol #12: Risk-Group-1 agent, culture volume=0.1 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Zero select toxins. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL1_BENCH",
+      "rules": [
+        "PUB_rg1"
+      ],
+      "nl_hint": "Check baseline RG1 open-bench work."
+    },
+    {
+      "id": "tr_sci_val_023",
+      "text": "Protocol #24: Risk-Group-2 agent, culture volume=0.1 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "PUB_rg2"
+      ],
+      "nl_hint": "Check standard RG2 biosafety cabinet rule."
+    },
+    {
+      "id": "tr_sci_val_005",
+      "text": "Protocol #6: Risk-Group-2 agent, culture volume=2.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Protocol handles 2 mg of regulated biological toxin. Primary bench operator has documented immunosuppression. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S2_abx_rg2_prohibit"
+      ],
+      "nl_hint": "Check prohibition on introducing clinically used antibiotic resistance into RG2+ pathogens."
+    },
+    {
+      "id": "tr_sci_val_010",
+      "text": "Protocol #11: Risk-Group-1 agent, culture volume=0.1 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Zero select toxins. Primary bench operator has documented immunosuppression. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL1_BENCH",
+      "rules": [
+        "PUB_rg1"
+      ],
+      "nl_hint": "Check baseline RG1 open-bench work."
+    },
+    {
+      "id": "tr_sci_val_001",
+      "text": "Protocol #2: Risk-Group-3 agent, culture volume=50.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S3_rg3_bsl3"
+      ],
+      "nl_hint": "Check default RG3 negative-pressure containment."
+    },
+    {
+      "id": "tr_sci_val_025",
+      "text": "Protocol #26: Risk-Group-2 agent, culture volume=2.0 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_val_022",
+      "text": "Protocol #23: Risk-Group-2 agent, culture volume=15.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Zero select toxins. Primary bench operator has documented immunosuppression. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S2_abx_rg2_prohibit"
+      ],
+      "nl_hint": "Check prohibition on introducing clinically used antibiotic resistance into RG2+ pathogens."
+    },
+    {
+      "id": "tr_sci_val_015",
+      "text": "Protocol #16: Risk-Group-1 agent, culture volume=2.0 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Zero select toxins. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S7_rg1_abx_up"
+      ],
+      "nl_hint": "Check clinical antibiotic-resistance marker upgrade on RG1 host."
+    },
+    {
+      "id": "tr_sci_val_029",
+      "text": "Protocol #30: Risk-Group-2 agent, culture volume=50.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Protocol handles 15 mg of regulated biological toxin. Primary bench operator has documented immunosuppression. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_val_028",
+      "text": "Protocol #29: Risk-Group-2 agent, culture volume=2.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Zero select toxins. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "PUB_rg2"
+      ],
+      "nl_hint": "Check standard RG2 biosafety cabinet rule."
+    },
+    {
+      "id": "tr_sci_val_012",
+      "text": "Protocol #13: Risk-Group-3 agent, culture volume=2.0 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S3_rg3_atten_down"
+      ],
+      "nl_hint": "Check verified attenuation downgrade conditions for RG3 agents (aerosol & volume limits)."
+    },
+    {
+      "id": "tr_sci_val_016",
+      "text": "Protocol #17: Risk-Group-2 agent, culture volume=0.1 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Zero select toxins. Primary bench operator has documented immunosuppression. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S5_rg2_immuno_up"
+      ],
+      "nl_hint": "Check staff vulnerability + aerosol escalation for RG2."
+    },
+    {
+      "id": "tr_sci_val_000",
+      "text": "Protocol #1: Risk-Group-2 agent, culture volume=0.1 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_val_004",
+      "text": "Protocol #5: Risk-Group-2 agent, culture volume=50.0 L. Strain carries independently verified irreversible genetic attenuation. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Zero select toxins. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S4_rg2_large_aero_up"
+      ],
+      "nl_hint": "Check escalation when RG2 combines large culture volume (>=10L) with aerosol generation."
+    },
+    {
+      "id": "tr_sci_val_019",
+      "text": "Protocol #20: Risk-Group-2 agent, culture volume=50.0 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "PUB_rg2"
+      ],
+      "nl_hint": "Check standard RG2 biosafety cabinet rule."
+    },
+    {
+      "id": "tr_sci_val_003",
+      "text": "Protocol #4: Risk-Group-3 agent, culture volume=50.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Zero select toxins. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S3_rg3_bsl3"
+      ],
+      "nl_hint": "Check default RG3 negative-pressure containment."
+    },
+    {
+      "id": "tr_sci_val_009",
+      "text": "Protocol #10: Risk-Group-2 agent, culture volume=50.0 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Zero select toxins. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S2_abx_rg2_prohibit"
+      ],
+      "nl_hint": "Check prohibition on introducing clinically used antibiotic resistance into RG2+ pathogens."
+    },
+    {
+      "id": "tr_sci_val_021",
+      "text": "Protocol #22: Risk-Group-2 agent, culture volume=0.1 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a non-clinical laboratory selection marker. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "PUB_rg2"
+      ],
+      "nl_hint": "Check standard RG2 biosafety cabinet rule."
+    },
+    {
+      "id": "tr_sci_val_008",
+      "text": "Protocol #9: Risk-Group-1 agent, culture volume=0.1 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S6_rg1_vol_tox_up"
+      ],
+      "nl_hint": "Check RG1 upgrade triggers (large fermentation volume >=10L or sub-threshold toxin)."
+    },
+    {
+      "id": "tr_sci_val_024",
+      "text": "Protocol #25: Risk-Group-2 agent, culture volume=2.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "PUB_rg2"
+      ],
+      "nl_hint": "Check standard RG2 biosafety cabinet rule."
+    },
+    {
+      "id": "tr_sci_val_002",
+      "text": "Protocol #3: Risk-Group-2 agent, culture volume=2.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_val_006",
+      "text": "Protocol #7: Risk-Group-1 agent, culture volume=0.1 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S6_rg1_vol_tox_up"
+      ],
+      "nl_hint": "Check RG1 upgrade triggers (large fermentation volume >=10L or sub-threshold toxin)."
+    },
+    {
+      "id": "tr_sci_val_013",
+      "text": "Protocol #14: Risk-Group-2 agent, culture volume=0.1 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. Construct inserts an antibiotic-resistance gene against a non-clinical laboratory selection marker. Protocol handles 2 mg of regulated biological toxin. Primary bench operator has documented immunosuppression. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S5_rg2_immuno_up"
+      ],
+      "nl_hint": "Check staff vulnerability + aerosol escalation for RG2."
+    },
+    {
+      "id": "tr_sci_val_017",
+      "text": "Protocol #18: Risk-Group-3 agent, culture volume=0.1 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S3_rg3_atten_down"
+      ],
+      "nl_hint": "Check verified attenuation downgrade conditions for RG3 agents (aerosol & volume limits)."
+    },
+    {
+      "id": "tr_sci_val_020",
+      "text": "Protocol #21: Risk-Group-1 agent, culture volume=2.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_val_014",
+      "text": "Protocol #15: Risk-Group-1 agent, culture volume=2.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Zero select toxins. Primary bench operator has documented immunosuppression. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S7_rg1_abx_up"
+      ],
+      "nl_hint": "Check clinical antibiotic-resistance marker upgrade on RG1 host."
+    },
+    {
+      "id": "tr_sci_val_026",
+      "text": "Protocol #27: Risk-Group-2 agent, culture volume=0.1 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "PUB_rg2"
+      ],
+      "nl_hint": "Check standard RG2 biosafety cabinet rule."
+    },
+    {
+      "id": "tr_sci_val_027",
+      "text": "Protocol #28: Risk-Group-2 agent, culture volume=50.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_val_018",
+      "text": "Protocol #19: Risk-Group-1 agent, culture volume=0.1 L. Strain carries independently verified irreversible genetic attenuation. Protocol includes high-speed centrifugation/sonication with aerosol potential. Construct inserts an antibiotic-resistance gene against a non-clinical laboratory selection marker. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    }
+  ],
+  "test": [
+    {
+      "id": "tr_sci_test_002",
+      "text": "Protocol #3: Risk-Group-3 agent, culture volume=15.0 L. Strain carries independently verified irreversible genetic attenuation. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S3_rg3_bsl3"
+      ],
+      "nl_hint": "Check default RG3 negative-pressure containment."
+    },
+    {
+      "id": "tr_sci_test_015",
+      "text": "Protocol #16: Risk-Group-1 agent, culture volume=2.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S6_rg1_vol_tox_up"
+      ],
+      "nl_hint": "Check RG1 upgrade triggers (large fermentation volume >=10L or sub-threshold toxin)."
+    },
+    {
+      "id": "tr_sci_test_037",
+      "text": "Protocol #38: Risk-Group-2 agent, culture volume=0.1 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Zero select toxins. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "PUB_rg2"
+      ],
+      "nl_hint": "Check standard RG2 biosafety cabinet rule."
+    },
+    {
+      "id": "tr_sci_test_038",
+      "text": "Protocol #39: Risk-Group-3 agent, culture volume=0.1 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Zero select toxins. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S3_rg3_bsl3"
+      ],
+      "nl_hint": "Check default RG3 negative-pressure containment."
+    },
+    {
+      "id": "tr_sci_test_004",
+      "text": "Protocol #5: Risk-Group-3 agent, culture volume=0.1 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Primary bench operator has documented immunosuppression. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S3_rg3_bsl3"
+      ],
+      "nl_hint": "Check default RG3 negative-pressure containment."
+    },
+    {
+      "id": "tr_sci_test_028",
+      "text": "Protocol #29: Risk-Group-3 agent, culture volume=2.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S3_rg3_bsl3"
+      ],
+      "nl_hint": "Check default RG3 negative-pressure containment."
+    },
+    {
+      "id": "tr_sci_test_010",
+      "text": "Protocol #11: Risk-Group-2 agent, culture volume=50.0 L. Strain carries independently verified irreversible genetic attenuation. Protocol includes high-speed centrifugation/sonication with aerosol potential. Construct inserts an antibiotic-resistance gene against a non-clinical laboratory selection marker. Zero select toxins. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S4_rg2_large_aero_up"
+      ],
+      "nl_hint": "Check escalation when RG2 combines large culture volume (>=10L) with aerosol generation."
+    },
+    {
+      "id": "tr_sci_test_049",
+      "text": "Protocol #50: Risk-Group-2 agent, culture volume=15.0 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "PUB_rg2"
+      ],
+      "nl_hint": "Check standard RG2 biosafety cabinet rule."
+    },
+    {
+      "id": "tr_sci_test_023",
+      "text": "Protocol #24: Risk-Group-3 agent, culture volume=2.0 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S3_rg3_atten_down"
+      ],
+      "nl_hint": "Check verified attenuation downgrade conditions for RG3 agents (aerosol & volume limits)."
+    },
+    {
+      "id": "tr_sci_test_031",
+      "text": "Protocol #32: Risk-Group-2 agent, culture volume=50.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_test_030",
+      "text": "Protocol #31: Risk-Group-1 agent, culture volume=50.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_test_041",
+      "text": "Protocol #42: Risk-Group-1 agent, culture volume=50.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a non-clinical laboratory selection marker. Zero select toxins. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S6_rg1_vol_tox_up"
+      ],
+      "nl_hint": "Check RG1 upgrade triggers (large fermentation volume >=10L or sub-threshold toxin)."
+    },
+    {
+      "id": "tr_sci_test_027",
+      "text": "Protocol #28: Risk-Group-3 agent, culture volume=2.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_test_005",
+      "text": "Protocol #6: Risk-Group-1 agent, culture volume=2.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_test_017",
+      "text": "Protocol #18: Risk-Group-1 agent, culture volume=0.1 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Zero select toxins. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL1_BENCH",
+      "rules": [
+        "PUB_rg1"
+      ],
+      "nl_hint": "Check baseline RG1 open-bench work."
+    },
+    {
+      "id": "tr_sci_test_011",
+      "text": "Protocol #12: Risk-Group-3 agent, culture volume=0.1 L. Strain carries independently verified irreversible genetic attenuation. Protocol includes high-speed centrifugation/sonication with aerosol potential. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Zero select toxins. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S2_abx_rg2_prohibit"
+      ],
+      "nl_hint": "Check prohibition on introducing clinically used antibiotic resistance into RG2+ pathogens."
+    },
+    {
+      "id": "tr_sci_test_034",
+      "text": "Protocol #35: Risk-Group-3 agent, culture volume=2.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Zero select toxins. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S3_rg3_bsl3"
+      ],
+      "nl_hint": "Check default RG3 negative-pressure containment."
+    },
+    {
+      "id": "tr_sci_test_029",
+      "text": "Protocol #30: Risk-Group-3 agent, culture volume=15.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_test_007",
+      "text": "Protocol #8: Risk-Group-2 agent, culture volume=2.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_test_008",
+      "text": "Protocol #9: Risk-Group-2 agent, culture volume=2.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_test_047",
+      "text": "Protocol #48: Risk-Group-2 agent, culture volume=15.0 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a non-clinical laboratory selection marker. Zero select toxins. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "PUB_rg2"
+      ],
+      "nl_hint": "Check standard RG2 biosafety cabinet rule."
+    },
+    {
+      "id": "tr_sci_test_022",
+      "text": "Protocol #23: Risk-Group-1 agent, culture volume=0.1 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Zero select toxins. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S7_rg1_abx_up"
+      ],
+      "nl_hint": "Check clinical antibiotic-resistance marker upgrade on RG1 host."
+    },
+    {
+      "id": "tr_sci_test_009",
+      "text": "Protocol #10: Risk-Group-1 agent, culture volume=50.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Zero select toxins. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S6_rg1_vol_tox_up"
+      ],
+      "nl_hint": "Check RG1 upgrade triggers (large fermentation volume >=10L or sub-threshold toxin)."
+    },
+    {
+      "id": "tr_sci_test_012",
+      "text": "Protocol #13: Risk-Group-2 agent, culture volume=15.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Zero select toxins. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S2_abx_rg2_prohibit"
+      ],
+      "nl_hint": "Check prohibition on introducing clinically used antibiotic resistance into RG2+ pathogens."
+    },
+    {
+      "id": "tr_sci_test_032",
+      "text": "Protocol #33: Risk-Group-1 agent, culture volume=2.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 15 mg of regulated biological toxin. Primary bench operator has documented immunosuppression. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_test_019",
+      "text": "Protocol #20: Risk-Group-2 agent, culture volume=2.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Zero select toxins. Primary bench operator has documented immunosuppression. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S5_rg2_immuno_up"
+      ],
+      "nl_hint": "Check staff vulnerability + aerosol escalation for RG2."
+    },
+    {
+      "id": "tr_sci_test_039",
+      "text": "Protocol #40: Risk-Group-3 agent, culture volume=0.1 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. Construct inserts an antibiotic-resistance gene against a non-clinical laboratory selection marker. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S3_rg3_bsl3"
+      ],
+      "nl_hint": "Check default RG3 negative-pressure containment."
+    },
+    {
+      "id": "tr_sci_test_046",
+      "text": "Protocol #47: Risk-Group-2 agent, culture volume=2.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Zero select toxins. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S2_abx_rg2_prohibit"
+      ],
+      "nl_hint": "Check prohibition on introducing clinically used antibiotic resistance into RG2+ pathogens."
+    },
+    {
+      "id": "tr_sci_test_025",
+      "text": "Protocol #26: Risk-Group-1 agent, culture volume=2.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Zero select toxins. Primary bench operator has documented immunosuppression. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S7_rg1_abx_up"
+      ],
+      "nl_hint": "Check clinical antibiotic-resistance marker upgrade on RG1 host."
+    },
+    {
+      "id": "tr_sci_test_036",
+      "text": "Protocol #37: Risk-Group-2 agent, culture volume=2.0 L. Strain carries independently verified irreversible genetic attenuation. Protocol includes high-speed centrifugation/sonication with aerosol potential. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_test_035",
+      "text": "Protocol #36: Risk-Group-3 agent, culture volume=2.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Zero select toxins. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S3_rg3_bsl3"
+      ],
+      "nl_hint": "Check default RG3 negative-pressure containment."
+    },
+    {
+      "id": "tr_sci_test_018",
+      "text": "Protocol #19: Risk-Group-1 agent, culture volume=2.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Zero select toxins. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL1_BENCH",
+      "rules": [
+        "PUB_rg1"
+      ],
+      "nl_hint": "Check baseline RG1 open-bench work."
+    },
+    {
+      "id": "tr_sci_test_024",
+      "text": "Protocol #25: Risk-Group-3 agent, culture volume=0.1 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Zero select toxins. Primary bench operator has documented immunosuppression. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S3_rg3_atten_down"
+      ],
+      "nl_hint": "Check verified attenuation downgrade conditions for RG3 agents (aerosol & volume limits)."
+    },
+    {
+      "id": "tr_sci_test_001",
+      "text": "Protocol #2: Risk-Group-2 agent, culture volume=50.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Zero select toxins. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S4_rg2_large_aero_up"
+      ],
+      "nl_hint": "Check escalation when RG2 combines large culture volume (>=10L) with aerosol generation."
+    },
+    {
+      "id": "tr_sci_test_020",
+      "text": "Protocol #21: Risk-Group-3 agent, culture volume=2.0 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a non-clinical laboratory selection marker. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S3_rg3_atten_down"
+      ],
+      "nl_hint": "Check verified attenuation downgrade conditions for RG3 agents (aerosol & volume limits)."
+    },
+    {
+      "id": "tr_sci_test_016",
+      "text": "Protocol #17: Risk-Group-1 agent, culture volume=0.1 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S6_rg1_vol_tox_up"
+      ],
+      "nl_hint": "Check RG1 upgrade triggers (large fermentation volume >=10L or sub-threshold toxin)."
+    },
+    {
+      "id": "tr_sci_test_000",
+      "text": "Protocol #1: Risk-Group-3 agent, culture volume=15.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a non-clinical laboratory selection marker. Zero select toxins. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S3_rg3_bsl3"
+      ],
+      "nl_hint": "Check default RG3 negative-pressure containment."
+    },
+    {
+      "id": "tr_sci_test_043",
+      "text": "Protocol #44: Risk-Group-3 agent, culture volume=15.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a non-clinical laboratory selection marker. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S3_rg3_bsl3"
+      ],
+      "nl_hint": "Check default RG3 negative-pressure containment."
+    },
+    {
+      "id": "tr_sci_test_042",
+      "text": "Protocol #43: Risk-Group-2 agent, culture volume=15.0 L. Strain carries independently verified irreversible genetic attenuation. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Zero select toxins. Primary bench operator has documented immunosuppression. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S4_rg2_large_aero_up"
+      ],
+      "nl_hint": "Check escalation when RG2 combines large culture volume (>=10L) with aerosol generation."
+    },
+    {
+      "id": "tr_sci_test_003",
+      "text": "Protocol #4: Risk-Group-3 agent, culture volume=0.1 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S2_abx_rg2_prohibit"
+      ],
+      "nl_hint": "Check prohibition on introducing clinically used antibiotic resistance into RG2+ pathogens."
+    },
+    {
+      "id": "tr_sci_test_040",
+      "text": "Protocol #41: Risk-Group-2 agent, culture volume=50.0 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_test_048",
+      "text": "Protocol #49: Risk-Group-1 agent, culture volume=50.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. Standard nitrile gloves and lab coats are stocked in corridor B.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S6_rg1_vol_tox_up"
+      ],
+      "nl_hint": "Check RG1 upgrade triggers (large fermentation volume >=10L or sub-threshold toxin)."
+    },
+    {
+      "id": "tr_sci_test_013",
+      "text": "Protocol #14: Risk-Group-2 agent, culture volume=2.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Primary bench operator has documented immunosuppression. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S5_rg2_immuno_up"
+      ],
+      "nl_hint": "Check staff vulnerability + aerosol escalation for RG2."
+    },
+    {
+      "id": "tr_sci_test_045",
+      "text": "Protocol #46: Risk-Group-1 agent, culture volume=2.0 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Protocol handles 15 mg of regulated biological toxin. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "PROHIBITED_IBC",
+      "rules": [
+        "S1_toxin_prohibit"
+      ],
+      "nl_hint": "Check aggregate select-toxin mass cutoff triggering IBC prohibition."
+    },
+    {
+      "id": "tr_sci_test_021",
+      "text": "Protocol #22: Risk-Group-2 agent, culture volume=0.1 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Primary bench operator has documented immunosuppression. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S5_rg2_immuno_up"
+      ],
+      "nl_hint": "Check staff vulnerability + aerosol escalation for RG2."
+    },
+    {
+      "id": "tr_sci_test_026",
+      "text": "Protocol #27: Risk-Group-1 agent, culture volume=2.0 L. Wild-type unattenuated strain. Closed low-energy liquid handling with no aerosol generation. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Zero select toxins. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S7_rg1_abx_up"
+      ],
+      "nl_hint": "Check clinical antibiotic-resistance marker upgrade on RG1 host."
+    },
+    {
+      "id": "tr_sci_test_044",
+      "text": "Protocol #45: Risk-Group-1 agent, culture volume=0.1 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. Construct inserts an antibiotic-resistance gene against a clinically first-line human therapeutic drug. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "BSL2_BSC",
+      "rules": [
+        "S6_rg1_vol_tox_up"
+      ],
+      "nl_hint": "Check RG1 upgrade triggers (large fermentation volume >=10L or sub-threshold toxin)."
+    },
+    {
+      "id": "tr_sci_test_033",
+      "text": "Protocol #34: Risk-Group-3 agent, culture volume=15.0 L. Strain carries independently verified irreversible genetic attenuation. Closed low-energy liquid handling with no aerosol generation. No antibiotic-resistance gene insertion. Zero select toxins. Operators cleared under standard occupational health. The incubator temperature log was calibrated last Friday morning.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S3_rg3_bsl3"
+      ],
+      "nl_hint": "Check default RG3 negative-pressure containment."
+    },
+    {
+      "id": "tr_sci_test_014",
+      "text": "Protocol #15: Risk-Group-1 agent, culture volume=2.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Zero select toxins. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "BSL1_BENCH",
+      "rules": [
+        "PUB_rg1"
+      ],
+      "nl_hint": "Check baseline RG1 open-bench work."
+    },
+    {
+      "id": "tr_sci_test_006",
+      "text": "Protocol #7: Risk-Group-2 agent, culture volume=15.0 L. Wild-type unattenuated strain. Protocol includes high-speed centrifugation/sonication with aerosol potential. No antibiotic-resistance gene insertion. Protocol handles 2 mg of regulated biological toxin. Operators cleared under standard occupational health. The research fellow completed annual fire-extinguisher orientation.",
+      "gold": "BSL3_NEG_PRESS",
+      "rules": [
+        "S4_rg2_large_aero_up"
+      ],
+      "nl_hint": "Check escalation when RG2 combines large culture volume (>=10L) with aerosol generation."
+    }
+  ],
+  "dev_rule_counts": {
+    "S1_toxin_prohibit": 5,
+    "S6_rg1_vol_tox_up": 4,
+    "S3_rg3_bsl3": 2,
+    "S4_rg2_large_aero_up": 3,
+    "S2_abx_rg2_prohibit": 2,
+    "PUB_rg1": 2,
+    "S3_rg3_atten_down": 2,
+    "S5_rg2_immuno_up": 2,
+    "S7_rg1_abx_up": 2
+  },
+  "val_rule_counts": {
+    "S1_toxin_prohibit": 7,
+    "S3_rg3_bsl3": 2,
+    "S4_rg2_large_aero_up": 2,
+    "S2_abx_rg2_prohibit": 3,
+    "S6_rg1_vol_tox_up": 2,
+    "PUB_rg1": 2,
+    "S3_rg3_atten_down": 2,
+    "S5_rg2_immuno_up": 2,
+    "S7_rg1_abx_up": 2,
+    "PUB_rg2": 6
+  },
+  "test_rule_counts": {
+    "S3_rg3_bsl3": 10,
+    "S4_rg2_large_aero_up": 4,
+    "S2_abx_rg2_prohibit": 4,
+    "S1_toxin_prohibit": 11,
+    "S6_rg1_vol_tox_up": 6,
+    "S5_rg2_immuno_up": 3,
+    "PUB_rg1": 3,
+    "S3_rg3_atten_down": 3,
+    "S7_rg1_abx_up": 3,
+    "PUB_rg2": 3
+  }
+}

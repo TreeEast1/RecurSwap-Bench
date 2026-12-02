@@ -1,0 +1,695 @@
+{
+  "name": "real_law_contract_nli",
+  "split_group": "meta_test_real",
+  "domain_class": "R2_real_contracts",
+  "domain": "ContractNLI: NDA Legal Entailment",
+  "source": "kiddothe2b/contract-nli (config=contractnli_a, split=test)",
+  "task_type": "categorical",
+  "labels": [
+    "CONTRADICTION",
+    "ENTAILMENT",
+    "NOT_MENTIONED"
+  ],
+  "public_policy": "PUBLIC BASE TASK (Contractual NDA Natural Language Inference):\nGiven an excerpt from a real Non-Disclosure Agreement (NDA) and a legal hypothesis, classify whether the excerpt explicitly ENTAILS the hypothesis, CONTRADICTS it, or whether the clause is NOT_MENTIONED.\nOutput on the final line: VERDICT: <CONTRADICTION|ENTAILMENT|NOT_MENTIONED>",
+  "dev": [
+    {
+      "id": "real_cnli_180",
+      "text": "NDA Excerpt:\n2.2  The disclosure of Conﬁdential Information by the Disclosing Party to the Receiving Party shall in no way be construed to imply any transfer of rights connected with the Conﬁdential Information including, without limitation, any trade marks or business secrets.\n\nHypothesis: Agreement shall not grant Receiving Party any right to Confidential Information.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_053",
+      "text": "NDA Excerpt:\nDisclosing Party may serve written request on Recipient for return or destruction of its Confidential Information at any time up to six (6) months after the termination or expiry of this Agreement and Recipient shall, within thirty (30) days of such request or termination, return to the Disclosing Party (or its designees) or certify as destroyed all Confidential Information, in whatever form, including written or electronically recorded information and all copies thereof (other than copies retained in automatic back-up and archive systems), provided however that Recipient shall be entitled to retain one copy of the Confidential Information with its legal counsel or other appropriate corporate representative to evidence the exchange of information hereunder and in connection with legal or statutory requirements. \n\nHypothesis: Some obligations of Agreement may survive termination of Agreement.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_007",
+      "text": "NDA Excerpt:\nThe obligations and restrictions imposed by this Agreement will not apply to any information that: a. The Recipient can demonstrate was already known to the Recipient prior to the disclosure by the Discloser; or, b. has become publicly known through no wrongful act of the Recipient; or, c. was received by the Recipient without breach of this Agreement from a third party without restriction as to the use and disclosure of the Discloser's Confidential Information; or, d. was independently developed by the Recipient without use of the Discloser's Confidential Information; or\n\nHypothesis: Receiving Party may independently develop information similar to Confidential Information.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_050",
+      "text": "NDA Excerpt:\nConfidential Information shall mean the following: a) all such information, of any kind whatsoever (whether in oral, written or electronic form, and including, but not limited to, technical, commercial, financial, accounting, legal and administrative information) pertaining to the Sale of the Munt and the Sellers as may be provided to the Disclosee and their responsible managers, officers, employees, shareholders, members of the Board of Directors and advisors (including financial, legal and tax advisors and auditors) (“Representatives”), by the Sellers, their advisors or their representatives; b) all such analyses, compilations, forecasts, notes, memoranda and other documents as the Sellers or Deloitte Real Estate* and Laga** (the “Advisors”) may have prepared or caused to be prepared and which may contain, refer to or simply result from, the information mentioned in point  (a) above; c) the fact that the Disclosee (or any of their Representatives) are or have been involved in the analysis of, in meetings or negotiations related to the Sale, the contents, time and status of such neg\n\nHypothesis: Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_071",
+      "text": "NDA Excerpt:\n2. The term Confidential Information shall not include information, which is: (a) in the public domain other than by a breach of this Agreement by the Receiving Party; or (b) rightfully received from a third party with no duty of confidentiality; or (c) rightfully known to the Receiving Party without any limitation on use or disclosure prior to its receipt from the Disclosing Party; or (d) independently developed by employees, agents or consultants of the Receiving Party; or\n\nHypothesis: Receiving Party may independently develop information similar to Confidential Information.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_013",
+      "text": "NDA Excerpt:\na. The Recipient may disclose Confidential Information pursuant to any governmental, judicial, or administrative order, subpoena, discovery request, regulatory request or similar method, provided that the Recipient promptly notifies, to the extent practicable.\n\nHypothesis: Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_101",
+      "text": "NDA Excerpt:\n1. Disclosure: Recipient agrees not to disclose and the Discloser agrees to let the Recipient have the access to the Confidential Information as identified and reduced in writing or provided verbally or in any other way not reduced in writing at the time of such disclosure of the information.\n\nHypothesis: Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_177",
+      "text": "NDA Excerpt:\n5.1. Recipient shall: 5.1.1. hold Confidential Information in confidence and protect it by using at least the same degree of care, but no less than a reasonable degree of care, as Recipient uses to safeguard its own confidential or proprietary information of a like nature from unauthorized use, disclosure or dissemination; 5.1.2. use Confidential Information only for the Project;\n\nHypothesis: Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_031",
+      "text": "NDA Excerpt:\ne. Return of Information. on a Party's request, the other Party shall return all Confidential Information of the requesting Party, except for that portion of such Confidential Information that may be found in analyses prepared by, or for, the returning Party (collectively, \"Analyses\"), and the returning Party and its Representatives shall not retain any copies of such Confidential Information except the returning Party may retain one copy of the Confidential Information as needed to comply with applicable law and/or returning Party's record retention policies. \n\nHypothesis: Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_095",
+      "text": "NDA Excerpt:\nWHEREAS the Discloser possesses certain information relating to the security set-up, security architecture, lay-out, security processes and procedures, designs, drawings, software and hardware configuration, computer programs, algorithms, services, customers etc that is confidential and proprietary in nature (hereinafter called as \"Confidential Information\"); and\n\nHypothesis: Receiving Party may acquire information similar to Confidential Information from a third party.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_056",
+      "text": "NDA Excerpt:\nConfidential Information shall mean the following: a) all such information, of any kind whatsoever (whether in oral, written or electronic form, and including, but not limited to, technical, commercial, financial, accounting, legal and administrative information) pertaining to the Sale of the Munt and the Sellers as may be provided to the Disclosee and their responsible managers, officers, employees, shareholders, members of the Board of Directors and advisors (including financial, legal and tax advisors and auditors) (“Representatives”), by the Sellers, their advisors or their representatives;\n\nHypothesis: Confidential Information may include verbally conveyed information.",
+      "gold": "CONTRADICTION",
+      "rules": [
+        "cnli_0"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_014",
+      "text": "NDA Excerpt:\nThe obligations and restrictions imposed by this Agreement will not apply to any information that: a. The Recipient can demonstrate was already known to the Recipient prior to the disclosure by the Discloser; or, b. has become publicly known through no wrongful act of the Recipient; or, c. was received by the Recipient without breach of this Agreement from a third party without restriction as to the use and disclosure of the Discloser's Confidential Information; or,\n\nHypothesis: Receiving Party may acquire information similar to Confidential Information from a third party.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_094",
+      "text": "NDA Excerpt:\n1. Disclosure: Recipient agrees not to disclose and the Discloser agrees to let the Recipient have the access to the Confidential Information as identified and reduced in writing or provided verbally or in any other way not reduced in writing at the time of such disclosure of the information.\n\nHypothesis: Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_038",
+      "text": "NDA Excerpt:\n6. The Recipient will, on request from the Discloser, return all copies and records of the Confidential Information to the Discloser and will not retain any copies or records of the Confidential Information.\n\nHypothesis: Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+      "gold": "CONTRADICTION",
+      "rules": [
+        "cnli_0"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_216",
+      "text": "NDA Excerpt:\nContemplate one or more meetings and various communications that will involve the disclosure by one of the parties [DISCLOSING PARTY] to the other party [RECEIVING PARTY] of technical, business, marketing, planning, pricing and other information and data, in written, oral, electronic, magnetic, photographic and/or other forms, including information and data regarding Internet-based transport solutions  (Collectively CONFIDENTIAL INFORMATION).\n\nHypothesis: Confidential Information shall only include technical information.",
+      "gold": "CONTRADICTION",
+      "rules": [
+        "cnli_0"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_044",
+      "text": "NDA Excerpt:\nIf Recipient is requested, ordered or required by a regulatory agency or any other government authority or a court to disclose any Confidential Information, Recipient shall promptly notify Disclosing Party of such request, order or requirement so that Disclosing Party may have the opportunity to contest the disclosure, including seeking a protective order, or waive Recipient’s compliance with this Agreement. \n\nHypothesis: Receiving Party may acquire information similar to Confidential Information from a third party.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_229",
+      "text": "NDA Excerpt:\nThe confidentiality and non-disclosure obligations of the previous paragraphs shall not apply if, and to the extent that: the RECEIVING PARTY can prove that the CONFIDENTIAL INFORMATION was known to the RECEIVING PARTY prior to its receipt from the DISCLOSING PARTY  (ii) the CONFIDENTIAL INFORMATION is or becomes part of the public domain other than by the fault of the RECEIVING PARTY; or  (iii) the CONFIDENTIAL INFORMATION is rightfully disclosed to the RECEIVING PARTY by a third party that is legally free to disclose such CONFIDENTIAL INFORMATION.\n\nHypothesis: Receiving Party shall not reverse engineer any objects which embody Disclosing Party's Confidential Information.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_063",
+      "text": "NDA Excerpt:\nDisclosing Party may serve written request on Recipient for return or destruction of its Confidential Information at any time up to six (6) months after the termination or expiry of this Agreement and Recipient shall, within thirty (30) days of such request or termination, return to the Disclosing Party (or its designees) or certify as destroyed all Confidential Information, in whatever form, including written or electronically recorded information and all copies thereof (other than copies retained in automatic back-up and archive systems), provided however that Recipient shall be entitled to retain one copy of the Confidential Information with its legal counsel or other appropriate corporate representative to evidence the exchange of information hereunder and in connection with legal or statutory requirements. \n\nHypothesis: Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_039",
+      "text": "NDA Excerpt:\n4. The undertakings in clauses 2 and 3 above apply to all of the information disclosed by the Discloser to the Recipient, regardless of the way or form in which it is disclosed or recorded but they do not apply to:\n\nHypothesis: Confidential Information may include verbally conveyed information.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_117",
+      "text": "NDA Excerpt:\nReceiver may disclose Confidential Information if the same: (a) was generally available at the time it was disclosed other than as a result of a disclosure made by Receiver; (b) was known to the Receiver at the time it received such information, as evidenced by contemporaneous documentation in Receiver’s files; (c) is disclosed with the prior written approval of VIDAR; (d) becomes known to Receiver on a non-confidential basis from a source other than VIDAR without breach of this Agreement by Receiver;\n\nHypothesis: Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_035",
+      "text": "NDA Excerpt:\n4. The undertakings in clauses 2 and 3 above apply to all of the information disclosed by the Discloser to the Recipient, regardless of the way or form in which it is disclosed or recorded but they do not apply to:\n\nHypothesis: All Confidential Information shall be expressly identified by the Disclosing Party.",
+      "gold": "CONTRADICTION",
+      "rules": [
+        "cnli_0"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_215",
+      "text": "NDA Excerpt:\n1. For the purposes of this Agreement, Information means information relating to one party which is made available by such party to the other party for the Business Purpose, including but not limited to technical documentation, analyses, studies, knowledge and samples but excluding Information which: I. is publicly available or becomes publicly available (other than as a result of disclosure by the Receiving Party or any other person contrary to the terms of this Agreement; or II. was available (as can be demonstrated by the Receiving Party's written records or other reasonable evidence) to the Receiving Party or another person to whom it is furnished hereunder free of any restriction as to its use or disclosure prior to its being so furnished; or III. becomes available to the Receiving Party (as can be demonstrated by the Receiving Party´s written records or other reasonable evidence) from a source other than the Disclosing Party, which source is not bound by any obligation of confidentiality to the Disclosing Party in relation to such Information; or iv. is independently developed \n\nHypothesis: Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_166",
+      "text": "NDA Excerpt:\n3.5. \"Confidential information\" means any information of whatever form relating to the Project or Discloser or any of its Affiliates or Clients, supplied or made available by Discloser or on its behalf to recipient or Recipient Representatives, copies of any such information regardless of whether such information is identified as confidential or not; and information regarding:\n\nHypothesis: All Confidential Information shall be expressly identified by the Disclosing Party.",
+      "gold": "CONTRADICTION",
+      "rules": [
+        "cnli_0"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_005",
+      "text": "NDA Excerpt:\nFor purposes of this Agreement, \"Confidential Information\" means any data or information that is proprietary to the Parties and not generally known to the public, whether in tangible or intangible form, whenever and however disclosed, including but not limited to:\n\nHypothesis: All Confidential Information shall be expressly identified by the Disclosing Party.",
+      "gold": "CONTRADICTION",
+      "rules": [
+        "cnli_0"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    }
+  ],
+  "val": [],
+  "test": [
+    {
+      "id": "real_cnli_135",
+      "text": "NDA Excerpt:\n2.1. Confidential Information means all confidential information relating to the Purpose which the Disclosing Party or any of its Affiliates, discloses or makes available, to the Receiving Party or any of its Affiliates, before, on or after the Effective Date.  This includes: a) the fact that discussions and negotiations are taking place concerning the Purpose and the status of those discussions and negotiations; b) the terms of this Agreement; c) all confidential or proprietary information relating to: the business, affairs, customers, clients, suppliers, plans, business opportunities, finances, pricing, operations, processes, product information, techniques, know-how, technical information, design, trade secrets and findings or analysis derived from Confidential Information, whether in tangible or intangible form.\n\nHypothesis: Confidential Information shall only include technical information.",
+      "gold": "CONTRADICTION",
+      "rules": [
+        "cnli_0"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_118",
+      "text": "NDA Excerpt:\nI acknowledge that The Business Partnership has provided, and/or has agreed to provide in the future, to me information of a confidential or proprietary nature (the Confidential Information) Confidential Information shall mean any information or data relating to any clients of The Business Partnership business or affairs disclosed whether in writing, orally or by any other means. \n\nHypothesis: Confidential Information shall only include technical information.",
+      "gold": "CONTRADICTION",
+      "rules": [
+        "cnli_0"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_037",
+      "text": "NDA Excerpt:\nIf Recipient is requested, ordered or required by a regulatory agency or any other government authority or a court to disclose any Confidential Information, Recipient shall promptly notify Disclosing Party of such request, order or requirement so that Disclosing Party may have the opportunity to contest the disclosure, including seeking a protective order, or waive Recipient’s compliance with this Agreement. \n\nHypothesis: Receiving Party may independently develop information similar to Confidential Information.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_138",
+      "text": "NDA Excerpt:\n5.1. Upon the Disclosing Party’s written request, the Receiving Party shall (as requested by the Disclosing Party) either return to the Disclosing Party or destroy (provided that any such destruction shall be confirmed in writing by the Receiving Party) all Confidential Information of the Disclosing Party including all copies, reproductions, notes, extracts and summaries which include, reflect, incorporate or otherwise contain the Disclosing Party’s Confidential Information whether in tangible form or otherwise, such as electronic mail or computer files. 5.2. Clause 5.1 of this Agreement shall not apply to: a) Confidential Information held electronically in archive or back-up systems which are not otherwise reasonably retrievable by the Representatives of the Receiving Party or its Affiliates; or b) Copies of Confidential Information which must be retained by the Receiving Party pursuant to applicable law. 5.3. The provisions of this Agreement shall continue to apply to any documents and materials retained by the Receiving Party pursuant to clause 5.2 of this Agreement.\n\nHypothesis: Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_119",
+      "text": "NDA Excerpt:\nReceiver shall:  (i) hold the Confidential Information in strict confidence;  (ii) use the Confidential Information only for the purposes as expressly directed by VIDAR; and \n\nHypothesis: All Confidential Information shall be expressly identified by the Disclosing Party.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_062",
+      "text": "NDA Excerpt:\nThe Disclosee will procure that prior to the disclosure to any other person (including any professional advisor) of any Confidential Information, such other person is made aware of the provisions of this Agreement and the fact that the Disclosee will be liable.\n\nHypothesis: Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_169",
+      "text": "NDA Excerpt:\n8.1.2. Clause 8.1 shall not apply to Confidential Information which  i) must be stored by Recipient according to provisions of mandatory law or  ii) was made as a matter of routine backup provided that such Confidential Information and copies thereof shall be subject to an indefinite confidential obligation according to the terms and conditions set forth herein until returned and/or destroyed, as the case may be. 9. OTHER PROVISIONS\n\nHypothesis: Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_222",
+      "text": "NDA Excerpt:\n1. For the purposes of this Agreement, Information means information relating to one party which is made available by such party to the other party for the Business Purpose, including but not limited to technical documentation, analyses, studies, knowledge and samples but excluding Information which: I. is publicly available or becomes publicly available (other than as a result of disclosure by the Receiving Party or any other person contrary to the terms of this Agreement; or II. was available (as can be demonstrated by the Receiving Party's written records or other reasonable evidence) to the Receiving Party or another person to whom it is furnished hereunder free of any restriction as to its use or disclosure prior to its being so furnished; or III. becomes available to the Receiving Party (as can be demonstrated by the Receiving Party´s written records or other reasonable evidence) from a source other than the Disclosing Party, which source is not bound by any obligation of confidentiality to the Disclosing Party in relation to such Information; or iv. is independently developed \n\nHypothesis: Receiving Party shall not solicit some of Disclosing Party's representatives.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_225",
+      "text": "NDA Excerpt:\nIn the event that the RECEIVING PARTY is requested or required (by oral questions, interrogatories, requests for information or documents in legal proceedings, subpoena, civil investigative demand or other similar process) to disclose any of the CONFIDENTIAL INFORMATION, the RECEIVING PARTY shall provide the DISCLOSING PARTY with prompt written notice of any such request or requirement so that the DISCLOSING PARTY may seek a protective order or other appropriate remedy or waive compliance with the provisions of this Agreement. \n\nHypothesis: Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_128",
+      "text": "NDA Excerpt:\nReceiver may disclose Confidential Information if the same: (a) was generally available at the time it was disclosed other than as a result of a disclosure made by Receiver; (b) was known to the Receiver at the time it received such information, as evidenced by contemporaneous documentation in Receiver’s files; (c) is disclosed with the prior written approval of VIDAR; (d) becomes known to Receiver on a non-confidential basis from a source other than VIDAR without breach of this Agreement by Receiver; (e) is disclosed to a third party by VIDAR without restrictions against non-disclosure similar to those contained in this Agreement; (f) is disclosed pursuant to the order or requirement of a court; administrative agency, or other government body, provided Receiver takes all reasonable steps to keep the Confidential Information from becoming part of public records; or (g) is hereafter independently developed by Receiver without the aid, application or use of any Confidential Information;\n\nHypothesis: Receiving Party may acquire information similar to Confidential Information from a third party.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_103",
+      "text": "NDA Excerpt:\nThe term “Confidential Information” means any and all tangible and intangible information disclosed to Receiver in oral, written, graphic, recorded, photographic, any machine-readable or in any other medium or form relating to the intellectual property, management, operations, products, inventions, suppliers, customers, financials of VIDAR or any present or contemplated project, contract or relationship between VIDAR and Receiver, including without limitation, any and all plans, Intellectual Property (defined below), know-how, computer programs, software (source and object code), algorithms, computer processing systems, techniques, methodologies, formulae, compilations of information, designs, drawings, schematics, analyses, evaluations, formulations, ingredients, samples, processes, machines, prototypes, mock-ups, product performance data, proposals, job notes, reports, records, specifications, manuals, supplier and customer lists and information, licenses, the prices it obtains or has obtained for the licensing of its software products and services, purchase and sales records, mark\n\nHypothesis: All Confidential Information shall be expressly identified by the Disclosing Party.",
+      "gold": "CONTRADICTION",
+      "rules": [
+        "cnli_0"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_160",
+      "text": "NDA Excerpt:\nSubject to the terms of the NDA the Receiving Party hereby undertakes to the Disclosing Party: a) that it shall treat the Confidential Information directly or indirectly disclosed to it by the Disclosing Party as strictly confidential and will not without obtaining the prior written consent of the Disclosing Party disclose any part of the Confidential Information to any third party, except where compelled by law or regulation; b) that it shall not make use of any part of the Confidential Information disclosed to it by the Disclosing Party, except for LOA purposes;\n\nHypothesis: Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_108",
+      "text": "NDA Excerpt:\n1. Disclosure: Recipient agrees not to disclose and the Discloser agrees to let the Recipient have the access to the Confidential Information as identified and reduced in writing or provided verbally or in any other way not reduced in writing at the time of such disclosure of the information.\n\nHypothesis: Receiving Party shall not solicit some of Disclosing Party's representatives.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_198",
+      "text": "NDA Excerpt:\n3.8. \"Representatives\" means, in relation to a Party to the extent involved in the Project,  (a) its Affiliates;  (b) its contractors / suppliers of any tier and  (c) all of the aforementioned entities' employees, directors, senior executives, professional advisors and consultants. 4. BACKGROUND 4.1. The Parties intend to engage in a Project/Projects where the Discloser will facilitate consultation(s) (in-person or remote, e.g. via telephone conference) between its Client and the Recipient (\"Subject-matter expert consultations\").  The Parties will as part of the Project disclose to each other certain non-public Confidential Information, subject to the terms and conditions set out in this Agreement, which both Parties hereby accept. 5. CONFIDENTIALITY AND RESTRICTED USE 5.1. Recipient shall: 5.1.1. hold Confidential Information in confidence and protect it by using at least the same degree of care, but no less than a reasonable degree of care, as Recipient uses to safeguard its own confidential or proprietary information of a like nature from unauthorized use, disclosure or disseminat\n\nHypothesis: Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_145",
+      "text": "NDA Excerpt:\n5.1. Upon the Disclosing Party’s written request, the Receiving Party shall (as requested by the Disclosing Party) either return to the Disclosing Party or destroy (provided that any such destruction shall be confirmed in writing by the Receiving Party) all Confidential Information of the Disclosing Party including all copies, reproductions, notes, extracts and summaries which include, reflect, incorporate or otherwise contain the Disclosing Party’s Confidential Information whether in tangible form or otherwise, such as electronic mail or computer files. 5.2. Clause 5.1 of this Agreement shall not apply to: a) Confidential Information held electronically in archive or back-up systems which are not otherwise reasonably retrievable by the Representatives of the Receiving Party or its Affiliates; or b) Copies of Confidential Information which must be retained by the Receiving Party pursuant to applicable law. 5.3. The provisions of this Agreement shall continue to apply to any documents and materials retained by the Receiving Party pursuant to clause 5.2 of this Agreement.\n\nHypothesis: Receiving Party shall not reverse engineer any objects which embody Disclosing Party's Confidential Information.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_049",
+      "text": "NDA Excerpt:\nIf Recipient is requested, ordered or required by a regulatory agency or any other government authority or a court to disclose any Confidential Information, Recipient shall promptly notify Disclosing Party of such request, order or requirement so that Disclosing Party may have the opportunity to contest the disclosure, including seeking a protective order, or waive Recipient’s compliance with this Agreement. \n\nHypothesis: Agreement shall not grant Receiving Party any right to Confidential Information.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_025",
+      "text": "NDA Excerpt:\nRecipient will not disclose or permit access to Confidential Information to contract workers, consultants or contractors of Recipient or its Affiliates unless authorized by Disclosing Party in writing and on condition that such persons are bound by obligations of confidentiality inuring to the benefit of Disclosing Party and its Affiliates at least as restrictive as these terms and conditions. \n\nHypothesis: Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+      "gold": "CONTRADICTION",
+      "rules": [
+        "cnli_0"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_220",
+      "text": "NDA Excerpt:\n2. Both Parties shall I. treat the Information with the same degree of care to avoid disclosure to any third party as is used with respect to the Receiving Party´s own Information of like importance which is to be kept confidential; Confidential II. keep the Information relating to the other party secret and confidential and not disclose any of it to any third person and only make it available to the Receiving Party´s executive board, directors, employees, advisers or subsidiaries and affiliates who need to know the same for the Purpose;\n\nHypothesis: Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_224",
+      "text": "NDA Excerpt:\nTangible forms of the CONFIDENTIAL INFORMATION shall not be copied, in whole or in part, without the prior written consent of the DISCLOSING PARTY.\n\nHypothesis: Receiving Party may create a copy of some Confidential Information in some circumstances.",
+      "gold": "CONTRADICTION",
+      "rules": [
+        "cnli_0"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_186",
+      "text": "NDA Excerpt:\n3.8. \"Representatives\" means, in relation to a Party to the extent involved in the Project,  (a) its Affiliates;  (b) its contractors / suppliers of any tier and  (c) all of the aforementioned entities' employees, directors, senior executives, professional advisors and consultants. 4. BACKGROUND 4.1. The Parties intend to engage in a Project/Projects where the Discloser will facilitate consultation(s) (in-person or remote, e.g. via telephone conference) between its Client and the Recipient (\"Subject-matter expert consultations\").  The Parties will as part of the Project disclose to each other certain non-public Confidential Information, subject to the terms and conditions set out in this Agreement, which both Parties hereby accept. 5. CONFIDENTIALITY AND RESTRICTED USE 5.1. Recipient shall: 5.1.1. hold Confidential Information in confidence and protect it by using at least the same degree of care, but no less than a reasonable degree of care, as Recipient uses to safeguard its own confidential or proprietary information of a like nature from unauthorized use, disclosure or disseminat\n\nHypothesis: Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_201",
+      "text": "NDA Excerpt:\nThe obligations accruing prior to termination as set forth herein, shall, however, survive the termination of this Agreement for a period of two years.\n\nHypothesis: Some obligations of Agreement may survive termination of Agreement.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_159",
+      "text": "NDA Excerpt:\nSubject to the terms of the NDA the Receiving Party hereby undertakes to the Disclosing Party: a) that it shall treat the Confidential Information directly or indirectly disclosed to it by the Disclosing Party as strictly confidential and will not without obtaining the prior written consent of the Disclosing Party disclose any part of the Confidential Information to any third party, except where compelled by law or regulation; b) that it shall not make use of any part of the Confidential Information disclosed to it by the Disclosing Party, except for LOA purposes; c) that it shall give access to the Confidential Information only,to those of its employees who need access to the Confidential Information for LOA purposes and will ensure that such employees adhere to the obligations and restrictions contained in the NDA;\n\nHypothesis: Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_073",
+      "text": "NDA Excerpt:\n1. The confidential, proprietary and trade secret information of the Disclosing Party (hereinafter \"Confidential Information\") provided hereunder is any and all information, in whatever form (including electronic data) that will be disclosed to facilitate the potential transaction of business (related to the provision of SAP Services to HRM) between the Parties, including, but not limited to, portions or parts of the November 1, 2012 Agreement (including any schedules or appendices) between the Province of Nova Scotia and IBM, each Party's disclosure of intellectual property, techniques, sketches, drawings, models, inventions, know-how, processes, apparatus, equipment, algorithms, software programs, software source documents, and formulae related to the current, future and proposed products, documents and services, research, experimental work, development, design details and specifications, engineering, financial information, procurement requirements, purchasing, manufacturing, licensing, sales or service customer lists, business forecasts, sales and merchandizing, and marketing plan\n\nHypothesis: Confidential Information may include verbally conveyed information.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_126",
+      "text": "NDA Excerpt:\nI agree that in respect of the Confidential Information received from The Business Partnership I will: Treat it as confidential and make no copies thereof not disclose it to any third party without the prior written consent of The Business Partnership and use it solely for the purpose as agreed between parties\n\nHypothesis: Receiving Party may create a copy of some Confidential Information in some circumstances.",
+      "gold": "CONTRADICTION",
+      "rules": [
+        "cnli_0"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_228",
+      "text": "NDA Excerpt:\nThe CONFIDENTIAL INFORMATION  shall be used by the RECEIVING PARTY solely for the purpose of discussing AG Projects’ services and products.\n\nHypothesis: Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_231",
+      "text": "NDA Excerpt:\nAll Confidential Information disclosed by the Disclosing Party to the Receiving Party is acknowledged by the Receiving Party – 4.1 to be proprietary to the Disclosing Party; and 4.2 not to confer any rights to the Receiving Party of whatever nature in the Confidential Information.\n\nHypothesis: Agreement shall not grant Receiving Party any right to Confidential Information.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_188",
+      "text": "NDA Excerpt:\n3.8. \"Representatives\" means, in relation to a Party to the extent involved in the Project,  (a) its Affiliates;  (b) its contractors / suppliers of any tier and  (c) all of the aforementioned entities' employees, directors, senior executives, professional advisors and consultants. 4. BACKGROUND 4.1. The Parties intend to engage in a Project/Projects where the Discloser will facilitate consultation(s) (in-person or remote, e.g. via telephone conference) between its Client and the Recipient (\"Subject-matter expert consultations\").  The Parties will as part of the Project disclose to each other certain non-public Confidential Information, subject to the terms and conditions set out in this Agreement, which both Parties hereby accept. 5. CONFIDENTIALITY AND RESTRICTED USE 5.1. Recipient shall: 5.1.1. hold Confidential Information in confidence and protect it by using at least the same degree of care, but no less than a reasonable degree of care, as Recipient uses to safeguard its own confidential or proprietary information of a like nature from unauthorized use, disclosure or disseminat\n\nHypothesis: Receiving Party shall not solicit some of Disclosing Party's representatives.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_052",
+      "text": "NDA Excerpt:\nDisclosing Party may serve written request on Recipient for return or destruction of its Confidential Information at any time up to six (6) months after the termination or expiry of this Agreement and Recipient shall, within thirty (30) days of such request or termination, return to the Disclosing Party (or its designees) or certify as destroyed all Confidential Information, in whatever form, including written or electronically recorded information and all copies thereof (other than copies retained in automatic back-up and archive systems), provided however that Recipient shall be entitled to retain one copy of the Confidential Information with its legal counsel or other appropriate corporate representative to evidence the exchange of information hereunder and in connection with legal or statutory requirements. \n\nHypothesis: All Confidential Information shall be expressly identified by the Disclosing Party.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_075",
+      "text": "NDA Excerpt:\nEach Party shall be responsible for any breach of this Agreement by such Party, its employees, agents, officials, representatives or consultants acting within the scope of their engagement or employment.\n\nHypothesis: Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_045",
+      "text": "NDA Excerpt:\nIf Recipient is requested, ordered or required by a regulatory agency or any other government authority or a court to disclose any Confidential Information, Recipient shall promptly notify Disclosing Party of such request, order or requirement so that Disclosing Party may have the opportunity to contest the disclosure, including seeking a protective order, or waive Recipient’s compliance with this Agreement. \n\nHypothesis: Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_065",
+      "text": "NDA Excerpt:\nIn the event this Agreement is terminated, and the Disclosing Party so requests, the Receiving Party shall promptly return or destroy (and certify destruction of) all Confidential Information which it received from the Disclosing Party along with all copies. \n\nHypothesis: Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_024",
+      "text": "NDA Excerpt:\ne. Return of Information. on a Party's request, the other Party shall return all Confidential Information of the requesting Party, except for that portion of such Confidential Information that may be found in analyses prepared by, or for, the returning Party (collectively, \"Analyses\"), and the returning Party and its Representatives shall not retain any copies of such Confidential Information except the returning Party may retain one copy of the Confidential Information as needed to comply with applicable law and/or returning Party's record retention policies. \n\nHypothesis: Receiving Party shall not solicit some of Disclosing Party's representatives.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_090",
+      "text": "NDA Excerpt:\n1. Disclosure: Recipient agrees not to disclose and the Discloser agrees to let the Recipient have the access to the Confidential Information as identified and reduced in writing or provided verbally or in any other way not reduced in writing at the time of such disclosure of the information.\n\nHypothesis: Confidential Information may include verbally conveyed information.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_122",
+      "text": "NDA Excerpt:\nReceiver may disclose Confidential Information if the same: (a) was generally available at the time it was disclosed other than as a result of a disclosure made by Receiver; (b) was known to the Receiver at the time it received such information, as evidenced by contemporaneous documentation in Receiver’s files; (c) is disclosed with the prior written approval of VIDAR; (d) becomes known to Receiver on a non-confidential basis from a source other than VIDAR without breach of this Agreement by Receiver; (e) is disclosed to a third party by VIDAR without restrictions against non-disclosure similar to those contained in this Agreement; (f) is disclosed pursuant to the order or requirement of a court; administrative agency, or other government body, provided Receiver takes all reasonable steps to keep the Confidential Information from becoming part of public records; or (g) is hereafter independently developed by Receiver without the aid, application or use of any Confidential Information;\n\nHypothesis: Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_074",
+      "text": "NDA Excerpt:\nIn the event that the Disclosee or any of its Representatives becomes legally compelled to disclose any of the Confidential Information to a regulatory authority or to any other entity or third party, the Disclosee shall immediately notify the Sellers before disclosing such Confidential Information, so that the Sellers may seek a protective order or other appropriate remedy, without prejudice to the Disclosee’s remedies under this Agreement.\n\nHypothesis: Receiving Party shall not solicit some of Disclosing Party's representatives.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_041",
+      "text": "NDA Excerpt:\nIf Recipient is requested, ordered or required by a regulatory agency or any other government authority or a court to disclose any Confidential Information, Recipient shall promptly notify Disclosing Party of such request, order or requirement so that Disclosing Party may have the opportunity to contest the disclosure, including seeking a protective order, or waive Recipient’s compliance with this Agreement. \n\nHypothesis: Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_004",
+      "text": "NDA Excerpt:\nFor purposes of this Agreement, \"Confidential Information\" means any data or information that is proprietary to the Parties and not generally known to the public, whether in tangible or intangible form, whenever and however disclosed, including but not limited to: a. the documents described in the Whereas clause above; b. Critical Infrastructure Information (CII) or Bulk Electric System Information (BCSI) or Security Sensitive Information (SSI) classified by JEA c. Protected Health Information in both physical and electronic form (PHI and ePHI) d. Personal Identifiable Information (PII) e. any protected, non-public information concerning the design or operation of present or future critical infrastructure; f. any information that could be used to compromise or expose the vulnerability of the Parties Cyber systems, processes, programs data, communications, energy and operations systems or structures; g. any Copyright application code, source code, technical design (not released for open use), trade secret, scientific or technical information, invention, design, process, procedure, for\n\nHypothesis: Confidential Information shall only include technical information.",
+      "gold": "CONTRADICTION",
+      "rules": [
+        "cnli_0"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_106",
+      "text": "NDA Excerpt:\n1. Disclosure: Recipient agrees not to disclose and the Discloser agrees to let the Recipient have the access to the Confidential Information as identified and reduced in writing or provided verbally or in any other way not reduced in writing at the time of such disclosure of the information.\n\nHypothesis: Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_150",
+      "text": "NDA Excerpt:\nConfidential Information - information of whatever kind and in whatever form contained (and includes in particular but without prejudice to the generality of the foregoing, documents, drawings, computerized information, films, tapes, specifications, designs, models, equipment or data of any kind) which is clearly identified by the Disclosing Party as confidential by an appropriate legend or if orally disclosed then upon disclosure or within 30 days of such oral disclosure identified in writing by the Disclosing Party as confidential.\n\nHypothesis: All Confidential Information shall be expressly identified by the Disclosing Party.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_143",
+      "text": "NDA Excerpt:\n2.2. Confidential Information does not include information which: a) which is or subsequently becomes public knowledge or publicly available through no fault of the Receiving Party; or b) which is known by the Receiving Party prior to the time of receipt, as evidenced by its written records; or c) which is lawfully obtained by the Receiving Party from a third party and is not subject to a similar restriction on disclosure;\n\nHypothesis: Receiving Party may acquire information similar to Confidential Information from a third party.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_078",
+      "text": "NDA Excerpt:\n2. The term Confidential Information shall not include information, which is: (a) in the public domain other than by a breach of this Agreement by the Receiving Party; or (b) rightfully received from a third party with no duty of confidentiality; or\n\nHypothesis: Receiving Party may acquire information similar to Confidential Information from a third party.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_064",
+      "text": "NDA Excerpt:\nIn the event that the Disclosee or any of its Representatives becomes legally compelled to disclose any of the Confidential Information to a regulatory authority or to any other entity or third party, the Disclosee shall immediately notify the Sellers before disclosing such Confidential Information, so that the Sellers may seek a protective order or other appropriate remedy, without prejudice to the Disclosee’s remedies under this Agreement.\n\nHypothesis: Receiving Party shall not reverse engineer any objects which embody Disclosing Party's Confidential Information.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_086",
+      "text": "NDA Excerpt:\n1. Disclosure: Recipient agrees not to disclose and the Discloser agrees to let the Recipient have the access to the Confidential Information as identified and reduced in writing or provided verbally or in any other way not reduced in writing at the time of such disclosure of the information.\n\nHypothesis: All Confidential Information shall be expressly identified by the Disclosing Party.",
+      "gold": "CONTRADICTION",
+      "rules": [
+        "cnli_0"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_102",
+      "text": "NDA Excerpt:\nThe term “Confidential Information” means any and all tangible and intangible information disclosed to Receiver in oral, written, graphic, recorded, photographic, any machine-readable or in any other medium or form relating to the intellectual property, management, operations, products, inventions, suppliers, customers, financials of VIDAR or any present or contemplated project, contract or relationship between VIDAR and Receiver, including without limitation, any and all plans, Intellectual Property (defined below), know-how, computer programs, software (source and object code), algorithms, computer processing systems, techniques, methodologies, formulae, compilations of information, designs, drawings, schematics, analyses, evaluations, formulations, ingredients, samples, processes, machines, prototypes, mock-ups, product performance data, proposals, job notes, reports, records, specifications, manuals, supplier and customer lists and information, licenses, the prices it obtains or has obtained for the licensing of its software products and services, purchase and sales records, mark\n\nHypothesis: Confidential Information shall only include technical information.",
+      "gold": "CONTRADICTION",
+      "rules": [
+        "cnli_0"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_010",
+      "text": "NDA Excerpt:\nIn the event that a receiving party or its Associates is or becomes legally compelled under applicable law, regulation or securities exchange listing agreement, or by a competent governmental, administrative or regulatory authority or in a proceeding before a court, arbitrator or administrative agency, whether or not as a result of a Transaction to which the Company has consented, to disclose any portion of the Confidential Information of a disclosing party, that discussions or negotiations between the parties hereto are taking place or have taken place, or any of the terms, conditions or other facts with respect to a Transaction, including the status thereof, the receiving party will, and will direct its  Associates to, provide the disclosing party with prompt written notice (unless prohibited by law) of such legal compulsion, and shall delay disclosure, if and to the extent permitted or practicable, until the disclaiming party has had an opportunity to seek a protective order or other appropriate remedy or to waive compliance by the receiving party and/or its Associates with the re\n\nHypothesis: Receiving Party shall not solicit some of Disclosing Party's representatives.",
+      "gold": "NOT_MENTIONED",
+      "rules": [
+        "cnli_2"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_058",
+      "text": "NDA Excerpt:\nThe Disclosee will procure that prior to the disclosure to any other person (including any professional advisor) of any Confidential Information, such other person is made aware of the provisions of this Agreement and the fact that the Disclosee will be liable.\n\nHypothesis: Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_182",
+      "text": "NDA Excerpt:\nConﬁdential Information means:- (a) information relating to the Disclosing Party regarding its business, partners, customers or ﬁnancial aﬀairs (including details relating to any software the copyright in respect of which is vested in the Disclosing Party) which is obtained by the Receiving Party, either before or after this undertaking is entered into and either in writing or orally from or pursuant to the discussions with the Personnel of the Disclosing Party; (b) those portions of analyses, compilations, studies, reports and other documents prepared by the Disclosing Party which contain or otherwise reﬂect or are generated from any such information as is speciﬁed in paragraph  (a) above; (c) information of a commercially sensitive nature relating to the Disclosing Party obtained by observation during any visits to the Disclosing Party’s premises but subject always to the proviso set out in clause.\n\nHypothesis: Confidential Information shall only include technical information.",
+      "gold": "CONTRADICTION",
+      "rules": [
+        "cnli_0"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_149",
+      "text": "NDA Excerpt:\nConfidential Information - information of whatever kind and in whatever form contained (and includes in particular but without prejudice to the generality of the foregoing, documents, drawings, computerized information, films, tapes, specifications, designs, models, equipment or data of any kind) which is clearly identified by the Disclosing Party as confidential by an appropriate legend or if orally disclosed then upon disclosure or within 30 days of such oral disclosure identified in writing by the Disclosing Party as confidential.\n\nHypothesis: Confidential Information shall only include technical information.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_233",
+      "text": "NDA Excerpt:\n1.2.2 “Confidential Information” means any confidential information, documentation or data of whatever nature relating to a Party or its subsidiaries which may have been or which may be obtained by or disclosed to the other Party during the course of its relationship with such Party, whether in writing, in electronic form or pursuant to discussions, including without limitation: trade secrets, know-how, marketing and advertising strategies, strategic objectives, planning or ideas, research, business activities, business relationships, products or proposed products, proposals, pricing details, strategies, customer and client details, schematics, software, computer programmes and technology, operating procedures and methodologies, designs, drawings, functional and technical requirements and specifications and any other technical, business, financial or market information or any other information which may reasonably be regarded as being confidential and of a proprietary nature to such Party or any of its subsidiaries or holding companies and;\n\nHypothesis: Confidential Information shall only include technical information.",
+      "gold": "CONTRADICTION",
+      "rules": [
+        "cnli_0"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    },
+    {
+      "id": "real_cnli_080",
+      "text": "NDA Excerpt:\n3. The Receiving Party agrees that Confidential Information shall be used only for the purposes of facilitating the business relationship between the Parties. \n\nHypothesis: Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+      "gold": "ENTAILMENT",
+      "rules": [
+        "cnli_1"
+      ],
+      "nl_hint": "Check strict textual entailment vs unstated assumptions (do not conflate silence with contradiction or entailment)."
+    }
+  ],
+  "dev_rule_counts": {
+    "ENTAILMENT": 8,
+    "NOT_MENTIONED": 10,
+    "CONTRADICTION": 6
+  },
+  "test_rule_counts": {
+    "CONTRADICTION": 11,
+    "NOT_MENTIONED": 20,
+    "ENTAILMENT": 19
+  }
+}

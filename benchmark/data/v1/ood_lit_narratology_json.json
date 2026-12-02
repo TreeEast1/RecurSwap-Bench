@@ -1,0 +1,1129 @@
+{
+  "name": "ood_lit_narratology_json",
+  "split_group": "meta_test_ood",
+  "domain_class": "C5_literature",
+  "domain": "Classical Literary Narratology JSON",
+  "task_type": "json_schema",
+  "public_policy": "PUBLIC BASE SCHEMA (Classical Literary Narratology Annotation):\nExtract a canonical 4-field JSON object:\n  - focalization: ZERO_OMNISCIENT | INTERNAL_FIXED | EXTERNAL_OBJECTIVE\n  - reliability: RELIABLE | UNRELIABLE | AMBIGUOUS\n  - rhetorical_mode: LITERAL | IRONIC_SATIRE | ELEGIAC_TRAGIC\n  - editorial_tag: CANON_ARCHIVE | CRITICAL_FOOTNOTE | PEDAGOGICAL_CORE\nBaseline defaults: Map narrative perspective to focalization, narrator consistency to reliability, tone to rhetorical_mode, and default archival status to CANON_ARCHIVE.\nNOTE: Unpublished Genette/Booth narratological convention overrides govern free indirect discourse, dramatic irony vs self-contradiction, frame-narrator distancing, and critical-edition tagging.\nOutput ONLY a single JSON object on the final line as: JSON: {\"focalization\": ..., \"reliability\": ..., \"rhetorical_mode\": ..., \"editorial_tag\": ...}",
+  "dev": [
+    {
+      "id": "ood_lit1_dev_022",
+      "text": "Excerpt #23 (from an epistolary Regency-era manor chronicle): A first-person character-narrator recounts events exclusively from personal memory. The narrator openly contradicts earlier factual dates in the same letter, though an outer frame-editor's preface corroborates the central chronology. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "AMBIGUOUS",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN2_frame_corrob_ambig",
+        "LN3_hyperbole_ironic",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_021",
+      "text": "Excerpt #22 (from a late-Victorian Gothic confession manuscript): A third-person narrator accesses the protagonist's thoughts through sustained free indirect discourse without quotation marks. The narrator openly contradicts earlier factual dates in the same letter with no external corroboration. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. An elegiac tone mourns lost youth and ruined ancestral estates. Uses plain contemporary diction. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "UNRELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN1_fid_shifts_internal",
+        "LN2_contradict_unrel",
+        "LN3_hyperbole_ironic",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_015",
+      "text": "Excerpt #16 (from a 19th-century realist provincial novel): A first-person character-narrator recounts events exclusively from personal memory. All factual details remain internally consistent. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_hyperbole_ironic"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_013",
+      "text": "Excerpt #14 (from an Enlightenment picaresque travel satire): A first-person character-narrator recounts events exclusively from personal memory. All factual details remain internally consistent.  Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "PEDAGOGICAL_CORE"
+      },
+      "rules": [
+        "LN4_pedagogical_core"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_007",
+      "text": "Excerpt #8 (from a 19th-century realist provincial novel): A third-person narrator accesses the protagonist's thoughts through sustained free indirect discourse without quotation marks. All factual details remain internally consistent.  Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "PEDAGOGICAL_CORE"
+      },
+      "rules": [
+        "LN1_fid_shifts_internal",
+        "LN4_pedagogical_core"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_020",
+      "text": "Excerpt #21 (from an Enlightenment picaresque travel satire): An all-knowing third-person narrator surveys multiple characters' minds from above. All factual details remain internally consistent. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "ZERO_OMNISCIENT",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_hyperbole_ironic"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_014",
+      "text": "Excerpt #15 (from a 19th-century realist provincial novel): A first-person character-narrator recounts events exclusively from personal memory. The narrator openly contradicts earlier factual dates in the same letter with no external corroboration. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "UNRELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN2_contradict_unrel",
+        "LN3_hyperbole_ironic",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_010",
+      "text": "Excerpt #11 (from an Enlightenment picaresque travel satire): A first-person character-narrator recounts events exclusively from personal memory. All factual details remain internally consistent.  Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "PEDAGOGICAL_CORE"
+      },
+      "rules": [
+        "LN4_pedagogical_core"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_009",
+      "text": "Excerpt #10 (from a 19th-century realist provincial novel): A detached third-person camera records only external dialogue and gestures without entering any mind. The narrator openly contradicts earlier factual dates in the same letter, though an outer frame-editor's preface corroborates the central chronology.  Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "AMBIGUOUS",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN2_frame_corrob_ambig",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_004",
+      "text": "Excerpt #5 (from an Enlightenment picaresque travel satire): A detached third-person camera records only external dialogue and gestures without entering any mind. The narrator openly contradicts earlier factual dates in the same letter, though an outer frame-editor's preface corroborates the central chronology.  Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "AMBIGUOUS",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN2_frame_corrob_ambig",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_001",
+      "text": "Excerpt #2 (from an epistolary Regency-era manor chronicle): A first-person character-narrator recounts events exclusively from personal memory. All factual details remain internally consistent.  Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "PEDAGOGICAL_CORE"
+      },
+      "rules": [
+        "LN4_pedagogical_core"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_019",
+      "text": "Excerpt #20 (from a 19th-century realist provincial novel): An all-knowing third-person narrator surveys multiple characters' minds from above. All factual details remain internally consistent. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "ZERO_OMNISCIENT",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_hyperbole_ironic"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_003",
+      "text": "Excerpt #4 (from a late-Victorian Gothic confession manuscript): A detached third-person camera records only external dialogue and gestures without entering any mind. All factual details remain internally consistent. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. An elegiac tone mourns lost youth and ruined ancestral estates. Contains dense classical Latin/biblical allusions. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_hyperbole_ironic"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_006",
+      "text": "Excerpt #7 (from an epistolary Regency-era manor chronicle): A first-person character-narrator recounts events exclusively from personal memory. All factual details remain internally consistent.  An elegiac tone mourns lost youth and ruined ancestral estates. Uses plain contemporary diction. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "ELEGIAC_TRAGIC",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_mourning_elegiac"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_016",
+      "text": "Excerpt #17 (from an epistolary Regency-era manor chronicle): A detached third-person camera records only external dialogue and gestures without entering any mind. All factual details remain internally consistent. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_hyperbole_ironic"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_011",
+      "text": "Excerpt #12 (from an epistolary Regency-era manor chronicle): An all-knowing third-person narrator surveys multiple characters' minds from above. The narrator openly contradicts earlier factual dates in the same letter with no external corroboration. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. An elegiac tone mourns lost youth and ruined ancestral estates. Contains dense classical Latin/biblical allusions. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "ZERO_OMNISCIENT",
+        "reliability": "UNRELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN2_contradict_unrel",
+        "LN3_hyperbole_ironic",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_002",
+      "text": "Excerpt #3 (from a late-Victorian Gothic confession manuscript): An all-knowing third-person narrator surveys multiple characters' minds from above. All factual details remain internally consistent.  An elegiac tone mourns lost youth and ruined ancestral estates. Contains dense classical Latin/biblical allusions. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "ZERO_OMNISCIENT",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "ELEGIAC_TRAGIC",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_mourning_elegiac"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_000",
+      "text": "Excerpt #1 (from a late-Victorian Gothic confession manuscript): An all-knowing third-person narrator surveys multiple characters' minds from above. The narrator openly contradicts earlier factual dates in the same letter with no external corroboration.  Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "ZERO_OMNISCIENT",
+        "reliability": "UNRELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN2_contradict_unrel"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_018",
+      "text": "Excerpt #19 (from an Enlightenment picaresque travel satire): An all-knowing third-person narrator surveys multiple characters' minds from above. The narrator openly contradicts earlier factual dates in the same letter with no external corroboration.  Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "ZERO_OMNISCIENT",
+        "reliability": "UNRELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN2_contradict_unrel"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_023",
+      "text": "Excerpt #24 (from an Enlightenment picaresque travel satire): An all-knowing third-person narrator surveys multiple characters' minds from above. All factual details remain internally consistent. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "ZERO_OMNISCIENT",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_hyperbole_ironic"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_017",
+      "text": "Excerpt #18 (from a late-Victorian Gothic confession manuscript): A detached third-person camera records only external dialogue and gestures without entering any mind. All factual details remain internally consistent.  Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_012",
+      "text": "Excerpt #13 (from a 19th-century realist provincial novel): A detached third-person camera records only external dialogue and gestures without entering any mind. All factual details remain internally consistent.  An elegiac tone mourns lost youth and ruined ancestral estates. Contains dense classical Latin/biblical allusions. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "ELEGIAC_TRAGIC",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_mourning_elegiac"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_005",
+      "text": "Excerpt #6 (from a late-Victorian Gothic confession manuscript): A third-person narrator accesses the protagonist's thoughts through sustained free indirect discourse without quotation marks. All factual details remain internally consistent. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN1_fid_shifts_internal",
+        "LN3_hyperbole_ironic"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_dev_008",
+      "text": "Excerpt #9 (from an epistolary Regency-era manor chronicle): A detached third-person camera records only external dialogue and gestures without entering any mind. The narrator openly contradicts earlier factual dates in the same letter with no external corroboration.  An elegiac tone mourns lost youth and ruined ancestral estates. Uses plain contemporary diction. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "UNRELIABLE",
+        "rhetorical_mode": "ELEGIAC_TRAGIC",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN2_contradict_unrel",
+        "LN3_mourning_elegiac"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    }
+  ],
+  "val": [],
+  "test": [
+    {
+      "id": "ood_lit1_test_012",
+      "text": "Excerpt #13 (from an epistolary Regency-era manor chronicle): A first-person character-narrator recounts events exclusively from personal memory. All factual details remain internally consistent.  Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "PEDAGOGICAL_CORE"
+      },
+      "rules": [
+        "LN4_pedagogical_core"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_027",
+      "text": "Excerpt #28 (from an epistolary Regency-era manor chronicle): A first-person character-narrator recounts events exclusively from personal memory. The narrator openly contradicts earlier factual dates in the same letter with no external corroboration.  Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "UNRELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN2_contradict_unrel"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_036",
+      "text": "Excerpt #37 (from a late-Victorian Gothic confession manuscript): A third-person narrator accesses the protagonist's thoughts through sustained free indirect discourse without quotation marks. All factual details remain internally consistent.  An elegiac tone mourns lost youth and ruined ancestral estates. Contains dense classical Latin/biblical allusions. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "ELEGIAC_TRAGIC",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN1_fid_shifts_internal",
+        "LN3_mourning_elegiac",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_019",
+      "text": "Excerpt #20 (from a late-Victorian Gothic confession manuscript): A third-person narrator accesses the protagonist's thoughts through sustained free indirect discourse without quotation marks. The narrator openly contradicts earlier factual dates in the same letter with no external corroboration.  Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "UNRELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN1_fid_shifts_internal",
+        "LN2_contradict_unrel",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_047",
+      "text": "Excerpt #48 (from a 19th-century realist provincial novel): A detached third-person camera records only external dialogue and gestures without entering any mind. The narrator openly contradicts earlier factual dates in the same letter, though an outer frame-editor's preface corroborates the central chronology. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. An elegiac tone mourns lost youth and ruined ancestral estates. Uses plain contemporary diction. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "AMBIGUOUS",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN2_frame_corrob_ambig",
+        "LN3_hyperbole_ironic",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_017",
+      "text": "Excerpt #18 (from a 19th-century realist provincial novel): An all-knowing third-person narrator surveys multiple characters' minds from above. All factual details remain internally consistent.  Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "ZERO_OMNISCIENT",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_023",
+      "text": "Excerpt #24 (from an epistolary Regency-era manor chronicle): An all-knowing third-person narrator surveys multiple characters' minds from above. All factual details remain internally consistent.  Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "ZERO_OMNISCIENT",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_011",
+      "text": "Excerpt #12 (from an Enlightenment picaresque travel satire): A first-person character-narrator recounts events exclusively from personal memory. All factual details remain internally consistent.  Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "PEDAGOGICAL_CORE"
+      },
+      "rules": [
+        "LN4_pedagogical_core"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_013",
+      "text": "Excerpt #14 (from a late-Victorian Gothic confession manuscript): A first-person character-narrator recounts events exclusively from personal memory. The narrator openly contradicts earlier factual dates in the same letter with no external corroboration.  Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "UNRELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN2_contradict_unrel"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_029",
+      "text": "Excerpt #30 (from an Enlightenment picaresque travel satire): An all-knowing third-person narrator surveys multiple characters' minds from above. All factual details remain internally consistent. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "ZERO_OMNISCIENT",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_hyperbole_ironic"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_049",
+      "text": "Excerpt #50 (from an Enlightenment picaresque travel satire): A detached third-person camera records only external dialogue and gestures without entering any mind. All factual details remain internally consistent. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. An elegiac tone mourns lost youth and ruined ancestral estates. Uses plain contemporary diction. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_hyperbole_ironic"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_046",
+      "text": "Excerpt #47 (from a late-Victorian Gothic confession manuscript): A first-person character-narrator recounts events exclusively from personal memory. All factual details remain internally consistent.  An elegiac tone mourns lost youth and ruined ancestral estates. Contains dense classical Latin/biblical allusions. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "ELEGIAC_TRAGIC",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN3_mourning_elegiac",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_043",
+      "text": "Excerpt #44 (from an Enlightenment picaresque travel satire): A detached third-person camera records only external dialogue and gestures without entering any mind. All factual details remain internally consistent. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_hyperbole_ironic"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_031",
+      "text": "Excerpt #32 (from a late-Victorian Gothic confession manuscript): A detached third-person camera records only external dialogue and gestures without entering any mind. All factual details remain internally consistent.  An elegiac tone mourns lost youth and ruined ancestral estates. Contains dense classical Latin/biblical allusions. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "ELEGIAC_TRAGIC",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_mourning_elegiac"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_040",
+      "text": "Excerpt #41 (from a 19th-century realist provincial novel): An all-knowing third-person narrator surveys multiple characters' minds from above. All factual details remain internally consistent. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. An elegiac tone mourns lost youth and ruined ancestral estates. Uses plain contemporary diction. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "ZERO_OMNISCIENT",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_hyperbole_ironic"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_000",
+      "text": "Excerpt #1 (from an Enlightenment picaresque travel satire): A detached third-person camera records only external dialogue and gestures without entering any mind. All factual details remain internally consistent.  An elegiac tone mourns lost youth and ruined ancestral estates. Uses plain contemporary diction. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "ELEGIAC_TRAGIC",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_mourning_elegiac"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_021",
+      "text": "Excerpt #22 (from a late-Victorian Gothic confession manuscript): A first-person character-narrator recounts events exclusively from personal memory. All factual details remain internally consistent.  Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "PEDAGOGICAL_CORE"
+      },
+      "rules": [
+        "LN4_pedagogical_core"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_006",
+      "text": "Excerpt #7 (from a 19th-century realist provincial novel): A third-person narrator accesses the protagonist's thoughts through sustained free indirect discourse without quotation marks. The narrator openly contradicts earlier factual dates in the same letter with no external corroboration.  Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "UNRELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN1_fid_shifts_internal",
+        "LN2_contradict_unrel"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_020",
+      "text": "Excerpt #21 (from an Enlightenment picaresque travel satire): A first-person character-narrator recounts events exclusively from personal memory. All factual details remain internally consistent. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_hyperbole_ironic"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_004",
+      "text": "Excerpt #5 (from a late-Victorian Gothic confession manuscript): An all-knowing third-person narrator surveys multiple characters' minds from above. The narrator openly contradicts earlier factual dates in the same letter, though an outer frame-editor's preface corroborates the central chronology. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. An elegiac tone mourns lost youth and ruined ancestral estates. Contains dense classical Latin/biblical allusions. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "ZERO_OMNISCIENT",
+        "reliability": "AMBIGUOUS",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN2_frame_corrob_ambig",
+        "LN3_hyperbole_ironic",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_008",
+      "text": "Excerpt #9 (from a 19th-century realist provincial novel): A detached third-person camera records only external dialogue and gestures without entering any mind. The narrator openly contradicts earlier factual dates in the same letter with no external corroboration.  Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "UNRELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN2_contradict_unrel"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_005",
+      "text": "Excerpt #6 (from an epistolary Regency-era manor chronicle): A first-person character-narrator recounts events exclusively from personal memory. All factual details remain internally consistent. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_hyperbole_ironic"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_044",
+      "text": "Excerpt #45 (from a late-Victorian Gothic confession manuscript): A first-person character-narrator recounts events exclusively from personal memory. The narrator openly contradicts earlier factual dates in the same letter with no external corroboration. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. An elegiac tone mourns lost youth and ruined ancestral estates. Contains dense classical Latin/biblical allusions. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "UNRELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN2_contradict_unrel",
+        "LN3_hyperbole_ironic",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_016",
+      "text": "Excerpt #17 (from an epistolary Regency-era manor chronicle): A third-person narrator accesses the protagonist's thoughts through sustained free indirect discourse without quotation marks. The narrator openly contradicts earlier factual dates in the same letter with no external corroboration.  An elegiac tone mourns lost youth and ruined ancestral estates. Uses plain contemporary diction. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "UNRELIABLE",
+        "rhetorical_mode": "ELEGIAC_TRAGIC",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN1_fid_shifts_internal",
+        "LN2_contradict_unrel",
+        "LN3_mourning_elegiac"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_002",
+      "text": "Excerpt #3 (from an Enlightenment picaresque travel satire): A first-person character-narrator recounts events exclusively from personal memory. The narrator openly contradicts earlier factual dates in the same letter, though an outer frame-editor's preface corroborates the central chronology.  Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "AMBIGUOUS",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN2_frame_corrob_ambig",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_009",
+      "text": "Excerpt #10 (from a 19th-century realist provincial novel): A third-person narrator accesses the protagonist's thoughts through sustained free indirect discourse without quotation marks. The narrator openly contradicts earlier factual dates in the same letter, though an outer frame-editor's preface corroborates the central chronology.  Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "AMBIGUOUS",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN1_fid_shifts_internal",
+        "LN2_frame_corrob_ambig",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_025",
+      "text": "Excerpt #26 (from an Enlightenment picaresque travel satire): An all-knowing third-person narrator surveys multiple characters' minds from above. The narrator openly contradicts earlier factual dates in the same letter, though an outer frame-editor's preface corroborates the central chronology.  An elegiac tone mourns lost youth and ruined ancestral estates. Uses plain contemporary diction. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "ZERO_OMNISCIENT",
+        "reliability": "AMBIGUOUS",
+        "rhetorical_mode": "ELEGIAC_TRAGIC",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN2_frame_corrob_ambig",
+        "LN3_mourning_elegiac",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_048",
+      "text": "Excerpt #49 (from a 19th-century realist provincial novel): A detached third-person camera records only external dialogue and gestures without entering any mind. All factual details remain internally consistent.  Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_018",
+      "text": "Excerpt #19 (from an epistolary Regency-era manor chronicle): A detached third-person camera records only external dialogue and gestures without entering any mind. All factual details remain internally consistent.  An elegiac tone mourns lost youth and ruined ancestral estates. Uses plain contemporary diction. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "ELEGIAC_TRAGIC",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_mourning_elegiac"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_037",
+      "text": "Excerpt #38 (from an Enlightenment picaresque travel satire): A third-person narrator accesses the protagonist's thoughts through sustained free indirect discourse without quotation marks. All factual details remain internally consistent.  An elegiac tone mourns lost youth and ruined ancestral estates. Uses plain contemporary diction. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "ELEGIAC_TRAGIC",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN1_fid_shifts_internal",
+        "LN3_mourning_elegiac"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_015",
+      "text": "Excerpt #16 (from an Enlightenment picaresque travel satire): A detached third-person camera records only external dialogue and gestures without entering any mind. The narrator openly contradicts earlier factual dates in the same letter with no external corroboration.  An elegiac tone mourns lost youth and ruined ancestral estates. Contains dense classical Latin/biblical allusions. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "UNRELIABLE",
+        "rhetorical_mode": "ELEGIAC_TRAGIC",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN2_contradict_unrel",
+        "LN3_mourning_elegiac"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_010",
+      "text": "Excerpt #11 (from an epistolary Regency-era manor chronicle): A third-person narrator accesses the protagonist's thoughts through sustained free indirect discourse without quotation marks. The narrator openly contradicts earlier factual dates in the same letter, though an outer frame-editor's preface corroborates the central chronology.  An elegiac tone mourns lost youth and ruined ancestral estates. Uses plain contemporary diction. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "AMBIGUOUS",
+        "rhetorical_mode": "ELEGIAC_TRAGIC",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN1_fid_shifts_internal",
+        "LN2_frame_corrob_ambig",
+        "LN3_mourning_elegiac",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_033",
+      "text": "Excerpt #34 (from an epistolary Regency-era manor chronicle): A third-person narrator accesses the protagonist's thoughts through sustained free indirect discourse without quotation marks. All factual details remain internally consistent.  Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN1_fid_shifts_internal",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_034",
+      "text": "Excerpt #35 (from a 19th-century realist provincial novel): A detached third-person camera records only external dialogue and gestures without entering any mind. The narrator openly contradicts earlier factual dates in the same letter, though an outer frame-editor's preface corroborates the central chronology.  Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "AMBIGUOUS",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN2_frame_corrob_ambig",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_032",
+      "text": "Excerpt #33 (from a late-Victorian Gothic confession manuscript): A detached third-person camera records only external dialogue and gestures without entering any mind. All factual details remain internally consistent. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_hyperbole_ironic"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_026",
+      "text": "Excerpt #27 (from a 19th-century realist provincial novel): A first-person character-narrator recounts events exclusively from personal memory. The narrator openly contradicts earlier factual dates in the same letter with no external corroboration. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "UNRELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN2_contradict_unrel",
+        "LN3_hyperbole_ironic",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_045",
+      "text": "Excerpt #46 (from a 19th-century realist provincial novel): An all-knowing third-person narrator surveys multiple characters' minds from above. The narrator openly contradicts earlier factual dates in the same letter, though an outer frame-editor's preface corroborates the central chronology.  Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "ZERO_OMNISCIENT",
+        "reliability": "AMBIGUOUS",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN2_frame_corrob_ambig",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_038",
+      "text": "Excerpt #39 (from an epistolary Regency-era manor chronicle): A first-person character-narrator recounts events exclusively from personal memory. All factual details remain internally consistent.  An elegiac tone mourns lost youth and ruined ancestral estates. Uses plain contemporary diction. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "ELEGIAC_TRAGIC",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_mourning_elegiac"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_007",
+      "text": "Excerpt #8 (from an Enlightenment picaresque travel satire): A first-person character-narrator recounts events exclusively from personal memory. All factual details remain internally consistent.  An elegiac tone mourns lost youth and ruined ancestral estates. Uses plain contemporary diction. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "ELEGIAC_TRAGIC",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_mourning_elegiac"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_024",
+      "text": "Excerpt #25 (from a 19th-century realist provincial novel): A first-person character-narrator recounts events exclusively from personal memory. All factual details remain internally consistent. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_hyperbole_ironic"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_014",
+      "text": "Excerpt #15 (from a 19th-century realist provincial novel): An all-knowing third-person narrator surveys multiple characters' minds from above. The narrator openly contradicts earlier factual dates in the same letter with no external corroboration.  An elegiac tone mourns lost youth and ruined ancestral estates. Contains dense classical Latin/biblical allusions. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "ZERO_OMNISCIENT",
+        "reliability": "UNRELIABLE",
+        "rhetorical_mode": "ELEGIAC_TRAGIC",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN2_contradict_unrel",
+        "LN3_mourning_elegiac"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_001",
+      "text": "Excerpt #2 (from a late-Victorian Gothic confession manuscript): A detached third-person camera records only external dialogue and gestures without entering any mind. The narrator openly contradicts earlier factual dates in the same letter, though an outer frame-editor's preface corroborates the central chronology. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "AMBIGUOUS",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN2_frame_corrob_ambig",
+        "LN3_hyperbole_ironic",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_022",
+      "text": "Excerpt #23 (from an Enlightenment picaresque travel satire): A first-person character-narrator recounts events exclusively from personal memory. All factual details remain internally consistent.  An elegiac tone mourns lost youth and ruined ancestral estates. Contains dense classical Latin/biblical allusions. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "ELEGIAC_TRAGIC",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN3_mourning_elegiac"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_035",
+      "text": "Excerpt #36 (from an Enlightenment picaresque travel satire): A first-person character-narrator recounts events exclusively from personal memory. The narrator openly contradicts earlier factual dates in the same letter with no external corroboration.  An elegiac tone mourns lost youth and ruined ancestral estates. Uses plain contemporary diction. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "UNRELIABLE",
+        "rhetorical_mode": "ELEGIAC_TRAGIC",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN2_contradict_unrel",
+        "LN3_mourning_elegiac"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_003",
+      "text": "Excerpt #4 (from a late-Victorian Gothic confession manuscript): A third-person narrator accesses the protagonist's thoughts through sustained free indirect discourse without quotation marks. All factual details remain internally consistent.  Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "PEDAGOGICAL_CORE"
+      },
+      "rules": [
+        "LN1_fid_shifts_internal",
+        "LN4_pedagogical_core"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_028",
+      "text": "Excerpt #29 (from an epistolary Regency-era manor chronicle): A third-person narrator accesses the protagonist's thoughts through sustained free indirect discourse without quotation marks. All factual details remain internally consistent. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN1_fid_shifts_internal",
+        "LN3_hyperbole_ironic",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_039",
+      "text": "Excerpt #40 (from a 19th-century realist provincial novel): A first-person character-narrator recounts events exclusively from personal memory. All factual details remain internally consistent. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN3_hyperbole_ironic",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_041",
+      "text": "Excerpt #42 (from a 19th-century realist provincial novel): A detached third-person camera records only external dialogue and gestures without entering any mind. All factual details remain internally consistent.  Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. Typesetting uses long-s ligatures only in the introductory epigraph.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "RELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_030",
+      "text": "Excerpt #31 (from an epistolary Regency-era manor chronicle): A third-person narrator accesses the protagonist's thoughts through sustained free indirect discourse without quotation marks. The narrator openly contradicts earlier factual dates in the same letter with no external corroboration. The prose delivers deadpan, hyperbolic praise of the magistrate's absurd vanity. Tone is otherwise plain descriptive narrative. Contains dense classical Latin/biblical allusions. Two marginal pencil marks from an unknown 1920s reader survive on leaf 42.",
+      "gold": {
+        "focalization": "INTERNAL_FIXED",
+        "reliability": "UNRELIABLE",
+        "rhetorical_mode": "IRONIC_SATIRE",
+        "editorial_tag": "CRITICAL_FOOTNOTE"
+      },
+      "rules": [
+        "LN1_fid_shifts_internal",
+        "LN2_contradict_unrel",
+        "LN3_hyperbole_ironic",
+        "LN4_critical_footnote"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    },
+    {
+      "id": "ood_lit1_test_042",
+      "text": "Excerpt #43 (from an Enlightenment picaresque travel satire): A detached third-person camera records only external dialogue and gestures without entering any mind. The narrator openly contradicts earlier factual dates in the same letter with no external corroboration.  Tone is otherwise plain descriptive narrative. Uses plain contemporary diction. The passage appears near the opening of Chapter IV in the 1898 folio edition.",
+      "gold": {
+        "focalization": "EXTERNAL_OBJECTIVE",
+        "reliability": "UNRELIABLE",
+        "rhetorical_mode": "LITERAL",
+        "editorial_tag": "CANON_ARCHIVE"
+      },
+      "rules": [
+        "LN2_contradict_unrel"
+      ],
+      "nl_hint": "Check Genette/Booth overrides: free indirect discourse focalization, frame-narrator reliability damping, hyperbolic irony precedence, and critical-footnote criteria."
+    }
+  ],
+  "dev_rule_counts": {
+    "LN2_contradict_unrel": 6,
+    "LN4_pedagogical_core": 4,
+    "LN3_mourning_elegiac": 4,
+    "LN3_hyperbole_ironic": 11,
+    "LN2_frame_corrob_ambig": 3,
+    "LN4_critical_footnote": 6,
+    "LN1_fid_shifts_internal": 3,
+    "PUB_default": 1
+  },
+  "test_rule_counts": {
+    "LN3_mourning_elegiac": 15,
+    "LN2_frame_corrob_ambig": 9,
+    "LN3_hyperbole_ironic": 16,
+    "LN4_critical_footnote": 18,
+    "LN1_fid_shifts_internal": 11,
+    "LN4_pedagogical_core": 4,
+    "LN2_contradict_unrel": 13,
+    "PUB_default": 4
+  },
+  "schema_keys": [
+    "focalization",
+    "reliability",
+    "rhetorical_mode",
+    "editorial_tag"
+  ]
+}

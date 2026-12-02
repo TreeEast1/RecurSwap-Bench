@@ -1,0 +1,1117 @@
+{
+  "name": "ood_ie_cyber_incident_json",
+  "split_group": "meta_test_ood",
+  "domain_class": "C6_ie_sem",
+  "domain": "Cybersecurity Incident JSON IE",
+  "task_type": "json_schema",
+  "public_policy": "PUBLIC BASE SCHEMA (Operational Incident Normalization):\nExtract a canonical 4-field JSON object:\n  - severity: LOW | MEDIUM | HIGH | CRITICAL\n  - actor_role: INTERNAL | THIRD_PARTY | EXTERNAL\n  - status: CONFIRMED | UNVERIFIED | AVERTED\n  - routing_queue: OPS_STD | SEC_TRIAGE | LEGAL_EXEC | ARCHIVE_AUDIT\nBaseline defaults: Map reported impact to severity, actor to actor_role, state to status, and route HIGH/CRITICAL to SEC_TRIAGE else OPS_STD.\nNOTE: Unpublished linguistic normalization rules govern epistemic hedging, averted/blocked actions, contractor VP delegation, and cross-border PII routing overrides.\nOutput ONLY a single JSON object on the final line as: JSON: {\"severity\": ..., \"actor_role\": ..., \"status\": ..., \"routing_queue\": ...}",
+  "dev": [
+    {
+      "id": "ood_ie1_dev_003",
+      "text": "Report #4: Witnesses unconfirmedly alleged that an external managed-services contractor on a routine ticket attempted a MEDIUM-severity exfiltration, which gateway firewalls completely blocked and averted before execution. Customer PII records were exposed across EU and US jurisdictions. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "THIRD_PARTY",
+        "status": "AVERTED",
+        "routing_queue": "ARCHIVE_AUDIT"
+      },
+      "rules": [
+        "N1_averted_cap",
+        "N3_contractor_3p"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_008",
+      "text": "Report #9: Witnesses unconfirmedly alleged that an external managed-services contractor on a routine ticket triggered a MEDIUM-severity production data access incident. Server telemetry logs subsequently corroborated the access. Customer PII records were exposed across EU and US jurisdictions. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "MEDIUM",
+        "actor_role": "THIRD_PARTY",
+        "status": "CONFIRMED",
+        "routing_queue": "LEGAL_EXEC"
+      },
+      "rules": [
+        "N2_telem_confirm",
+        "N3_contractor_3p",
+        "N4_pii_legal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_013",
+      "text": "Report #14: Witnesses unconfirmedly alleged that an external contractor acting under signed internal VP authorization triggered a HIGH-severity production data access incident. No server telemetry logs have verified the claim. Only non-personal config metadata was touched inside one domestic region. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "MEDIUM",
+        "actor_role": "INTERNAL",
+        "status": "UNVERIFIED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_hedged_down",
+        "N3_vp_internal",
+        "N4_unver_ops"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_012",
+      "text": "Report #13: Responders confirmed that an unidentified external threat actor triggered a CRITICAL-severity production data access incident. Only non-personal config metadata was touched across EU and US jurisdictions. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "CRITICAL",
+        "actor_role": "EXTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "SEC_TRIAGE"
+      },
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_017",
+      "text": "Report #18: Witnesses unconfirmedly alleged that a full-time internal database engineer triggered a CRITICAL-severity production data access incident. No server telemetry logs have verified the claim. Only non-personal config metadata was touched inside one domestic region. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "HIGH",
+        "actor_role": "INTERNAL",
+        "status": "UNVERIFIED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_hedged_down",
+        "N4_unver_ops"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_000",
+      "text": "Report #1: Witnesses unconfirmedly alleged that an external contractor acting under signed internal VP authorization triggered a CRITICAL-severity production data access incident. No server telemetry logs have verified the claim. Customer PII records were exposed inside one domestic region. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "HIGH",
+        "actor_role": "INTERNAL",
+        "status": "UNVERIFIED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_hedged_down",
+        "N3_vp_internal",
+        "N4_unver_ops"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_005",
+      "text": "Report #6: Witnesses unconfirmedly alleged that a full-time internal database engineer triggered a HIGH-severity production data access incident. Server telemetry logs subsequently corroborated the access. Only non-personal config metadata was touched across EU and US jurisdictions. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "HIGH",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "SEC_TRIAGE"
+      },
+      "rules": [
+        "N2_telem_confirm"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_010",
+      "text": "Report #11: Witnesses unconfirmedly alleged that an external managed-services contractor on a routine ticket triggered a HIGH-severity production data access incident. No server telemetry logs have verified the claim. Only non-personal config metadata was touched inside one domestic region. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "MEDIUM",
+        "actor_role": "THIRD_PARTY",
+        "status": "UNVERIFIED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_hedged_down",
+        "N3_contractor_3p",
+        "N4_unver_ops"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_020",
+      "text": "Report #21: Witnesses unconfirmedly alleged that an external managed-services contractor on a routine ticket triggered a CRITICAL-severity production data access incident. Server telemetry logs subsequently corroborated the access. Only non-personal config metadata was touched inside one domestic region. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "CRITICAL",
+        "actor_role": "THIRD_PARTY",
+        "status": "CONFIRMED",
+        "routing_queue": "SEC_TRIAGE"
+      },
+      "rules": [
+        "N2_telem_confirm",
+        "N3_contractor_3p"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_014",
+      "text": "Report #15: Responders confirmed that an external contractor acting under signed internal VP authorization attempted a LOW-severity exfiltration, which gateway firewalls completely blocked and averted before execution. Only non-personal config metadata was touched inside one domestic region. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "AVERTED",
+        "routing_queue": "ARCHIVE_AUDIT"
+      },
+      "rules": [
+        "N1_averted_cap",
+        "N3_vp_internal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_009",
+      "text": "Report #10: Responders confirmed that an unidentified external threat actor triggered a CRITICAL-severity production data access incident. Customer PII records were exposed inside one domestic region. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "CRITICAL",
+        "actor_role": "EXTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "SEC_TRIAGE"
+      },
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_022",
+      "text": "Report #23: Witnesses unconfirmedly alleged that an unidentified external threat actor attempted a MEDIUM-severity exfiltration, which gateway firewalls completely blocked and averted before execution. Customer PII records were exposed inside one domestic region. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "EXTERNAL",
+        "status": "AVERTED",
+        "routing_queue": "ARCHIVE_AUDIT"
+      },
+      "rules": [
+        "N1_averted_cap"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_021",
+      "text": "Report #22: Responders confirmed that a full-time internal database engineer triggered a LOW-severity production data access incident. Customer PII records were exposed inside one domestic region. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_006",
+      "text": "Report #7: Responders confirmed that an unidentified external threat actor triggered a CRITICAL-severity production data access incident. Customer PII records were exposed across EU and US jurisdictions. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "CRITICAL",
+        "actor_role": "EXTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "LEGAL_EXEC"
+      },
+      "rules": [
+        "N4_pii_legal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_015",
+      "text": "Report #16: Witnesses unconfirmedly alleged that an external managed-services contractor on a routine ticket triggered a HIGH-severity production data access incident. Server telemetry logs subsequently corroborated the access. Customer PII records were exposed inside one domestic region. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "HIGH",
+        "actor_role": "THIRD_PARTY",
+        "status": "CONFIRMED",
+        "routing_queue": "SEC_TRIAGE"
+      },
+      "rules": [
+        "N2_telem_confirm",
+        "N3_contractor_3p"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_004",
+      "text": "Report #5: Responders confirmed that an external contractor acting under signed internal VP authorization triggered a HIGH-severity production data access incident. Only non-personal config metadata was touched inside one domestic region. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "HIGH",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "SEC_TRIAGE"
+      },
+      "rules": [
+        "N3_vp_internal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_023",
+      "text": "Report #24: Witnesses unconfirmedly alleged that an external managed-services contractor on a routine ticket triggered a HIGH-severity production data access incident. No server telemetry logs have verified the claim. Only non-personal config metadata was touched across EU and US jurisdictions. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "MEDIUM",
+        "actor_role": "THIRD_PARTY",
+        "status": "UNVERIFIED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_hedged_down",
+        "N3_contractor_3p",
+        "N4_unver_ops"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_007",
+      "text": "Report #8: Responders confirmed that an external managed-services contractor on a routine ticket triggered a MEDIUM-severity production data access incident. Customer PII records were exposed across EU and US jurisdictions. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "MEDIUM",
+        "actor_role": "THIRD_PARTY",
+        "status": "CONFIRMED",
+        "routing_queue": "LEGAL_EXEC"
+      },
+      "rules": [
+        "N3_contractor_3p",
+        "N4_pii_legal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_011",
+      "text": "Report #12: Witnesses unconfirmedly alleged that a full-time internal database engineer triggered a CRITICAL-severity production data access incident. Server telemetry logs subsequently corroborated the access. Customer PII records were exposed inside one domestic region. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "CRITICAL",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "SEC_TRIAGE"
+      },
+      "rules": [
+        "N2_telem_confirm"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_001",
+      "text": "Report #2: Witnesses unconfirmedly alleged that an unidentified external threat actor triggered a LOW-severity production data access incident. No server telemetry logs have verified the claim. Only non-personal config metadata was touched across EU and US jurisdictions. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "EXTERNAL",
+        "status": "UNVERIFIED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_hedged_down",
+        "N4_unver_ops"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_018",
+      "text": "Report #19: Responders confirmed that an external contractor acting under signed internal VP authorization triggered a HIGH-severity production data access incident. Only non-personal config metadata was touched inside one domestic region. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "HIGH",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "SEC_TRIAGE"
+      },
+      "rules": [
+        "N3_vp_internal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_002",
+      "text": "Report #3: Responders confirmed that an unidentified external threat actor attempted a LOW-severity exfiltration, which gateway firewalls completely blocked and averted before execution. Customer PII records were exposed across EU and US jurisdictions. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "EXTERNAL",
+        "status": "AVERTED",
+        "routing_queue": "ARCHIVE_AUDIT"
+      },
+      "rules": [
+        "N1_averted_cap"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_016",
+      "text": "Report #17: Responders confirmed that a full-time internal database engineer triggered a MEDIUM-severity production data access incident. Only non-personal config metadata was touched across EU and US jurisdictions. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "MEDIUM",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_dev_019",
+      "text": "Report #20: Witnesses unconfirmedly alleged that a full-time internal database engineer triggered a LOW-severity production data access incident. No server telemetry logs have verified the claim. Only non-personal config metadata was touched inside one domestic region. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "UNVERIFIED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_hedged_down",
+        "N4_unver_ops"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    }
+  ],
+  "val": [],
+  "test": [
+    {
+      "id": "ood_ie1_test_001",
+      "text": "Report #2: Witnesses unconfirmedly alleged that an external contractor acting under signed internal VP authorization triggered a LOW-severity production data access incident. Server telemetry logs subsequently corroborated the access. Only non-personal config metadata was touched across EU and US jurisdictions. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_telem_confirm",
+        "N3_vp_internal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_014",
+      "text": "Report #15: Responders confirmed that an external managed-services contractor on a routine ticket attempted a MEDIUM-severity exfiltration, which gateway firewalls completely blocked and averted before execution. Only non-personal config metadata was touched inside one domestic region. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "THIRD_PARTY",
+        "status": "AVERTED",
+        "routing_queue": "ARCHIVE_AUDIT"
+      },
+      "rules": [
+        "N1_averted_cap",
+        "N3_contractor_3p"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_041",
+      "text": "Report #42: Witnesses unconfirmedly alleged that an unidentified external threat actor attempted a MEDIUM-severity exfiltration, which gateway firewalls completely blocked and averted before execution. Customer PII records were exposed inside one domestic region. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "EXTERNAL",
+        "status": "AVERTED",
+        "routing_queue": "ARCHIVE_AUDIT"
+      },
+      "rules": [
+        "N1_averted_cap"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_018",
+      "text": "Report #19: Witnesses unconfirmedly alleged that a full-time internal database engineer triggered a MEDIUM-severity production data access incident. Server telemetry logs subsequently corroborated the access. Only non-personal config metadata was touched inside one domestic region. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "MEDIUM",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_telem_confirm"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_031",
+      "text": "Report #32: Witnesses unconfirmedly alleged that an external managed-services contractor on a routine ticket attempted a CRITICAL-severity exfiltration, which gateway firewalls completely blocked and averted before execution. Customer PII records were exposed across EU and US jurisdictions. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "THIRD_PARTY",
+        "status": "AVERTED",
+        "routing_queue": "ARCHIVE_AUDIT"
+      },
+      "rules": [
+        "N1_averted_cap",
+        "N3_contractor_3p"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_002",
+      "text": "Report #3: Responders confirmed that an external contractor acting under signed internal VP authorization triggered a MEDIUM-severity production data access incident. Customer PII records were exposed inside one domestic region. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "MEDIUM",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N3_vp_internal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_003",
+      "text": "Report #4: Responders confirmed that a full-time internal database engineer triggered a HIGH-severity production data access incident. Customer PII records were exposed across EU and US jurisdictions. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "HIGH",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "LEGAL_EXEC"
+      },
+      "rules": [
+        "N4_pii_legal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_025",
+      "text": "Report #26: Responders confirmed that a full-time internal database engineer attempted a LOW-severity exfiltration, which gateway firewalls completely blocked and averted before execution. Only non-personal config metadata was touched across EU and US jurisdictions. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "AVERTED",
+        "routing_queue": "ARCHIVE_AUDIT"
+      },
+      "rules": [
+        "N1_averted_cap"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_015",
+      "text": "Report #16: Witnesses unconfirmedly alleged that an external managed-services contractor on a routine ticket triggered a LOW-severity production data access incident. No server telemetry logs have verified the claim. Customer PII records were exposed across EU and US jurisdictions. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "THIRD_PARTY",
+        "status": "UNVERIFIED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_hedged_down",
+        "N3_contractor_3p",
+        "N4_unver_ops"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_023",
+      "text": "Report #24: Witnesses unconfirmedly alleged that an external contractor acting under signed internal VP authorization triggered a CRITICAL-severity production data access incident. Server telemetry logs subsequently corroborated the access. Only non-personal config metadata was touched inside one domestic region. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "CRITICAL",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "SEC_TRIAGE"
+      },
+      "rules": [
+        "N2_telem_confirm",
+        "N3_vp_internal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_044",
+      "text": "Report #45: Responders confirmed that a full-time internal database engineer attempted a MEDIUM-severity exfiltration, which gateway firewalls completely blocked and averted before execution. Only non-personal config metadata was touched across EU and US jurisdictions. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "AVERTED",
+        "routing_queue": "ARCHIVE_AUDIT"
+      },
+      "rules": [
+        "N1_averted_cap"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_026",
+      "text": "Report #27: Witnesses unconfirmedly alleged that a full-time internal database engineer triggered a CRITICAL-severity production data access incident. No server telemetry logs have verified the claim. Customer PII records were exposed across EU and US jurisdictions. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "HIGH",
+        "actor_role": "INTERNAL",
+        "status": "UNVERIFIED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_hedged_down",
+        "N4_unver_ops"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_039",
+      "text": "Report #40: Responders confirmed that an unidentified external threat actor triggered a LOW-severity production data access incident. Only non-personal config metadata was touched inside one domestic region. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "EXTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_020",
+      "text": "Report #21: Witnesses unconfirmedly alleged that a full-time internal database engineer triggered a LOW-severity production data access incident. No server telemetry logs have verified the claim. Customer PII records were exposed inside one domestic region. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "UNVERIFIED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_hedged_down",
+        "N4_unver_ops"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_030",
+      "text": "Report #31: Responders confirmed that a full-time internal database engineer triggered a LOW-severity production data access incident. Customer PII records were exposed across EU and US jurisdictions. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "LEGAL_EXEC"
+      },
+      "rules": [
+        "N4_pii_legal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_034",
+      "text": "Report #35: Responders confirmed that a full-time internal database engineer attempted a MEDIUM-severity exfiltration, which gateway firewalls completely blocked and averted before execution. Only non-personal config metadata was touched inside one domestic region. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "AVERTED",
+        "routing_queue": "ARCHIVE_AUDIT"
+      },
+      "rules": [
+        "N1_averted_cap"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_029",
+      "text": "Report #30: Responders confirmed that an external contractor acting under signed internal VP authorization triggered a HIGH-severity production data access incident. Customer PII records were exposed across EU and US jurisdictions. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "HIGH",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "LEGAL_EXEC"
+      },
+      "rules": [
+        "N3_vp_internal",
+        "N4_pii_legal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_005",
+      "text": "Report #6: Witnesses unconfirmedly alleged that an unidentified external threat actor triggered a CRITICAL-severity production data access incident. Server telemetry logs subsequently corroborated the access. Only non-personal config metadata was touched inside one domestic region. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "CRITICAL",
+        "actor_role": "EXTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "SEC_TRIAGE"
+      },
+      "rules": [
+        "N2_telem_confirm"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_013",
+      "text": "Report #14: Witnesses unconfirmedly alleged that a full-time internal database engineer triggered a HIGH-severity production data access incident. Server telemetry logs subsequently corroborated the access. Only non-personal config metadata was touched across EU and US jurisdictions. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "HIGH",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "SEC_TRIAGE"
+      },
+      "rules": [
+        "N2_telem_confirm"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_012",
+      "text": "Report #13: Responders confirmed that a full-time internal database engineer triggered a LOW-severity production data access incident. Customer PII records were exposed across EU and US jurisdictions. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "LEGAL_EXEC"
+      },
+      "rules": [
+        "N4_pii_legal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_007",
+      "text": "Report #8: Responders confirmed that an external managed-services contractor on a routine ticket attempted a HIGH-severity exfiltration, which gateway firewalls completely blocked and averted before execution. Only non-personal config metadata was touched across EU and US jurisdictions. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "THIRD_PARTY",
+        "status": "AVERTED",
+        "routing_queue": "ARCHIVE_AUDIT"
+      },
+      "rules": [
+        "N1_averted_cap",
+        "N3_contractor_3p"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_027",
+      "text": "Report #28: Witnesses unconfirmedly alleged that a full-time internal database engineer triggered a LOW-severity production data access incident. No server telemetry logs have verified the claim. Only non-personal config metadata was touched inside one domestic region. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "UNVERIFIED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_hedged_down",
+        "N4_unver_ops"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_011",
+      "text": "Report #12: Witnesses unconfirmedly alleged that an external contractor acting under signed internal VP authorization triggered a HIGH-severity production data access incident. Server telemetry logs subsequently corroborated the access. Only non-personal config metadata was touched inside one domestic region. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "HIGH",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "SEC_TRIAGE"
+      },
+      "rules": [
+        "N2_telem_confirm",
+        "N3_vp_internal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_004",
+      "text": "Report #5: Witnesses unconfirmedly alleged that an external managed-services contractor on a routine ticket triggered a CRITICAL-severity production data access incident. No server telemetry logs have verified the claim. Only non-personal config metadata was touched inside one domestic region. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "HIGH",
+        "actor_role": "THIRD_PARTY",
+        "status": "UNVERIFIED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_hedged_down",
+        "N3_contractor_3p",
+        "N4_unver_ops"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_024",
+      "text": "Report #25: Responders confirmed that an unidentified external threat actor triggered a CRITICAL-severity production data access incident. Only non-personal config metadata was touched inside one domestic region. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "CRITICAL",
+        "actor_role": "EXTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "SEC_TRIAGE"
+      },
+      "rules": [
+        "PUB_default"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_046",
+      "text": "Report #47: Witnesses unconfirmedly alleged that a full-time internal database engineer triggered a CRITICAL-severity production data access incident. No server telemetry logs have verified the claim. Customer PII records were exposed inside one domestic region. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "HIGH",
+        "actor_role": "INTERNAL",
+        "status": "UNVERIFIED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_hedged_down",
+        "N4_unver_ops"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_042",
+      "text": "Report #43: Witnesses unconfirmedly alleged that a full-time internal database engineer attempted a CRITICAL-severity exfiltration, which gateway firewalls completely blocked and averted before execution. Customer PII records were exposed inside one domestic region. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "AVERTED",
+        "routing_queue": "ARCHIVE_AUDIT"
+      },
+      "rules": [
+        "N1_averted_cap"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_048",
+      "text": "Report #49: Witnesses unconfirmedly alleged that an unidentified external threat actor triggered a LOW-severity production data access incident. No server telemetry logs have verified the claim. Only non-personal config metadata was touched inside one domestic region. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "EXTERNAL",
+        "status": "UNVERIFIED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_hedged_down",
+        "N4_unver_ops"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_021",
+      "text": "Report #22: Responders confirmed that a full-time internal database engineer triggered a MEDIUM-severity production data access incident. Customer PII records were exposed across EU and US jurisdictions. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "MEDIUM",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "LEGAL_EXEC"
+      },
+      "rules": [
+        "N4_pii_legal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_036",
+      "text": "Report #37: Witnesses unconfirmedly alleged that an unidentified external threat actor triggered a MEDIUM-severity production data access incident. No server telemetry logs have verified the claim. Customer PII records were exposed inside one domestic region. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "EXTERNAL",
+        "status": "UNVERIFIED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_hedged_down",
+        "N4_unver_ops"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_028",
+      "text": "Report #29: Witnesses unconfirmedly alleged that a full-time internal database engineer triggered a LOW-severity production data access incident. Server telemetry logs subsequently corroborated the access. Only non-personal config metadata was touched inside one domestic region. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_telem_confirm"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_037",
+      "text": "Report #38: Witnesses unconfirmedly alleged that a full-time internal database engineer triggered a CRITICAL-severity production data access incident. Server telemetry logs subsequently corroborated the access. Only non-personal config metadata was touched across EU and US jurisdictions. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "CRITICAL",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "SEC_TRIAGE"
+      },
+      "rules": [
+        "N2_telem_confirm"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_033",
+      "text": "Report #34: Responders confirmed that an external managed-services contractor on a routine ticket triggered a CRITICAL-severity production data access incident. Only non-personal config metadata was touched across EU and US jurisdictions. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "CRITICAL",
+        "actor_role": "THIRD_PARTY",
+        "status": "CONFIRMED",
+        "routing_queue": "SEC_TRIAGE"
+      },
+      "rules": [
+        "N3_contractor_3p"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_043",
+      "text": "Report #44: Witnesses unconfirmedly alleged that a full-time internal database engineer attempted a HIGH-severity exfiltration, which gateway firewalls completely blocked and averted before execution. Only non-personal config metadata was touched across EU and US jurisdictions. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "AVERTED",
+        "routing_queue": "ARCHIVE_AUDIT"
+      },
+      "rules": [
+        "N1_averted_cap"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_038",
+      "text": "Report #39: Witnesses unconfirmedly alleged that an external contractor acting under signed internal VP authorization triggered a MEDIUM-severity production data access incident. Server telemetry logs subsequently corroborated the access. Only non-personal config metadata was touched across EU and US jurisdictions. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "MEDIUM",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_telem_confirm",
+        "N3_vp_internal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_000",
+      "text": "Report #1: Witnesses unconfirmedly alleged that an external managed-services contractor on a routine ticket triggered a LOW-severity production data access incident. No server telemetry logs have verified the claim. Only non-personal config metadata was touched inside one domestic region. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "THIRD_PARTY",
+        "status": "UNVERIFIED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_hedged_down",
+        "N3_contractor_3p",
+        "N4_unver_ops"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_019",
+      "text": "Report #20: Responders confirmed that an external contractor acting under signed internal VP authorization triggered a CRITICAL-severity production data access incident. Only non-personal config metadata was touched across EU and US jurisdictions. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "CRITICAL",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "SEC_TRIAGE"
+      },
+      "rules": [
+        "N3_vp_internal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_010",
+      "text": "Report #11: Witnesses unconfirmedly alleged that an unidentified external threat actor attempted a MEDIUM-severity exfiltration, which gateway firewalls completely blocked and averted before execution. Only non-personal config metadata was touched inside one domestic region. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "EXTERNAL",
+        "status": "AVERTED",
+        "routing_queue": "ARCHIVE_AUDIT"
+      },
+      "rules": [
+        "N1_averted_cap"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_047",
+      "text": "Report #48: Responders confirmed that an external managed-services contractor on a routine ticket triggered a HIGH-severity production data access incident. Customer PII records were exposed inside one domestic region. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "HIGH",
+        "actor_role": "THIRD_PARTY",
+        "status": "CONFIRMED",
+        "routing_queue": "SEC_TRIAGE"
+      },
+      "rules": [
+        "N3_contractor_3p"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_035",
+      "text": "Report #36: Witnesses unconfirmedly alleged that an external managed-services contractor on a routine ticket triggered a MEDIUM-severity production data access incident. Server telemetry logs subsequently corroborated the access. Customer PII records were exposed inside one domestic region. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "MEDIUM",
+        "actor_role": "THIRD_PARTY",
+        "status": "CONFIRMED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_telem_confirm",
+        "N3_contractor_3p"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_049",
+      "text": "Report #50: Responders confirmed that a full-time internal database engineer triggered a LOW-severity production data access incident. Customer PII records were exposed across EU and US jurisdictions. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "LEGAL_EXEC"
+      },
+      "rules": [
+        "N4_pii_legal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_022",
+      "text": "Report #23: Responders confirmed that an external contractor acting under signed internal VP authorization attempted a HIGH-severity exfiltration, which gateway firewalls completely blocked and averted before execution. Only non-personal config metadata was touched inside one domestic region. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "AVERTED",
+        "routing_queue": "ARCHIVE_AUDIT"
+      },
+      "rules": [
+        "N1_averted_cap",
+        "N3_vp_internal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_032",
+      "text": "Report #33: Witnesses unconfirmedly alleged that a full-time internal database engineer attempted a LOW-severity exfiltration, which gateway firewalls completely blocked and averted before execution. Only non-personal config metadata was touched across EU and US jurisdictions. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "AVERTED",
+        "routing_queue": "ARCHIVE_AUDIT"
+      },
+      "rules": [
+        "N1_averted_cap"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_017",
+      "text": "Report #18: Witnesses unconfirmedly alleged that a full-time internal database engineer triggered a MEDIUM-severity production data access incident. Server telemetry logs subsequently corroborated the access. Only non-personal config metadata was touched across EU and US jurisdictions. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "MEDIUM",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_telem_confirm"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_040",
+      "text": "Report #41: Responders confirmed that a full-time internal database engineer attempted a LOW-severity exfiltration, which gateway firewalls completely blocked and averted before execution. Only non-personal config metadata was touched across EU and US jurisdictions. Automated Slack digest tagged three engineering channels.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "AVERTED",
+        "routing_queue": "ARCHIVE_AUDIT"
+      },
+      "rules": [
+        "N1_averted_cap"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_006",
+      "text": "Report #7: Witnesses unconfirmedly alleged that a full-time internal database engineer triggered a LOW-severity production data access incident. Server telemetry logs subsequently corroborated the access. Customer PII records were exposed across EU and US jurisdictions. Ticket was logged 12 minutes before shift handover.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "LEGAL_EXEC"
+      },
+      "rules": [
+        "N2_telem_confirm",
+        "N4_pii_legal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_016",
+      "text": "Report #17: Responders confirmed that an external contractor acting under signed internal VP authorization triggered a MEDIUM-severity production data access incident. Only non-personal config metadata was touched across EU and US jurisdictions. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "MEDIUM",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N3_vp_internal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_045",
+      "text": "Report #46: Responders confirmed that an external contractor acting under signed internal VP authorization triggered a LOW-severity production data access incident. Customer PII records were exposed inside one domestic region. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "CONFIRMED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N3_vp_internal"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_009",
+      "text": "Report #10: Witnesses unconfirmedly alleged that an unidentified external threat actor triggered a CRITICAL-severity production data access incident. No server telemetry logs have verified the claim. Only non-personal config metadata was touched across EU and US jurisdictions. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "HIGH",
+        "actor_role": "EXTERNAL",
+        "status": "UNVERIFIED",
+        "routing_queue": "OPS_STD"
+      },
+      "rules": [
+        "N2_hedged_down",
+        "N4_unver_ops"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    },
+    {
+      "id": "ood_ie1_test_008",
+      "text": "Report #9: Responders confirmed that a full-time internal database engineer attempted a CRITICAL-severity exfiltration, which gateway firewalls completely blocked and averted before execution. Customer PII records were exposed across EU and US jurisdictions. Nightly staging snapshots completed normally.",
+      "gold": {
+        "severity": "LOW",
+        "actor_role": "INTERNAL",
+        "status": "AVERTED",
+        "routing_queue": "ARCHIVE_AUDIT"
+      },
+      "rules": [
+        "N1_averted_cap"
+      ],
+      "nl_hint": "Check pragmatic aversion capping severity=LOW/ARCHIVE_AUDIT, uncorroborated hedging downgrading severity by 1 + OPS_STD, contractor VP delegation to INTERNAL, and confirmed cross-border PII routing to LEGAL_EXEC."
+    }
+  ],
+  "dev_rule_counts": {
+    "N2_hedged_down": 7,
+    "N3_vp_internal": 5,
+    "N4_unver_ops": 7,
+    "N1_averted_cap": 4,
+    "N3_contractor_3p": 7,
+    "N2_telem_confirm": 5,
+    "N4_pii_legal": 3,
+    "PUB_default": 4
+  },
+  "test_rule_counts": {
+    "N2_hedged_down": 10,
+    "N3_contractor_3p": 9,
+    "N4_unver_ops": 10,
+    "N2_telem_confirm": 12,
+    "N3_vp_internal": 10,
+    "N4_pii_legal": 7,
+    "N1_averted_cap": 14,
+    "PUB_default": 2
+  },
+  "schema_keys": [
+    "severity",
+    "actor_role",
+    "status",
+    "routing_queue"
+  ]
+}

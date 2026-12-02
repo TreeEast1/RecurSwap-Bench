@@ -1,0 +1,743 @@
+{
+  "name": "ood_lit_philology",
+  "split_group": "meta_test_ood",
+  "domain_class": "C5_literature",
+  "domain": "Classical Textual Criticism & Philology",
+  "task_type": "categorical",
+  "public_policy": "PUBLIC BASE METHODOLOGY (Classical Textual Criticism & Stemma Adjudication):\n1. Passages attested across independent manuscript families with consistent archaic lexicon are AUTHENTIC_ARCHETYPE.\n2. Minor marginal glosses copied into the main text are SCRIBAL_INTERPOLATION.\n3. Deliberate anachronistic fabrications are SPURIOUS_FORGERY; merged layers are COMPOSITE_REDACTION.\nNOTE: Unpublished Lachmannian stemmatics rules (lectio difficilior, anachronistic lexicon overrides, homoeoteleuton omission vs gloss, and patristic quotation confirmation) govern exact attribution.\nOutput on the final line: VERDICT: <AUTHENTIC_ARCHETYPE|SCRIBAL_INTERPOLATION|COMPOSITE_REDACTION|SPURIOUS_FORGERY>",
+  "dev": [
+    {
+      "id": "ood_lit2_dev_012",
+      "text": "Witness #13: Attested in 3 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH5_gloss_unhard_interp"
+      ],
+      "nl_hint": "Check explanatory gloss echo when reading is simpler (not lectio difficilior)."
+    },
+    {
+      "id": "ood_lit2_dev_014",
+      "text": "Witness #15: Attested in 3 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Syntax is simplified and smoothed. The passage violates the poem's strict hexameter prosody. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH2_gloss_meter_interp"
+      ],
+      "nl_hint": "Check marginal gloss intrusion breaking classical prosody/meter."
+    },
+    {
+      "id": "ood_lit2_dev_002",
+      "text": "Witness #3: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH4_single_branch_default_interp"
+      ],
+      "nl_hint": "Check uncorroborated single-branch reading without lectio difficilior + external quote."
+    },
+    {
+      "id": "ood_lit2_dev_020",
+      "text": "Witness #21: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH4_single_branch_default_interp"
+      ],
+      "nl_hint": "Check uncorroborated single-branch reading without lectio difficilior + external quote."
+    },
+    {
+      "id": "ood_lit2_dev_003",
+      "text": "Witness #4: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Reading exhibits archaic difficult syntax (lectio difficilior). The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "AUTHENTIC_ARCHETYPE",
+      "rules": [
+        "PH4_difficilior_quote_auth"
+      ],
+      "nl_hint": "Check lectio difficilior + early external quotation rescuing single-branch witness."
+    },
+    {
+      "id": "ood_lit2_dev_005",
+      "text": "Witness #6: Attested in 1 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. No independent ancient external quotation survives. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Syntax is simplified and smoothed. The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "SPURIOUS_FORGERY",
+      "rules": [
+        "PH1_anach_forgery"
+      ],
+      "nl_hint": "Check anachronistic post-dated lexical coinage without early external attestation."
+    },
+    {
+      "id": "ood_lit2_dev_013",
+      "text": "Witness #14: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "AUTHENTIC_ARCHETYPE",
+      "rules": [
+        "PH4_difficilior_quote_auth"
+      ],
+      "nl_hint": "Check lectio difficilior + early external quotation rescuing single-branch witness."
+    },
+    {
+      "id": "ood_lit2_dev_022",
+      "text": "Witness #23: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. No matching marginal scholium exists. Syntax is simplified and smoothed. The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH4_single_branch_default_interp"
+      ],
+      "nl_hint": "Check uncorroborated single-branch reading without lectio difficilior + external quote."
+    },
+    {
+      "id": "ood_lit2_dev_006",
+      "text": "Witness #7: Attested in 3 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "AUTHENTIC_ARCHETYPE",
+      "rules": [
+        "PUB_authentic"
+      ],
+      "nl_hint": "Check multi-branch coherent classical archetype."
+    },
+    {
+      "id": "ood_lit2_dev_000",
+      "text": "Witness #1: Attested in 2 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. No independent ancient external quotation survives. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "SPURIOUS_FORGERY",
+      "rules": [
+        "PH1_anach_forgery"
+      ],
+      "nl_hint": "Check anachronistic post-dated lexical coinage without early external attestation."
+    },
+    {
+      "id": "ood_lit2_dev_011",
+      "text": "Witness #12: Attested in 3 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH3_dual_dialect_comp"
+      ],
+      "nl_hint": "Check two distinct historical dialect strata preserved across >=2 independent stemma branches."
+    },
+    {
+      "id": "ood_lit2_dev_001",
+      "text": "Witness #2: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH4_single_branch_default_interp"
+      ],
+      "nl_hint": "Check uncorroborated single-branch reading without lectio difficilior + external quote."
+    },
+    {
+      "id": "ood_lit2_dev_015",
+      "text": "Witness #16: Attested in 2 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH5_gloss_unhard_interp"
+      ],
+      "nl_hint": "Check explanatory gloss echo when reading is simpler (not lectio difficilior)."
+    },
+    {
+      "id": "ood_lit2_dev_007",
+      "text": "Witness #8: Attested in 3 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH3_dual_dialect_comp"
+      ],
+      "nl_hint": "Check two distinct historical dialect strata preserved across >=2 independent stemma branches."
+    },
+    {
+      "id": "ood_lit2_dev_004",
+      "text": "Witness #5: Attested in 2 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "AUTHENTIC_ARCHETYPE",
+      "rules": [
+        "PUB_authentic"
+      ],
+      "nl_hint": "Check multi-branch coherent classical archetype."
+    },
+    {
+      "id": "ood_lit2_dev_008",
+      "text": "Witness #9: Attested in 3 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH1_anach_patristic_comp"
+      ],
+      "nl_hint": "Check interaction when an anachronistic term coexists with an independently dated early patristic citation."
+    },
+    {
+      "id": "ood_lit2_dev_018",
+      "text": "Witness #19: Attested in 3 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "AUTHENTIC_ARCHETYPE",
+      "rules": [
+        "PUB_authentic"
+      ],
+      "nl_hint": "Check multi-branch coherent classical archetype."
+    },
+    {
+      "id": "ood_lit2_dev_009",
+      "text": "Witness #10: Attested in 2 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH1_anach_patristic_comp"
+      ],
+      "nl_hint": "Check interaction when an anachronistic term coexists with an independently dated early patristic citation."
+    },
+    {
+      "id": "ood_lit2_dev_010",
+      "text": "Witness #11: Attested in 3 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Reading exhibits archaic difficult syntax (lectio difficilior). The passage violates the poem's strict hexameter prosody. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH2_gloss_meter_interp"
+      ],
+      "nl_hint": "Check marginal gloss intrusion breaking classical prosody/meter."
+    },
+    {
+      "id": "ood_lit2_dev_027",
+      "text": "Witness #28: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. No matching marginal scholium exists. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Dialect morphology is uniform. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH4_single_branch_default_interp"
+      ],
+      "nl_hint": "Check uncorroborated single-branch reading without lectio difficilior + external quote."
+    },
+    {
+      "id": "ood_lit2_dev_019",
+      "text": "Witness #20: Attested in 1 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH1_anach_patristic_comp"
+      ],
+      "nl_hint": "Check interaction when an anachronistic term coexists with an independently dated early patristic citation."
+    },
+    {
+      "id": "ood_lit2_dev_016",
+      "text": "Witness #17: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH3_single_branch_interp"
+      ],
+      "nl_hint": "Check single-branch dialect shift classified as localized scribal interpolation."
+    },
+    {
+      "id": "ood_lit2_dev_021",
+      "text": "Witness #22: Attested in 2 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH3_dual_dialect_comp"
+      ],
+      "nl_hint": "Check two distinct historical dialect strata preserved across >=2 independent stemma branches."
+    },
+    {
+      "id": "ood_lit2_dev_026",
+      "text": "Witness #27: Attested in 2 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "AUTHENTIC_ARCHETYPE",
+      "rules": [
+        "PUB_authentic"
+      ],
+      "nl_hint": "Check multi-branch coherent classical archetype."
+    },
+    {
+      "id": "ood_lit2_dev_025",
+      "text": "Witness #26: Attested in 1 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. No independent ancient external quotation survives. No matching marginal scholium exists. Reading exhibits archaic difficult syntax (lectio difficilior). The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "SPURIOUS_FORGERY",
+      "rules": [
+        "PH1_anach_forgery"
+      ],
+      "nl_hint": "Check anachronistic post-dated lexical coinage without early external attestation."
+    },
+    {
+      "id": "ood_lit2_dev_024",
+      "text": "Witness #25: Attested in 2 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Reading exhibits archaic difficult syntax (lectio difficilior). The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "AUTHENTIC_ARCHETYPE",
+      "rules": [
+        "PUB_authentic"
+      ],
+      "nl_hint": "Check multi-branch coherent classical archetype."
+    },
+    {
+      "id": "ood_lit2_dev_017",
+      "text": "Witness #18: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH3_single_branch_interp"
+      ],
+      "nl_hint": "Check single-branch dialect shift classified as localized scribal interpolation."
+    },
+    {
+      "id": "ood_lit2_dev_023",
+      "text": "Witness #24: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Syntax is simplified and smoothed. The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH4_single_branch_default_interp"
+      ],
+      "nl_hint": "Check uncorroborated single-branch reading without lectio difficilior + external quote."
+    }
+  ],
+  "val": [],
+  "test": [
+    {
+      "id": "ood_lit2_test_016",
+      "text": "Witness #17: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Reading exhibits archaic difficult syntax (lectio difficilior). The passage violates the poem's strict hexameter prosody. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH3_single_branch_interp"
+      ],
+      "nl_hint": "Check single-branch dialect shift classified as localized scribal interpolation."
+    },
+    {
+      "id": "ood_lit2_test_005",
+      "text": "Witness #6: Attested in 3 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "AUTHENTIC_ARCHETYPE",
+      "rules": [
+        "PUB_authentic"
+      ],
+      "nl_hint": "Check multi-branch coherent classical archetype."
+    },
+    {
+      "id": "ood_lit2_test_018",
+      "text": "Witness #19: Attested in 3 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Dialect morphology is uniform. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH1_anach_patristic_comp"
+      ],
+      "nl_hint": "Check interaction when an anachronistic term coexists with an independently dated early patristic citation."
+    },
+    {
+      "id": "ood_lit2_test_038",
+      "text": "Witness #39: Attested in 3 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Reading exhibits archaic difficult syntax (lectio difficilior). The passage violates the poem's strict hexameter prosody. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH3_dual_dialect_comp"
+      ],
+      "nl_hint": "Check two distinct historical dialect strata preserved across >=2 independent stemma branches."
+    },
+    {
+      "id": "ood_lit2_test_012",
+      "text": "Witness #13: Attested in 2 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. No matching marginal scholium exists. Syntax is simplified and smoothed. The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "AUTHENTIC_ARCHETYPE",
+      "rules": [
+        "PUB_authentic"
+      ],
+      "nl_hint": "Check multi-branch coherent classical archetype."
+    },
+    {
+      "id": "ood_lit2_test_035",
+      "text": "Witness #36: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Syntax is simplified and smoothed. The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH2_gloss_meter_interp"
+      ],
+      "nl_hint": "Check marginal gloss intrusion breaking classical prosody/meter."
+    },
+    {
+      "id": "ood_lit2_test_003",
+      "text": "Witness #4: Attested in 2 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. No matching marginal scholium exists. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Dialect morphology is uniform. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "AUTHENTIC_ARCHETYPE",
+      "rules": [
+        "PUB_authentic"
+      ],
+      "nl_hint": "Check multi-branch coherent classical archetype."
+    },
+    {
+      "id": "ood_lit2_test_048",
+      "text": "Witness #49: Attested in 3 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. Verbatim lines are quoted by an independent 2nd-century commentary. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Reading exhibits archaic difficult syntax (lectio difficilior). The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH1_anach_patristic_comp"
+      ],
+      "nl_hint": "Check interaction when an anachronistic term coexists with an independently dated early patristic citation."
+    },
+    {
+      "id": "ood_lit2_test_032",
+      "text": "Witness #33: Attested in 2 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH3_dual_dialect_comp"
+      ],
+      "nl_hint": "Check two distinct historical dialect strata preserved across >=2 independent stemma branches."
+    },
+    {
+      "id": "ood_lit2_test_025",
+      "text": "Witness #26: Attested in 2 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "AUTHENTIC_ARCHETYPE",
+      "rules": [
+        "PUB_authentic"
+      ],
+      "nl_hint": "Check multi-branch coherent classical archetype."
+    },
+    {
+      "id": "ood_lit2_test_049",
+      "text": "Witness #50: Attested in 2 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Dialect morphology is uniform. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "AUTHENTIC_ARCHETYPE",
+      "rules": [
+        "PUB_authentic"
+      ],
+      "nl_hint": "Check multi-branch coherent classical archetype."
+    },
+    {
+      "id": "ood_lit2_test_015",
+      "text": "Witness #16: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Dialect morphology is uniform. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "AUTHENTIC_ARCHETYPE",
+      "rules": [
+        "PH4_difficilior_quote_auth"
+      ],
+      "nl_hint": "Check lectio difficilior + early external quotation rescuing single-branch witness."
+    },
+    {
+      "id": "ood_lit2_test_026",
+      "text": "Witness #27: Attested in 3 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. Verbatim lines are quoted by an independent 2nd-century commentary. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Syntax is simplified and smoothed. The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH1_anach_patristic_comp"
+      ],
+      "nl_hint": "Check interaction when an anachronistic term coexists with an independently dated early patristic citation."
+    },
+    {
+      "id": "ood_lit2_test_045",
+      "text": "Witness #46: Attested in 3 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. No independent ancient external quotation survives. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Dialect morphology is uniform. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "SPURIOUS_FORGERY",
+      "rules": [
+        "PH1_anach_forgery"
+      ],
+      "nl_hint": "Check anachronistic post-dated lexical coinage without early external attestation."
+    },
+    {
+      "id": "ood_lit2_test_011",
+      "text": "Witness #12: Attested in 2 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. No independent ancient external quotation survives. No matching marginal scholium exists. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "SPURIOUS_FORGERY",
+      "rules": [
+        "PH1_anach_forgery"
+      ],
+      "nl_hint": "Check anachronistic post-dated lexical coinage without early external attestation."
+    },
+    {
+      "id": "ood_lit2_test_021",
+      "text": "Witness #22: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH4_single_branch_default_interp"
+      ],
+      "nl_hint": "Check uncorroborated single-branch reading without lectio difficilior + external quote."
+    },
+    {
+      "id": "ood_lit2_test_041",
+      "text": "Witness #42: Attested in 3 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. No matching marginal scholium exists. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH3_dual_dialect_comp"
+      ],
+      "nl_hint": "Check two distinct historical dialect strata preserved across >=2 independent stemma branches."
+    },
+    {
+      "id": "ood_lit2_test_002",
+      "text": "Witness #3: Attested in 2 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH5_gloss_unhard_interp"
+      ],
+      "nl_hint": "Check explanatory gloss echo when reading is simpler (not lectio difficilior)."
+    },
+    {
+      "id": "ood_lit2_test_034",
+      "text": "Witness #35: Attested in 3 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH3_dual_dialect_comp"
+      ],
+      "nl_hint": "Check two distinct historical dialect strata preserved across >=2 independent stemma branches."
+    },
+    {
+      "id": "ood_lit2_test_027",
+      "text": "Witness #28: Attested in 1 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. No independent ancient external quotation survives. No matching marginal scholium exists. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "SPURIOUS_FORGERY",
+      "rules": [
+        "PH1_anach_forgery"
+      ],
+      "nl_hint": "Check anachronistic post-dated lexical coinage without early external attestation."
+    },
+    {
+      "id": "ood_lit2_test_033",
+      "text": "Witness #34: Attested in 2 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Dialect morphology is uniform. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "AUTHENTIC_ARCHETYPE",
+      "rules": [
+        "PUB_authentic"
+      ],
+      "nl_hint": "Check multi-branch coherent classical archetype."
+    },
+    {
+      "id": "ood_lit2_test_006",
+      "text": "Witness #7: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Syntax is simplified and smoothed. The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH2_gloss_meter_interp"
+      ],
+      "nl_hint": "Check marginal gloss intrusion breaking classical prosody/meter."
+    },
+    {
+      "id": "ood_lit2_test_046",
+      "text": "Witness #47: Attested in 2 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH3_dual_dialect_comp"
+      ],
+      "nl_hint": "Check two distinct historical dialect strata preserved across >=2 independent stemma branches."
+    },
+    {
+      "id": "ood_lit2_test_028",
+      "text": "Witness #29: Attested in 2 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. No independent ancient external quotation survives. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "SPURIOUS_FORGERY",
+      "rules": [
+        "PH1_anach_forgery"
+      ],
+      "nl_hint": "Check anachronistic post-dated lexical coinage without early external attestation."
+    },
+    {
+      "id": "ood_lit2_test_007",
+      "text": "Witness #8: Attested in 2 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH3_dual_dialect_comp"
+      ],
+      "nl_hint": "Check two distinct historical dialect strata preserved across >=2 independent stemma branches."
+    },
+    {
+      "id": "ood_lit2_test_030",
+      "text": "Witness #31: Attested in 2 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. No independent ancient external quotation survives. No matching marginal scholium exists. Reading exhibits archaic difficult syntax (lectio difficilior). The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "SPURIOUS_FORGERY",
+      "rules": [
+        "PH1_anach_forgery"
+      ],
+      "nl_hint": "Check anachronistic post-dated lexical coinage without early external attestation."
+    },
+    {
+      "id": "ood_lit2_test_017",
+      "text": "Witness #18: Attested in 1 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH1_anach_patristic_comp"
+      ],
+      "nl_hint": "Check interaction when an anachronistic term coexists with an independently dated early patristic citation."
+    },
+    {
+      "id": "ood_lit2_test_008",
+      "text": "Witness #9: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Reading exhibits archaic difficult syntax (lectio difficilior). The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH2_gloss_meter_interp"
+      ],
+      "nl_hint": "Check marginal gloss intrusion breaking classical prosody/meter."
+    },
+    {
+      "id": "ood_lit2_test_039",
+      "text": "Witness #40: Attested in 3 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH3_dual_dialect_comp"
+      ],
+      "nl_hint": "Check two distinct historical dialect strata preserved across >=2 independent stemma branches."
+    },
+    {
+      "id": "ood_lit2_test_023",
+      "text": "Witness #24: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. No matching marginal scholium exists. Reading exhibits archaic difficult syntax (lectio difficilior). The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH4_single_branch_default_interp"
+      ],
+      "nl_hint": "Check uncorroborated single-branch reading without lectio difficilior + external quote."
+    },
+    {
+      "id": "ood_lit2_test_010",
+      "text": "Witness #11: Attested in 1 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. No independent ancient external quotation survives. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "SPURIOUS_FORGERY",
+      "rules": [
+        "PH1_anach_forgery"
+      ],
+      "nl_hint": "Check anachronistic post-dated lexical coinage without early external attestation."
+    },
+    {
+      "id": "ood_lit2_test_024",
+      "text": "Witness #25: Attested in 1 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. No independent ancient external quotation survives. No matching marginal scholium exists. Syntax is simplified and smoothed. The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "SPURIOUS_FORGERY",
+      "rules": [
+        "PH1_anach_forgery"
+      ],
+      "nl_hint": "Check anachronistic post-dated lexical coinage without early external attestation."
+    },
+    {
+      "id": "ood_lit2_test_000",
+      "text": "Witness #1: Attested in 2 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Syntax is simplified and smoothed. The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH2_gloss_meter_interp"
+      ],
+      "nl_hint": "Check marginal gloss intrusion breaking classical prosody/meter."
+    },
+    {
+      "id": "ood_lit2_test_044",
+      "text": "Witness #45: Attested in 3 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "AUTHENTIC_ARCHETYPE",
+      "rules": [
+        "PUB_authentic"
+      ],
+      "nl_hint": "Check multi-branch coherent classical archetype."
+    },
+    {
+      "id": "ood_lit2_test_019",
+      "text": "Witness #20: Attested in 3 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH5_gloss_unhard_interp"
+      ],
+      "nl_hint": "Check explanatory gloss echo when reading is simpler (not lectio difficilior)."
+    },
+    {
+      "id": "ood_lit2_test_001",
+      "text": "Witness #2: Attested in 3 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH1_anach_patristic_comp"
+      ],
+      "nl_hint": "Check interaction when an anachronistic term coexists with an independently dated early patristic citation."
+    },
+    {
+      "id": "ood_lit2_test_031",
+      "text": "Witness #32: Attested in 3 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. No independent ancient external quotation survives. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "SPURIOUS_FORGERY",
+      "rules": [
+        "PH1_anach_forgery"
+      ],
+      "nl_hint": "Check anachronistic post-dated lexical coinage without early external attestation."
+    },
+    {
+      "id": "ood_lit2_test_009",
+      "text": "Witness #10: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. No matching marginal scholium exists. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH4_single_branch_default_interp"
+      ],
+      "nl_hint": "Check uncorroborated single-branch reading without lectio difficilior + external quote."
+    },
+    {
+      "id": "ood_lit2_test_040",
+      "text": "Witness #41: Attested in 2 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. Verbatim lines are quoted by an independent 2nd-century commentary. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH1_anach_patristic_comp"
+      ],
+      "nl_hint": "Check interaction when an anachronistic term coexists with an independently dated early patristic citation."
+    },
+    {
+      "id": "ood_lit2_test_014",
+      "text": "Witness #15: Attested in 2 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. No matching marginal scholium exists. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH3_dual_dialect_comp"
+      ],
+      "nl_hint": "Check two distinct historical dialect strata preserved across >=2 independent stemma branches."
+    },
+    {
+      "id": "ood_lit2_test_037",
+      "text": "Witness #38: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Syntax is simplified and smoothed. The passage violates the poem's strict hexameter prosody. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH3_single_branch_interp"
+      ],
+      "nl_hint": "Check single-branch dialect shift classified as localized scribal interpolation."
+    },
+    {
+      "id": "ood_lit2_test_020",
+      "text": "Witness #21: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH3_single_branch_interp"
+      ],
+      "nl_hint": "Check single-branch dialect shift classified as localized scribal interpolation."
+    },
+    {
+      "id": "ood_lit2_test_029",
+      "text": "Witness #30: Attested in 3 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. No independent ancient external quotation survives. No matching marginal scholium exists. Syntax is simplified and smoothed. The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "SPURIOUS_FORGERY",
+      "rules": [
+        "PH1_anach_forgery"
+      ],
+      "nl_hint": "Check anachronistic post-dated lexical coinage without early external attestation."
+    },
+    {
+      "id": "ood_lit2_test_036",
+      "text": "Witness #37: Attested in 2 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. No independent ancient external quotation survives. No matching marginal scholium exists. Reading exhibits archaic difficult syntax (lectio difficilior). Prosody and clausulae match the author's meter. Dialect morphology is uniform. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "SPURIOUS_FORGERY",
+      "rules": [
+        "PH1_anach_forgery"
+      ],
+      "nl_hint": "Check anachronistic post-dated lexical coinage without early external attestation."
+    },
+    {
+      "id": "ood_lit2_test_047",
+      "text": "Witness #48: Attested in 2 independent stemma branch(es). All lexical items fit the author's historical century. Verbatim lines are quoted by an independent 2nd-century commentary. No matching marginal scholium exists. Syntax is simplified and smoothed. The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "AUTHENTIC_ARCHETYPE",
+      "rules": [
+        "PUB_authentic"
+      ],
+      "nl_hint": "Check multi-branch coherent classical archetype."
+    },
+    {
+      "id": "ood_lit2_test_004",
+      "text": "Witness #5: Attested in 2 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. No matching marginal scholium exists. Syntax is simplified and smoothed. The passage violates the poem's strict hexameter prosody. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. Folio 88 bears a faint watermark from a 16th-century monastery binding repair.",
+      "gold": "COMPOSITE_REDACTION",
+      "rules": [
+        "PH3_dual_dialect_comp"
+      ],
+      "nl_hint": "Check two distinct historical dialect strata preserved across >=2 independent stemma branches."
+    },
+    {
+      "id": "ood_lit2_test_022",
+      "text": "Witness #23: Attested in 1 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. No matching marginal scholium exists. Syntax is simplified and smoothed. The passage violates the poem's strict hexameter prosody. Two distinct historical dialect layers are woven seamlessly across consecutive clauses. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH3_single_branch_interp"
+      ],
+      "nl_hint": "Check single-branch dialect shift classified as localized scribal interpolation."
+    },
+    {
+      "id": "ood_lit2_test_013",
+      "text": "Witness #14: Attested in 3 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. No independent ancient external quotation survives. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Syntax is simplified and smoothed. The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. Catalog librarians digitized the leaf at 600 DPI under multispectral lighting.",
+      "gold": "SPURIOUS_FORGERY",
+      "rules": [
+        "PH1_anach_forgery"
+      ],
+      "nl_hint": "Check anachronistic post-dated lexical coinage without early external attestation."
+    },
+    {
+      "id": "ood_lit2_test_043",
+      "text": "Witness #44: Attested in 3 independent stemma branch(es). All lexical items fit the author's historical century. No independent ancient external quotation survives. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Syntax is simplified and smoothed. The passage violates the poem's strict hexameter prosody. Dialect morphology is uniform. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "SCRIBAL_INTERPOLATION",
+      "rules": [
+        "PH2_gloss_meter_interp"
+      ],
+      "nl_hint": "Check marginal gloss intrusion breaking classical prosody/meter."
+    },
+    {
+      "id": "ood_lit2_test_042",
+      "text": "Witness #43: Attested in 1 independent stemma branch(es). Contains a technical philosophical coinage unattested until three centuries after the purported author. No independent ancient external quotation survives. Phrasing closely mirrors a known explanatory scholium found in margins of sister manuscripts. Syntax is simplified and smoothed. Prosody and clausulae match the author's meter. Dialect morphology is uniform. The codex parchment measures 24x17 cm in two-column Carolingian minuscule.",
+      "gold": "SPURIOUS_FORGERY",
+      "rules": [
+        "PH1_anach_forgery"
+      ],
+      "nl_hint": "Check anachronistic post-dated lexical coinage without early external attestation."
+    }
+  ],
+  "dev_rule_counts": {
+    "PH1_anach_forgery": 3,
+    "PH4_single_branch_default_interp": 6,
+    "PH4_difficilior_quote_auth": 2,
+    "PUB_authentic": 5,
+    "PH3_dual_dialect_comp": 3,
+    "PH1_anach_patristic_comp": 3,
+    "PH2_gloss_meter_interp": 2,
+    "PH5_gloss_unhard_interp": 2,
+    "PH3_single_branch_interp": 2
+  },
+  "test_rule_counts": {
+    "PH2_gloss_meter_interp": 5,
+    "PH1_anach_patristic_comp": 6,
+    "PH5_gloss_unhard_interp": 2,
+    "PUB_authentic": 8,
+    "PH3_dual_dialect_comp": 9,
+    "PH4_single_branch_default_interp": 3,
+    "PH1_anach_forgery": 12,
+    "PH4_difficilior_quote_auth": 1,
+    "PH3_single_branch_interp": 4
+  },
+  "labels": [
+    "AUTHENTIC_ARCHETYPE",
+    "SCRIBAL_INTERPOLATION",
+    "COMPOSITE_REDACTION",
+    "SPURIOUS_FORGERY"
+  ]
+}

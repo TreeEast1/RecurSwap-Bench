@@ -1,0 +1,692 @@
+{
+  "name": "real_lit_irony",
+  "split_group": "meta_test_real",
+  "domain_class": "R5_real_pragmatics",
+  "domain": "TweetEval: Pragmatic Irony & Sarcasm",
+  "source": "cardiffnlp/tweet_eval (config=irony, split=test)",
+  "task_type": "categorical",
+  "labels": [
+    "NOT_IRONIC",
+    "IRONIC"
+  ],
+  "public_policy": "PUBLIC BASE TASK (Pragmatic Irony & Sarcasm Detection):\nDetermine whether the utterance conveys pragmatic IRONIC/sarcastic reversal of literal sentiment or situational irony (IRONIC) versus literal non-ironic expression (NOT_IRONIC).\nOutput on the final line: VERDICT: <NOT_IRONIC|IRONIC>",
+  "dev": [
+    {
+      "id": "real_irony_086",
+      "text": "Since the tribunal was established 14 years ago, no complaint against the intelligence services has ever been upheld. #trustthesystem #not",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_203",
+      "text": "Picked an excellent day to get my hair done 😒 #sarcasm",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_144",
+      "text": "@user Minky Wale tail fritter for price of a bijoux flat in Port Talbot.",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_028",
+      "text": "@user I think the general rule is, if it's open all night, pull an all-nighter.",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_209",
+      "text": "Stop by and pick up Alexandra's book with a coupon!",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_003",
+      "text": "@user He is exactly that sort of person. Weirdo!",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_042",
+      "text": "Planning a vacation instead of studying.... My priorities are in line. #NOT",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_191",
+      "text": "Two years later & gingerbread house making still makes me cry.",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_190",
+      "text": "@user Way to lay out yesterday and put it all on the line #GoodLeader #Sarcasm",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_056",
+      "text": "Haley approves of her new hammock 🐭 #ratsofinstagram",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_142",
+      "text": "how is it possible that somebody so interesting is also so, so, so boring? #irony #what",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_010",
+      "text": "Most important thing I've learned in school",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_216",
+      "text": "Once again @user is re writing history re: #CubaEmbargo ! *primal scream* #tcot",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_182",
+      "text": "Does this look properly #shaded?? I think #not :-(|#shading #techniques #cube #3d #view #learning #damn I #suck #Sob!",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_037",
+      "text": "season 6 episode 3 carries outfit, simple & chic 👌",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_059",
+      "text": "Free Pets and Animals Books #freebiebookdownload #Pets",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_155",
+      "text": "Watching Alison Jackson's portfolio of work #eurobest2014 seems she's cracked it. Celebrity + stunt = #viral #sarcasm",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_248",
+      "text": "Can holidays last forever?? #happytimes #sundayout #mewearing #wyoustores #elenawearswyou #chanelboybag #chanel...",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_180",
+      "text": "@user if it got the attention of the smartass to comment that.. Didnt it work anyway?? #irony",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_117",
+      "text": "One of the most embarrassing losses @user Ever. #WTF",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_135",
+      "text": "@user Even though @user got more ex-wives than @user majors, I'm happy for that washed-up mess... #Not!! #Blocked",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_069",
+      "text": "Merry Christmas to all those soldiers out there that couldn't make it home! I love you all ❤",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_099",
+      "text": "@user @user #not #working when are we able to download games we paid in good faith? #psn start working again?",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_058",
+      "text": "Pips who drop out of school n have Kirya as 'eir role model tht ey wana sing too..guy spix Portuguese,French,english...#Not a school dropout",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    }
+  ],
+  "val": [],
+  "test": [
+    {
+      "id": "real_irony_186",
+      "text": "Just realized my last final is tomorrow. FAAAAA-",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_168",
+      "text": "@user You want to see something Irish!!Of all the reasons to be closed 😂😂😂 #irony",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_026",
+      "text": "If you wanna look like a badass, have drama on social media #not",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_034",
+      "text": "The girls on #SororitySisters thought they'd get rich and famous but instead they be like...",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_171",
+      "text": "Yay for Fire Alarms at 3AM #not",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_246",
+      "text": "that time when ward was mad because skye hide a secret from him #irony #skyeward #AgentsofSHIELD",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_139",
+      "text": "#obama @user announce special urgent package for #Pakistan .. supported by @user to enhance their fight against obscurantists. #NOT",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_008",
+      "text": "if Christian expects Fifa to sleep in my bed with me tonight, he's wrong 👿",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_185",
+      "text": "i wanna be at home already",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_044",
+      "text": "You decide to go on vacation without me sleep? Reaaaal nice. #considerate #not 😒💤",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_019",
+      "text": "@user Guess they didn't get the memo reg non-nuclear Baltic sea #sarcasm",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_145",
+      "text": ".@ibnlive is the first to cut to ads during primetime to proudly announce that they're \"putting journalism first\". #Irony #NLprimetime",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_194",
+      "text": "@user #sarcasm is a service I offer.",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_050",
+      "text": "Rangers league game with Alloa moved because of the Petrofac Cup final in April... #irony",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_197",
+      "text": "Nice touch. All the bar staff in the ground wearing #saintsfc t shirts",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_092",
+      "text": "can you not understand that not EVERYTHING is about the President? @user @user @user @user",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_066",
+      "text": "Produce Mobile Apps #not",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_006",
+      "text": "People complain about my backround pic and all I feel is like \"hey don't blame me, Albert E might have spoken those words\" #sarcasm #life",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_075",
+      "text": "I reckon straight women fancy victoria secret models more than straight men do #victoriasecret #irony",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_081",
+      "text": "#FEMALECONDOM #anally #vaginally #prevent STD's/HIV/pregnancy #latex #free #NOT #Restrictive/tight #women/gay men",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_040",
+      "text": "Stupid #doctors visits is gonna bury me!! Now that's #irony",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_146",
+      "text": ".@ChrisBrett2 @user @user @user I think it's your white skin. Or \"racist DNA\". He's a geneticist too, did ya know? #not",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_047",
+      "text": "@user 180 dead on 26/11 n more than 10k our ppl killed in terror attacks till date but not 1 paki show sympathy 2 them #irony",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_109",
+      "text": "HAHAHAHA!! Oops.......I'm addicted to @user Tweets sooo FUNNY! You Got to follow him for #HILARIOUS #SARCASM #tweets #RT.",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_211",
+      "text": "Some days are just better than others..",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_178",
+      "text": "@user rollins was so pissed off haha",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_057",
+      "text": "30 years on, people still haven't got justice they deserve. #BhopalGasTragedy Yet another brilliant job done by the Americans #sarcasm",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_105",
+      "text": "There's no better way to start the week than to get your wisdom teeth taken out at 8 am!!! #not ☺😊😳",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_079",
+      "text": "@user Stunning work. #british #textiles #footwear #madeinbritain #not-a-nike-clone",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_014",
+      "text": "LIAR, i've never denied the 532 murders in Chicago in 2012 @user @user @user @user @user",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_111",
+      "text": "@user That was the case, not the recording.So comparing the two is apple & oranges.",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_153",
+      "text": "Work hard in silence; let success make the noise.",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_192",
+      "text": "Amar Singh gives A+ rating to the Modi govt but Arun #Shourie says more is said than done in present govt #Irony #Politics",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_196",
+      "text": "I'm absolutely positive that Coaches love it when parents tell them how to coach and run their program. #sarcasm #NOT #sticktoparenting",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_102",
+      "text": "or a trout, or northern pike|@brownbearmike1 @user @user @user @user",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_108",
+      "text": "@user @user @user It wasn't for one person. It was a business expense.",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_240",
+      "text": "I won't be surprised if shelling across pak border intensifies during Delhi Elections to change issues of election's.",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_179",
+      "text": "@user I do love a chilled night in. Saves having a hangover to😂 thank you hun X",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_015",
+      "text": "Always classy, never trashy and just a little sassy.",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_134",
+      "text": "@user my mum to be back with us for Xmas 🎄",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_147",
+      "text": "#hi #good #morning #instadaily #snapchat #selfie #comment # #sleep #do #not #wake #up @ Happy",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_048",
+      "text": "the ONLY time a crime becomes a federal crime @user @user @user @user @user @user",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_160",
+      "text": "@user Yeah thanks for messing me about and then not delivering on the product, i feel really great about how this went down!! #Not #Thanks",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_204",
+      "text": "@user his daughter is painting his toes! That is a parenting WIN in my book.",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_076",
+      "text": "Incredible insight on the @user #bornrisky campaign: #amputee #movement #equality #art #prosthetics",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_053",
+      "text": "Been at the ER now since 10... #yay #not",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_087",
+      "text": "@user Garner protesters chant 'F*ck Fox News' despite Fox agreeing with them #EricGarner #Irony",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_030",
+      "text": "Nooooooooooo again it's on!!! #PickANewSong #CantStandIt",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_088",
+      "text": "@user After 1989, why did NATO need to expand?",
+      "gold": "NOT_IRONIC",
+      "rules": [
+        "literal"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    },
+    {
+      "id": "real_irony_121",
+      "text": "Testing water temperatures #excitingtimes #Not",
+      "gold": "IRONIC",
+      "rules": [
+        "ironic"
+      ],
+      "nl_hint": "Look for sentiment-context clash, deadpan positive evaluation of negative events, or situational reversal vs sincere enthusiasm/complaints."
+    }
+  ],
+  "dev_rule_counts": {
+    "IRONIC": 8,
+    "NOT_IRONIC": 16
+  },
+  "test_rule_counts": {
+    "NOT_IRONIC": 27,
+    "IRONIC": 23
+  }
+}

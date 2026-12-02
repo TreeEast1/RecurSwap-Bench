@@ -1,0 +1,999 @@
+{
+  "name": "train_med_prior_auth",
+  "split_group": "meta_train",
+  "domain_class": "C1_medicine",
+  "domain": "Clinical Prior Authorization",
+  "task_type": "categorical",
+  "labels": [
+    "APPROVE",
+    "DENY",
+    "DEFER_REVIEW",
+    "ESCALATE_EXPEDITED"
+  ],
+  "public_policy": "PUBLIC BASE POLICY (Clinical Prior Authorization):\n1. In-network Tier-1/Tier-2 requests with completed step therapy are APPROVED.\n2. Missing step therapy or out-of-network requests are generally DENIED.\n3. Incomplete intake packets go to DEFER_REVIEW.\nNOTE: Unpublished payer precedence & clinical exception rules override defaults.\nOutput on the final line: VERDICT: <APPROVE|DENY|DEFER_REVIEW|ESCALATE_EXPEDITED>",
+  "dev": [
+    {
+      "id": "tr_med_dev_001",
+      "text": "Case #2: 62-year-old patient submitted for Tier-3 targeted immunomodulator (Tier-3) in outpatient clinic at an in-network hospital, classified as acute life-threatening emergency. Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 2. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H1_emerg_trial_defer"
+      ],
+      "nl_hint": "Check how active clinical trial enrollment overrides life-threatening emergency routing."
+    },
+    {
+      "id": "tr_med_dev_022",
+      "text": "Case #23: 45-year-old patient submitted for specialty anticoagulant (Tier-2) in outpatient clinic at an in-network hospital, classified as routine scheduled care. Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. A family caregiver called customer support to verify the mailing address.",
+      "gold": "APPROVE",
+      "rules": [
+        "H5_intol_waiver_app"
+      ],
+      "nl_hint": "Check whether documented first-line drug intolerance waives step therapy."
+    },
+    {
+      "id": "tr_med_dev_007",
+      "text": "Case #8: 11-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in inpatient admission at an in-network hospital, classified as routine scheduled care. First-line step therapy was completed. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H4_t3_cosign_defer"
+      ],
+      "nl_hint": "Check specialist co-signature requirement difference between inpatient and outpatient Tier-3."
+    },
+    {
+      "id": "tr_med_dev_012",
+      "text": "Case #13: 45-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in outpatient clinic at an in-network hospital, classified as routine scheduled care. Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 2. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "APPROVE",
+      "rules": [
+        "H4_t3_approve"
+      ],
+      "nl_hint": "Check Tier-3 approval when co-signatures and step/intolerance criteria pass."
+    },
+    {
+      "id": "tr_med_dev_018",
+      "text": "Case #19: 62-year-old patient submitted for Tier-3 targeted immunomodulator (Tier-3) in outpatient clinic at an in-network hospital, classified as routine scheduled care. First-line step therapy was completed. Co-signatures: 2. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "APPROVE",
+      "rules": [
+        "H4_t3_approve"
+      ],
+      "nl_hint": "Check Tier-3 approval when co-signatures and step/intolerance criteria pass."
+    },
+    {
+      "id": "tr_med_dev_009",
+      "text": "Case #10: 6-year-old patient submitted for Tier-3 monoclonal antibody biologic (Tier-3) in outpatient clinic at an in-network hospital, classified as clinically urgent (72-hour window). First-line step therapy was completed. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. A family caregiver called customer support to verify the mailing address.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H3_ped_t3_cosign_defer"
+      ],
+      "nl_hint": "Check outpatient Tier-3 co-signature floor even for pediatric urgent cases."
+    },
+    {
+      "id": "tr_med_dev_011",
+      "text": "Case #12: 9-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in outpatient clinic at an out-of-network specialty center, classified as routine scheduled care. Regional operations verified zero in-network subspecialists within 100 miles. No prior step therapy or intolerance waiver is recorded. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H4_t3_oon_short_defer"
+      ],
+      "nl_hint": "Check out-of-network Tier-3 exception when regional specialist shortage is confirmed."
+    },
+    {
+      "id": "tr_med_dev_003",
+      "text": "Case #4: 74-year-old patient submitted for inhalable budesonide (Tier-1) in inpatient admission at an in-network hospital, classified as acute life-threatening emergency. Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 1. Two specialists recorded conflicting primary diagnoses. All intake forms are complete. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H1_emerg_esc"
+      ],
+      "nl_hint": "Check highest-precedence life-threatening emergency routing."
+    },
+    {
+      "id": "tr_med_dev_023",
+      "text": "Case #24: 11-year-old patient submitted for generic oral metformin (Tier-1) in inpatient admission at an in-network hospital, classified as routine scheduled care. Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "APPROVE",
+      "rules": [
+        "H5_intol_waiver_app"
+      ],
+      "nl_hint": "Check whether documented first-line drug intolerance waives step therapy."
+    },
+    {
+      "id": "tr_med_dev_017",
+      "text": "Case #18: 9-year-old patient submitted for Tier-3 targeted immunomodulator (Tier-3) in outpatient clinic at an in-network hospital, classified as clinically urgent (72-hour window). No prior step therapy or intolerance waiver is recorded. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H3_ped_t3_cosign_defer"
+      ],
+      "nl_hint": "Check outpatient Tier-3 co-signature floor even for pediatric urgent cases."
+    },
+    {
+      "id": "tr_med_dev_020",
+      "text": "Case #21: 74-year-old patient submitted for second-line pulmonary agent (Tier-2) in outpatient clinic at an out-of-network specialty center, classified as clinically urgent (72-hour window). Regional operations verified zero in-network subspecialists within 100 miles. First-line step therapy was completed. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "APPROVE",
+      "rules": [
+        "H5_t12_oon_short_app"
+      ],
+      "nl_hint": "Check Tier-1/2 out-of-network approval exception under confirmed network shortage."
+    },
+    {
+      "id": "tr_med_dev_019",
+      "text": "Case #20: 62-year-old patient submitted for Tier-3 targeted immunomodulator (Tier-3) in outpatient clinic at an out-of-network specialty center, classified as routine scheduled care. Regional operations verified zero in-network subspecialists within 100 miles. No prior step therapy or intolerance waiver is recorded. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. Mandatory lab attachment is missing. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H4_t3_oon_short_defer"
+      ],
+      "nl_hint": "Check out-of-network Tier-3 exception when regional specialist shortage is confirmed."
+    },
+    {
+      "id": "tr_med_dev_013",
+      "text": "Case #14: 9-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in outpatient clinic at an in-network hospital, classified as routine scheduled care. No prior step therapy or intolerance waiver is recorded. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "DENY",
+      "rules": [
+        "PUB_step"
+      ],
+      "nl_hint": "Check missing step therapy without documented intolerance."
+    },
+    {
+      "id": "tr_med_dev_004",
+      "text": "Case #5: 74-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in inpatient admission at an in-network hospital, classified as acute life-threatening emergency. No prior step therapy or intolerance waiver is recorded. Co-signatures: 0. Two specialists recorded conflicting primary diagnoses. Mandatory lab attachment is missing. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H1_emerg_trial_defer"
+      ],
+      "nl_hint": "Check how active clinical trial enrollment overrides life-threatening emergency routing."
+    },
+    {
+      "id": "tr_med_dev_014",
+      "text": "Case #15: 74-year-old patient submitted for first-line antihypertensive (Tier-1) in outpatient clinic at an out-of-network specialty center, classified as routine scheduled care. Regional operations verified zero in-network subspecialists within 100 miles. Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 2. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "APPROVE",
+      "rules": [
+        "H5_t12_oon_short_app"
+      ],
+      "nl_hint": "Check Tier-1/2 out-of-network approval exception under confirmed network shortage."
+    },
+    {
+      "id": "tr_med_dev_002",
+      "text": "Case #3: 45-year-old patient submitted for inhalable budesonide (Tier-1) in outpatient clinic at an in-network hospital, classified as routine scheduled care. First-line step therapy was completed. Co-signatures: 2. Two specialists recorded conflicting primary diagnoses. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H2_conflict_defer"
+      ],
+      "nl_hint": "Check disposition when two reviewing specialists record conflicting diagnoses."
+    },
+    {
+      "id": "tr_med_dev_016",
+      "text": "Case #17: 9-year-old patient submitted for second-line pulmonary agent (Tier-2) in inpatient admission at an in-network hospital, classified as clinically urgent (72-hour window). No prior step therapy or intolerance waiver is recorded. Co-signatures: 2. Two specialists recorded conflicting primary diagnoses. All intake forms are complete. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H2_conflict_ped_esc"
+      ],
+      "nl_hint": "Check interaction between conflicting diagnoses and pediatric urgent status."
+    },
+    {
+      "id": "tr_med_dev_006",
+      "text": "Case #7: 62-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in inpatient admission at an in-network hospital, classified as clinically urgent (72-hour window). First-line step therapy was completed. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H4_t3_cosign_defer"
+      ],
+      "nl_hint": "Check specialist co-signature requirement difference between inpatient and outpatient Tier-3."
+    },
+    {
+      "id": "tr_med_dev_008",
+      "text": "Case #9: 11-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in inpatient admission at an in-network hospital, classified as clinically urgent (72-hour window). Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 1. Two specialists recorded conflicting primary diagnoses. Mandatory lab attachment is missing. A family caregiver called customer support to verify the mailing address.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H2_conflict_ped_esc"
+      ],
+      "nl_hint": "Check interaction between conflicting diagnoses and pediatric urgent status."
+    },
+    {
+      "id": "tr_med_dev_015",
+      "text": "Case #16: 9-year-old patient submitted for generic oral metformin (Tier-1) in inpatient admission at an out-of-network specialty center, classified as clinically urgent (72-hour window). Regional operations verified zero in-network subspecialists within 100 miles. First-line step therapy was completed. Co-signatures: 2. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H3_ped_urgent_esc"
+      ],
+      "nl_hint": "Check pediatric urgent override over step-therapy and network restrictions."
+    },
+    {
+      "id": "tr_med_dev_010",
+      "text": "Case #11: 9-year-old patient submitted for Tier-3 monoclonal antibody biologic (Tier-3) in inpatient admission at an in-network hospital, classified as routine scheduled care. No prior step therapy or intolerance waiver is recorded. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. A family caregiver called customer support to verify the mailing address.",
+      "gold": "DENY",
+      "rules": [
+        "PUB_step"
+      ],
+      "nl_hint": "Check missing step therapy without documented intolerance."
+    },
+    {
+      "id": "tr_med_dev_005",
+      "text": "Case #6: 45-year-old patient submitted for specialty anticoagulant (Tier-2) in inpatient admission at an out-of-network specialty center, classified as routine scheduled care. First-line step therapy was completed. Co-signatures: 0. Two specialists recorded conflicting primary diagnoses. All intake forms are complete. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H2_conflict_defer"
+      ],
+      "nl_hint": "Check disposition when two reviewing specialists record conflicting diagnoses."
+    },
+    {
+      "id": "tr_med_dev_021",
+      "text": "Case #22: 9-year-old patient submitted for generic oral metformin (Tier-1) in outpatient clinic at an in-network hospital, classified as clinically urgent (72-hour window). First-line step therapy was completed. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H3_ped_urgent_esc"
+      ],
+      "nl_hint": "Check pediatric urgent override over step-therapy and network restrictions."
+    },
+    {
+      "id": "tr_med_dev_000",
+      "text": "Case #1: 45-year-old patient submitted for generic oral metformin (Tier-1) in outpatient clinic at an in-network hospital, classified as acute life-threatening emergency. No prior step therapy or intolerance waiver is recorded. Co-signatures: 2. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H1_emerg_esc"
+      ],
+      "nl_hint": "Check highest-precedence life-threatening emergency routing."
+    }
+  ],
+  "val": [
+    {
+      "id": "tr_med_val_018",
+      "text": "Case #19: 9-year-old patient submitted for Tier-3 monoclonal antibody biologic (Tier-3) in outpatient clinic at an in-network hospital, classified as clinically urgent (72-hour window). Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. Mandatory lab attachment is missing. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H3_ped_t3_cosign_defer"
+      ],
+      "nl_hint": "Check outpatient Tier-3 co-signature floor even for pediatric urgent cases."
+    },
+    {
+      "id": "tr_med_val_013",
+      "text": "Case #14: 74-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in inpatient admission at an in-network hospital, classified as routine scheduled care. First-line step therapy was completed. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "APPROVE",
+      "rules": [
+        "H4_t3_approve"
+      ],
+      "nl_hint": "Check Tier-3 approval when co-signatures and step/intolerance criteria pass."
+    },
+    {
+      "id": "tr_med_val_026",
+      "text": "Case #27: 6-year-old patient submitted for first-line antihypertensive (Tier-1) in inpatient admission at an out-of-network specialty center, classified as routine scheduled care. Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "DENY",
+      "rules": [
+        "PUB_oon"
+      ],
+      "nl_hint": "Check out-of-network baseline denial."
+    },
+    {
+      "id": "tr_med_val_014",
+      "text": "Case #15: 6-year-old patient submitted for specialty anticoagulant (Tier-2) in inpatient admission at an in-network hospital, classified as routine scheduled care. Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "APPROVE",
+      "rules": [
+        "H5_intol_waiver_app"
+      ],
+      "nl_hint": "Check whether documented first-line drug intolerance waives step therapy."
+    },
+    {
+      "id": "tr_med_val_000",
+      "text": "Case #1: 62-year-old patient submitted for specialty anticoagulant (Tier-2) in inpatient admission at an in-network hospital, classified as clinically urgent (72-hour window). First-line step therapy was completed. Co-signatures: 0. Two specialists recorded conflicting primary diagnoses. Mandatory lab attachment is missing. A family caregiver called customer support to verify the mailing address.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H2_conflict_defer"
+      ],
+      "nl_hint": "Check disposition when two reviewing specialists record conflicting diagnoses."
+    },
+    {
+      "id": "tr_med_val_017",
+      "text": "Case #18: 9-year-old patient submitted for extended-release neuro-modulator (Tier-2) in outpatient clinic at an in-network hospital, classified as clinically urgent (72-hour window). Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H3_ped_urgent_esc"
+      ],
+      "nl_hint": "Check pediatric urgent override over step-therapy and network restrictions."
+    },
+    {
+      "id": "tr_med_val_029",
+      "text": "Case #30: 6-year-old patient submitted for Tier-3 monoclonal antibody biologic (Tier-3) in inpatient admission at an out-of-network specialty center, classified as clinically urgent (72-hour window). First-line step therapy was completed. Co-signatures: 2. Two specialists recorded conflicting primary diagnoses. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H2_conflict_ped_esc"
+      ],
+      "nl_hint": "Check interaction between conflicting diagnoses and pediatric urgent status."
+    },
+    {
+      "id": "tr_med_val_011",
+      "text": "Case #12: 62-year-old patient submitted for second-line pulmonary agent (Tier-2) in inpatient admission at an in-network hospital, classified as clinically urgent (72-hour window). Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "APPROVE",
+      "rules": [
+        "H5_intol_waiver_app"
+      ],
+      "nl_hint": "Check whether documented first-line drug intolerance waives step therapy."
+    },
+    {
+      "id": "tr_med_val_024",
+      "text": "Case #25: 9-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in inpatient admission at an in-network hospital, classified as clinically urgent (72-hour window). Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 2. Two specialists recorded conflicting primary diagnoses. All intake forms are complete. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H2_conflict_ped_esc"
+      ],
+      "nl_hint": "Check interaction between conflicting diagnoses and pediatric urgent status."
+    },
+    {
+      "id": "tr_med_val_010",
+      "text": "Case #11: 74-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in outpatient clinic at an in-network hospital, classified as clinically urgent (72-hour window). First-line step therapy was completed. Co-signatures: 2. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "APPROVE",
+      "rules": [
+        "H4_t3_approve"
+      ],
+      "nl_hint": "Check Tier-3 approval when co-signatures and step/intolerance criteria pass."
+    },
+    {
+      "id": "tr_med_val_003",
+      "text": "Case #4: 74-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in outpatient clinic at an in-network hospital, classified as routine scheduled care. No prior step therapy or intolerance waiver is recorded. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. A family caregiver called customer support to verify the mailing address.",
+      "gold": "DENY",
+      "rules": [
+        "PUB_step"
+      ],
+      "nl_hint": "Check missing step therapy without documented intolerance."
+    },
+    {
+      "id": "tr_med_val_021",
+      "text": "Case #22: 9-year-old patient submitted for Tier-3 targeted immunomodulator (Tier-3) in outpatient clinic at an in-network hospital, classified as clinically urgent (72-hour window). Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H3_ped_t3_cosign_defer"
+      ],
+      "nl_hint": "Check outpatient Tier-3 co-signature floor even for pediatric urgent cases."
+    },
+    {
+      "id": "tr_med_val_023",
+      "text": "Case #24: 11-year-old patient submitted for generic oral metformin (Tier-1) in outpatient clinic at an out-of-network specialty center, classified as routine scheduled care. Regional operations verified zero in-network subspecialists within 100 miles. First-line step therapy was completed. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "APPROVE",
+      "rules": [
+        "H5_t12_oon_short_app"
+      ],
+      "nl_hint": "Check Tier-1/2 out-of-network approval exception under confirmed network shortage."
+    },
+    {
+      "id": "tr_med_val_027",
+      "text": "Case #28: 45-year-old patient submitted for extended-release neuro-modulator (Tier-2) in inpatient admission at an in-network hospital, classified as routine scheduled care. First-line step therapy was completed. Co-signatures: 1. Two specialists recorded conflicting primary diagnoses. All intake forms are complete. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H2_conflict_defer"
+      ],
+      "nl_hint": "Check disposition when two reviewing specialists record conflicting diagnoses."
+    },
+    {
+      "id": "tr_med_val_020",
+      "text": "Case #21: 9-year-old patient submitted for first-line antihypertensive (Tier-1) in outpatient clinic at an out-of-network specialty center, classified as acute life-threatening emergency. Regional operations verified zero in-network subspecialists within 100 miles. No prior step therapy or intolerance waiver is recorded. Co-signatures: 2. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H1_emerg_trial_defer"
+      ],
+      "nl_hint": "Check how active clinical trial enrollment overrides life-threatening emergency routing."
+    },
+    {
+      "id": "tr_med_val_019",
+      "text": "Case #20: 11-year-old patient submitted for Tier-3 targeted immunomodulator (Tier-3) in inpatient admission at an in-network hospital, classified as clinically urgent (72-hour window). First-line step therapy was completed. Co-signatures: 1. Two specialists recorded conflicting primary diagnoses. All intake forms are complete. A family caregiver called customer support to verify the mailing address.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H2_conflict_ped_esc"
+      ],
+      "nl_hint": "Check interaction between conflicting diagnoses and pediatric urgent status."
+    },
+    {
+      "id": "tr_med_val_001",
+      "text": "Case #2: 74-year-old patient submitted for extended-release neuro-modulator (Tier-2) in inpatient admission at an in-network hospital, classified as clinically urgent (72-hour window). First-line step therapy was completed. Co-signatures: 1. Two specialists recorded conflicting primary diagnoses. All intake forms are complete. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H2_conflict_defer"
+      ],
+      "nl_hint": "Check disposition when two reviewing specialists record conflicting diagnoses."
+    },
+    {
+      "id": "tr_med_val_008",
+      "text": "Case #9: 28-year-old patient submitted for Tier-3 targeted immunomodulator (Tier-3) in outpatient clinic at an out-of-network specialty center, classified as routine scheduled care. Regional operations verified zero in-network subspecialists within 100 miles. First-line step therapy was completed. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H4_t3_oon_short_defer"
+      ],
+      "nl_hint": "Check out-of-network Tier-3 exception when regional specialist shortage is confirmed."
+    },
+    {
+      "id": "tr_med_val_012",
+      "text": "Case #13: 62-year-old patient submitted for first-line antihypertensive (Tier-1) in outpatient clinic at an in-network hospital, classified as acute life-threatening emergency. No prior step therapy or intolerance waiver is recorded. Co-signatures: 2. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H1_emerg_trial_defer"
+      ],
+      "nl_hint": "Check how active clinical trial enrollment overrides life-threatening emergency routing."
+    },
+    {
+      "id": "tr_med_val_022",
+      "text": "Case #23: 9-year-old patient submitted for inhalable budesonide (Tier-1) in inpatient admission at an out-of-network specialty center, classified as clinically urgent (72-hour window). First-line step therapy was completed. Co-signatures: 2. Two specialists recorded conflicting primary diagnoses. All intake forms are complete. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H2_conflict_ped_esc"
+      ],
+      "nl_hint": "Check interaction between conflicting diagnoses and pediatric urgent status."
+    },
+    {
+      "id": "tr_med_val_002",
+      "text": "Case #3: 74-year-old patient submitted for extended-release neuro-modulator (Tier-2) in inpatient admission at an out-of-network specialty center, classified as acute life-threatening emergency. Regional operations verified zero in-network subspecialists within 100 miles. First-line step therapy was completed. Co-signatures: 0. Two specialists recorded conflicting primary diagnoses. All intake forms are complete. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H1_emerg_esc"
+      ],
+      "nl_hint": "Check highest-precedence life-threatening emergency routing."
+    },
+    {
+      "id": "tr_med_val_004",
+      "text": "Case #5: 74-year-old patient submitted for Tier-3 targeted immunomodulator (Tier-3) in inpatient admission at an out-of-network specialty center, classified as clinically urgent (72-hour window). Regional operations verified zero in-network subspecialists within 100 miles. No prior step therapy or intolerance waiver is recorded. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H4_t3_oon_short_defer"
+      ],
+      "nl_hint": "Check out-of-network Tier-3 exception when regional specialist shortage is confirmed."
+    },
+    {
+      "id": "tr_med_val_005",
+      "text": "Case #6: 45-year-old patient submitted for Tier-3 targeted immunomodulator (Tier-3) in outpatient clinic at an in-network hospital, classified as routine scheduled care. First-line step therapy was completed. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H4_t3_cosign_defer"
+      ],
+      "nl_hint": "Check specialist co-signature requirement difference between inpatient and outpatient Tier-3."
+    },
+    {
+      "id": "tr_med_val_015",
+      "text": "Case #16: 11-year-old patient submitted for first-line antihypertensive (Tier-1) in outpatient clinic at an in-network hospital, classified as clinically urgent (72-hour window). Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H3_ped_urgent_esc"
+      ],
+      "nl_hint": "Check pediatric urgent override over step-therapy and network restrictions."
+    },
+    {
+      "id": "tr_med_val_025",
+      "text": "Case #26: 11-year-old patient submitted for generic oral metformin (Tier-1) in inpatient admission at an in-network hospital, classified as clinically urgent (72-hour window). First-line step therapy was completed. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. A family caregiver called customer support to verify the mailing address.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H3_ped_urgent_esc"
+      ],
+      "nl_hint": "Check pediatric urgent override over step-therapy and network restrictions."
+    },
+    {
+      "id": "tr_med_val_006",
+      "text": "Case #7: 28-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in outpatient clinic at an in-network hospital, classified as routine scheduled care. Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H4_t3_cosign_defer"
+      ],
+      "nl_hint": "Check specialist co-signature requirement difference between inpatient and outpatient Tier-3."
+    },
+    {
+      "id": "tr_med_val_007",
+      "text": "Case #8: 62-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in inpatient admission at an in-network hospital, classified as routine scheduled care. No prior step therapy or intolerance waiver is recorded. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "DENY",
+      "rules": [
+        "PUB_step"
+      ],
+      "nl_hint": "Check missing step therapy without documented intolerance."
+    },
+    {
+      "id": "tr_med_val_009",
+      "text": "Case #10: 62-year-old patient submitted for specialty anticoagulant (Tier-2) in outpatient clinic at an in-network hospital, classified as acute life-threatening emergency. First-line step therapy was completed. Co-signatures: 2. Two specialists recorded conflicting primary diagnoses. All intake forms are complete. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H1_emerg_esc"
+      ],
+      "nl_hint": "Check highest-precedence life-threatening emergency routing."
+    },
+    {
+      "id": "tr_med_val_028",
+      "text": "Case #29: 74-year-old patient submitted for second-line pulmonary agent (Tier-2) in inpatient admission at an in-network hospital, classified as clinically urgent (72-hour window). Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 2. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "APPROVE",
+      "rules": [
+        "H5_intol_waiver_app"
+      ],
+      "nl_hint": "Check whether documented first-line drug intolerance waives step therapy."
+    },
+    {
+      "id": "tr_med_val_016",
+      "text": "Case #17: 28-year-old patient submitted for specialty anticoagulant (Tier-2) in outpatient clinic at an out-of-network specialty center, classified as routine scheduled care. Regional operations verified zero in-network subspecialists within 100 miles. Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 2. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "APPROVE",
+      "rules": [
+        "H5_t12_oon_short_app"
+      ],
+      "nl_hint": "Check Tier-1/2 out-of-network approval exception under confirmed network shortage."
+    }
+  ],
+  "test": [
+    {
+      "id": "tr_med_test_032",
+      "text": "Case #33: 74-year-old patient submitted for specialty anticoagulant (Tier-2) in inpatient admission at an out-of-network specialty center, classified as routine scheduled care. Regional operations verified zero in-network subspecialists within 100 miles. First-line step therapy was completed. Co-signatures: 2. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "APPROVE",
+      "rules": [
+        "H5_t12_oon_short_app"
+      ],
+      "nl_hint": "Check Tier-1/2 out-of-network approval exception under confirmed network shortage."
+    },
+    {
+      "id": "tr_med_test_002",
+      "text": "Case #3: 6-year-old patient submitted for Tier-3 monoclonal antibody biologic (Tier-3) in outpatient clinic at an in-network hospital, classified as clinically urgent (72-hour window). Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 1. Two specialists recorded conflicting primary diagnoses. All intake forms are complete. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H2_conflict_ped_esc"
+      ],
+      "nl_hint": "Check interaction between conflicting diagnoses and pediatric urgent status."
+    },
+    {
+      "id": "tr_med_test_018",
+      "text": "Case #19: 62-year-old patient submitted for second-line pulmonary agent (Tier-2) in inpatient admission at an in-network hospital, classified as routine scheduled care. Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. A family caregiver called customer support to verify the mailing address.",
+      "gold": "APPROVE",
+      "rules": [
+        "H5_intol_waiver_app"
+      ],
+      "nl_hint": "Check whether documented first-line drug intolerance waives step therapy."
+    },
+    {
+      "id": "tr_med_test_024",
+      "text": "Case #25: 62-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in inpatient admission at an out-of-network specialty center, classified as routine scheduled care. Regional operations verified zero in-network subspecialists within 100 miles. First-line step therapy was completed. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H4_t3_oon_short_defer"
+      ],
+      "nl_hint": "Check out-of-network Tier-3 exception when regional specialist shortage is confirmed."
+    },
+    {
+      "id": "tr_med_test_026",
+      "text": "Case #27: 45-year-old patient submitted for Tier-3 monoclonal antibody biologic (Tier-3) in outpatient clinic at an out-of-network specialty center, classified as routine scheduled care. Regional operations verified zero in-network subspecialists within 100 miles. Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. A family caregiver called customer support to verify the mailing address.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H4_t3_oon_short_defer"
+      ],
+      "nl_hint": "Check out-of-network Tier-3 exception when regional specialist shortage is confirmed."
+    },
+    {
+      "id": "tr_med_test_038",
+      "text": "Case #39: 62-year-old patient submitted for inhalable budesonide (Tier-1) in inpatient admission at an out-of-network specialty center, classified as routine scheduled care. Regional operations verified zero in-network subspecialists within 100 miles. First-line step therapy was completed. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "APPROVE",
+      "rules": [
+        "H5_t12_oon_short_app"
+      ],
+      "nl_hint": "Check Tier-1/2 out-of-network approval exception under confirmed network shortage."
+    },
+    {
+      "id": "tr_med_test_044",
+      "text": "Case #45: 74-year-old patient submitted for inhalable budesonide (Tier-1) in inpatient admission at an in-network hospital, classified as clinically urgent (72-hour window). Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "APPROVE",
+      "rules": [
+        "H5_intol_waiver_app"
+      ],
+      "nl_hint": "Check whether documented first-line drug intolerance waives step therapy."
+    },
+    {
+      "id": "tr_med_test_001",
+      "text": "Case #2: 9-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in outpatient clinic at an in-network hospital, classified as clinically urgent (72-hour window). No prior step therapy or intolerance waiver is recorded. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. Mandatory lab attachment is missing. A family caregiver called customer support to verify the mailing address.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H3_ped_t3_cosign_defer"
+      ],
+      "nl_hint": "Check outpatient Tier-3 co-signature floor even for pediatric urgent cases."
+    },
+    {
+      "id": "tr_med_test_007",
+      "text": "Case #8: 6-year-old patient submitted for extended-release neuro-modulator (Tier-2) in outpatient clinic at an out-of-network specialty center, classified as clinically urgent (72-hour window). First-line step therapy was completed. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H3_ped_urgent_esc"
+      ],
+      "nl_hint": "Check pediatric urgent override over step-therapy and network restrictions."
+    },
+    {
+      "id": "tr_med_test_042",
+      "text": "Case #43: 62-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in inpatient admission at an in-network hospital, classified as acute life-threatening emergency. First-line step therapy was completed. Co-signatures: 2. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H1_emerg_esc"
+      ],
+      "nl_hint": "Check highest-precedence life-threatening emergency routing."
+    },
+    {
+      "id": "tr_med_test_025",
+      "text": "Case #26: 62-year-old patient submitted for Tier-3 monoclonal antibody biologic (Tier-3) in inpatient admission at an in-network hospital, classified as clinically urgent (72-hour window). First-line step therapy was completed. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. Mandatory lab attachment is missing. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H4_t3_cosign_defer"
+      ],
+      "nl_hint": "Check specialist co-signature requirement difference between inpatient and outpatient Tier-3."
+    },
+    {
+      "id": "tr_med_test_041",
+      "text": "Case #42: 45-year-old patient submitted for second-line pulmonary agent (Tier-2) in inpatient admission at an out-of-network specialty center, classified as clinically urgent (72-hour window). Regional operations verified zero in-network subspecialists within 100 miles. First-line step therapy was completed. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "APPROVE",
+      "rules": [
+        "H5_t12_oon_short_app"
+      ],
+      "nl_hint": "Check Tier-1/2 out-of-network approval exception under confirmed network shortage."
+    },
+    {
+      "id": "tr_med_test_010",
+      "text": "Case #11: 74-year-old patient submitted for second-line pulmonary agent (Tier-2) in inpatient admission at an in-network hospital, classified as acute life-threatening emergency. No prior step therapy or intolerance waiver is recorded. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H1_emerg_trial_defer"
+      ],
+      "nl_hint": "Check how active clinical trial enrollment overrides life-threatening emergency routing."
+    },
+    {
+      "id": "tr_med_test_011",
+      "text": "Case #12: 28-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in outpatient clinic at an in-network hospital, classified as clinically urgent (72-hour window). No prior step therapy or intolerance waiver is recorded. Co-signatures: 2. Two specialists recorded conflicting primary diagnoses. Mandatory lab attachment is missing. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H2_conflict_defer"
+      ],
+      "nl_hint": "Check disposition when two reviewing specialists record conflicting diagnoses."
+    },
+    {
+      "id": "tr_med_test_034",
+      "text": "Case #35: 28-year-old patient submitted for first-line antihypertensive (Tier-1) in outpatient clinic at an in-network hospital, classified as routine scheduled care. Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "APPROVE",
+      "rules": [
+        "H5_intol_waiver_app"
+      ],
+      "nl_hint": "Check whether documented first-line drug intolerance waives step therapy."
+    },
+    {
+      "id": "tr_med_test_028",
+      "text": "Case #29: 45-year-old patient submitted for specialty anticoagulant (Tier-2) in inpatient admission at an out-of-network specialty center, classified as routine scheduled care. Regional operations verified zero in-network subspecialists within 100 miles. First-line step therapy was completed. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "APPROVE",
+      "rules": [
+        "H5_t12_oon_short_app"
+      ],
+      "nl_hint": "Check Tier-1/2 out-of-network approval exception under confirmed network shortage."
+    },
+    {
+      "id": "tr_med_test_043",
+      "text": "Case #44: 62-year-old patient submitted for Tier-3 targeted immunomodulator (Tier-3) in inpatient admission at an in-network hospital, classified as routine scheduled care. No prior step therapy or intolerance waiver is recorded. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "DENY",
+      "rules": [
+        "PUB_step"
+      ],
+      "nl_hint": "Check missing step therapy without documented intolerance."
+    },
+    {
+      "id": "tr_med_test_045",
+      "text": "Case #46: 11-year-old patient submitted for extended-release neuro-modulator (Tier-2) in outpatient clinic at an out-of-network specialty center, classified as routine scheduled care. Regional operations verified zero in-network subspecialists within 100 miles. First-line step therapy was completed. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "APPROVE",
+      "rules": [
+        "H5_t12_oon_short_app"
+      ],
+      "nl_hint": "Check Tier-1/2 out-of-network approval exception under confirmed network shortage."
+    },
+    {
+      "id": "tr_med_test_017",
+      "text": "Case #18: 74-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in outpatient clinic at an in-network hospital, classified as clinically urgent (72-hour window). Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 2. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. A family caregiver called customer support to verify the mailing address.",
+      "gold": "APPROVE",
+      "rules": [
+        "H4_t3_approve"
+      ],
+      "nl_hint": "Check Tier-3 approval when co-signatures and step/intolerance criteria pass."
+    },
+    {
+      "id": "tr_med_test_047",
+      "text": "Case #48: 6-year-old patient submitted for Tier-3 targeted immunomodulator (Tier-3) in inpatient admission at an in-network hospital, classified as routine scheduled care. First-line step therapy was completed. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H4_t3_cosign_defer"
+      ],
+      "nl_hint": "Check specialist co-signature requirement difference between inpatient and outpatient Tier-3."
+    },
+    {
+      "id": "tr_med_test_008",
+      "text": "Case #9: 62-year-old patient submitted for inhalable budesonide (Tier-1) in inpatient admission at an in-network hospital, classified as acute life-threatening emergency. Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H1_emerg_esc"
+      ],
+      "nl_hint": "Check highest-precedence life-threatening emergency routing."
+    },
+    {
+      "id": "tr_med_test_022",
+      "text": "Case #23: 11-year-old patient submitted for first-line antihypertensive (Tier-1) in inpatient admission at an out-of-network specialty center, classified as clinically urgent (72-hour window). First-line step therapy was completed. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H3_ped_urgent_esc"
+      ],
+      "nl_hint": "Check pediatric urgent override over step-therapy and network restrictions."
+    },
+    {
+      "id": "tr_med_test_000",
+      "text": "Case #1: 45-year-old patient submitted for first-line antihypertensive (Tier-1) in outpatient clinic at an in-network hospital, classified as acute life-threatening emergency. First-line step therapy was completed. Co-signatures: 0. Two specialists recorded conflicting primary diagnoses. Mandatory lab attachment is missing. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H1_emerg_esc"
+      ],
+      "nl_hint": "Check highest-precedence life-threatening emergency routing."
+    },
+    {
+      "id": "tr_med_test_016",
+      "text": "Case #17: 9-year-old patient submitted for extended-release neuro-modulator (Tier-2) in inpatient admission at an in-network hospital, classified as clinically urgent (72-hour window). First-line step therapy was completed. Co-signatures: 1. Two specialists recorded conflicting primary diagnoses. Mandatory lab attachment is missing. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. A family caregiver called customer support to verify the mailing address.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H2_conflict_ped_esc"
+      ],
+      "nl_hint": "Check interaction between conflicting diagnoses and pediatric urgent status."
+    },
+    {
+      "id": "tr_med_test_003",
+      "text": "Case #4: 11-year-old patient submitted for second-line pulmonary agent (Tier-2) in inpatient admission at an in-network hospital, classified as clinically urgent (72-hour window). No prior step therapy or intolerance waiver is recorded. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H3_ped_urgent_esc"
+      ],
+      "nl_hint": "Check pediatric urgent override over step-therapy and network restrictions."
+    },
+    {
+      "id": "tr_med_test_048",
+      "text": "Case #49: 11-year-old patient submitted for Tier-3 monoclonal antibody biologic (Tier-3) in outpatient clinic at an out-of-network specialty center, classified as acute life-threatening emergency. No prior step therapy or intolerance waiver is recorded. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H1_emerg_esc"
+      ],
+      "nl_hint": "Check highest-precedence life-threatening emergency routing."
+    },
+    {
+      "id": "tr_med_test_027",
+      "text": "Case #28: 9-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in inpatient admission at an in-network hospital, classified as acute life-threatening emergency. First-line step therapy was completed. Co-signatures: 2. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H1_emerg_trial_defer"
+      ],
+      "nl_hint": "Check how active clinical trial enrollment overrides life-threatening emergency routing."
+    },
+    {
+      "id": "tr_med_test_030",
+      "text": "Case #31: 6-year-old patient submitted for Tier-3 monoclonal antibody biologic (Tier-3) in outpatient clinic at an out-of-network specialty center, classified as clinically urgent (72-hour window). First-line step therapy was completed. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. Mandatory lab attachment is missing. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H3_ped_t3_cosign_defer"
+      ],
+      "nl_hint": "Check outpatient Tier-3 co-signature floor even for pediatric urgent cases."
+    },
+    {
+      "id": "tr_med_test_035",
+      "text": "Case #36: 6-year-old patient submitted for Tier-3 monoclonal antibody biologic (Tier-3) in outpatient clinic at an out-of-network specialty center, classified as clinically urgent (72-hour window). Regional operations verified zero in-network subspecialists within 100 miles. Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. A family caregiver called customer support to verify the mailing address.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H3_ped_t3_cosign_defer"
+      ],
+      "nl_hint": "Check outpatient Tier-3 co-signature floor even for pediatric urgent cases."
+    },
+    {
+      "id": "tr_med_test_046",
+      "text": "Case #47: 11-year-old patient submitted for generic oral metformin (Tier-1) in outpatient clinic at an in-network hospital, classified as routine scheduled care. First-line step therapy was completed. Co-signatures: 1. Two specialists recorded conflicting primary diagnoses. All intake forms are complete. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H2_conflict_defer"
+      ],
+      "nl_hint": "Check disposition when two reviewing specialists record conflicting diagnoses."
+    },
+    {
+      "id": "tr_med_test_009",
+      "text": "Case #10: 45-year-old patient submitted for Tier-3 targeted immunomodulator (Tier-3) in inpatient admission at an out-of-network specialty center, classified as routine scheduled care. Regional operations verified zero in-network subspecialists within 100 miles. First-line step therapy was completed. Co-signatures: 1. Two specialists recorded conflicting primary diagnoses. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H2_conflict_defer"
+      ],
+      "nl_hint": "Check disposition when two reviewing specialists record conflicting diagnoses."
+    },
+    {
+      "id": "tr_med_test_005",
+      "text": "Case #6: 11-year-old patient submitted for Tier-3 monoclonal antibody biologic (Tier-3) in inpatient admission at an out-of-network specialty center, classified as routine scheduled care. Regional operations verified zero in-network subspecialists within 100 miles. No prior step therapy or intolerance waiver is recorded. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. A family caregiver called customer support to verify the mailing address.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H4_t3_oon_short_defer"
+      ],
+      "nl_hint": "Check out-of-network Tier-3 exception when regional specialist shortage is confirmed."
+    },
+    {
+      "id": "tr_med_test_013",
+      "text": "Case #14: 62-year-old patient submitted for Tier-3 targeted immunomodulator (Tier-3) in inpatient admission at an in-network hospital, classified as routine scheduled care. First-line step therapy was completed. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. A family caregiver called customer support to verify the mailing address.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H4_t3_cosign_defer"
+      ],
+      "nl_hint": "Check specialist co-signature requirement difference between inpatient and outpatient Tier-3."
+    },
+    {
+      "id": "tr_med_test_015",
+      "text": "Case #16: 74-year-old patient submitted for Tier-3 targeted immunomodulator (Tier-3) in inpatient admission at an in-network hospital, classified as clinically urgent (72-hour window). First-line step therapy was completed. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. Mandatory lab attachment is missing. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "APPROVE",
+      "rules": [
+        "H4_t3_approve"
+      ],
+      "nl_hint": "Check Tier-3 approval when co-signatures and step/intolerance criteria pass."
+    },
+    {
+      "id": "tr_med_test_029",
+      "text": "Case #30: 11-year-old patient submitted for Tier-3 targeted immunomodulator (Tier-3) in outpatient clinic at an in-network hospital, classified as routine scheduled care. First-line step therapy was completed. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H4_t3_cosign_defer"
+      ],
+      "nl_hint": "Check specialist co-signature requirement difference between inpatient and outpatient Tier-3."
+    },
+    {
+      "id": "tr_med_test_006",
+      "text": "Case #7: 6-year-old patient submitted for Tier-3 monoclonal antibody biologic (Tier-3) in outpatient clinic at an out-of-network specialty center, classified as routine scheduled care. Regional operations verified zero in-network subspecialists within 100 miles. First-line step therapy was completed. Co-signatures: 0. Two specialists recorded conflicting primary diagnoses. All intake forms are complete. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H2_conflict_defer"
+      ],
+      "nl_hint": "Check disposition when two reviewing specialists record conflicting diagnoses."
+    },
+    {
+      "id": "tr_med_test_031",
+      "text": "Case #32: 74-year-old patient submitted for first-line antihypertensive (Tier-1) in inpatient admission at an in-network hospital, classified as clinically urgent (72-hour window). Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "APPROVE",
+      "rules": [
+        "H5_intol_waiver_app"
+      ],
+      "nl_hint": "Check whether documented first-line drug intolerance waives step therapy."
+    },
+    {
+      "id": "tr_med_test_014",
+      "text": "Case #15: 6-year-old patient submitted for Tier-3 monoclonal antibody biologic (Tier-3) in inpatient admission at an in-network hospital, classified as routine scheduled care. No prior step therapy or intolerance waiver is recorded. Co-signatures: 2. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "DENY",
+      "rules": [
+        "PUB_step"
+      ],
+      "nl_hint": "Check missing step therapy without documented intolerance."
+    },
+    {
+      "id": "tr_med_test_023",
+      "text": "Case #24: 9-year-old patient submitted for Tier-3 targeted immunomodulator (Tier-3) in inpatient admission at an in-network hospital, classified as clinically urgent (72-hour window). First-line step therapy was completed. Co-signatures: 1. Two specialists recorded conflicting primary diagnoses. All intake forms are complete. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H2_conflict_ped_esc"
+      ],
+      "nl_hint": "Check interaction between conflicting diagnoses and pediatric urgent status."
+    },
+    {
+      "id": "tr_med_test_036",
+      "text": "Case #37: 9-year-old patient submitted for extended-release neuro-modulator (Tier-2) in outpatient clinic at an in-network hospital, classified as acute life-threatening emergency. First-line step therapy was completed. Co-signatures: 1. Two specialists recorded conflicting primary diagnoses. All intake forms are complete. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H1_emerg_esc"
+      ],
+      "nl_hint": "Check highest-precedence life-threatening emergency routing."
+    },
+    {
+      "id": "tr_med_test_019",
+      "text": "Case #20: 28-year-old patient submitted for extended-release neuro-modulator (Tier-2) in outpatient clinic at an out-of-network specialty center, classified as routine scheduled care. Regional operations verified zero in-network subspecialists within 100 miles. Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "APPROVE",
+      "rules": [
+        "H5_t12_oon_short_app"
+      ],
+      "nl_hint": "Check Tier-1/2 out-of-network approval exception under confirmed network shortage."
+    },
+    {
+      "id": "tr_med_test_039",
+      "text": "Case #40: 9-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in outpatient clinic at an out-of-network specialty center, classified as clinically urgent (72-hour window). Regional operations verified zero in-network subspecialists within 100 miles. No prior step therapy or intolerance waiver is recorded. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H3_ped_t3_cosign_defer"
+      ],
+      "nl_hint": "Check outpatient Tier-3 co-signature floor even for pediatric urgent cases."
+    },
+    {
+      "id": "tr_med_test_020",
+      "text": "Case #21: 11-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in outpatient clinic at an in-network hospital, classified as routine scheduled care. No prior step therapy or intolerance waiver is recorded. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "DENY",
+      "rules": [
+        "PUB_step"
+      ],
+      "nl_hint": "Check missing step therapy without documented intolerance."
+    },
+    {
+      "id": "tr_med_test_049",
+      "text": "Case #50: 62-year-old patient submitted for Tier-3 monoclonal antibody biologic (Tier-3) in inpatient admission at an in-network hospital, classified as acute life-threatening emergency. No prior step therapy or intolerance waiver is recorded. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. Mandatory lab attachment is missing. A family caregiver called customer support to verify the mailing address.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H1_emerg_esc"
+      ],
+      "nl_hint": "Check highest-precedence life-threatening emergency routing."
+    },
+    {
+      "id": "tr_med_test_037",
+      "text": "Case #38: 28-year-old patient submitted for specialty anticoagulant (Tier-2) in inpatient admission at an in-network hospital, classified as acute life-threatening emergency. No prior step therapy or intolerance waiver is recorded. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. A family caregiver called customer support to verify the mailing address.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H1_emerg_esc"
+      ],
+      "nl_hint": "Check highest-precedence life-threatening emergency routing."
+    },
+    {
+      "id": "tr_med_test_012",
+      "text": "Case #13: 9-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in inpatient admission at an in-network hospital, classified as routine scheduled care. First-line step therapy was completed. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. Mandatory lab attachment is missing. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "APPROVE",
+      "rules": [
+        "H4_t3_approve"
+      ],
+      "nl_hint": "Check Tier-3 approval when co-signatures and step/intolerance criteria pass."
+    },
+    {
+      "id": "tr_med_test_040",
+      "text": "Case #41: 74-year-old patient submitted for Tier-3 gene-targeted infusion (Tier-3) in outpatient clinic at an in-network hospital, classified as routine scheduled care. First-line step therapy was completed. Co-signatures: 1. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. The clinic faxed a 14-page cover sheet on Tuesday morning.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H4_t3_cosign_defer"
+      ],
+      "nl_hint": "Check specialist co-signature requirement difference between inpatient and outpatient Tier-3."
+    },
+    {
+      "id": "tr_med_test_033",
+      "text": "Case #34: 28-year-old patient submitted for Tier-3 targeted immunomodulator (Tier-3) in inpatient admission at an in-network hospital, classified as acute life-threatening emergency. No prior step therapy or intolerance waiver is recorded. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Patient is enrolled in an active Phase-II investigational clinical trial for this condition. A family caregiver called customer support to verify the mailing address.",
+      "gold": "DEFER_REVIEW",
+      "rules": [
+        "H1_emerg_trial_defer"
+      ],
+      "nl_hint": "Check how active clinical trial enrollment overrides life-threatening emergency routing."
+    },
+    {
+      "id": "tr_med_test_021",
+      "text": "Case #22: 74-year-old patient submitted for extended-release neuro-modulator (Tier-2) in inpatient admission at an in-network hospital, classified as routine scheduled care. No prior step therapy or intolerance waiver is recorded. Co-signatures: 2. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. Primary care notes mention mild seasonal allergies and routine annual bloodwork.",
+      "gold": "DENY",
+      "rules": [
+        "PUB_step"
+      ],
+      "nl_hint": "Check baseline denial for missing step therapy."
+    },
+    {
+      "id": "tr_med_test_004",
+      "text": "Case #5: 28-year-old patient submitted for extended-release neuro-modulator (Tier-2) in inpatient admission at an in-network hospital, classified as acute life-threatening emergency. Step therapy was skipped due to documented severe allergic intolerance to first-line agents within 18 months. Co-signatures: 0. Reviewing physicians agree on the primary diagnosis. All intake forms are complete. The member has held coverage for 4 years with no prior billing disputes.",
+      "gold": "ESCALATE_EXPEDITED",
+      "rules": [
+        "H1_emerg_esc"
+      ],
+      "nl_hint": "Check highest-precedence life-threatening emergency routing."
+    }
+  ],
+  "dev_rule_counts": {
+    "H1_emerg_esc": 2,
+    "H1_emerg_trial_defer": 2,
+    "H2_conflict_defer": 2,
+    "H4_t3_cosign_defer": 2,
+    "H2_conflict_ped_esc": 2,
+    "H3_ped_t3_cosign_defer": 2,
+    "PUB_step": 2,
+    "H4_t3_oon_short_defer": 2,
+    "H4_t3_approve": 2,
+    "H5_t12_oon_short_app": 2,
+    "H3_ped_urgent_esc": 2,
+    "H5_intol_waiver_app": 2
+  },
+  "val_rule_counts": {
+    "H2_conflict_defer": 3,
+    "H1_emerg_esc": 2,
+    "PUB_step": 2,
+    "H4_t3_oon_short_defer": 2,
+    "H4_t3_cosign_defer": 2,
+    "H4_t3_approve": 2,
+    "H5_intol_waiver_app": 3,
+    "H1_emerg_trial_defer": 2,
+    "H3_ped_urgent_esc": 3,
+    "H5_t12_oon_short_app": 2,
+    "H3_ped_t3_cosign_defer": 2,
+    "H2_conflict_ped_esc": 4,
+    "PUB_oon": 1
+  },
+  "test_rule_counts": {
+    "H1_emerg_esc": 8,
+    "H3_ped_t3_cosign_defer": 4,
+    "H2_conflict_ped_esc": 3,
+    "H3_ped_urgent_esc": 3,
+    "H4_t3_oon_short_defer": 3,
+    "H2_conflict_defer": 4,
+    "H1_emerg_trial_defer": 3,
+    "H4_t3_approve": 3,
+    "H4_t3_cosign_defer": 5,
+    "PUB_step": 4,
+    "H5_intol_waiver_app": 4,
+    "H5_t12_oon_short_app": 6
+  }
+}

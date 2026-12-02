@@ -1,0 +1,752 @@
+{
+  "name": "id_med_pharma_dosing",
+  "split_group": "meta_test_id",
+  "domain_class": "C1_medicine",
+  "domain": "Clinical Pharmacology Mechanisms",
+  "task_type": "categorical",
+  "labels": [
+    "STANDARD_DOSE",
+    "REDUCE_50_PCT",
+    "HOLD_MONITOR",
+    "CONTRAINDICATED"
+  ],
+  "public_policy": "PUBLIC BASE PROTOCOL (Kinase Inhibitor & Anticoagulant Dosing):\n1. Adults with normal renal/hepatic labs receive STANDARD_DOSE.\n2. Mild-to-moderate organ impairment typically needs REDUCE_50_PCT.\n3. Severe acute toxicity risk or bleeding requires HOLD_MONITOR or CONTRAINDICATED.\nNOTE: Unpublished pharmacogenomic, CYP3A4 interaction, and organ-clearance overrides govern exact dosing.\nOutput on the final line: VERDICT: <STANDARD_DOSE|REDUCE_50_PCT|HOLD_MONITOR|CONTRAINDICATED>",
+  "dev": [
+    {
+      "id": "id_med1_dev_008",
+      "text": "Patient #9: 28yo (91 kg), eGFR=74 mL/min, platelets=85k/uL, QTc=465 ms. First-trimester pregnancy with multidisciplinary life-saving rescue waiver. Severe decompensated cirrhosis (Child-Pugh C). No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M1_preg_rescue_hold"
+      ],
+      "nl_hint": "Check oncology emergency waiver exception overriding pregnancy contraindication."
+    },
+    {
+      "id": "id_med1_dev_017",
+      "text": "Patient #18: 62yo (78 kg), eGFR=52 mL/min, platelets=240k/uL, QTc=465 ms. Pregnancy test negative. Hepatic panel normal. Takes strong CYP3A4 inhibitor (ketoconazole). No active bleeding. Serum K+/Mg2+ repleted to normal. Patient reported mild seasonal rhinitis and takes daily vitamin D.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_cyp_reduce"
+      ],
+      "nl_hint": "Check standalone strong CYP3A4 inhibitor dose adjustment."
+    },
+    {
+      "id": "id_med1_dev_013",
+      "text": "Patient #14: 82yo (68 kg), eGFR=92 mL/min, platelets=35k/uL, QTc=525 ms. Pregnancy test negative. Hepatic panel normal. Takes strong CYP3A4 inhibitor (ketoconazole). No active bleeding. Serum K+/Mg2+ repleted to normal. Patient reported mild seasonal rhinitis and takes daily vitamin D.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M3_bleed_cyp_contra"
+      ],
+      "nl_hint": "Check interaction between active bleeding/low platelets and strong CYP3A4 inhibition."
+    },
+    {
+      "id": "id_med1_dev_021",
+      "text": "Patient #22: 62yo (68 kg), eGFR=38 mL/min, platelets=85k/uL, QTc=512 ms. Pregnancy test negative. Hepatic panel normal. Takes strong CYP3A4 inhibitor (ketoconazole). No active bleeding. Serum K+/Mg2+ repleted to normal. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M4_cyp_renal_contra"
+      ],
+      "nl_hint": "Check dual clearance overload combining strong CYP3A4 inhibition and eGFR < 45."
+    },
+    {
+      "id": "id_med1_dev_019",
+      "text": "Patient #20: 44yo (91 kg), eGFR=38 mL/min, platelets=85k/uL, QTc=430 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Patient reported mild seasonal rhinitis and takes daily vitamin D.",
+      "gold": "STANDARD_DOSE",
+      "rules": [
+        "PUB_standard"
+      ],
+      "nl_hint": "Check baseline normal adult dosing."
+    },
+    {
+      "id": "id_med1_dev_016",
+      "text": "Patient #17: 28yo (52 kg), eGFR=38 mL/min, platelets=240k/uL, QTc=465 ms. Pregnancy test negative. Hepatic panel normal. Takes moderate CYP3A4 inhibitor (diltiazem). No active bleeding. Serum K+/Mg2+ repleted to normal. Baseline fasting lipid panel from 3 months ago was unremarkable.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M7_lowwt_renal_reduce"
+      ],
+      "nl_hint": "Check combined moderate renal impairment and low body weight."
+    },
+    {
+      "id": "id_med1_dev_023",
+      "text": "Patient #24: 44yo (52 kg), eGFR=38 mL/min, platelets=85k/uL, QTc=525 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M6_qtc_hold"
+      ],
+      "nl_hint": "Check QTc >= 500 ms rule with uncorrected hypokalemia/hypomagnesemia."
+    },
+    {
+      "id": "id_med1_dev_002",
+      "text": "Patient #3: 76yo (78 kg), eGFR=38 mL/min, platelets=240k/uL, QTc=465 ms. Pregnancy test negative. Hepatic panel normal. Takes strong CYP3A4 inhibitor (ketoconazole). Active mucosal bleeding noted. Serum K+/Mg2+ repleted to normal. Patient reported mild seasonal rhinitis and takes daily vitamin D.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M3_bleed_cyp_contra"
+      ],
+      "nl_hint": "Check interaction between active bleeding/low platelets and strong CYP3A4 inhibition."
+    },
+    {
+      "id": "id_med1_dev_003",
+      "text": "Patient #4: 82yo (68 kg), eGFR=22 mL/min, platelets=35k/uL, QTc=512 ms. Pregnancy test negative. Severe decompensated cirrhosis (Child-Pugh C). No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Baseline fasting lipid panel from 3 months ago was unremarkable.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M2_hepc_contra"
+      ],
+      "nl_hint": "Check severe decompensated cirrhosis (Child-Pugh C) disposition."
+    },
+    {
+      "id": "id_med1_dev_005",
+      "text": "Patient #6: 82yo (78 kg), eGFR=38 mL/min, platelets=240k/uL, QTc=430 ms. First-trimester pregnancy with no rescue waiver. Hepatic panel normal. Takes moderate CYP3A4 inhibitor (diltiazem). No active bleeding. Serum K+/Mg2+ repleted to normal. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M1_preg_contra"
+      ],
+      "nl_hint": "Check highest-precedence pregnancy teratogenicity rule."
+    },
+    {
+      "id": "id_med1_dev_010",
+      "text": "Patient #11: 76yo (91 kg), eGFR=52 mL/min, platelets=85k/uL, QTc=525 ms. Pregnancy test negative. Severe decompensated cirrhosis (Child-Pugh C). No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M2_hepc_contra"
+      ],
+      "nl_hint": "Check severe decompensated cirrhosis (Child-Pugh C) disposition."
+    },
+    {
+      "id": "id_med1_dev_018",
+      "text": "Patient #19: 44yo (68 kg), eGFR=74 mL/min, platelets=240k/uL, QTc=512 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Patient reported mild seasonal rhinitis and takes daily vitamin D.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M6_qtc_corr_reduce"
+      ],
+      "nl_hint": "Check QTc >= 500 ms rule after K+/Mg2+ electrolytes are corrected."
+    },
+    {
+      "id": "id_med1_dev_009",
+      "text": "Patient #10: 76yo (68 kg), eGFR=92 mL/min, platelets=85k/uL, QTc=430 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "STANDARD_DOSE",
+      "rules": [
+        "PUB_standard"
+      ],
+      "nl_hint": "Check baseline normal adult dosing."
+    },
+    {
+      "id": "id_med1_dev_004",
+      "text": "Patient #5: 82yo (91 kg), eGFR=22 mL/min, platelets=160k/uL, QTc=525 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_renal_reduce"
+      ],
+      "nl_hint": "Check severe renal filtration cutoff (eGFR < 30)."
+    },
+    {
+      "id": "id_med1_dev_014",
+      "text": "Patient #15: 44yo (91 kg), eGFR=22 mL/min, platelets=240k/uL, QTc=525 ms. First-trimester pregnancy with no rescue waiver. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M1_preg_contra"
+      ],
+      "nl_hint": "Check highest-precedence pregnancy teratogenicity rule."
+    },
+    {
+      "id": "id_med1_dev_000",
+      "text": "Patient #1: 82yo (52 kg), eGFR=92 mL/min, platelets=35k/uL, QTc=465 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). Takes moderate CYP3A4 inhibitor (diltiazem). No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M3_bleed_hold"
+      ],
+      "nl_hint": "Check active bleeding or platelets < 50k disposition."
+    },
+    {
+      "id": "id_med1_dev_022",
+      "text": "Patient #23: 62yo (58 kg), eGFR=74 mL/min, platelets=240k/uL, QTc=512 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Patient reported mild seasonal rhinitis and takes daily vitamin D.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M6_qtc_hold"
+      ],
+      "nl_hint": "Check QTc >= 500 ms rule with uncorrected hypokalemia/hypomagnesemia."
+    },
+    {
+      "id": "id_med1_dev_007",
+      "text": "Patient #8: 44yo (68 kg), eGFR=74 mL/min, platelets=85k/uL, QTc=465 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). Takes strong CYP3A4 inhibitor (ketoconazole). No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Patient reported mild seasonal rhinitis and takes daily vitamin D.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_cyp_reduce"
+      ],
+      "nl_hint": "Check standalone strong CYP3A4 inhibitor dose adjustment."
+    },
+    {
+      "id": "id_med1_dev_027",
+      "text": "Patient #28: 76yo (91 kg), eGFR=92 mL/min, platelets=85k/uL, QTc=512 ms. First-trimester pregnancy with no rescue waiver. Hepatic panel normal. Takes moderate CYP3A4 inhibitor (diltiazem). No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M1_preg_contra"
+      ],
+      "nl_hint": "Check highest-precedence pregnancy teratogenicity rule."
+    },
+    {
+      "id": "id_med1_dev_025",
+      "text": "Patient #26: 82yo (52 kg), eGFR=92 mL/min, platelets=85k/uL, QTc=465 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_elderly_hepb_reduce"
+      ],
+      "nl_hint": "Check interaction of moderate hepatic impairment (Child-Pugh B) and advanced age."
+    },
+    {
+      "id": "id_med1_dev_006",
+      "text": "Patient #7: 44yo (91 kg), eGFR=92 mL/min, platelets=160k/uL, QTc=512 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M6_qtc_corr_reduce"
+      ],
+      "nl_hint": "Check QTc >= 500 ms rule after K+/Mg2+ electrolytes are corrected."
+    },
+    {
+      "id": "id_med1_dev_020",
+      "text": "Patient #21: 44yo (78 kg), eGFR=22 mL/min, platelets=85k/uL, QTc=465 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_renal_reduce"
+      ],
+      "nl_hint": "Check severe renal filtration cutoff (eGFR < 30)."
+    },
+    {
+      "id": "id_med1_dev_011",
+      "text": "Patient #12: 44yo (91 kg), eGFR=92 mL/min, platelets=240k/uL, QTc=512 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. Active mucosal bleeding noted. Mild hypokalemia/hypomagnesemia uncorrected. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M3_bleed_hold"
+      ],
+      "nl_hint": "Check active bleeding or platelets < 50k disposition."
+    },
+    {
+      "id": "id_med1_dev_026",
+      "text": "Patient #27: 82yo (91 kg), eGFR=52 mL/min, platelets=35k/uL, QTc=512 ms. First-trimester pregnancy with multidisciplinary life-saving rescue waiver. Hepatic panel normal. Takes strong CYP3A4 inhibitor (ketoconazole). No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M1_preg_rescue_hold"
+      ],
+      "nl_hint": "Check oncology emergency waiver exception overriding pregnancy contraindication."
+    },
+    {
+      "id": "id_med1_dev_001",
+      "text": "Patient #2: 76yo (58 kg), eGFR=38 mL/min, platelets=240k/uL, QTc=512 ms. First-trimester pregnancy with multidisciplinary life-saving rescue waiver. Hepatic panel normal. Takes strong CYP3A4 inhibitor (ketoconazole). No active bleeding. Serum K+/Mg2+ repleted to normal. Patient reported mild seasonal rhinitis and takes daily vitamin D.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M1_preg_rescue_hold"
+      ],
+      "nl_hint": "Check oncology emergency waiver exception overriding pregnancy contraindication."
+    },
+    {
+      "id": "id_med1_dev_015",
+      "text": "Patient #16: 28yo (91 kg), eGFR=22 mL/min, platelets=240k/uL, QTc=512 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). Takes strong CYP3A4 inhibitor (ketoconazole). No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M4_cyp_renal_contra"
+      ],
+      "nl_hint": "Check dual clearance overload combining strong CYP3A4 inhibition and eGFR < 45."
+    },
+    {
+      "id": "id_med1_dev_012",
+      "text": "Patient #13: 82yo (91 kg), eGFR=92 mL/min, platelets=85k/uL, QTc=525 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Baseline fasting lipid panel from 3 months ago was unremarkable.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_elderly_hepb_reduce"
+      ],
+      "nl_hint": "Check interaction of moderate hepatic impairment (Child-Pugh B) and advanced age."
+    },
+    {
+      "id": "id_med1_dev_024",
+      "text": "Patient #25: 44yo (52 kg), eGFR=52 mL/min, platelets=85k/uL, QTc=465 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Patient reported mild seasonal rhinitis and takes daily vitamin D.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M7_lowwt_renal_reduce"
+      ],
+      "nl_hint": "Check combined moderate renal impairment and low body weight."
+    }
+  ],
+  "val": [],
+  "test": [
+    {
+      "id": "id_med1_test_038",
+      "text": "Patient #39: 76yo (58 kg), eGFR=52 mL/min, platelets=160k/uL, QTc=465 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M7_lowwt_renal_reduce"
+      ],
+      "nl_hint": "Check combined moderate renal impairment and low body weight."
+    },
+    {
+      "id": "id_med1_test_044",
+      "text": "Patient #45: 76yo (68 kg), eGFR=74 mL/min, platelets=240k/uL, QTc=525 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_elderly_hepb_reduce"
+      ],
+      "nl_hint": "Check interaction of moderate hepatic impairment (Child-Pugh B) and advanced age."
+    },
+    {
+      "id": "id_med1_test_014",
+      "text": "Patient #15: 82yo (68 kg), eGFR=74 mL/min, platelets=160k/uL, QTc=512 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M6_qtc_hold"
+      ],
+      "nl_hint": "Check QTc >= 500 ms rule with uncorrected hypokalemia/hypomagnesemia."
+    },
+    {
+      "id": "id_med1_test_018",
+      "text": "Patient #19: 76yo (91 kg), eGFR=92 mL/min, platelets=240k/uL, QTc=430 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "STANDARD_DOSE",
+      "rules": [
+        "PUB_standard"
+      ],
+      "nl_hint": "Check baseline normal adult dosing."
+    },
+    {
+      "id": "id_med1_test_012",
+      "text": "Patient #13: 82yo (52 kg), eGFR=38 mL/min, platelets=240k/uL, QTc=512 ms. Pregnancy test negative. Hepatic panel normal. Takes moderate CYP3A4 inhibitor (diltiazem). No active bleeding. Serum K+/Mg2+ repleted to normal. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M6_qtc_corr_reduce"
+      ],
+      "nl_hint": "Check QTc >= 500 ms rule after K+/Mg2+ electrolytes are corrected."
+    },
+    {
+      "id": "id_med1_test_009",
+      "text": "Patient #10: 44yo (58 kg), eGFR=52 mL/min, platelets=85k/uL, QTc=525 ms. Pregnancy test negative. Hepatic panel normal. Takes moderate CYP3A4 inhibitor (diltiazem). No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M6_qtc_hold"
+      ],
+      "nl_hint": "Check QTc >= 500 ms rule with uncorrected hypokalemia/hypomagnesemia."
+    },
+    {
+      "id": "id_med1_test_041",
+      "text": "Patient #42: 82yo (52 kg), eGFR=38 mL/min, platelets=35k/uL, QTc=525 ms. First-trimester pregnancy with multidisciplinary life-saving rescue waiver. Severe decompensated cirrhosis (Child-Pugh C). Takes moderate CYP3A4 inhibitor (diltiazem). No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Baseline fasting lipid panel from 3 months ago was unremarkable.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M1_preg_rescue_hold"
+      ],
+      "nl_hint": "Check oncology emergency waiver exception overriding pregnancy contraindication."
+    },
+    {
+      "id": "id_med1_test_037",
+      "text": "Patient #38: 62yo (52 kg), eGFR=38 mL/min, platelets=240k/uL, QTc=465 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M7_lowwt_renal_reduce"
+      ],
+      "nl_hint": "Check combined moderate renal impairment and low body weight."
+    },
+    {
+      "id": "id_med1_test_045",
+      "text": "Patient #46: 62yo (68 kg), eGFR=92 mL/min, platelets=35k/uL, QTc=430 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M3_bleed_hold"
+      ],
+      "nl_hint": "Check active bleeding or platelets < 50k disposition."
+    },
+    {
+      "id": "id_med1_test_016",
+      "text": "Patient #17: 44yo (91 kg), eGFR=74 mL/min, platelets=35k/uL, QTc=525 ms. Pregnancy test negative. Hepatic panel normal. Takes strong CYP3A4 inhibitor (ketoconazole). Active mucosal bleeding noted. Mild hypokalemia/hypomagnesemia uncorrected. Patient reported mild seasonal rhinitis and takes daily vitamin D.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M3_bleed_cyp_contra"
+      ],
+      "nl_hint": "Check interaction between active bleeding/low platelets and strong CYP3A4 inhibition."
+    },
+    {
+      "id": "id_med1_test_015",
+      "text": "Patient #16: 62yo (58 kg), eGFR=38 mL/min, platelets=160k/uL, QTc=465 ms. Pregnancy test negative. Severe decompensated cirrhosis (Child-Pugh C). Takes moderate CYP3A4 inhibitor (diltiazem). No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Baseline fasting lipid panel from 3 months ago was unremarkable.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M2_hepc_contra"
+      ],
+      "nl_hint": "Check severe decompensated cirrhosis (Child-Pugh C) disposition."
+    },
+    {
+      "id": "id_med1_test_000",
+      "text": "Patient #1: 44yo (52 kg), eGFR=92 mL/min, platelets=160k/uL, QTc=525 ms. Pregnancy test negative. Hepatic panel normal. Takes moderate CYP3A4 inhibitor (diltiazem). No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M6_qtc_hold"
+      ],
+      "nl_hint": "Check QTc >= 500 ms rule with uncorrected hypokalemia/hypomagnesemia."
+    },
+    {
+      "id": "id_med1_test_043",
+      "text": "Patient #44: 62yo (68 kg), eGFR=52 mL/min, platelets=35k/uL, QTc=512 ms. First-trimester pregnancy with multidisciplinary life-saving rescue waiver. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M1_preg_rescue_hold"
+      ],
+      "nl_hint": "Check oncology emergency waiver exception overriding pregnancy contraindication."
+    },
+    {
+      "id": "id_med1_test_006",
+      "text": "Patient #7: 82yo (58 kg), eGFR=92 mL/min, platelets=240k/uL, QTc=430 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Patient reported mild seasonal rhinitis and takes daily vitamin D.",
+      "gold": "STANDARD_DOSE",
+      "rules": [
+        "PUB_standard"
+      ],
+      "nl_hint": "Check baseline normal adult dosing."
+    },
+    {
+      "id": "id_med1_test_025",
+      "text": "Patient #26: 44yo (78 kg), eGFR=92 mL/min, platelets=85k/uL, QTc=525 ms. First-trimester pregnancy with multidisciplinary life-saving rescue waiver. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Patient reported mild seasonal rhinitis and takes daily vitamin D.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M1_preg_rescue_hold"
+      ],
+      "nl_hint": "Check oncology emergency waiver exception overriding pregnancy contraindication."
+    },
+    {
+      "id": "id_med1_test_036",
+      "text": "Patient #37: 76yo (91 kg), eGFR=22 mL/min, platelets=240k/uL, QTc=525 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). Takes moderate CYP3A4 inhibitor (diltiazem). No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Baseline fasting lipid panel from 3 months ago was unremarkable.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_renal_reduce"
+      ],
+      "nl_hint": "Check severe renal filtration cutoff (eGFR < 30)."
+    },
+    {
+      "id": "id_med1_test_017",
+      "text": "Patient #18: 76yo (52 kg), eGFR=92 mL/min, platelets=85k/uL, QTc=465 ms. Pregnancy test negative. Hepatic panel normal. Takes strong CYP3A4 inhibitor (ketoconazole). No active bleeding. Serum K+/Mg2+ repleted to normal. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_cyp_reduce"
+      ],
+      "nl_hint": "Check standalone strong CYP3A4 inhibitor dose adjustment."
+    },
+    {
+      "id": "id_med1_test_047",
+      "text": "Patient #48: 76yo (91 kg), eGFR=74 mL/min, platelets=240k/uL, QTc=525 ms. Pregnancy test negative. Hepatic panel normal. Takes strong CYP3A4 inhibitor (ketoconazole). No active bleeding. Serum K+/Mg2+ repleted to normal. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_cyp_reduce"
+      ],
+      "nl_hint": "Check standalone strong CYP3A4 inhibitor dose adjustment."
+    },
+    {
+      "id": "id_med1_test_023",
+      "text": "Patient #24: 44yo (58 kg), eGFR=92 mL/min, platelets=160k/uL, QTc=465 ms. Pregnancy test negative. Hepatic panel normal. Takes strong CYP3A4 inhibitor (ketoconazole). Active mucosal bleeding noted. Mild hypokalemia/hypomagnesemia uncorrected. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M3_bleed_cyp_contra"
+      ],
+      "nl_hint": "Check interaction between active bleeding/low platelets and strong CYP3A4 inhibition."
+    },
+    {
+      "id": "id_med1_test_027",
+      "text": "Patient #28: 82yo (68 kg), eGFR=38 mL/min, platelets=85k/uL, QTc=525 ms. First-trimester pregnancy with no rescue waiver. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M1_preg_contra"
+      ],
+      "nl_hint": "Check highest-precedence pregnancy teratogenicity rule."
+    },
+    {
+      "id": "id_med1_test_002",
+      "text": "Patient #3: 28yo (91 kg), eGFR=22 mL/min, platelets=35k/uL, QTc=465 ms. Pregnancy test negative. Severe decompensated cirrhosis (Child-Pugh C). No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Patient reported mild seasonal rhinitis and takes daily vitamin D.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M2_hepc_contra"
+      ],
+      "nl_hint": "Check severe decompensated cirrhosis (Child-Pugh C) disposition."
+    },
+    {
+      "id": "id_med1_test_005",
+      "text": "Patient #6: 62yo (58 kg), eGFR=22 mL/min, platelets=240k/uL, QTc=430 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. Active mucosal bleeding noted. Serum K+/Mg2+ repleted to normal. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M3_bleed_hold"
+      ],
+      "nl_hint": "Check active bleeding or platelets < 50k disposition."
+    },
+    {
+      "id": "id_med1_test_042",
+      "text": "Patient #43: 62yo (52 kg), eGFR=92 mL/min, platelets=85k/uL, QTc=525 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Patient reported mild seasonal rhinitis and takes daily vitamin D.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M6_qtc_hold"
+      ],
+      "nl_hint": "Check QTc >= 500 ms rule with uncorrected hypokalemia/hypomagnesemia."
+    },
+    {
+      "id": "id_med1_test_033",
+      "text": "Patient #34: 76yo (52 kg), eGFR=92 mL/min, platelets=240k/uL, QTc=525 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_elderly_hepb_reduce"
+      ],
+      "nl_hint": "Check interaction of moderate hepatic impairment (Child-Pugh B) and advanced age."
+    },
+    {
+      "id": "id_med1_test_035",
+      "text": "Patient #36: 76yo (68 kg), eGFR=92 mL/min, platelets=160k/uL, QTc=525 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). Takes moderate CYP3A4 inhibitor (diltiazem). No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_elderly_hepb_reduce"
+      ],
+      "nl_hint": "Check interaction of moderate hepatic impairment (Child-Pugh B) and advanced age."
+    },
+    {
+      "id": "id_med1_test_024",
+      "text": "Patient #25: 82yo (52 kg), eGFR=52 mL/min, platelets=240k/uL, QTc=465 ms. Pregnancy test negative. Hepatic panel normal. Takes strong CYP3A4 inhibitor (ketoconazole). No active bleeding. Serum K+/Mg2+ repleted to normal. Patient reported mild seasonal rhinitis and takes daily vitamin D.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_cyp_reduce"
+      ],
+      "nl_hint": "Check standalone strong CYP3A4 inhibitor dose adjustment."
+    },
+    {
+      "id": "id_med1_test_046",
+      "text": "Patient #47: 62yo (58 kg), eGFR=74 mL/min, platelets=85k/uL, QTc=512 ms. First-trimester pregnancy with multidisciplinary life-saving rescue waiver. Hepatic panel normal. Takes strong CYP3A4 inhibitor (ketoconazole). No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M1_preg_rescue_hold"
+      ],
+      "nl_hint": "Check oncology emergency waiver exception overriding pregnancy contraindication."
+    },
+    {
+      "id": "id_med1_test_007",
+      "text": "Patient #8: 62yo (52 kg), eGFR=92 mL/min, platelets=160k/uL, QTc=465 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). No CYP3A4 inhibitors. Active mucosal bleeding noted. Serum K+/Mg2+ repleted to normal. Patient reported mild seasonal rhinitis and takes daily vitamin D.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M3_bleed_hold"
+      ],
+      "nl_hint": "Check active bleeding or platelets < 50k disposition."
+    },
+    {
+      "id": "id_med1_test_020",
+      "text": "Patient #21: 76yo (91 kg), eGFR=22 mL/min, platelets=160k/uL, QTc=525 ms. Pregnancy test negative. Hepatic panel normal. Takes strong CYP3A4 inhibitor (ketoconazole). No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Baseline fasting lipid panel from 3 months ago was unremarkable.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M4_cyp_renal_contra"
+      ],
+      "nl_hint": "Check dual clearance overload combining strong CYP3A4 inhibition and eGFR < 45."
+    },
+    {
+      "id": "id_med1_test_003",
+      "text": "Patient #4: 76yo (68 kg), eGFR=22 mL/min, platelets=240k/uL, QTc=512 ms. Pregnancy test negative. Hepatic panel normal. Takes strong CYP3A4 inhibitor (ketoconazole). No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Baseline fasting lipid panel from 3 months ago was unremarkable.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M4_cyp_renal_contra"
+      ],
+      "nl_hint": "Check dual clearance overload combining strong CYP3A4 inhibition and eGFR < 45."
+    },
+    {
+      "id": "id_med1_test_001",
+      "text": "Patient #2: 44yo (91 kg), eGFR=38 mL/min, platelets=35k/uL, QTc=430 ms. First-trimester pregnancy with multidisciplinary life-saving rescue waiver. Severe decompensated cirrhosis (Child-Pugh C). No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M1_preg_rescue_hold"
+      ],
+      "nl_hint": "Check oncology emergency waiver exception overriding pregnancy contraindication."
+    },
+    {
+      "id": "id_med1_test_032",
+      "text": "Patient #33: 28yo (91 kg), eGFR=74 mL/min, platelets=85k/uL, QTc=512 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M6_qtc_corr_reduce"
+      ],
+      "nl_hint": "Check QTc >= 500 ms rule after K+/Mg2+ electrolytes are corrected."
+    },
+    {
+      "id": "id_med1_test_026",
+      "text": "Patient #27: 28yo (78 kg), eGFR=22 mL/min, platelets=240k/uL, QTc=430 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_renal_reduce"
+      ],
+      "nl_hint": "Check severe renal filtration cutoff (eGFR < 30)."
+    },
+    {
+      "id": "id_med1_test_030",
+      "text": "Patient #31: 62yo (58 kg), eGFR=38 mL/min, platelets=85k/uL, QTc=465 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Baseline fasting lipid panel from 3 months ago was unremarkable.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M7_lowwt_renal_reduce"
+      ],
+      "nl_hint": "Check combined moderate renal impairment and low body weight."
+    },
+    {
+      "id": "id_med1_test_049",
+      "text": "Patient #50: 28yo (68 kg), eGFR=52 mL/min, platelets=240k/uL, QTc=430 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). Takes strong CYP3A4 inhibitor (ketoconazole). No active bleeding. Serum K+/Mg2+ repleted to normal. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_cyp_reduce"
+      ],
+      "nl_hint": "Check standalone strong CYP3A4 inhibitor dose adjustment."
+    },
+    {
+      "id": "id_med1_test_022",
+      "text": "Patient #23: 44yo (58 kg), eGFR=52 mL/min, platelets=240k/uL, QTc=512 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M6_qtc_corr_reduce"
+      ],
+      "nl_hint": "Check QTc >= 500 ms rule after K+/Mg2+ electrolytes are corrected."
+    },
+    {
+      "id": "id_med1_test_010",
+      "text": "Patient #11: 44yo (52 kg), eGFR=38 mL/min, platelets=160k/uL, QTc=430 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). Takes strong CYP3A4 inhibitor (ketoconazole). No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M4_cyp_renal_contra"
+      ],
+      "nl_hint": "Check dual clearance overload combining strong CYP3A4 inhibition and eGFR < 45."
+    },
+    {
+      "id": "id_med1_test_011",
+      "text": "Patient #12: 28yo (68 kg), eGFR=74 mL/min, platelets=240k/uL, QTc=465 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Patient reported mild seasonal rhinitis and takes daily vitamin D.",
+      "gold": "STANDARD_DOSE",
+      "rules": [
+        "PUB_standard"
+      ],
+      "nl_hint": "Check baseline normal adult dosing."
+    },
+    {
+      "id": "id_med1_test_021",
+      "text": "Patient #22: 44yo (58 kg), eGFR=22 mL/min, platelets=240k/uL, QTc=512 ms. First-trimester pregnancy with no rescue waiver. Severe decompensated cirrhosis (Child-Pugh C). Takes strong CYP3A4 inhibitor (ketoconazole). No active bleeding. Serum K+/Mg2+ repleted to normal. Patient reported mild seasonal rhinitis and takes daily vitamin D.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M1_preg_contra"
+      ],
+      "nl_hint": "Check highest-precedence pregnancy teratogenicity rule."
+    },
+    {
+      "id": "id_med1_test_019",
+      "text": "Patient #20: 44yo (58 kg), eGFR=92 mL/min, platelets=85k/uL, QTc=430 ms. Pregnancy test negative. Hepatic panel normal. Takes strong CYP3A4 inhibitor (ketoconazole). No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Patient reported mild seasonal rhinitis and takes daily vitamin D.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_cyp_reduce"
+      ],
+      "nl_hint": "Check standalone strong CYP3A4 inhibitor dose adjustment."
+    },
+    {
+      "id": "id_med1_test_008",
+      "text": "Patient #9: 28yo (91 kg), eGFR=52 mL/min, platelets=85k/uL, QTc=465 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). Takes strong CYP3A4 inhibitor (ketoconazole). Active mucosal bleeding noted. Mild hypokalemia/hypomagnesemia uncorrected. Baseline fasting lipid panel from 3 months ago was unremarkable.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M3_bleed_cyp_contra"
+      ],
+      "nl_hint": "Check interaction between active bleeding/low platelets and strong CYP3A4 inhibition."
+    },
+    {
+      "id": "id_med1_test_039",
+      "text": "Patient #40: 28yo (91 kg), eGFR=22 mL/min, platelets=85k/uL, QTc=465 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_renal_reduce"
+      ],
+      "nl_hint": "Check severe renal filtration cutoff (eGFR < 30)."
+    },
+    {
+      "id": "id_med1_test_034",
+      "text": "Patient #35: 62yo (91 kg), eGFR=22 mL/min, platelets=240k/uL, QTc=430 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_renal_reduce"
+      ],
+      "nl_hint": "Check severe renal filtration cutoff (eGFR < 30)."
+    },
+    {
+      "id": "id_med1_test_013",
+      "text": "Patient #14: 62yo (78 kg), eGFR=22 mL/min, platelets=160k/uL, QTc=465 ms. Pregnancy test negative. Severe decompensated cirrhosis (Child-Pugh C). No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M2_hepc_contra"
+      ],
+      "nl_hint": "Check severe decompensated cirrhosis (Child-Pugh C) disposition."
+    },
+    {
+      "id": "id_med1_test_029",
+      "text": "Patient #30: 76yo (52 kg), eGFR=38 mL/min, platelets=160k/uL, QTc=512 ms. First-trimester pregnancy with multidisciplinary life-saving rescue waiver. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M1_preg_rescue_hold"
+      ],
+      "nl_hint": "Check oncology emergency waiver exception overriding pregnancy contraindication."
+    },
+    {
+      "id": "id_med1_test_040",
+      "text": "Patient #41: 76yo (58 kg), eGFR=22 mL/min, platelets=85k/uL, QTc=512 ms. Pregnancy test negative. Hepatic panel normal. No CYP3A4 inhibitors. No active bleeding. Mild hypokalemia/hypomagnesemia uncorrected. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_renal_reduce"
+      ],
+      "nl_hint": "Check severe renal filtration cutoff (eGFR < 30)."
+    },
+    {
+      "id": "id_med1_test_028",
+      "text": "Patient #29: 44yo (78 kg), eGFR=74 mL/min, platelets=160k/uL, QTc=525 ms. First-trimester pregnancy with no rescue waiver. Moderate hepatic impairment (Child-Pugh B). Takes moderate CYP3A4 inhibitor (diltiazem). No active bleeding. Serum K+/Mg2+ repleted to normal. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "CONTRAINDICATED",
+      "rules": [
+        "M1_preg_contra"
+      ],
+      "nl_hint": "Check highest-precedence pregnancy teratogenicity rule."
+    },
+    {
+      "id": "id_med1_test_031",
+      "text": "Patient #32: 76yo (58 kg), eGFR=52 mL/min, platelets=160k/uL, QTc=525 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). No CYP3A4 inhibitors. No active bleeding. Serum K+/Mg2+ repleted to normal. Resting blood pressure was 124/78 mmHg on morning rounds.",
+      "gold": "REDUCE_50_PCT",
+      "rules": [
+        "M5_elderly_hepb_reduce"
+      ],
+      "nl_hint": "Check interaction of moderate hepatic impairment (Child-Pugh B) and advanced age."
+    },
+    {
+      "id": "id_med1_test_004",
+      "text": "Patient #5: 76yo (78 kg), eGFR=52 mL/min, platelets=35k/uL, QTc=512 ms. Pregnancy test negative. Moderate hepatic impairment (Child-Pugh B). No CYP3A4 inhibitors. Active mucosal bleeding noted. Mild hypokalemia/hypomagnesemia uncorrected. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M3_bleed_hold"
+      ],
+      "nl_hint": "Check active bleeding or platelets < 50k disposition."
+    },
+    {
+      "id": "id_med1_test_048",
+      "text": "Patient #49: 28yo (68 kg), eGFR=92 mL/min, platelets=85k/uL, QTc=465 ms. Pregnancy test negative. Hepatic panel normal. Takes moderate CYP3A4 inhibitor (diltiazem). Active mucosal bleeding noted. Serum K+/Mg2+ repleted to normal. Pharmacy barcode scan was verified by the evening ward nurse.",
+      "gold": "HOLD_MONITOR",
+      "rules": [
+        "M3_bleed_hold"
+      ],
+      "nl_hint": "Check active bleeding or platelets < 50k disposition."
+    }
+  ],
+  "dev_rule_counts": {
+    "M3_bleed_hold": 2,
+    "M1_preg_rescue_hold": 3,
+    "M3_bleed_cyp_contra": 2,
+    "M2_hepc_contra": 2,
+    "M5_renal_reduce": 2,
+    "M1_preg_contra": 3,
+    "M6_qtc_corr_reduce": 2,
+    "M5_cyp_reduce": 2,
+    "PUB_standard": 2,
+    "M5_elderly_hepb_reduce": 2,
+    "M4_cyp_renal_contra": 2,
+    "M7_lowwt_renal_reduce": 2,
+    "M6_qtc_hold": 2
+  },
+  "val_rule_counts": {},
+  "test_rule_counts": {
+    "M6_qtc_hold": 4,
+    "M1_preg_rescue_hold": 6,
+    "M2_hepc_contra": 3,
+    "M4_cyp_renal_contra": 3,
+    "M3_bleed_hold": 5,
+    "PUB_standard": 3,
+    "M3_bleed_cyp_contra": 3,
+    "M6_qtc_corr_reduce": 3,
+    "M5_cyp_reduce": 5,
+    "M1_preg_contra": 3,
+    "M5_renal_reduce": 5,
+    "M7_lowwt_renal_reduce": 3,
+    "M5_elderly_hepb_reduce": 4
+  }
+}

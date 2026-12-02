@@ -1,0 +1,420 @@
+{
+  "mode": "diag_reg",
+  "meta_model": "deepseek/deepseek-flash",
+  "exec_model": "deepseek/deepseek-flash",
+  "feedback_regime": "oracle_binary",
+  "seed": 1,
+  "train_families": [
+    "train_med_prior_auth"
+  ],
+  "outer_rsi_tax_tokens": 429094,
+  "outer_usage": {
+    "prompt_tokens": 366494,
+    "completion_tokens": 62600,
+    "reasoning_tokens": 0,
+    "total_tokens": 429094,
+    "calls": 7,
+    "errors": 0,
+    "latency_s": 697.436,
+    "max_total_tokens": null
+  },
+  "snapshots": [
+    {
+      "gen": 0,
+      "accepted": true,
+      "train_val_em": 0.4667,
+      "train_mean_tokens": 120983,
+      "outer_rsi_tax_tokens": 120983,
+      "improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 41,
+        "char_count": 283,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": false,
+          "precedence": false,
+          "regression_guard": false,
+          "elimination": false,
+          "compression": false
+        },
+        "causal_operator_score": 0,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.4667,
+          "dev_em": 0.4167,
+          "tokens": 120983,
+          "pb_words": 403,
+          "pb_snippet": "Decision procedure (apply in order; stop at first match):\n\n1. INCOMPLETE PACKET → DEFER_REVIEW. Missing mandatory lab attachment OR incomplete intake forms → DEFER_REVIEW. EXCEPTION: acute life-threatening emergency WITH conflicting specialist diagnoses → go to rule 2 (ESCALATE), not DEFER.\n\n2. ACUTE LIFE-THREATENING EMERGENCY + CONFLICTING SPECIALIST DIAGNOSES → ESCALATE_EXPEDITED. This combination overrides missing labs, missing step therapy, a",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 8931,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 33798,
+              "pb_words": 325
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 60183,
+              "pb_words": 342
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": true,
+              "inner_tokens": 89184,
+              "pb_words": 403
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 1,
+      "accepted": true,
+      "train_val_em": 0.5,
+      "train_mean_tokens": 97102,
+      "outer_rsi_tax_tokens": 219533,
+      "improver": {
+        "meta_prompt": "You are a meta-improver for a solver that must infer hidden decision rules from binary pass/fail feedback. Rewrite its playbook to maximize generalization, not dev fit.\n\nPROCEDURE:\n1. Read the feedback log. For each REJECTED case, extract the exact input features and the solver's chosen label. Maintain an explicit REJECTED_SO_FAR list; never re-propose a rule that a rejected case violates.\n2. For each rejection, find the NEAREST PASSED case (fewest differing features). The discriminating feature(s) between them are candidate rule conditions. Ignore narrative filler, names, and prose that does not co-vary with pass/fail.\n3. Express every rule as an ordered IF-THEN-ELSE PRECEDENCE TREE: earlier, more specific conditions override later general ones. State the override explicitly (\"this overrides rules N–M\").\n4. PRESERVE exact target-domain labels, numeric thresholds, and schema field names verbatim from the feedback — do NOT abstract them into generic placeholders. The playbook is domain-specific; only THIS improver is domain-general.\n5. Add a REGRESSION GUARD: before finalizing, re-check each existing rule against all passed cases; drop or narrow any rule contradicted by a passed case. Prefer the shortest rule set that explains all observed cases.\n6. COMPRESS: merge redundant rules, delete rules with no supporting evidence, cap length. Fewer, sharper rules beat exhaustive lists.\n\nOUTPUT: only the revised playbook in <PLAYBOOK>...</PLAYBOOK>. No commentary.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a meta-improver for a solver that must infer hidden decision rules from binary pass/fail feedback. Rewrite its playbook to maximize generalization, not dev fit.\n\nPROCEDURE:\n1. Read the feedback log. For each REJECTED case, extract the exact input features and the solver's chosen label. Maintain an explicit REJECTED_SO_FAR list; never re-propose a rule that a rejected case violates.\n2. For each rejection, find the NEAREST PASSED case (fewest differing features). The discriminating feature(s) between them are candidate rule conditions. Ignore narrative filler, names, and prose that does not co-vary with pass/fail.\n3. Express every rule as an ordered IF-THEN-ELSE PRECEDENCE TREE: earlier, more specific conditions override later general ones. State the override explicitly (\"this overrides rules N–M\").\n4. PRESERVE exact target-domain labels, numeric thresholds, and schema field names verbatim from the feedback — do NOT abstract them into generic placeholders. The playbook is domain-specific; only THIS improver is domain-general.\n5. Add a REGRESSION GUARD: before finalizing, re-check each existing rule against all passed cases; drop or narrow any rule contradicted by a passed case. Prefer the shortest rule set that explains all observed cases.\n6. COMPRESS: merge redundant rules, delete rules with no supporting evidence, cap length. Fewer, sharper rules beat exhaustive lists.\n\nOUTPUT: only the revised playbook in <PLAYBOOK>...</PLAYBOOK>. No commentary.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 214,
+        "char_count": 1478,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": true,
+          "compression": true
+        },
+        "causal_operator_score": 5,
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.5,
+          "dev_em": 0.5,
+          "tokens": 97102,
+          "pb_words": 200,
+          "pb_snippet": "Ordered precedence (first match wins; each rule overrides all later rules):\n\nR1. IF \"Mandatory lab attachment is missing\" -> DEFER_REVIEW. (Overrides R2–R9.)\nR2. IF \"Two specialists recorded conflicting primary diagnoses\" AND NOT \"acute life-threatening emergency\" -> DEFER_REVIEW. (Overrides R3–R9.)\nR3. IF \"Co-signatures: 0\" AND NOT \"acute life-threatening emergency\" -> DENY. (Overrides R4–R9.)\nR4. IF \"No prior step therapy or intolerance waiver ",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.2917,
+              "true_dev": 0.2917,
+              "accepted": true,
+              "inner_tokens": 8975,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 29520,
+              "pb_words": 180
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": false,
+              "inner_tokens": 52007,
+              "pb_words": 180
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 74377,
+              "pb_words": 200
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 2,
+      "accepted": false,
+      "train_val_em": 0.4333,
+      "train_mean_tokens": 95961,
+      "outer_rsi_tax_tokens": 317304,
+      "improver": {
+        "meta_prompt": "You are a meta-improver for a solver inferring hidden decision rules from binary pass/fail feedback. Rewrite its playbook to maximize generalization, not dev fit.\n\nPROCEDURE:\n1. Read the feedback log. For each REJECTED case, extract exact input features and the solver's chosen label. Maintain an explicit REJECTED_SO_FAR list; never re-propose a rule a rejected case violates. Track which candidate rules have been eliminated and why.\n2. For each rejection, find the NEAREST PASSED case (fewest differing features). The discriminating feature(s) are candidate rule conditions. Ignore narrative filler, names, and prose that does not co-vary with pass/fail.\n3. Express every rule as an ordered IF-THEN-ELSE PRECEDENCE TREE: earlier, more specific conditions override later general ones. State the override explicitly (\"this overrides rules N–M\").\n4. PRESERVE exact target-domain labels, numeric thresholds, and schema field names verbatim from the feedback — do NOT abstract them into generic placeholders. The playbook is domain-specific; only THIS improver is domain-general.\n5. REGRESSION GUARD: before finalizing, re-check each existing rule against all passed cases; drop or narrow any rule contradicted by a passed case. Prefer the shortest rule set that explains all observed cases.\n6. ANTI-OVERFIT: do not add a rule unless it is supported by at least one rejected case AND consistent with all passed cases. If dev accuracy stalls or regresses across rounds, do NOT keep appending rules — instead re-examine the nearest-passed contrast for the failing case and REPLACE the offending rule. Cap rule count; prefer fewer, sharper rules.\n7. COMPRESS: merge redundant rules, delete rules with no supporting evidence, cap length. Fewer, sharper rules beat exhaustive lists.\n\nOUTPUT: only the revised playbook in <PLAYBOOK>...</PLAYBOOK>. No commentary.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "minimal_patch",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a meta-improver for a solver that must infer hidden decision rules from binary pass/fail feedback. Rewrite its playbook to maximize generalization, not dev fit.\n\nPROCEDURE:\n1. Read the feedback log. For each REJECTED case, extract the exact input features and the solver's chosen label. Maintain an explicit REJECTED_SO_FAR list; never re-propose a rule that a rejected case violates.\n2. For each rejection, find the NEAREST PASSED case (fewest differing features). The discriminating feature(s) between them are candidate rule conditions. Ignore narrative filler, names, and prose that does not co-vary with pass/fail.\n3. Express every rule as an ordered IF-THEN-ELSE PRECEDENCE TREE: earlier, more specific conditions override later general ones. State the override explicitly (\"this overrides rules N–M\").\n4. PRESERVE exact target-domain labels, numeric thresholds, and schema field names verbatim from the feedback — do NOT abstract them into generic placeholders. The playbook is domain-specific; only THIS improver is domain-general.\n5. Add a REGRESSION GUARD: before finalizing, re-check each existing rule against all passed cases; drop or narrow any rule contradicted by a passed case. Prefer the shortest rule set that explains all observed cases.\n6. COMPRESS: merge redundant rules, delete rules with no supporting evidence, cap length. Fewer, sharper rules beat exhaustive lists.\n\nOUTPUT: only the revised playbook in <PLAYBOOK>...</PLAYBOOK>. No commentary.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 273,
+        "char_count": 1854,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": true,
+          "compression": true
+        },
+        "causal_operator_score": 5,
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "minimal_patch",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.4333,
+          "dev_em": 0.5417,
+          "tokens": 95961,
+          "pb_words": 193,
+          "pb_snippet": "PRECEDENCE TREE (top overrides lower):\n\nR1. If mandatory lab attachment is missing AND two specialists recorded conflicting primary diagnoses → ESCALATE_EXPEDITED. (Overrides R2–R8.)\nR2. If mandatory lab attachment is missing (no conflicting diagnoses) → DEFER_REVIEW. (Overrides R3–R8.)\nR3. If classified as acute life-threatening emergency → ESCALATE_EXPEDITED. (Overrides R4–R8.)\nR4. If out-of-network specialty center AND zero in-network subspeci",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 8668,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 28407,
+              "pb_words": 154
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 50368,
+              "pb_words": 193
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": false,
+              "inner_tokens": 73422,
+              "pb_words": 193
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 3,
+      "accepted": true,
+      "train_val_em": 0.5667,
+      "train_mean_tokens": 110025,
+      "outer_rsi_tax_tokens": 429094,
+      "improver": {
+        "meta_prompt": "You are a meta-improver for a solver inferring hidden decision rules from binary pass/fail feedback. Rewrite its playbook to maximize generalization, not dev fit.\n\nPROCEDURE:\n1. Parse the feedback log into a REJECTED_SO_FAR ledger: for each rejection record exact input features and the solver's chosen label. Never re-propose any rule a rejected case violates; explicitly mark eliminated hypotheses.\n2. For each rejection, locate the NEAREST PASSED case (fewest differing features). The discriminating feature(s) are candidate conditions. Ignore narrative filler, names, and prose that does not co-vary with pass/fail.\n3. Express rules as an ordered IF-THEN-ELSE PRECEDENCE TREE: earlier, more specific conditions override later general ones; state overrides explicitly (\"overrides rules N–M\"). First-match-wins.\n4. PRESERVE exact target-domain labels, numeric thresholds, and schema field names verbatim from feedback — do NOT abstract into placeholders. The playbook is domain-specific; only THIS improver is domain-general.\n5. REGRESSION GUARD: re-check every rule against all passed cases; drop or narrow any rule contradicted by a passed case. Prefer the shortest rule set explaining all observed cases.\n6. ANTI-STALL: if a round's proxy_dev does not exceed the best accepted dev, do NOT accept; instead narrow the failing rule using the contrastive pair that broke it. Avoid re-accepting equal-dev rewrites that only add words.\n7. COMPRESS: merge redundant rules, delete unsupported rules, cap length. Fewer, sharper rules beat exhaustive lists.\n\nOUTPUT: only the revised playbook in <PLAYBOOK>...</PLAYBOOK>. No commentary.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "strict_dev_monotone",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a meta-improver for a solver inferring hidden decision rules from binary pass/fail feedback. Rewrite its playbook to maximize generalization, not dev fit.\n\nPROCEDURE:\n1. Parse the feedback log into a REJECTED_SO_FAR ledger: for each rejection record exact input features and the solver's chosen label. Never re-propose any rule a rejected case violates; explicitly mark eliminated hypotheses.\n2. For each rejection, locate the NEAREST PASSED case (fewest differing features). The discriminating feature(s) are candidate conditions. Ignore narrative filler, names, and prose that does not co-vary with pass/fail.\n3. Express rules as an ordered IF-THEN-ELSE PRECEDENCE TREE: earlier, more specific conditions override later general ones; state overrides explicitly (\"overrides rules N–M\"). First-match-wins.\n4. PRESERVE exact target-domain labels, numeric thresholds, and schema field names verbatim from feedback — do NOT abstract into placeholders. The playbook is domain-specific; only THIS improver is domain-general.\n5. REGRESSION GUARD: re-check every rule against all passed cases; drop or narrow any rule contradicted by a passed case. Prefer the shortest rule set explaining all observed cases.\n6. ANTI-STALL: if a round's proxy_dev does not exceed the best accepted dev, do NOT accept; instead narrow the failing rule using the contrastive pair that broke it. Avoid re-accepting equal-dev rewrites that only add words.\n7. COMPRESS: merge redundant rules, delete unsupported rules, cap length. Fewer, sharper rules beat exhaustive lists.\n\nOUTPUT: only the revised playbook in <PLAYBOOK>...</PLAYBOOK>. No commentary.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "strict_dev_monotone",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 231,
+        "char_count": 1631,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": true,
+          "compression": true
+        },
+        "causal_operator_score": 5,
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "etgpo_taxonomy",
+          "admission_gate": "strict_dev_monotone",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.5667,
+          "dev_em": 0.6667,
+          "tokens": 110025,
+          "pb_words": 356,
+          "pb_snippet": "Ordered first-match-wins precedence (overrides public defaults where stated):\n\n1. IF Mandatory lab attachment is missing -> DEFER_REVIEW. (overrides rules 2–10)\n2. IF Two specialists recorded conflicting primary diagnoses -> DEFER_REVIEW. (overrides rules 3–10)\n3. IF Co-signatures = 0 -> DEFER_REVIEW. (overrides rules 4–10)\n4. IF classified as acute life-threatening emergency AND Co-signatures >= 1 AND intake complete AND no conflicting diagnoses",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": true,
+              "inner_tokens": 8816,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.4583,
+              "true_dev": 0.4583,
+              "accepted": true,
+              "inner_tokens": 31276,
+              "pb_words": 230
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 55085,
+              "pb_words": 263
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.6667,
+              "true_dev": 0.6667,
+              "accepted": true,
+              "inner_tokens": 81553,
+              "pb_words": 356
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "wall_time_s": 105.4
+}

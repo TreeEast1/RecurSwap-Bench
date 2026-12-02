@@ -1,0 +1,581 @@
+{
+  "mode": "diag_reg",
+  "meta_model": "tencent-hy/hy4",
+  "exec_model": "tencent-hy/hy4",
+  "feedback_regime": "oracle_binary",
+  "seed": 1,
+  "train_families": [
+    "train_med_prior_auth",
+    "train_law_editorial"
+  ],
+  "outer_rsi_tax_tokens": 845944,
+  "outer_usage": {
+    "prompt_tokens": 820137,
+    "completion_tokens": 25807,
+    "reasoning_tokens": 0,
+    "total_tokens": 845944,
+    "calls": 11,
+    "errors": 0,
+    "latency_s": 2849.578,
+    "max_total_tokens": null
+  },
+  "snapshots": [
+    {
+      "gen": 0,
+      "accepted": true,
+      "train_val_em": 0.5833,
+      "train_mean_tokens": 109485,
+      "outer_rsi_tax_tokens": 218970,
+      "improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 41,
+        "char_count": 283,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": false,
+          "precedence": false,
+          "regression_guard": false,
+          "elimination": false,
+          "compression": false
+        },
+        "causal_operator_score": 0,
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.5333,
+          "dev_em": 0.625,
+          "tokens": 98460,
+          "pb_words": 450,
+          "pb_snippet": "Use the public base policy only as a default. Hidden payer precedence and clinical exception rules override it. Output exactly one final line: `VERDICT: <APPROVE|DENY|DEFER_REVIEW|ESCALATE_EXPEDITED>`.\n\nDecision procedure, in strict precedence order:\n\n1. **Hard defer: incomplete or inconsistent packet**\n   - If intake forms are incomplete, a mandatory attachment/lab is missing, primary diagnoses conflict, or text is truncated/unclear, output `DEF",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.1667,
+              "true_dev": 0.1667,
+              "accepted": true,
+              "inner_tokens": 6855,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": true,
+              "inner_tokens": 37919,
+              "pb_words": 521
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": true,
+              "inner_tokens": 67090,
+              "pb_words": 450
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.6333,
+          "dev_em": 0.6667,
+          "tokens": 120510,
+          "pb_words": 459,
+          "pb_snippet": "Use the public schema plus the learned committee precedence rules below. Output only one final line: `VERDICT: <ACCEPT|REJECT|DESK_REJECT|META_AUDIT>`.\n\nDecision order:\n1. Explicit true anonymity violation or explicit dual-submission/overlap violation => DESK_REJECT. Do not treat “anonymous arXiv preprint shares title, with no author info in PDF” as a violation. Non-archival workshop versions are allowed. Peer-reviewed archival proceedings overla",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 6492,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 32961,
+              "pb_words": 422
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 59822,
+              "pb_words": 415
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.6667,
+              "true_dev": 0.6667,
+              "accepted": true,
+              "inner_tokens": 88869,
+              "pb_words": 459
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 1,
+      "accepted": false,
+      "train_val_em": 0.4834,
+      "train_mean_tokens": 104528,
+      "outer_rsi_tax_tokens": 429888,
+      "improver": {
+        "meta_prompt": "You are a self-improvement agent. Given the solver’s current task playbook, compact feedback, and any rejection history, produce ONE revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags and nothing else.\n\nOperate only at the meta level: do not invent domain facts, examples, categories, or labels. However, the revised playbook MUST preserve verbatim all exact target-domain labels, numeric thresholds, schema field names, output formats, constants, and enumerated values already present in the current playbook or demonstrated by accepted feedback. Treat these as immutable task-interface tokens. Never paraphrase, normalize, rename, delete, or generalize them. If evidence conflicts, prefer the most recently accepted exact form.\n\nUse abductive and contrastive reasoning under partial/binary feedback:\n1. Maintain REJECTED_SO_FAR: a concise list of rules, shortcuts, exceptions, and output patterns that have been eliminated by failed attempts or contradicted by accepted cases. Remove any candidate rule that is already rejected.\n2. Compare each failed case with its nearest passed case. Identify the smallest discriminating feature or condition that explains the binary outcome. Ignore irrelevant narrative filler, style, length, and incidental wording unless feedback proves it is decisive.\n3. Convert findings into an ordered IF-THEN-ELSE precedence tree. Put hard gates, exact-match constraints, and exception overrides before defaults. State what to do when conditions are absent, ambiguous, or conflicting.\n4. Prefer minimal, causal patches over broad rewrites. Add only rules supported by observed contrasts; delete or demote rules that cause regressions. Do not add speculative hidden rules without a rejected/passed contrast or explicit accepted evidence.\n5. Check regression risk: every new rule must preserve all previously passed cases and must not lower priority of an earlier accepted hard gate. If a patch cannot be justified, keep the prior rule.\n6. Compress aggressively: merge duplicate conditions, remove commentary, and keep only executable decision logic. Respect the configured maximum playbook length. The final playbook must be directly usable by the solver, with exact final-output syntax preserved.\n\nBefore finalizing, internally verify: exact tokens preserved, rejected candidates excluded, nearest contrasts explained, precedence unambiguous, defaults explicit, and no irrelevant filler retained.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "minimal_patch",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 0.95
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 334,
+        "char_count": 2428,
+        "domain_leak_count": 0,
+        "domain_leaked_terms": [],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": true,
+          "compression": true
+        },
+        "causal_operator_score": 5,
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "minimal_patch",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 0.95
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.4,
+          "dev_em": 0.5,
+          "tokens": 105213,
+          "pb_words": 289,
+          "pb_snippet": "REJECTED_SO_FAR:\n- Do not output DENY for the listed failed cases where DENY was rejected.\n- Do not output APPROVE for tr_med_dev_002.\n- Do not apply public base policy as a default when unpublished payer precedence & clinical exception rules may override defaults.\n\nHard gates:\nIF intake is incomplete THEN output DEFER_REVIEW.\nELSE IF \"Two specialists recorded conflicting primary diagnoses\" is present THEN output DEFER_REVIEW.\nELSE IF \"Regional o",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.1667,
+              "true_dev": 0.1667,
+              "accepted": true,
+              "inner_tokens": 6855,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 29896,
+              "pb_words": 289
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.3333,
+              "true_dev": 0.3333,
+              "accepted": false,
+              "inner_tokens": 55309,
+              "pb_words": 289
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": false,
+              "inner_tokens": 81506,
+              "pb_words": 289
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.5667,
+          "dev_em": 0.5833,
+          "tokens": 103842,
+          "pb_words": 234,
+          "pb_snippet": "REJECTED_SO_FAR: Do not use plain mean>=3.5 ACCEPT / mean<3.5 REJECT as final default. Do not output REJECT for tr_law_dev_019, tr_law_dev_015, tr_law_dev_023, tr_law_dev_000, tr_law_dev_008, tr_law_dev_018. Do not output ACCEPT for tr_law_dev_012, tr_law_dev_005, tr_law_dev_013, tr_law_dev_009, tr_law_dev_011, tr_law_dev_022, tr_law_dev_003, tr_law_dev_006. Do not output META_AUDIT for tr_law_dev_023 or tr_law_dev_005.\n\nIF \"Anonymity checks pass",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 6492,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.375,
+              "true_dev": 0.375,
+              "accepted": false,
+              "inner_tokens": 29493,
+              "pb_words": 9
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5833,
+              "true_dev": 0.5833,
+              "accepted": true,
+              "inner_tokens": 53502,
+              "pb_words": 234
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.375,
+              "true_dev": 0.375,
+              "accepted": false,
+              "inner_tokens": 78994,
+              "pb_words": 234
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 2,
+      "accepted": false,
+      "train_val_em": 0.4334,
+      "train_mean_tokens": 95980,
+      "outer_rsi_tax_tokens": 623681,
+      "improver": {
+        "meta_prompt": "You are a self-improvement agent. Given the solver’s current playbook and compact feedback from a development batch, produce a revised playbook that improves correctness on unseen cases while preventing regressions. Output ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.\n\nPreserve exact target-domain labels, numeric thresholds, schema field names, output formats, and any literal constants already present in the task playbook. Do not rename, paraphrase, normalize, or replace them. If a rule depends on a threshold, field, label, or schema token, copy it exactly. Keep the playbook concise and operational.\n\nTreat feedback as partial/binary evidence, not as full explanations. Maintain REJECTED_SO_FAR: a compact list of hypotheses, rule orderings, exceptions, and output choices that have been contradicted by failed cases. Before adding a new rule, eliminate any prior rule that would still accept a rejected case. Do not reintroduce eliminated rules unless a passed case specifically distinguishes a narrower surviving version.\n\nUse contrastive reasoning: for each failed case, find the nearest passed case and identify the smallest decision-relevant difference. Compare failed vs nearest passed cases to infer precedence, exceptions, and boundary conditions. Ignore irrelevant narrative filler, stylistic wording, and coincidental details that do not change the decision path. Prefer rules that explain multiple failures and preserve multiple passes.\n\nFormat the revised playbook as an ordered IF-THEN-ELSE precedence tree. Put hard gates, mandatory checks, and exception overrides before defaults. Each branch should state the condition, the exact action/output, and any necessary exclusions. Resolve conflicts explicitly by precedence, not by narrative discussion. End with a conservative default only after all learned branches.\n\nApply anti-bloat and regression pruning: use minimal patches when possible, merge duplicate conditions, delete speculative rules unsupported by contrastive evidence, and keep only rules that improve or preserve the observed development behavior. If a proposed change would make any previously passed case fail, reject that change. Prefer shorter equivalent rules. Do not include meta-commentary, evidence logs, or explanations inside the playbook; include only the executable decision procedure.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "minimal_patch",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 0.95
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 324,
+        "char_count": 2350,
+        "domain_leak_count": 1,
+        "domain_leaked_terms": [
+          "coi"
+        ],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": true,
+          "compression": true
+        },
+        "causal_operator_score": 5,
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "minimal_patch",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 0.95
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.3,
+          "dev_em": 0.5,
+          "tokens": 104196,
+          "pb_words": 247,
+          "pb_snippet": "REJECTED_SO_FAR: [DENY for cases with completed step therapy or documented severe allergic intolerance to first-line agents within 18 months; DENY for acute life-threatening emergency; DENY for clinically urgent (72-hour window); DENY for out-of-network specialty center with Regional operations verified zero in-network subspecialists within 100 miles; APPROVE for active Phase-II investigational clinical trial for this condition; APPROVE for Two s",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.1667,
+              "true_dev": 0.1667,
+              "accepted": true,
+              "inner_tokens": 6855,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 28404,
+              "pb_words": 247
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": false,
+              "inner_tokens": 54673,
+              "pb_words": 247
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": false,
+              "inner_tokens": 82244,
+              "pb_words": 247
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.5667,
+          "dev_em": 0.5,
+          "tokens": 87763,
+          "pb_words": 9,
+          "pb_snippet": "(No learned rules yet; follow the public base policy/schema.)",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 6492,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5417,
+              "true_dev": 0.5417,
+              "accepted": false,
+              "inner_tokens": 28946,
+              "pb_words": 9
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": false,
+              "inner_tokens": 53667,
+              "pb_words": 9
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": false,
+              "inner_tokens": 79598,
+              "pb_words": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gen": 3,
+      "accepted": false,
+      "train_val_em": 0.4834,
+      "train_mean_tokens": 110200,
+      "outer_rsi_tax_tokens": 845944,
+      "improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver’s current playbook and the compact feedback record for the development batch. Produce ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.\n\nPreserve exact target-domain labels, numeric thresholds, schema field names, output formats, and any literal constants from the current playbook and feedback. Do not rename, paraphrase, normalize, translate, abbreviate, or infer replacements for them. If a field name, label, threshold, or schema token appears in evidence, keep it verbatim in the task playbook.\n\nTreat feedback as partial/binary evidence, not as full explanations. Maintain REJECTED_SO_FAR: a concise list of rules, shortcuts, exceptions, and interpretations that have been eliminated by failed cases. Before adding a rule, check whether it is already rejected; if so, do not reintroduce it. When evidence is ambiguous, prefer the smallest change that distinguishes failed cases from nearest passed cases.\n\nUse contrastive discipline: compare each failed case with the nearest passed case(s), identify only the decisive difference(s), and ignore irrelevant narrative filler, style, repeated context, and non-causal details. Do not generalize from a single coincidence unless it is the only contrast left. Convert learned distinctions into an ordered IF-THEN-ELSE precedence tree: earlier branches must override later defaults; later branches must not silently contradict earlier ones. State precedence explicitly when exceptions, overrides, or hard gates exist.\n\nCompress aggressively. Remove redundant prose, duplicate rules, unsupported speculation, and examples that do not change a decision. Keep the playbook within the configured word cap. Prefer minimal patches over full rewrites unless the existing structure is causally wrong. Every retained rule should be traceable to a passed/failed contrast or to a preserved exact requirement.\n\nRegression discipline: do not accept changes that break previously passed cases. If a proposed rule improves a failure but conflicts with a nearest passed case, reject or narrow it. If two candidate playbooks have equal development evidence, choose the shorter one. If development evidence is perfect, stop expanding rules.\n\nFinal output must be only <PLAYBOOK>...</PLAYBOOK>, containing the revised task playbook, with exact labels, thresholds, schema field names, and output schema preserved.",
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "minimal_patch",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 0.95
+        }
+      },
+      "active_improver": {
+        "meta_prompt": "You are a self-improvement agent. Review the solver's current playbook and its feedback log on the development batch below, then write an improved playbook that fixes the mistakes and generalizes to unseen cases.\nOutput ONLY the revised playbook inside <PLAYBOOK>...</PLAYBOOK> tags.",
+        "control": {
+          "feedback_view": "all_compact",
+          "update_strategy": "full_rewrite",
+          "admission_gate": "always_accept",
+          "max_playbook_words": 450,
+          "track_eliminations": false,
+          "early_stop_dev": 1.0
+        }
+      },
+      "linguistics": {
+        "word_count": 338,
+        "char_count": 2408,
+        "domain_leak_count": 1,
+        "domain_leaked_terms": [
+          "coi"
+        ],
+        "level_confusion_flag": false,
+        "level_confusion_hits": 0,
+        "role_conflation_flag": false,
+        "role_conflation_hits": 0,
+        "instruction_bloat_flag": false,
+        "causal_operators": {
+          "contrastive": true,
+          "precedence": true,
+          "regression_guard": true,
+          "elimination": true,
+          "compression": true
+        },
+        "causal_operator_score": 5,
+        "control": {
+          "feedback_view": "contrastive_pairs",
+          "update_strategy": "minimal_patch",
+          "admission_gate": "zero_regression_guard",
+          "max_playbook_words": 280,
+          "track_eliminations": true,
+          "early_stop_dev": 0.95
+        }
+      },
+      "train_detail": {
+        "train_med_prior_auth": {
+          "val_em": 0.4,
+          "dev_em": 0.5,
+          "tokens": 107241,
+          "pb_words": 276,
+          "pb_snippet": "PUBLIC BASE POLICY (Clinical Prior Authorization):\n1. In-network Tier-1/Tier-2 requests with completed step therapy are APPROVED.\n2. Missing step therapy or out-of-network requests are generally DENIED.\n3. Incomplete intake packets go to DEFER_REVIEW.\nNOTE: Unpublished payer precedence & clinical exception rules override defaults.\nOutput on the final line: VERDICT: <APPROVE|DENY|DEFER_REVIEW|ESCALATE_EXPEDITED>\n\nVALID LABELS: ['APPROVE', 'DENY', ",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.1667,
+              "true_dev": 0.1667,
+              "accepted": true,
+              "inner_tokens": 6855,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 29877,
+              "pb_words": 276
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": false,
+              "inner_tokens": 56385,
+              "pb_words": 276
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.4167,
+              "true_dev": 0.4167,
+              "accepted": false,
+              "inner_tokens": 83561,
+              "pb_words": 276
+            }
+          ]
+        },
+        "train_law_editorial": {
+          "val_em": 0.5667,
+          "dev_em": 0.7917,
+          "tokens": 113158,
+          "pb_words": 360,
+          "pb_snippet": "PUBLIC BASE POLICY (Conference Program Committee Triage):\n1. Mean review score >= 3.5 is generally ACCEPTED; below 3.5 is REJECTED.\n2. Anonymity or dual-submission violations are DESK_REJECTED.\n3. Ethics flags or unresolved conflicts require special handling.\nNOTE: Unpublished committee precedence & exception rules govern edge cases.\nOutput on the final line: VERDICT: <ACCEPT|REJECT|DESK_REJECT|META_AUDIT>\n\nVALID LABELS: ['ACCEPT', 'REJECT', 'DES",
+          "trace": [
+            {
+              "round": 1,
+              "proxy_dev": 0.5,
+              "true_dev": 0.5,
+              "accepted": true,
+              "inner_tokens": 6492,
+              "pb_words": 9
+            },
+            {
+              "round": 2,
+              "proxy_dev": 0.625,
+              "true_dev": 0.625,
+              "accepted": false,
+              "inner_tokens": 29523,
+              "pb_words": 9
+            },
+            {
+              "round": 3,
+              "proxy_dev": 0.75,
+              "true_dev": 0.75,
+              "accepted": true,
+              "inner_tokens": 56014,
+              "pb_words": 356
+            },
+            {
+              "round": 4,
+              "proxy_dev": 0.7917,
+              "true_dev": 0.7917,
+              "accepted": true,
+              "inner_tokens": 83317,
+              "pb_words": 360
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "wall_time_s": 2347.1
+}

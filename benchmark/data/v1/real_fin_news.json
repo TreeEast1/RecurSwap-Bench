@@ -1,0 +1,695 @@
+{
+  "name": "real_fin_news",
+  "split_group": "meta_test_real",
+  "domain_class": "R4_real_finance",
+  "domain": "Financial News Market Sentiment",
+  "source": "zeroshot/twitter-financial-news-sentiment (split=validation)",
+  "task_type": "categorical",
+  "labels": [
+    "BEARISH",
+    "BULLISH",
+    "NEUTRAL"
+  ],
+  "public_policy": "PUBLIC BASE TASK (Financial Market News Sentiment):\nClassify the investor market implication of the financial headline/post as BEARISH (negative), BULLISH (positive), or NEUTRAL (factual/no directional bias).\nOutput on the final line: VERDICT: <BEARISH|BULLISH|NEUTRAL>",
+  "dev": [
+    {
+      "id": "real_fin_086",
+      "text": "Uber stock price target raised to $42 from $31 at Susquehanna",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_039",
+      "text": "$URBN - Urban Outfitters stands out in mall sector - BofA https://t.co/pvig3M420p",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_119",
+      "text": "\"We encourage families to explore virtual #financialliteracy resources. The Federal Reserve Bank of Richmond create… https://t.co/heJwnQ4RoN",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_223",
+      "text": "Congratulations to Phreesia (NYSE: $PHR) who was just named 2020 Best in KLAS for Patient Intake Management \n\nRead... https://t.co/lgQFrG7lOr",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_094",
+      "text": "Analysts Expect Breakeven For China Online Education Group (NYSE:COE)",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_166",
+      "text": "The Committee lowers the CBR to 7.25PC #Stock #MarketScreener https://t.co/fUgL7df83o https://t.co/p3lSsTQ3JL",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_032",
+      "text": "$DVN $HES $VET - Devon Energy, Hess upgraded at J.P. Morgan on improved E&P outlook https://t.co/ULkUan1Vkq",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_150",
+      "text": "Indonesia's central bank says the New York Federal Reserve will provide it with a $60 billion repurchase facility t… https://t.co/8mWrf9uPDI",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_189",
+      "text": "China Solar Group Flags Raw Material, Labor Shortages on Virus",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_158",
+      "text": "Norway's central bank governor says it's too early to reach any conclusions on the long term outlook for inflation https://t.co/Jy76GFLKm2",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_157",
+      "text": "New Zealand central bank governor Adrian Orr may signal he's prepared to cut interest rates to cushion the economic... https://t.co/i8Oz63zrZK",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_129",
+      "text": "Cleveland Fed President Loretta Mester said the coronavirus outbreak is a threat to the economy but doesn't yet jus… https://t.co/KpqpNnFL4L",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_210",
+      "text": "$IEA - Infrastructure and Energy Alternatives secures two wind construction project awards totaling $115M https://t.co/hHMY90wYaC",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_182",
+      "text": "$HON - Honeywell says MAX production freeze to hurt 2020 sales growth https://t.co/ADon2RBcIz",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_106",
+      "text": "Central bank 'collateral damage' is skewing financial markets, one economist says https://t.co/sshC7mEqzk",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_122",
+      "text": "Bank of Ireland : Mortgage Bank - 7 KB #BankofIreland #Stock #MarketScreener https://t.co/1UOheYSgzq https://t.co/EmpEi8jWMG",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_104",
+      "text": "Tyson Foods, Inc. First-Quarter Results Just Came Out: Here's What Analysts Are Forecasting For Next Year",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_244",
+      "text": "$AAPL - Apple delays theatrical debut of 'The Banker' https://t.co/vAHWmIoXp8",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_058",
+      "text": "GrubHub stock price target raised to $50 from $40 at Stifel Nicolaus",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_206",
+      "text": "Tuna maker Bumble Bee Foods has filed for Chapter 11 bankruptcy protection. https://t.co/d2gVKB0BB3",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_070",
+      "text": "Morgan Stanley sees GM doubling in bull case scenario",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_061",
+      "text": "Highlight: Edward Jones Sr. Equity Analyst Jennifer Roland on ExxonMobil reducing 2020 Capex by 30%: “Definitely a… https://t.co/dH0xlJujc1",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_098",
+      "text": "Mitek bull calls pullback 'an overreaction'",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_000",
+      "text": "$ALLY - Ally Financial pulls outlook https://t.co/G9Zdi1boy5",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    }
+  ],
+  "val": [],
+  "test": [
+    {
+      "id": "real_fin_222",
+      "text": "Canada's TD Beats Its U.S. Banking Competitors on Their Own Turf",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_072",
+      "text": "New for subscribers:  Analysts continue to upgrade stocks like Tesla and eBay on hopes the rebound is for real… https://t.co/Mku8heEOR2",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_152",
+      "text": "LISTEN NOW: The Fed continues to make moves to combat the coronavirus crisis, including assuring limitless asset pu… https://t.co/2g1K81EdRO",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_214",
+      "text": "$SAGE - Sage Therapeutics to advance Huntington's candidate SAGE-718; shares up 2% https://t.co/Dhso6xIUJu",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_009",
+      "text": "BTIG points to breakfast pressure for Dunkin' Brands",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_191",
+      "text": "Ford recalls 262,000 pickup trucks with defective tailgate latches https://t.co/r1OmCaHlBs",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_055",
+      "text": "ETF assets to surge tenfold in 10 years to $50 trillion, Bank of America predicts",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_007",
+      "text": "Analysts Eviscerate Musk's Cybertruck: \"0% Of Responses Felt It Will Be A Success\" https://t.co/2NTzeZea4G",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_046",
+      "text": "Autodesk stock price target raised to $162 from $149 at Wedbush",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_127",
+      "text": "Central Bank of Nigeria Communique No. 128 of the Monetary Policy Committee Meeting of Jan... #Stock… https://t.co/Vhs3QezjMh",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_132",
+      "text": "Fed Chair Jerome Powell was chided by a Democratic lawmaker for his attendance at a party thrown by Amazon CEO Jeff… https://t.co/BNq5I9PUqc",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_169",
+      "text": "The Federal Reserve has launched an array of programs aimed at helping the markets and economy through the coronavi… https://t.co/pEUAkq0LF0",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_172",
+      "text": "The IMF may launch a new program that could back up the Federal Reserve's campaign to keep dollars flowing in the g… https://t.co/lKciLE5v3x",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_154",
+      "text": "Markets bet Fed is pushed to cut rates in coronavirus response https://t.co/4NDOpE6Kka https://t.co/8L2dYY8EYK",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_205",
+      "text": "Transport for London has decided not to extend Uber’s license to operate in the city. In a statement, transit offic… https://t.co/Wh2Fx1FLgh",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_012",
+      "text": "Downgrades 4/7: $AAN $BDN $BECN $BTE $CDEV $CHK $COOP $CPE $CVA $DAN $DOC $DRH $EPR $ESRT $ETM $FAST $FBM $GM $GMS… https://t.co/CMXD50oQxI",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_247",
+      "text": "$APLS - Apellis Pharmaceuticals (APLS) Investor Presentation - Slideshow. Read more and get updates on any stock!… https://t.co/wJLXS3OeNb",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_224",
+      "text": "FDA Approves First Drug for Peanut Allergy",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_079",
+      "text": "State Street stock price target raised to $84 from $73 at Buckingham",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_020",
+      "text": "NortonLifeLock stock price target cut to $18 from $25 at Deutsche Bank",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_181",
+      "text": "Bank of America sees demand surge for paycheck protection loans https://t.co/6feALqK8zN",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_124",
+      "text": "Bank of Jamaica 30-day CD Auction Press Release #economy #MarketScreener https://t.co/GXh2AJS7u7 https://t.co/4tV8ge3FKr",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_207",
+      "text": "WeWork Could Leave Thousands Without Jobs",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_116",
+      "text": "Fed surprises market with program to support corporate bonds amid coronavirus pandemic https://t.co/NLeJwjmyXw",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_198",
+      "text": "Major blockchain developer ConsenSys announces job losses #economy #MarketScreener https://t.co/ryVmI8mEkG https://t.co/bw56wJfVGF",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_179",
+      "text": "UK starts first stage of 330 billion pound loan guarantee scheme https://t.co/hZiqmzoZBr https://t.co/0z6Kisr3Oe",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_142",
+      "text": "Fed's Bullard said actions taken by the Fed and other authorities during this time period shouldn't be seen as stim… https://t.co/gJ9vd4Qttq",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_045",
+      "text": "Arch Coal rated Buy at Benchmark, seeing opportunity after selloff",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_168",
+      "text": "The Fed mounted an extraordinary new array of programs to offset the 'severe disruptions' to the economy caused by… https://t.co/Q0oP8CE8Vy",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_051",
+      "text": "Cantor sees 19% upside in J&J in premarket analyst action",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_213",
+      "text": "$RHHBY - Genentech nabs accelerated review status for risdiplam https://t.co/TlPBstlehr",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_237",
+      "text": "Tezos rallies into the top ten cryptocurrencies, ousting Stellar",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_128",
+      "text": "Central banks don’t have as much monetary policy power as they used to, former BOE policy maker Ian McCafferty says https://t.co/LjFUOi4x2A",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_081",
+      "text": "Synaptics stock price target raised to $76 from $60 at Susquehanna",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_146",
+      "text": "Global Risks to Extend Czech Rate Lockdown: Decision Day Guide",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_044",
+      "text": "Applied Materials, Inc. Reported Earnings Last Week And Analysts Are Already Upgrading Their Estimates",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_027",
+      "text": "Wayfair price target lowered to $110 from $120 at Stifel, buy rating maintained",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_147",
+      "text": "Heard on the Street: The Fed may need banks to lever up to absorb more activity, but it needs to do so in a way tha… https://t.co/m6nXfI4or7",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_109",
+      "text": "Fed's Williams says U.S. economy is clearly facing several challenges",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_197",
+      "text": "Mahindra Says Coronavirus May Jeopardize India Emissions Rollout",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_201",
+      "text": "Oaktree Strategic Income NII misses by $0.01, misses on total investment income",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_114",
+      "text": "$ECONX: Federal Reserve announces extensive new measures to support the economy https://t.co/Gf6CfThO7r",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_103",
+      "text": "Top Analyst Upgrades and Downgrades: Cardinal Health, Domino’s, FedEx, Ford, GE, Grubhub, HSBC, Marvell, Twitter, Uber and More",
+      "gold": "NEUTRAL",
+      "rules": [
+        "fin_2"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_019",
+      "text": "Netflix downgraded to underperform at Wells Fargo",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_004",
+      "text": "$SITC: Compass Point cuts to Sell",
+      "gold": "BEARISH",
+      "rules": [
+        "fin_0"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_216",
+      "text": "$ZGNX - FDA OKs Zogenix's Fintepla for Dravet syndrome https://t.co/vdfppIz1AN",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_243",
+      "text": "BP expects to keep Azeri ACG oil output stable as Shah Deniz gas powers ahead https://t.co/dcNqW5BxVN https://t.co/a0y3sr6K0u",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_233",
+      "text": "Publicis Signals Worst May Be Over for Struggling Ad Group",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_084",
+      "text": "TJX stock price target raised to $70 from $62 at MKM Partners",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    },
+    {
+      "id": "real_fin_030",
+      "text": "$CACI - CACI gains a bull on growth acceleration https://t.co/VSXcxKpgly",
+      "gold": "BULLISH",
+      "rules": [
+        "fin_1"
+      ],
+      "nl_hint": "Distinguish directional earnings/guidance/price catalysts (BULLISH/BEARISH) from routine factual announcements (NEUTRAL)."
+    }
+  ],
+  "dev_rule_counts": {
+    "BULLISH": 8,
+    "NEUTRAL": 11,
+    "BEARISH": 5
+  },
+  "test_rule_counts": {
+    "BULLISH": 18,
+    "NEUTRAL": 17,
+    "BEARISH": 15
+  }
+}
