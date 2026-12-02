@@ -17,3 +17,4 @@ This ledger records all AI system involvement across the lifecycle of this proje
 ## Milestone 3 — Public Benchmark Launch README (2026-12-02)
 
 - Codex drafted the Chinese and English README, checked the evaluation description against the public implementation and frozen manifest, and documented the release status and offline integrity check.
+- OpenAI image generation produced the README cover and cold-start swap illustration. Codex integrated the images and checked the order of stages against the documented protocol.

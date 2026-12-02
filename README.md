@@ -1,20 +1,28 @@
-# RecurSwap-Bench
+<a name="recurswap-bench"></a>
 
-**面向大语言模型智能体的二阶递归自我改进评测基准**
+![RecurSwap-Bench 封面，蓝色玻璃模块由一条橙色路径连接](assets/readme/cover.webp)
 
-[English](#english) · [News](#project-news) · [评测协议](#protocol-zh) · [快速开始](#quickstart-zh)
+<div align="center">
 
-当大语言模型智能体学会了一套更好的解题策略，我们如何判断它是否也学会了**更好的改进方法**？RecurSwap-Bench 把在一组任务上演化出的改进器冻结并迁移到另一组任务，检验它能否帮助从零开始的求解器更有效地适应新任务。基准也评估反馈的质量如何影响这种迁移能力。
+# 面向大语言模型智能体的二阶递归自我改进评测
 
-**v1.0.0** · **24 个任务族** · **1,000 道冻结的 Meta-Test 测试题** · **确定性评分**
+[项目动态](#project-news) · [评测协议](#protocol-zh) · [数据与评分](#data-zh) · [快速开始](#quickstart-zh) · [English](#english)
+
+**v1.0.0**　·　**24 个任务族**　·　**1,000 道冻结测试题**　·　**确定性评分**
+
+</div>
+
+**智能体能否学会更好的改进方法，并把它迁移到新任务？** RecurSwap-Bench 在一组任务上演化改进器，再冻结并交换到另一组任务，检验从相同初始状态出发的求解器能否更好地适应新任务。基准同时考察反馈质量如何影响适应与迁移。
 
 <a name="project-news"></a>
 
 ## News · 项目动态
 
-- **2026 年 12 月 2 日** · RecurSwap-Bench 正式创立。评测协议、冻结数据与实验代码已在本仓库公开。
-- **全量实验结果 · Coming soon** · 完整结果将开源发布。
-- **论文 · Coming soon** · 论文与正式引用信息将在发布后补充。
+| 动态 | 状态 |
+| --- | --- |
+| **论文** | **Coming soon** · 发布后补充论文链接与正式引用 |
+| **全量实验结果** | **Coming soon** · 完整结果将开源发布 |
+| **RecurSwap-Bench 正式创立** | **2026 年 12 月 2 日** · 公开评测协议、冻结数据和实验代码 |
 
 <a name="protocol-zh"></a>
 
@@ -24,12 +32,9 @@
 
 ### Track A · 跨任务冷启动交换
 
-```mermaid
-flowchart LR
-    A["Meta-Train<br/>演化改进器"] --> B["冻结并交换改进器"]
-    B --> C["新任务族的 dev 集<br/>从相同初始状态适应"]
-    C --> D["冻结的 test 集<br/>确定性评分"]
-```
+![跨任务冷启动交换流程：演化改进器，冻结并交换，在新任务上适应，最后确定性评分](assets/readme/cold-start-swap.webp)
+
+**演化 → 冻结并交换 → 冷启动适应 → 留出集评分**
 
 外层演化只使用 Meta-Train 任务族的 `dev` 和 `val`。进入 Meta-Test 后，每个任务族都从相同的初始求解器重新开始。基线改进器 $I_0$ 与演化后的改进器 $I_g$ 分别在该任务族的 `dev` 集上更新解题策略，再在冻结的 `test` 集上评分。两者使用相同的内层适应预算，留出分数之差衡量跨任务的改进收益。
 
@@ -58,6 +63,8 @@ flowchart LR
 
 最终评分始终使用确定性验证器。文本审计还检查演化后的改进器是否出现指令膨胀、角色混淆、改进层级混淆或训练域术语泄漏。
 
+<a name="data-zh"></a>
+
 ## 数据与评分
 
 | 划分 | 任务族 | Meta-Test 测试题 | 内容 |
@@ -81,6 +88,9 @@ cd RecurSwap-Bench
 python3 experiments/run_full_suite.py --help
 ```
 
+<details>
+<summary>离线校验冻结数据（SHA-256）</summary>
+
 下列命令读取已提交的 JSON 文件并验证数据快照。
 
 ```bash
@@ -100,6 +110,8 @@ for name, entry in manifest['families'].items():
 print(f"Verified {len(manifest['families'])} task families.")
 PY
 ```
+
+</details>
 
 重新运行模型实验需要访问相应的模型服务。使用独立的工作副本运行[实验入口](experiments/run_full_suite.py)，以保留已发布的检查点。
 
@@ -128,9 +140,11 @@ RecurSwap-Bench asks whether an agent can improve the mechanism it uses to learn
 
 ### News
 
-- **December 2, 2026** · RecurSwap-Bench launched with its evaluation protocol, frozen data, and experiment code.
-- **Full experimental results · Coming soon** · The complete results will be released publicly.
-- **Paper · Coming soon** · The paper and formal citation will be added upon release.
+| Update | Status |
+| --- | --- |
+| **Paper** | **Coming soon** · The paper and formal citation will be added upon release |
+| **Full experimental results** | **Coming soon** · The complete results will be released publicly |
+| **RecurSwap-Bench launched** | **December 2, 2026** · Evaluation protocol, frozen data, and experiment code made public |
 
 ### Evaluation protocol
 
