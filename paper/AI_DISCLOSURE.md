@@ -18,3 +18,7 @@ This ledger records all AI system involvement across the lifecycle of this proje
 
 - Codex drafted the Chinese and English README, checked the evaluation description against the public implementation and frozen manifest, and documented the release status and offline integrity check.
 - OpenAI image generation produced the README cover and cold-start swap illustration. Codex integrated the images and checked the order of stages against the documented protocol.
+## Milestone 4 — Measured-Results README Update (2026-12-03)
+
+- Codex read the saved checkpoints and `results/v1/analysis_summary.json`, then added the completed and incomplete evaluation counts, metrics, and dimensions to the public README.
+- No raw result file, frozen split, evaluator, or figure was regenerated or edited for this page update. The human researcher remains responsible for the reported claims.
