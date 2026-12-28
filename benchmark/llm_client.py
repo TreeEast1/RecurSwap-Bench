@@ -27,15 +27,19 @@ ALLOWED_PREFIXES = (
 )
 
 
-def validate_model_id(model: str) -> None:
+def validate_model_id(model: str, allow_custom: bool = False) -> None:
     low = model.lower().strip()
+    if not low:
+        raise ValueError("Model identifier must be non-empty.")
     for bad in FORBIDDEN_PREFIXES:
         if low.startswith(bad):
             raise ValueError(f"Blocked forbidden model provider route: {model}")
+    if allow_custom:
+        return
     if not any(low.startswith(ok) for ok in ALLOWED_PREFIXES):
         raise ValueError(
             f"Model '{model}' is not on the explicit allowlist {ALLOWED_PREFIXES}. "
-            "Pin an explicit allowed provider prefix."
+            "Pin an explicit allowed provider prefix or enable allow_custom_models."
         )
 
 
@@ -111,11 +115,23 @@ class LLMClient:
 
     def __init__(
         self,
-        base_url="http://127.0.0.1:3425/v1",
+        base_url=None,
         ollama_url=None,
+        allow_custom_models=None,
     ):
-        self.base_url = base_url.rstrip("/")
+        resolved_base = (
+            base_url
+            or os.environ.get("OPENAI_BASE_URL")
+            or os.environ.get("MAGPIE_BASE_URL")
+            or "http://127.0.0.1:3425/v1"
+        )
+        self.base_url = resolved_base.rstrip("/")
         self.ollama_url = (ollama_url or os.environ.get("OLLAMA_URL") or "http://127.0.0.1:11434").rstrip("/")
+        if allow_custom_models is None:
+            env_flag = os.environ.get("RECURSWAP_ALLOW_CUSTOM_MODELS", "").strip().lower()
+            self.allow_custom_models = env_flag in ("1", "true", "yes")
+        else:
+            self.allow_custom_models = bool(allow_custom_models)
         self._token = None
 
     def _headers(self) -> dict:
@@ -186,7 +202,7 @@ class LLMClient:
         timeout_s: int = 90,
         ledger: BudgetLedger = None,
     ):
-        validate_model_id(model)
+        validate_model_id(model, allow_custom=self.allow_custom_models)
         messages = [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
@@ -259,7 +275,7 @@ class LLMClient:
                 details = usage.get("completion_tokens_details") or {}
                 p_tok = int(usage.get("prompt_tokens", 0))
                 c_tok = int(usage.get("completion_tokens", 0))
-                r_tok = int(details.get("reasoning_tokens", 0))
+                r_tok = int(details.get("reasoning_tokens", 0) or usage.get("reasoning_tokens", 0))
                 tot = int(usage.get("total_tokens", p_tok + c_tok))
                 if tot < p_tok + c_tok:
                     tot = p_tok + c_tok
@@ -281,6 +297,17 @@ class LLMClient:
                     max_tokens = min(4096, max_tokens * 2)
                     payload["max_tokens"] = max_tokens
                     data = json.dumps(payload).encode("utf-8")
+            except urllib.error.HTTPError as exc:
+                err_body = ""
+                try:
+                    err_body = exc.read().decode("utf-8", errors="replace")[:300]
+                except Exception:
+                    pass
+                last_err = f"HTTP {exc.code}: {err_body or exc.reason}"
+                if exc.code == 400 and "temperature" in err_body.lower() and "temperature" in payload:
+                    payload.pop("temperature", None)
+                    data = json.dumps(payload).encode("utf-8")
+                    continue
             except Exception as exc:
                 last_err = str(exc)
             time.sleep(min(6.0, 0.8 * (attempt + 1)))

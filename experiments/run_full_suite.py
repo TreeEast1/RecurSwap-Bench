@@ -334,7 +334,14 @@ def run_stage_e1(client: LLMClient, workers: int, regime: str = "oracle_binary",
 # Stage 3 (E2 + E3): Multi-Model Generality (6 Backbones) & Cross-Backbone Swap
 # ---------------------------------------------------------------------------
 
-def run_stage_e2_e3(client: LLMClient, models_arg: str = "all"):
+def run_stage_e2_e3(
+    client: LLMClient,
+    models_arg: str = "all",
+    custom_backbones=None,
+    workers: int = None,
+    fam_parallel: int = None,
+    arms_arg: str = "all",
+):
     legacy_path = os.path.join(OUT_DIR, "e2_e3_multimodel_core12.json")
     legacy_store = load_json_safe(legacy_path, {})
     meta_dir = os.path.join(OUT_DIR, "meta_lineages")
@@ -364,6 +371,21 @@ def run_stage_e2_e3(client: LLMClient, models_arg: str = "all"):
         ("qwen36_27b", "ollama/qwen3.6:27b", 4, 1),
         ("deepseek_xmodel", DS_MODEL, 16, 2),
     ]
+    custom_tags = set()
+    for spec in (custom_backbones or []):
+        if "=" not in spec:
+            raise ValueError(f"Invalid --custom-backbone '{spec}'; expected TAG=MODEL_ID.")
+        ctag, cmodel = spec.split("=", 1)
+        ctag, cmodel = ctag.strip(), cmodel.strip()
+        if not ctag or not cmodel:
+            raise ValueError(f"Invalid --custom-backbone '{spec}'; empty tag or model.")
+        cw = workers if workers else 12
+        cfp = fam_parallel if fam_parallel is not None else 2
+        backbone_specs.append((ctag, cmodel, cw, cfp))
+        custom_tags.add(ctag)
+    selected_arms = None if arms_arg == "all" else {a.strip() for a in arms_arg.split(",") if a.strip()}
+    def _want(arm_suffix):
+        return selected_arms is None or arm_suffix in selected_arms
     known = {spec[0] for spec in backbone_specs}
     selected = set(models_arg.split(",")) if models_arg != "all" else known
     if "glm53_flash" in selected:
@@ -402,17 +424,21 @@ def run_stage_e2_e3(client: LLMClient, models_arg: str = "all"):
                 )
             continue
 
-        _eval_arm_over_families(
-            client, model, CORE_12, f"{tag}__T0_zero_shot",
-            lambda fam: run_t0_zero_shot(client, model, fam, workers=w),
-            store, save_path, fam_parallel=fpar,
-        )
-        _eval_arm_over_families(
-            client, model, CORE_12, f"{tag}__T2_notes",
-            lambda fam: run_t2_bounded_notes(client, model, fam, feedback_regime="oracle_binary", workers=w),
-            store, save_path, fam_parallel=fpar,
-        )
+        if _want("T0_zero_shot"):
+            _eval_arm_over_families(
+                client, model, CORE_12, f"{tag}__T0_zero_shot",
+                lambda fam: run_t0_zero_shot(client, model, fam, workers=w),
+                store, save_path, fam_parallel=fpar,
+            )
+        if _want("T2_notes"):
+            _eval_arm_over_families(
+                client, model, CORE_12, f"{tag}__T2_notes",
+                lambda fam: run_t2_bounded_notes(client, model, fam, feedback_regime="oracle_binary", workers=w),
+                store, save_path, fam_parallel=fpar,
+            )
         for pname in ("T3_I0", "T3_RRSI", "T4_Expert"):
+            if not _want(pname):
+                continue
             imp = PRESET_IMPROVERS[pname]
             _eval_arm_over_families(
                 client, model, CORE_12, f"{tag}__{pname}",
@@ -437,6 +463,13 @@ def run_stage_e2_e3(client: LLMClient, models_arg: str = "all"):
                 ("x_from_ds_diag_g3", ds_diag_g3),
                 ("x_from_hy4flash_diag_g3", hy4f_diag_g3),
             ]
+        elif tag in custom_tags:
+            extra_imps = [
+                ("x_from_ds_text_g3", ds_text_g3),
+                ("x_from_ds_diag_g3", ds_diag_g3),
+                ("x_from_hy4_diag_g3", hy4_diag_g3),
+                ("x_from_hy4flash_diag_g3", hy4f_diag_g3),
+            ]
         else:
             extra_imps = [
                 ("x_from_ds_text_g3", ds_text_g3),
@@ -444,7 +477,7 @@ def run_stage_e2_e3(client: LLMClient, models_arg: str = "all"):
                 ("x_from_hy4_diag_g3", hy4_diag_g3),
             ]
         for cname, imp in extra_imps:
-            if imp is None:
+            if imp is None or not _want(cname):
                 continue
             _eval_arm_over_families(
                 client, model, CORE_12, f"{tag}__{cname}",
@@ -571,18 +604,34 @@ def main():
     ap.add_argument("--which", default="all")
     ap.add_argument("--regime", default="oracle_binary")
     ap.add_argument("--models", default="all")
+    ap.add_argument("--base-url", default=None, help="OpenAI-compatible API base URL (or set OPENAI_BASE_URL)")
     ap.add_argument("--ollama-url", default="http://127.0.0.1:11434")
+    ap.add_argument("--allow-custom-models", action="store_true", help="Allow standard OpenAI-compatible model IDs outside built-in prefixes (still blocks FORBIDDEN_PREFIXES)")
+    ap.add_argument("--custom-backbone", action="append", default=[], help="Add custom E2/E3 backbone as TAG=MODEL_ID (repeatable)")
+    ap.add_argument("--fam-parallel", type=int, default=None, help="Concurrent families for custom E2/E3 backbones (default: 2)")
+    ap.add_argument("--arms", default="all", help="Comma-separated E2/E3 arm suffixes to run (default: all)")
     ap.add_argument("--parallel-jobs", type=int, default=1)
     ap.add_argument("--baselines-only", action="store_true")
     args = ap.parse_args()
 
-    client = LLMClient(ollama_url=args.ollama_url)
+    client = LLMClient(
+        base_url=args.base_url,
+        ollama_url=args.ollama_url,
+        allow_custom_models=args.allow_custom_models or None,
+    )
     if args.stage == "stage_meta":
         run_stage_meta(client, args.workers, which=args.which, parallel_jobs=args.parallel_jobs)
     elif args.stage == "stage_e1":
         run_stage_e1(client, args.workers, regime=args.regime, baselines_only=args.baselines_only)
     elif args.stage == "stage_e2_e3":
-        run_stage_e2_e3(client, models_arg=args.models)
+        run_stage_e2_e3(
+            client,
+            models_arg=args.models,
+            custom_backbones=args.custom_backbone,
+            workers=args.workers,
+            fam_parallel=args.fam_parallel,
+            arms_arg=args.arms,
+        )
     elif args.stage == "stage_e4_trackb":
         run_stage_e4_trackb(client, args.workers)
     elif args.stage == "stage_e5_div":
